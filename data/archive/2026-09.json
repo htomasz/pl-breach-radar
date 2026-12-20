@@ -75,6 +75,16 @@
   "summary": "via UODO"
  },
  {
+  "id": "79298e8aea4fdd0c",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Z Medyc wyciekły dane kontaktowe i numery PESEL. Będzie kontrola",
+  "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYkc0QW9oNDdWOGNCVUd3blc5NlZHU0Q5emdJSlpEQUtOR2p6VkZqLWxwTzN5Q0wwb2pYTlM1aUhCNF9NczZNLU0xNDVTZTRXTW5OaFlmajhGVlJndWt6RHFydTNiUkxZXzlTOWExaF92Y25VLVYzbk5GbmdaRWxxNGFtMGhiZ2lWY0ZieTJhb29rSUts?oc=5",
+  "published": "2026-09-25T07:00:00+00:00",
+  "kind": "news",
+  "summary": "via Rzeczpospolita"
+ },
+ {
   "id": "126c52bdb5ebed2a",
   "source": "cert-pl",
   "source_name": "CERT Polska",

@@ -1,5 +1,18 @@
 [
  {
+  "id": "dd12a24b01835ed0",
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
+  "title": "Too Lost — 724 323 kont",
+  "url": "https://haveibeenpwned.com/Breach/TooLost",
+  "published": "2026-11-20T19:17:16+00:00",
+  "kind": "news",
+  "summary": "Domena: toolost.com · Wyciek z: 2026-11-02 · Dates of birth, Driver's licenses, Email addresses, Government issued IDs, IP addresses, Names, Partial credit card data, Passport numbers, Passwords, Payment histories, Physical addresses, Places of birth, Social media profiles, Usernames",
+  "extra": {
+   "domain": "toolost.com"
+  }
+ },
+ {
   "id": "4f3628412bd3af47",
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",

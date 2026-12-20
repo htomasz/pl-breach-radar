@@ -4100,20 +4100,5 @@
   },
   "id": "a5fabf1bfd912347",
   "first_seen": "2026-12-18T19:59:57+00:00"
- },
- {
-  "source": "hibp",
-  "source_name": "Have I Been Pwned",
-  "title": "Too Lost — 724 323 kont",
-  "url": "https://haveibeenpwned.com/Breach/TooLost",
-  "published": "2026-11-20T19:17:16+00:00",
-  "summary": "Domena: toolost.com · Wyciek z: 2026-11-02 · Dates of birth, Driver's licenses, Email addresses, Government issued IDs, IP addresses, Names, Partial credit card data, Passport numbers, Passwords, Payment histories, Physical addresses, Places of birth, Social media profiles, Usernames",
-  "kind": "news",
-  "extra": {
-   "domain": "toolost.com",
-   "pwn_count": 724323
-  },
-  "id": "dd12a24b01835ed0",
-  "first_seen": "2026-12-18T19:59:57+00:00"
  }
 ]
