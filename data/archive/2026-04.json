@@ -1,0 +1,62 @@
+[
+ {
+  "id": "bc87f225395c3bad",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Raich Sp. z o.o. — AiLock",
+  "url": "https://www.ransomware.live/group/AiLock",
+  "published": "2026-04-27T15:34:22.430877+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: AiLock · Sektor: Professional Services · Domena: raich.net · Raich Sp. z o.o. is an enterprise in Poland, with the main office in Warsaw. The company operates in the Wired Telecommunications Carriers industry.",
+  "extra": {
+   "domain": "raich.net",
+   "group": "AiLock",
+   "sector": "Professional Services"
+  }
+ },
+ {
+  "id": "af28313760985f3e",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Uniwersytet Warszawski — interlock",
+  "url": "https://www.ransomware.live/group/interlock",
+  "published": "2026-04-15T19:15:18.072523+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: interlock · Sektor: Education · Domena: uw.edu.pl · The Faculty of Management at the University of Warsaw is a leading institution in the field of business education, offering a wide range of undergraduate and graduate programs that combine theory with practical experience. However, it is not",
+  "extra": {
+   "domain": "uw.edu.pl",
+   "group": "interlock",
+   "sector": "Education"
+  }
+ },
+ {
+  "id": "352141f405e0e355",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "GL Steel — coinbasecartel",
+  "url": "https://www.ransomware.live/group/coinbasecartel",
+  "published": "2026-04-15T13:40:41.332225+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: coinbasecartel · Sektor: Manufacturing · Domena: glsteel.pl · [AI generated] N/A",
+  "extra": {
+   "domain": "glsteel.pl",
+   "group": "coinbasecartel",
+   "sector": "Manufacturing"
+  }
+ },
+ {
+  "id": "161b89598879863d",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "asseco-ce.com — ALP-001",
+  "url": "https://www.ransomware.live/group/ALP-001",
+  "published": "2026-04-03T10:35:08.283527+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: ALP-001 · Sektor: Technology · Domena: asseco-ce.com · Country: Slovakia , Revenue: $4.4 billion Storage: 230GB Description: Asseco Central Europe (Asseco CE) is one of the strongest software houses in Central and Eastern Europe. It is active in Slovakia, the Czech Republic, Hungary, Germany,",
+  "extra": {
+   "domain": "asseco-ce.com",
+   "group": "ALP-001",
+   "sector": "Technology"
+  }
+ }
+]

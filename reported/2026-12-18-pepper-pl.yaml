@@ -1,0 +1,12 @@
+title: "Pepper.pl: nieuprawniony dostęp do bazy użytkowników"
+date: 2026-12-18
+time: "22:09"
+source: "mail do użytkowników Pepper.pl"
+url: ""
+summary: >-
+  Atakujący dostał się do systemów przez narzędzie zewnętrznego dostawcy i mógł
+  skopiować dane z bazy użytkowników. Wykryte 16.12, dostęp od nocy 3/4.12.
+data_leaked: [nazwa użytkownika, email, ID użytkownika, hash hasła, data rejestracji]
+incident_dates: "2026-12-03 – 2026-12-16"
+domain: pepper.pl
+severity:

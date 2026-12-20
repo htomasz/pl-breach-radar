@@ -1,0 +1,42 @@
+name: validate-report
+
+# Sprawdza PR-y ze zgłoszeniami. Bez sekretów i z tokenem tylko do odczytu — kod z forka
+# nie ma tu nic do ukradzenia ani prawa zapisu.
+on:
+  pull_request:
+    paths: ["reported/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tylko pliki w reported/
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          other=$(git diff --name-only "$BASE" "$HEAD" | grep -v '^reported/[^/]*\.ya\?ml$' || true)
+          if [ -n "$other" ]; then
+            echo "::error::PR ze zgłoszeniem może zmieniać tylko reported/*.yaml. Inne pliki:"
+            echo "$other"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - run: pip install --require-hashes -r requirements.lock
+
+      - name: Format + dane osobowe
+        run: python -m radar --validate

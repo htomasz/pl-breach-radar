@@ -1,0 +1,21 @@
+# Karta Markdown (wbudowana). Dashboard → Edytuj → Dodaj kartę → Ręcznie (YAML) → wklej.
+type: markdown
+title: 🛡️ PL Breach Radar
+content: |
+  {% set e = 'sensor.pl_breach_radar' %}
+  {% set rows = state_attr(e, 'rows') or [] %}
+  {% set icon = {5: '🟥', 4: '🟧', 3: '🟨'} %}
+  {% if rows %}
+  **{{ states(e) }}** wpisów / 24h · najwyższa waga **S{{ state_attr(e, 'max_severity_24h') }}**{% if state_attr(e, 'rw_24h') | int(0) > 0 %} · ransomware **{{ state_attr(e, 'rw_24h') }}**{% endif %}
+
+  {% for r in rows %}
+  {% set mins = ((now() - as_datetime(r.published)).total_seconds() / 60) | int %}
+  {% set ago = (mins ~ ' min') if mins < 60 else ((mins // 60) ~ ' h') if mins < 1440 else ((mins // 1440) ~ ' d') %}
+  {{ '💀' if r.kind == 'ransomware' else '⛓️' if r.kind == 'kev' else '✉️' if r.kind == 'reported' else icon.get(r.severity, '▫️') }} {% if r.group %}**{{ r.group }}** ×{{ r.count }} · {% endif %}{% if r.url %}[{{ r.title }}]({{ r.url }}){% else %}{{ r.title }}{% endif %}
+  <br><small>{{ r.source }}{% if r.sources > 1 %} +{{ r.sources - 1 }}{% endif %} · {{ ago }} temu</small>
+
+  {% endfor %}
+  <small>[otwórz radar](https://htomasz.github.io/pl-breach-radar/) · dane z {{ as_timestamp(state_attr(e, 'generated')) | timestamp_custom('%H:%M') }}</small>
+  {% else %}
+  _brak danych — sprawdź sensor {{ e }}_
+  {% endif %}

@@ -1,0 +1,28 @@
+[
+ {
+  "id": "674cd74275f1ed26",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Smyk: Smyk Confirms Data Breach Following Ransomware Attack - The Pinnacle Gazette",
+  "url": "https://evrimagaci.org/tpg/smyk-confirms-data-breach-following-ransomware-attack-317538",
+  "published": "2025-03-17T00:00:00+00:00",
+  "kind": "news",
+  "summary": "La chaîne de magasins polonaise Smyk a confirmé une violation de données suite à une attaque par ransomware sur ses systèmes informatiques, affectant des employés, des contractants et des clients. L'incident a entraîné le vol de données sensibles, notamment des informations personnelles et des fich…",
+  "extra": {
+   "domain": "smyk.com"
+  }
+ },
+ {
+  "id": "a16d39ed56c4df39",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "POLSA (Polish Space Agency): Cybersecurity Breach Hits Polish Space Agency | Technology",
+  "url": "https://www.devdiscourse.com/article/technology/3283022-cybersecurity-breach-hits-polish-space-agency",
+  "published": "2025-03-02T00:00:00+00:00",
+  "kind": "news",
+  "summary": "L'Agence spatiale polonaise (POLSA) a été victime d'une cyberattaque, mettant en danger son infrastructure informatique. Des mesures de sécurité ont été mises en place pour protéger les systèmes et les opérations en cours visent à identifier les responsables de l'attaque. Le réseau de la POLSA a ét…",
+  "extra": {
+   "domain": "polsa.pl"
+  }
+ }
+]

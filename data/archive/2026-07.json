@@ -1,0 +1,85 @@
+[
+ {
+  "id": "9a03bb9f9fe2bba4",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Smartfony na oddziałach psychiatrycznych mogą prowadzić do naruszenia ochrony danych osobowych",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBGa3g4R2hIdUZhR2ZQWmJ4N1RWekpjdDRKNklqX3NzMTVLdWhsZFJlZUNKNXliQ25lV3lNMzloSkZVamZudGc?oc=5",
+  "published": "2026-07-29T07:59:45+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "d590fa5bc161c3f1",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "BioResearch — Deadlock",
+  "url": "https://www.ransomware.live/group/Deadlock",
+  "published": "2026-07-25T17:55:18.884181+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: Deadlock · Sektor: Healthcare · Domena: www.bioresearch.pl · BioResearch Group to Warsaw clinical research center specializing in early phases (I, FIH, SAD, MAD) and bioequivalence studiesThe company offers comprehensive services for the pharmaceutical and CRO sectors, with its own clinic and",
+  "extra": {
+   "domain": "www.bioresearch.pl",
+   "group": "Deadlock",
+   "sector": "Healthcare"
+  }
+ },
+ {
+  "id": "a8424db14e469846",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "PaKK-MED: Atak hakerski na sieć polskich placówek zdrowotnych. Wydano komunikat",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-hakerski-na-siec-polskich-placowek-zdrowotnych-wydano-komunikat",
+  "published": "2026-07-21T00:00:00+00:00",
+  "kind": "news",
+  "summary": "La PaKK-MED, une association de centres de soins primaires, a été victime d'une attaque par ransomware qui a touché ses systèmes informatiques. L'incident est survenu le 21 juillet 2026. Bien que l'attaque ait entraîné un risque potentiel de fuite de données personnelles (noms, numéros PESEL, donné…",
+  "extra": {
+   "domain": "pakkmed.pl"
+  }
+ },
+ {
+  "id": "90c8b84fb8698307",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Prezes UODO wskazuje na potrzebę uregulowania stosowania systemów AI w zatrudnieniu",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4tcVhWbkRsQlQ0alJzTW9sSDB5bU5JSDlPcWZ5MzF4ZVBySnlaQWVtZWx0TWtyaWtOZHU0aEVJa3NuOGZLU3c?oc=5",
+  "published": "2026-07-16T08:12:02+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "b82710356f441580",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Pierwsza kara Prezesa UODO związana z prywatnym monitoringiem",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9IVldxdkNRc09JZ0I5QllqWDU3UUl1LUZPZE41TGtTS01TNG5Ka2Q0TlV4S1lWd3JuTV9sMkxwV3BrS1VpZkE?oc=5",
+  "published": "2026-07-15T08:03:03+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "ce7563438281dc51",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "LIVISTO — Deadlock",
+  "url": "https://www.swisstransfer.com/d/bcc0cf80-bb73-44f4-8eee-ae4f69a68564",
+  "published": "2026-07-10T13:07:54.032673+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: Deadlock · Sektor: Technology · Domena: www.livisto.pl · LIVISTO is an international pharmaceutical company with extensive experience in the veterinary market.",
+  "extra": {
+   "domain": "www.livisto.pl",
+   "group": "Deadlock",
+   "sector": "Technology"
+  }
+ },
+ {
+  "id": "499976be74970691",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Kara za niewdrożenie środków zapewniających bezpieczeństwo danych osobowych",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9CNkYyQjFaNmkwcmJJODQtNGxHak83WmhPbGpSXzhhdDBYOEVqY3ZYYmxIX1JWZG5Ec3pCN3JvV3ZmalFtaVE?oc=5",
+  "published": "2026-07-06T10:56:38+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ }
+]

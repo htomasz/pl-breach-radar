@@ -1,0 +1,33 @@
+# PL Breach Radar → Home Assistant (pakiet). Tylko wbudowane integracje: RESTful + recorder.
+#
+# Instalacja:
+#   1. configuration.yaml:   homeassistant:
+#                              packages: !include_dir_named packages
+#   2. Skopiuj ten plik do   /config/packages/breach_radar.yaml
+#   3. Ustawienia → System → Uruchom ponownie (albo Narzędzia deweloperskie → YAML → Sprawdź konfigurację)
+#
+# Wynik: sensor.pl_breach_radar
+#   stan        = liczba wpisów z ostatnich 24 h
+#   atrybuty    = rows (10 wątków/wpisów), max_severity_24h, rw_24h, generated
+
+rest:
+  - resource: https://htomasz.github.io/pl-breach-radar/ha.json
+    scan_interval: 600          # co 10 min (radar aktualizuje dane co ~30 min)
+    timeout: 20
+    sensor:
+      - name: PL Breach Radar
+        unique_id: pl_breach_radar
+        icon: mdi:shield-alert
+        unit_of_measurement: wpisów/24h
+        value_template: "{{ value_json.count_24h | int(0) }}"
+        json_attributes:
+          - generated
+          - max_severity_24h
+          - rw_24h
+          - rows
+
+# Lista wpisów zmienia się co przebieg — nie ma sensu trzymać jej historii w bazie.
+recorder:
+  exclude:
+    entities:
+      - sensor.pl_breach_radar

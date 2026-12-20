@@ -1,0 +1,534 @@
+from __future__ import annotations
+
+import csv
+import json
+import re
+import shutil
+import unicodedata
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from html import escape
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from .models import Item, parse_iso
+from .sector import assign_sectors, sector_names
+from .severity import group_severity, item_severity
+from .weekly import weekly_body, weeks, write_weekly_rss
+
+TITLE = "PL Breach Radar"
+DESC = "Agregator polskich doniesień o wyciekach, włamaniach i ofiarach ransomware"
+STATIC = Path(__file__).parent / "static"
+SPARK = "▁▂▃▄▅▆▇█"
+
+
+# ───────────────────────────── helpers ─────────────────────────────
+
+def slug(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s.replace("ł", "l").replace("Ł", "L"))
+    s = s.encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "x"
+
+
+def _pl(n: int, one: str = "wpis", few: str = "wpisy", many: str = "wpisów") -> str:
+    if n == 1:
+        return one
+    return few if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else many
+
+
+def sparkline(values: list[int]) -> str:
+    if not values:
+        return ""
+    lo, hi = min(values), max(values)
+    if hi == lo:
+        return SPARK[3] * len(values)
+    return "".join(SPARK[round((v - lo) / (hi - lo) * (len(SPARK) - 1))] for v in values)
+
+
+def bar(n: int, top: int, width: int = 18) -> str:
+    full = max(1, round(n / top * width)) if top else 0
+    return "█" * full + "░" * (width - full)
+
+
+def _ver(name: str) -> str:
+    """Hash pliku w URL — po każdej zmianie przeglądarka pobiera nową wersję zamiast starej z cache."""
+    import hashlib
+    return hashlib.sha256((STATIC / name).read_bytes()).hexdigest()[:10]
+
+
+def _ts(s: str) -> int:
+    return int(parse_iso(s).timestamp())
+
+
+# ───────────────────────────── data outputs ─────────────────────────────
+
+def write_json(items: list[Item], path: Path, groups: dict[str, str] | None = None,
+               sev: dict[str, int] | None = None, sectors: dict[str, list[str]] | None = None) -> None:
+    groups, sev, sectors = groups or {}, sev or {}, sectors or {}
+    payload = {
+        "generated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "count": len(items),
+        "items": [{**i.to_dict(), "group": groups.get(i.id), "severity": sev.get(i.id),
+                   "sectors": sectors.get(i.id, [])} for i in items],
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _cell(v) -> str:
+    """Excel/LibreOffice wykonują komórki zaczynające się od = + - @ (CSV injection)."""
+    v = "" if v is None else str(v)
+    return "'" + v if v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
+def write_csv(items: list[Item], path: Path, groups: dict[str, str], sev: dict[str, int],
+              sectors: dict[str, list[str]] | None = None) -> None:
+    sectors = sectors or {}
+    with path.open("w", newline="", encoding="utf-8-sig") as f:  # BOM → Excel czyta UTF-8
+        w = csv.writer(f)
+        w.writerow(["published", "source", "kind", "severity", "group", "sectors", "title", "url", "summary"])
+        for i in items:
+            w.writerow([_cell(x) for x in (i.published, i.source_name, i.kind, sev.get(i.id, ""),
+                                           groups.get(i.id, ""), " ".join(sectors.get(i.id, [])),
+                                           i.title, i.url, i.summary)])
+
+
+_MD = re.compile(r"([\\`*_{}\[\]()#+!|<>~])")
+
+
+def md_safe(text: str, limit: int = 160) -> str:
+    """Tekst z internetu do karty Markdown w HA: bez składni Markdown/HTML (np. ![](tracker.gif))."""
+    text = " ".join((text or "").split())
+    if len(text) > limit:
+        text = text[: limit - 1].rstrip() + "…"
+    return _MD.sub(r"\\\1", text)
+
+
+def write_ha(items: list[Item], path: Path, groups: dict[str, str], sev_cfg: dict, rows: int = 10) -> None:
+    """ha.json — mały, stabilny format dla Home Assistant (REST sensor + karta Markdown).
+    Jeden wiersz na wątek albo pojedynczy wpis, najnowsze na górze, ~3 KB (limit atrybutów HA: 16 KB)."""
+    now = datetime.now(timezone.utc)
+    members: dict[str, list[Item]] = {}
+    for i in items:
+        if g := groups.get(i.id):
+            members.setdefault(g, []).append(i)
+    out, seen = [], set()
+    for i in items:  # posortowane od najnowszych
+        g = groups.get(i.id)
+        if g and g in seen:
+            continue
+        grp = members[g] if g else [i]
+        if g:
+            seen.add(g)
+        latest = grp[0]
+        out.append({
+            "title": md_safe(latest.title),
+            "url": latest.url,                       # już przefiltrowany do https przez safe_url
+            "source": md_safe(latest.source_name, 40),
+            "kind": latest.kind,
+            "severity": group_severity(grp, sev_cfg) if g else item_severity(latest, sev_cfg),
+            "group": md_safe(g, 40) if g else None,
+            "count": len(grp),
+            "sources": len({x.source for x in grp}),
+            "published": latest.published,
+        })
+        if len(out) >= rows:
+            break
+    day = [i for i in items if (now - i.published_dt).total_seconds() < 86400]
+    payload = {
+        "version": 1,
+        "generated": now.replace(microsecond=0).isoformat(),
+        "count_24h": len(day),
+        "rw_24h": sum(1 for i in day if i.kind == "ransomware"),
+        # spójne z kartą: wątek z 24 h liczy się swoją wagą wątku (np. Orlen ×15 → S4)
+        "max_severity_24h": max([item_severity(i, sev_cfg) for i in day] +
+                                [r["severity"] for r in out
+                                 if (now - parse_iso(r["published"])).total_seconds() < 86400] or [0]),
+        "rows": out,
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def write_rss(items: list[Item], path: Path, site_url: str = "",
+              groups: dict[str, str] | None = None, title: str = TITLE) -> None:
+    groups = groups or {}
+    rss = ET.Element("rss", version="2.0")
+    ch = ET.SubElement(rss, "channel")
+    ET.SubElement(ch, "title").text = title
+    ET.SubElement(ch, "link").text = site_url or "https://github.com/"
+    ET.SubElement(ch, "description").text = DESC
+    ET.SubElement(ch, "language").text = "pl"
+    ET.SubElement(ch, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
+    for i in items:
+        e = ET.SubElement(ch, "item")
+        prefix = {"ransomware": "[ransomware] ", "kev": "[KEV] ", "reported": "[zgłoszone] "}.get(i.kind, "")
+        ET.SubElement(e, "title").text = f"{prefix}{i.title}"
+        ET.SubElement(e, "link").text = i.url
+        ET.SubElement(e, "guid", isPermaLink="false").text = i.id
+        ET.SubElement(e, "pubDate").text = format_datetime(i.published_dt)
+        ET.SubElement(e, "category").text = i.source_name
+        if g := groups.get(i.id):
+            ET.SubElement(e, "category").text = g
+        ET.SubElement(e, "description").text = i.summary
+    ET.indent(rss)
+    ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def write_sub_feeds(items: list[Item], out: Path, site_url: str, groups: dict[str, str]) -> None:
+    d = out / "feeds"
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    by_group: dict[str, list[Item]] = {}
+    by_src: dict[tuple[str, str], list[Item]] = {}
+    for i in items:
+        if g := groups.get(i.id):
+            by_group.setdefault(g, []).append(i)
+        by_src.setdefault((i.source, i.source_name), []).append(i)
+    for g, its in by_group.items():
+        write_rss(its, d / f"group-{slug(g)}.xml", site_url, groups, f"{TITLE} — {g}")
+    for (sid, name), its in by_src.items():
+        write_rss(its, d / f"source-{slug(sid)}.xml", site_url, groups, f"{TITLE} — {name}")
+
+
+# ───────────────────────────── HTML pieces ─────────────────────────────
+
+def _sev_badge(n: int) -> str:
+    return f'<span class="sev s{n}" title="severity {n}/5">S{n}</span>' if n >= 3 else ""
+
+
+def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None = None,
+             names: dict[str, str] | None = None) -> str:
+    sect, names = sect or [], names or {}
+    dt = i.published_dt
+    when = dt.strftime("%m-%d %H:%M" if show_date else "%H:%M")
+    kind_cls = {"ransomware": " rw", "kev": " kev", "reported": " reported"}.get(i.kind, "")
+    text = "" if i.summary.startswith("Article URL:") else i.summary  # stare wpisy z hnrss
+    summary = f'<div class="sum">{escape(text)}</div>' if text else ""
+    if orig := i.extra.get("orig_title"):
+        summary += f'<div class="orig">{escape(orig)}</div>'
+    domain = i.extra.get("domain") or ""
+    return (
+        f'<article class="nav{kind_cls}" data-id="{escape(i.id)}" data-src="{escape(i.source)}" '
+        f'data-srcname="{escape(i.source_name)}" data-kind="{escape(i.kind)}" data-sev="{sev}" '
+        f'data-ts="{_ts(i.published)}" data-day="{dt:%Y-%m-%d}" '
+        f'data-domain="{escape(domain)}" data-sector="{escape(" ".join(sect))}">'
+        f'<div class="t" data-ts="{_ts(i.published)}">{when}</div><div class="c">'
+        f'<span class="tag">[{escape(i.source_name)}]</span>{_sev_badge(sev)}'
+        + "".join(f'<span class="sect">#{escape(names.get(s, s))}</span>' for s in sect[:2])
+        + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(i.title)}</a>'
+           if i.url else f'<a>{escape(i.title)}</a>') +
+        f"{summary}</div></article>"
+    )
+
+
+def _heatmap(items: list[Item], days: int = 30) -> str:
+    today = datetime.now(timezone.utc).date()
+    cnt = Counter(i.published_dt.date() for i in items)
+    top = max([cnt.get(today - timedelta(d), 0) for d in range(days)] + [1])
+    cells = []
+    for d in range(days - 1, -1, -1):
+        day = today - timedelta(d)
+        n = cnt.get(day, 0)
+        lvl = 0 if n == 0 else min(4, 1 + int(n / top * 3.999))
+        cells.append(f'<button class="hm l{lvl}" data-day="{day}" title="{day}: {n} {_pl(n)}"></button>')
+    return (f'<div class="heat">{"".join(cells)}</div>'
+            f'<div class="heatlg"><span>{today - timedelta(days - 1)}</span><span>mniej '
+            f'<i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i>'
+            f'<i class="hm l4"></i> więcej</span><span>{today}</span></div>')
+
+
+def _bars(counter: Counter, n: int = 6) -> str:
+    if not counter:
+        return '<div class="dim">// brak danych</div>'
+    top = counter.most_common(1)[0][1]
+    return "".join(f'<div class="brow"><span class="bl">{escape(k or "?")}</span>'
+                   f'<span class="bb">{bar(v, top)}</span><span class="bv">{v}</span></div>'
+                   for k, v in counter.most_common(n))
+
+
+def _rw_panel(items: list[Item]) -> str:
+    rw = [i for i in items if i.kind == "ransomware"]
+    groups = Counter(i.extra.get("group", "") for i in rw)
+    sectors = Counter(i.extra.get("sector", "") for i in rw if i.extra.get("sector"))
+    return (f'<div class="cols"><div><div class="ph">top grupy</div>{_bars(groups)}</div>'
+            f'<div><div class="ph">sektory</div>{_bars(sectors)}</div></div>'
+            f'<div class="dim">// {len(rw)} {_pl(len(rw), "deklaracja", "deklaracje", "deklaracji")} '
+            f'z leak site\'ów, okno retencji · źródło: ransomware.live</div>')
+
+
+def _status_panel(status: dict, sources: list[dict]) -> str:
+    rows = []
+    for src in sources:
+        s = status.get(src["id"], {})
+        ok = s.get("ok")
+        dot = "ok" if ok else ("bad" if s else "unk")
+        last = s.get("last_ok")
+        last_html = f'<span class="t" data-ts="{_ts(last)}">{last[11:16]}</span>' if last else "—"
+        if s.get("error"):
+            info = f'<span class="err" title="{escape(s["error"])}">✖ {escape(s["error"][:70])}</span>'
+        elif "value" in s:
+            info = f'{s["value"]:,}'.replace(",", " ")
+        else:
+            info = f'{s.get("fetched", 0)} pobr. · <b>{s.get("new", 0)}</b> nowych'
+        feed = ("" if src["type"].startswith("stat_")
+                else f'<a href="feeds/source-{slug(src["id"])}.xml" title="RSS tylko z tego źródła">rss</a>')
+        rows.append(f'<tr><td><i class="dot {dot}"></i></td><td>{escape(src["name"])}</td>'
+                    f'<td class="dim">{escape(src["type"])}</td><td>{last_html}</td><td>{info}</td><td>{feed}</td></tr>')
+    okc = sum(1 for src in sources if status.get(src["id"], {}).get("ok"))
+    return (f'<table class="st"><thead><tr><th></th><th>źródło</th><th>typ</th><th>ostatnio ok</th>'
+            f'<th>wynik</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            f'<div class="dim">// {okc}/{len(sources)} źródeł odpowiada · CLI: python -m radar --status</div>'), okc
+
+
+def _sector_panel(items: list[Item], sectors: dict[str, list[str]], names: dict[str, str]) -> str:
+    cnt = Counter(s for i in items for s in sectors.get(i.id, []))
+    if not cnt:
+        return '<div class="dim">// brak danych</div>'
+    top = max(cnt.values())
+    rows = "".join(
+        f'<button type="button" class="brow sb" data-sector="{escape(sid)}" title="Pokaż tylko: {escape(name)}">'
+        f'<span class="bl">{escape(name)}</span><span class="bb">{bar(cnt[sid], top)}</span>'
+        f'<span class="bv">{cnt[sid]}</span></button>'
+        for sid, name in names.items() if cnt.get(sid))
+    return (f'<div class="sects">{rows}</div><div class="dim">// klik = filtr · :sector &lt;nazwa&gt; · '
+            f'dopasowanie po słowach kluczowych (config.yaml → sectors), może się mylić</div>')
+
+
+def _phish_tile(stats: dict) -> str:
+    series = [v for _, v in sorted(stats.get("certpl_hole", {}).items())][-14:]
+    if not series:
+        return ""
+    delta = series[-1] - series[-2] if len(series) > 1 else 0
+    sign = "+" if delta >= 0 else "−"
+    return (f'<a class="tile p" href="https://cert.pl/lista-ostrzezen/" target="_blank" rel="noopener" '
+            f'title="Lista Ostrzeżeń CERT Polska — liczba domen phishingowych (otwiera cert.pl)">'
+            f'<b>{series[-1]:,}</b>'.replace(",", " ") +
+            f'phishing CERT.PL <span class="spark">{sparkline(series)}</span> '
+            f'<span class="dl">{sign}{abs(delta)}</span></a>')
+
+
+# ───────────────────────────── page ─────────────────────────────
+
+def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = None,
+               ctx: dict | None = None) -> None:
+    groups, ctx = groups or {}, ctx or {}
+    sev_cfg = ctx.get("severity") or {}
+    sources_cfg = ctx.get("sources") or []
+    status = ctx.get("status") or {}
+    sev = {i.id: item_severity(i, sev_cfg) for i in items}
+    names = sector_names(ctx.get("sectors"))
+    sectors = assign_sectors(items, ctx.get("sectors"))
+    art = lambda x, show_date=False: _article(x, sev[x.id], show_date, sectors.get(x.id), names)  # noqa: E731
+
+    srcs = sorted({(i.source, i.source_name) for i in items}, key=lambda x: x[1].lower())
+    opts = "".join(f'<option value="{escape(sid)}">{escape(n)}</option>' for sid, n in srcs)
+
+    members: dict[str, list[Item]] = {}
+    for i in items:  # posortowane od najnowszych
+        if g := groups.get(i.id):
+            members.setdefault(g, []).append(i)
+
+    days: dict[str, list[str]] = {}
+    day_count: Counter = Counter()
+    done: set = set()
+    for i in items:
+        g = groups.get(i.id)
+        if g in done:
+            continue
+        day = i.published_dt.strftime("%Y-%m-%d")
+        rows = days.setdefault(day, [])
+        if not g:
+            rows.append(art(i))
+            day_count[day] += 1
+            continue
+        done.add(g)
+        grp = members[g]
+        day_count[day] += len(grp)
+        gsev = group_severity(grp, sev_cfg)
+        nsrc = len({x.source for x in grp})
+        inner = "".join(art(x, show_date=True) for x in grp)
+        gsect = sorted({s for x in grp for s in sectors.get(x.id, [])})
+        rows.append(
+            f'<details class="grp" data-name="{escape(g)}" data-sev="{gsev}" data-sector="{escape(" ".join(gsect))}"><summary class="nav">'
+            f'<div class="t" data-ts="{_ts(grp[0].published)}">{grp[0].published_dt:%H:%M}</div><div class="c">'
+            f'<div class="gh"><span class="chev">▶</span><span class="gname">{escape(g)}</span>'
+            f'<span class="cnt">×{len(grp)}</span>{_sev_badge(gsev)}'
+            f'<span class="gsrc">{nsrc} {_pl(nsrc, "źródło", "źródła", "źródeł")}</span>'
+            f'<a class="grss" href="feeds/group-{slug(g)}.xml" title="RSS tego wątku">rss</a></div>'
+            f'<span class="last">{escape(grp[0].title)}</span></div></summary>'
+            f'<div class="inner">{inner}</div></details>'
+        )
+
+    feed = "".join(
+        f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{d}'
+        f'<span class="dcnt">{day_count[d]} {_pl(day_count[d])}</span></summary>'
+        f'<div class="dbody">{"".join(r)}</div></details>'
+        for d, r in days.items()
+    )
+
+    now = datetime.now(timezone.utc)
+    generated = now.strftime("%Y-%m-%d %H:%M UTC")
+    last24 = sum(1 for i in items if (now - i.published_dt).total_seconds() < 86400)
+    n_rw = sum(1 for i in items if i.kind == "ransomware")
+    status_html, okc = _status_panel(status, sources_cfg)
+    ok_all = okc == len(sources_cfg)
+    stats_tiles = (
+        f'<button class="tile" data-act="all" title="Pokaż wszystko (wyczyść filtry)"><b>{len(items)}</b>wpisów</button>'
+        f'<button class="tile g" data-act="24h" title="Tylko ostatnie 24h"><b>{last24}</b>ostatnie 24h</button>'
+        f'<button class="tile a" data-act="threads" title="Tylko wątki (sprawy z wielu artykułów)"><b>{len(members)}</b>wątków</button>'
+        f'<button class="tile r" data-act="rw" title="Tylko ofiary ransomware"><b>{n_rw}</b>ransomware PL</button>'
+        f'<button class="tile {"g" if ok_all else "r"}" data-act="status" title="Status źródeł"><b>{okc}/{len(sources_cfg)}</b>źródeł ok</button>'
+        + _phish_tile(ctx.get("stats") or {})
+    )
+    boot_info = json.dumps({"items": len(items), "threads": len(members), "rw": n_rw,
+                            "sources": len(sources_cfg), "ok": okc,
+                            "retention": ctx.get("retention", 30),
+                            "sectors": names,
+                            "generated": int(now.timestamp()),
+                            "schedule": ctx.get("schedule") or {}})
+
+    doc = f"""<!DOCTYPE html>
+<html lang="pl" data-theme="green"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITLE}</title><meta name="description" content="{DESC}">
+<meta name="theme-color" content="#07090b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="{TITLE}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2307090b'/%3E%3Cpath d='M3 5l3 3-3 3' stroke='%233ddc84' stroke-width='1.8' fill='none'/%3E%3Crect x='8' y='10' width='5' height='1.8' fill='%233ddc84'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css?v={_ver("app.css")}">
+</head><body data-radar="{escape(boot_info)}">
+<div id="boot" hidden><pre id="bootlog"></pre></div>
+<main>
+<section class="term">
+<div class="tbar"><i></i><i></i><i></i><span>radar@pl-breach: ~/feeds</span><span class="kb">press <kbd>?</kbd> for help</span></div>
+<div class="thead">
+<div class="prompt"><b>radar@pl-breach</b>:<em>~</em>$ tail -f /var/log/incidents.pl<span class="cur"></span></div>
+<h1>PL<span>_</span>BREACH<span>_</span>RADAR<span class="live">LIVE · {generated}</span><span class="next" id="next" hidden></span></h1>
+<p class="sub">{DESC}. Wpisy <span class="rwtxt">ransomware</span> to deklaracje grup przestępczych z leak site'ów, nie potwierdzone incydenty.</p>
+</div>
+<div class="stats">{stats_tiles}</div>
+</section>
+
+<div class="bar">
+<div class="inp"><label for="q">$ grep -i</label><input id="q" type="search" placeholder="tauron, pesel, ransomware…" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
+<select id="s" aria-label="Źródło"><option value="">--source=all</option>{opts}</select>
+<button id="bcmd" type="button" title="Paleta komend (:)">:cmd</button>
+<button id="xa" type="button" title="Rozwiń wszystkie dni">+all</button>
+<button id="xc" type="button" title="Zwiń wszystko">−all</button>
+<button id="bhelp" type="button" title="Skróty klawiszowe (?)">?</button>
+</div>
+<div id="chips"></div>
+
+<section class="panels">
+<details class="panel" id="p-heat"><summary class="nav"><span class="dchev">▶</span>activity <span class="dim">// 30 dni</span></summary><div class="pbody">{_heatmap(items)}</div></details>
+<details class="panel" id="p-rw"><summary class="nav"><span class="dchev">▶</span>ransomware.pl <span class="dim">// grupy i sektory</span></summary><div class="pbody">{_rw_panel(items)}</div></details>
+<details class="panel" id="p-sect"><summary class="nav"><span class="dchev">▶</span>sectors <span class="dim">// branże</span></summary><div class="pbody">{_sector_panel(items, sectors, names)}</div></details>
+<details class="panel" id="p-status"><summary class="nav"><span class="dchev">▶</span>sources <span class="dim">// status</span><i class="dot {"ok" if okc == len(sources_cfg) else "bad"}"></i></summary><div class="pbody">{status_html}</div></details>
+</section>
+
+<section id="feed">{feed or '<p class="empty">// brak wpisów</p>'}</section>
+<p class="nores" id="nores" hidden>// grep: brak dopasowań — <a href="#" id="clr">wyczyść filtry</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a></p>
+
+<footer><span>$ generated {generated}</span><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>
+<a href="https://github.com/htomasz/pl-breach-radar">source</a><span>dane: ZTS · Niebezpiecznik · Sekurak · CyberDefence24 · ransomware.live · HIBP · CISA KEV · CERT Polska i inne</span></footer>
+</main>
+
+<div id="palette" hidden><div class="pbox"><div class="prow"><span>:</span><input id="pin" autocomplete="off" spellcheck="false" placeholder="help · src sekurak · since 24h · rw · sev 4 · sector zdrowie · theme amber · check domena.pl"></div><div id="pout"></div></div></div>
+
+<div id="help" hidden><div class="hbox">
+<div class="hh">// keyboard <span class="dim">— Esc zamyka</span></div>
+<div class="hcols"><dl>
+<dt>j / k</dt><dd>następny / poprzedni</dd><dt>o, Enter</dt><dd>otwórz link · rozwiń</dd>
+<dt>x, Space</dt><dd>zwiń / rozwiń</dd><dt>h / l</dt><dd>wyjdź poziom wyżej / wejdź</dd>
+<dt>g g / G</dt><dd>początek / koniec</dd><dt>/</dt><dd>szukaj</dd><dt>:</dt><dd>paleta komend</dd>
+<dt>r</dt><dd>tylko ransomware</dd><dt>t</dt><dd>zmień motyw</dd>
+<dt>Esc</dt><dd>wyczyść filtry</dd></dl>
+<dl><dt>:src &lt;id&gt;</dt><dd>źródło (all = wszystkie)</dd><dt>:since 24h</dt><dd>okno czasu (h/d/w, all)</dd>
+<dt>:sev 4</dt><dd>minimalna waga 1–5</dd><dt>:rw</dt><dd>tylko ransomware</dd>
+<dt>:day 2026-12-18</dt><dd>jeden dzień</dd><dt>:sector zdrowie</dt><dd>branża (all = wszystkie)</dd><dt>:theme amber</dt><dd>green · amber · blue</dd>
+<dt>:check domena.pl</dt><dd>czy domena jest w danych</dd><dt>:export csv</dt><dd>csv · json</dd>
+<dt>:open · :close</dt><dd>rozwiń / zwiń wszystko</dd><dt>:status · :boot</dt><dd>panel źródeł · intro</dd></dl></div>
+<div class="dim">// filtry lądują w URL — link z #q=tauron&amp;src=sekurak otwiera ten sam widok</div>
+</div></div>
+
+<script src="app.js?v={_ver("app.js")}" defer></script>
+</body></html>"""
+    path.write_text(doc, encoding="utf-8")
+
+
+_CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
+        "connect-src 'self'; base-uri 'none'; form-action 'none'")
+
+
+def _subpage(path: Path, title: str, body: str, script: str | None = None) -> None:
+    """Prosta podstrona (archiwum, tydzień) w tym samym stylu i z tym samym CSP co index.html."""
+    js = f'<script src="{script}?v={_ver(script)}" defer></script>' if script else ""
+    path.write_text(f"""<!DOCTYPE html>
+<html lang="pl" data-theme="green"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} — {TITLE}</title>
+<meta http-equiv="Content-Security-Policy" content="{_CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css?v={_ver("app.css")}">
+</head><body class="subpage">
+<main>
+<section class="term"><div class="tbar"><i></i><i></i><i></i><span>radar@pl-breach: ~/{escape(slug(title))}</span></div>
+<div class="thead"><div class="prompt"><a href="./">← radar</a></div><h1>{escape(title)}</h1></div></section>
+{body}
+</main>{js}
+</body></html>""", encoding="utf-8")
+
+
+def write_archive(archive, out_dir: Path) -> int:
+    """public/archive/RRRR-MM.json + index.json — strona archive.html dociąga je na żądanie."""
+    d = out_dir / "archive"
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    months = archive.months() if archive else []
+    index = []
+    for m in months:
+        rows = archive.load(m)
+        (d / f"{m}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        index.append({"month": m, "count": len(rows)})
+    (d / "index.json").write_text(json.dumps({"months": index[::-1]}), encoding="utf-8")
+    body = ("""<div class="bar"><div class="inp"><label for="aq">$ grep -i</label>"""
+            """<input id="aq" type="search" placeholder="firma, domena, pesel…" autocomplete="off" spellcheck="false"></div></div>"""
+            """<p class="dim" id="ainfo">// ładuję archiwum…</p><section id="ares"></section>"""
+            """<p class="dim">// archiwum = wpisy starsze niż retencja strony + bieżące wpisy · """
+            """<a href="archive/index.json">json</a></p>""")
+    _subpage(out_dir / "archive.html", "archiwum", body, "archive.js")
+    return len(months)
+
+
+def render_all(items: list[Item], out_dir: Path, site_url: str = "",
+               groups: dict[str, str] | None = None, ctx: dict | None = None) -> None:
+    groups, ctx = groups or {}, ctx or {}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # malutki plik, który strona odpytuje, żeby wiedzieć, czy są nowe dane (bez pobierania 200 KB)
+    (out_dir / "meta.json").write_text(json.dumps({
+        "generated": int(datetime.now(timezone.utc).timestamp()), "count": len(items)}), encoding="utf-8")
+    sev = {i.id: item_severity(i, ctx.get("severity") or {}) for i in items}
+    sectors = assign_sectors(items, ctx.get("sectors"))
+    write_json(items, out_dir / "items.json", groups, sev, sectors)
+    write_csv(items, out_dir / "items.csv", groups, sev, sectors)
+    write_ha(items, out_dir / "ha.json", groups, ctx.get("severity") or {})
+    write_rss(items, out_dir / "feed.xml", site_url, groups)
+    write_sub_feeds(items, out_dir, site_url, groups)
+    write_html(items, out_dir / "index.html", groups, ctx)
+    archive = ctx.get("archive")
+    write_archive(archive, out_dir)
+    # tydzień: stan + archiwum z ostatnich ~3 miesięcy (8 tygodni wstecz wychodzi poza retencję)
+    hist = {i.id: i for i in (archive.items(archive.months()[-3:]) if archive else [])}
+    hist.update({i.id: i for i in items})
+    ws = weeks(list(hist.values()), ctx.get("cfg") or {"sectors": ctx.get("sectors"),
+                                                       "severity": ctx.get("severity")})
+    write_weekly_rss(ws, out_dir / "weekly.xml", site_url)
+    _subpage(out_dir / "weekly.html", "tydzień w wyciekach",
+             f'<p class="dim">// poniedziałek–niedziela · <a href="weekly.xml">rss</a></p>{weekly_body(ws)}')
+    for f in ("app.css", "app.js", "archive.js"):
+        shutil.copy(STATIC / f, out_dir / f)
+    shutil.copytree(STATIC / "fonts", out_dir / "fonts", dirs_exist_ok=True)

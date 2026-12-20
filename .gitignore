@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+public/
+.pytest_cache/
+.venv/
+
+* copy*

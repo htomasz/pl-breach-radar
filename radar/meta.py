@@ -1,0 +1,79 @@
+"""Status źródeł (data/status.json) i statystyki dzienne (data/stats.json)."""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .models import utcnow_iso
+
+
+def _load(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def _save(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+
+
+class Status:
+    def __init__(self, path: Path):
+        self.path = Path(path)
+        self.data: dict = _load(self.path)
+
+    def ok(self, src: dict, fetched: int, new: int, value: int | None = None) -> None:
+        now = utcnow_iso()
+        prev = self.data.get(src["id"], {})
+        self.data[src["id"]] = {
+            "name": src["name"], "type": src["type"], "ok": True, "last_run": now, "last_ok": now,
+            "fetched": fetched, "new": new, "error": None, "fails": 0,
+            "total_new": prev.get("total_new", 0) + new,
+            **({"value": value} if value is not None else {}),
+        }
+
+    def fail(self, src: dict, err: Exception) -> None:
+        prev = self.data.get(src["id"], {})
+        self.data[src["id"]] = {
+            **prev, "name": src["name"], "type": src["type"], "ok": False,
+            "last_run": utcnow_iso(), "error": str(err)[:300], "fails": prev.get("fails", 0) + 1,
+        }
+
+    def prune(self, active_ids: set[str]) -> None:
+        self.data = {k: v for k, v in self.data.items() if k in active_ids}
+
+    def save(self) -> None:
+        _save(self.path, self.data)
+
+    def table(self) -> str:
+        rows = []
+        for sid, s in sorted(self.data.items()):
+            dot = "\033[32m●\033[0m" if s.get("ok") else "\033[31m●\033[0m"
+            extra = s.get("error") or f"pobrano {s.get('fetched', 0)}, nowych {s.get('new', 0)}"
+            rows.append(f"{dot} {sid:<22} {s.get('last_ok') or '—':<26} {extra}")
+        return "\n".join(rows) or "(brak danych — uruchom radar)"
+
+
+class Stats:
+    """Szeregi dzienne: {"certpl_hole": {"2026-12-18": 123456, ...}}"""
+
+    def __init__(self, path: Path, keep_days: int = 90):
+        self.path = Path(path)
+        self.keep = keep_days
+        self.data: dict = _load(self.path)
+
+    def record(self, key: str, value: int) -> None:
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        series = self.data.setdefault(key, {})
+        series[day] = value
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=self.keep)).strftime("%Y-%m-%d")
+        self.data[key] = {d: v for d, v in sorted(series.items()) if d >= cutoff}
+
+    def series(self, key: str) -> list[tuple[str, int]]:
+        return sorted(self.data.get(key, {}).items())
+
+    def save(self) -> None:
+        _save(self.path, self.data)

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "8bcb8fb996c797e3",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "www.cdprojekt.com — kraken",
+  "url": "https://www.ransomware.live/group/kraken",
+  "published": "2025-02-09T19:04:45.583549+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: kraken · Sektor: Technology · Domena: cdprojekt.com · How you doin? I just remembered some passwords... do you have it? ah, whatever... just leave it here... w3: oJX&S5678536...",
+  "extra": {
+   "domain": "cdprojekt.com",
+   "group": "kraken",
+   "sector": "Technology"
+  }
+ }
+]

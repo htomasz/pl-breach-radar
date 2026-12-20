@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Test</title><link>https://example.pl</link><description>t</description>
+<item><title>Wyciek danych klientów Tauronu</title><link>https://example.pl/tauron?utm_source=rss</link>
+<pubDate>Thu, 17 Dec 2026 14:00:00 +0000</pubDate><description><![CDATA[<p>Możliwy wyciek &amp; PESEL</p>]]></description></item>
+<item><title>Recenzja nowego routera</title><link>https://example.pl/router</link>
+<pubDate>Wed, 16 Dec 2026 10:00:00 +0000</pubDate><description>Nic o bezpieczeństwie</description></item>
+<item><title>Atak ransomware na Orlen</title><link>https://example.pl/orlen/</link>
+<pubDate>Thu, 17 Dec 2026 11:00:00 +0000</pubDate><description>Stacje bez płatności</description></item>
+</channel></rss>

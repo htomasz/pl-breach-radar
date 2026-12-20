@@ -1,0 +1,25 @@
+services:
+  radar:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    command: ["--loop", "30"]
+    env_file: .env          # NTFY_URL / TELEGRAM_* / WEBHOOK_URL — wszystkie opcjonalne
+    volumes:
+      - ./data:/app/data
+      - ./public:/app/public
+      - ./config.yaml:/app/config.yaml:ro
+
+  # Statyczna strona z feedem; wystaw przez Nginx Proxy Manager albo zostaw w LAN
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "8088:80"           # tylko LAN? → "127.0.0.1:8088:80" i wystaw przez NPM
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "bbe26d70e19c9940",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "VTK Legal — killsec",
+  "url": "https://www.ransomware.live/group/killsec",
+  "published": "2025-09-22T09:23:49.976548+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: killsec · Sektor: Professional Services · Domena: vtklegal.com",
+  "extra": {
+   "domain": "vtklegal.com",
+   "group": "killsec",
+   "sector": "Professional Services"
+  }
+ },
+ {
+  "id": "f373e4036dbceff4",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "gazomet.pl & cgas.pl — alphalocker",
+  "url": "https://www.ransomware.live/group/alphalocker",
+  "published": "2025-09-08T10:57:23.719275+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: alphalocker · Sektor: Energy & Utilities · Domena: gazomet.pl · ~200 GB data has been stolen Clients Projects Financial documentation etc.",
+  "extra": {
+   "domain": "gazomet.pl",
+   "group": "alphalocker",
+   "sector": "Energy & Utilities"
+  }
+ }
+]

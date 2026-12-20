@@ -1,0 +1,17 @@
+[
+ {
+  "id": "cb60ceea776cecca",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "delia.pl — stormous",
+  "url": "https://www.ransomware.live/group/stormous",
+  "published": "2024-02-16T19:33:05.262328+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: stormous · Sektor: Professional Services · Domena: delia.pl · Polish cosmetics company with over 25 years of experience, with an established position not only in Poland, but also in over 70 countries around the world.",
+  "extra": {
+   "domain": "delia.pl",
+   "group": "stormous",
+   "sector": "Professional Services"
+  }
+ }
+]

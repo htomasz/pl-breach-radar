@@ -1,0 +1,17 @@
+[
+ {
+  "id": "8b315b14509aff37",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Polanglo — cryptbb",
+  "url": "https://www.ransomware.live/group/cryptbb",
+  "published": "2023-09-15T22:32:48.132235+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: cryptbb · Sektor: Professional Services · Domena: polanglo.pl · Polanglo SP. z O.o. is a network of bookstores and wholesalers operating since 1991 with an educational and language profile. Thanks to the dynamic development, we have been appreciated by the largest university publishing house ",
+  "extra": {
+   "domain": "polanglo.pl",
+   "group": "cryptbb",
+   "sector": "Professional Services"
+  }
+ }
+]

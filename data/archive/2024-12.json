@@ -1,0 +1,32 @@
+[
+ {
+  "id": "38e28da5e6f5af1f",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "sklepbaterie.pl — funksec",
+  "url": "https://www.ransomware.live/group/funksec",
+  "published": "2024-12-20T04:25:41.725395+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: funksec · Sektor: Retail & E-Commerce · Domena: sklepbaterie.pl · [AI generated] Sklepbaterie.pl is a Polish company specializing in the sale of batteries and related accessories. They offer a wide range of products, including batteries for various electronic devices, automotive batteries, an",
+  "extra": {
+   "domain": "sklepbaterie.pl",
+   "group": "funksec",
+   "sector": "Retail & E-Commerce"
+  }
+ },
+ {
+  "id": "5dd20f1323d9f4b2",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "EuroDruk — 8base",
+  "url": "https://www.ransomware.live/group/8base",
+  "published": "2024-12-03T22:24:43.437837+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: 8base · Sektor: Manufacturing · Domena: execution.eurodruk · Heatset offset printer,specialists in printingmulticolored publications We put at your disposal the potential of Eurodruk-Poznań and guarantee high quality of services, technical support and professional care at all stages of order ",
+  "extra": {
+   "domain": "execution.eurodruk",
+   "group": "8base",
+   "sector": "Manufacturing"
+  }
+ }
+]

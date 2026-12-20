@@ -1,0 +1,187 @@
+from __future__ import annotations
+
+import argparse
+import logging
+import os
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+import yaml
+
+from .archive import Archive
+from .group import assign_groups
+from .meta import Stats, Status
+from .notify import notify
+from .render import render_all
+from .models import parse_iso
+from .sources import fetch_source, fetch_stat, load_reported, passes_filter, set_excludes
+from .store import Store
+from .translate import translate_items
+
+log = logging.getLogger("radar")
+
+
+def cron_minutes(workflow: Path) -> list[int] | None:
+    """Minuty z crona w workflow (np. "17,47 * * * *" → [17, 47]) — jedno źródło prawdy dla licznika."""
+    import re
+    try:
+        text = workflow.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    m = re.search(r"cron:\s*[\"']([^\"']+)[\"']", text)
+    if not m:
+        return None
+    minute, hour = m.group(1).split()[:2]
+    if hour != "*":
+        return None  # nietypowy harmonogram — licznik użyje config.yaml
+    out = set()
+    for part in minute.split(","):
+        if part.startswith("*/") and part[2:].isdigit():
+            out |= set(range(0, 60, int(part[2:])))
+        elif "-" in part and "/" in part:
+            rng, step = part.split("/"); a, b = map(int, rng.split("-")); out |= set(range(a, b + 1, int(step)))
+        elif part.isdigit():
+            out.add(int(part))
+        else:
+            return None
+    return sorted(x for x in out if 0 <= x < 60) or None
+
+
+def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
+    session = requests.Session()
+    session.headers["User-Agent"] = cfg.get("user_agent", "pl-breach-radar/1.0")
+    set_excludes(cfg)
+    store = Store(state)
+    status = Status(state.parent / "status.json")
+    stats = Stats(state.parent / "stats.json")
+    first_run = not store.items
+    new_total, errors = [], 0
+    active, seen_ids = [], set()
+    for s in cfg["sources"]:
+        if not s.get("enabled", True):
+            continue
+        if s["id"] in seen_ids:
+            log.warning("%-20s zdublowane id w config.yaml — pomijam drugi wpis", s["id"])
+            continue
+        seen_ids.add(s["id"]); active.append(s)
+
+    now_ts = datetime.now(timezone.utc)
+    for src in active:
+        if mi := src.get("min_interval_minutes"):
+            last = status.data.get(src["id"], {}).get("last_ok")
+            if last and (now_ts - parse_iso(last)).total_seconds() < mi * 60:
+                log.info("%-20s pomijam (min_interval %d min, ostatnio ok %s)", src["id"], mi, last[11:16])
+                continue
+        try:
+            if src["type"] == "local_reported":
+                items, errs = load_reported(src, cfg, Path(cfg.get("_root", ".")))
+                new = store.upsert(items)
+                ids = {i.id for i in items}
+                store.retain(lambda i: i.source != src["id"] or i.id in ids)   # usunięty plik = usunięty wpis
+                new_total += new
+                if errs:
+                    status.fail(src, RuntimeError("; ".join(errs)))
+                    log.error("%-20s błędne pliki: %s", src["id"], "; ".join(errs))
+                else:
+                    status.ok(src, len(items), len(new))
+                log.info("%-20s zgłoszeń %3d, nowych %3d", src["id"], len(items), len(new))
+                continue
+            if src["type"].startswith("stat_"):
+                value = fetch_stat(src, cfg, session)
+                stats.record(src["id"], value)
+                status.ok(src, 0, 0, value)
+                log.info("%-20s wartość %d", src["id"], value)
+                continue
+            items = fetch_source(src, cfg, session)
+            new = store.add(items)
+            new_total += new
+            status.ok(src, len(items), len(new))
+            log.info("%-20s pobrano %3d, nowych %3d", src["id"], len(items), len(new))
+        except Exception as e:  # jedno padnięte źródło nie blokuje reszty
+            errors += 1
+            status.fail(src, e)
+            log.error("%-20s BŁĄD: %s", src["id"], e)
+    status.prune({s["id"] for s in active})
+
+    # ponowne przefiltrowanie zapisanych wpisów — zmiana keywords/filter_on działa też wstecz
+    srcs = {s["id"]: s for s in cfg["sources"]}
+    kw = cfg.get("keywords", [])
+    refiltered = store.retain(lambda i: i.kind != "news" or i.source not in srcs
+                              or passes_filter(i.extra.get("orig_title", i.title),
+                                               i.extra.get("orig_summary", i.summary),
+                                               srcs[i.source], kw, i.url))
+    # krótsza retencja dla wybranych źródeł (np. CISA KEV)
+    now = datetime.now(timezone.utc)
+    max_age = {s["id"]: s["max_age_days"] for s in cfg["sources"] if s.get("max_age_days")}
+    refiltered += store.retain(lambda i: i.source not in max_age
+                               or (now - parse_iso(i.published)).days < max_age[i.source])
+    archive = Archive(state.parent / "archive")
+    archived = archive.add([i for i in store.expired(cfg.get("retention_days", 30)) if i.kind != "kev"])
+    pruned = store.prune(cfg.get("retention_days", 30)) + refiltered
+    # tłumaczenie wpisów ze źródeł z lang != pl (tylko nieprzetłumaczonych, wynik zostaje w stanie)
+    langs = {s["id"]: s.get("lang", "pl") for s in cfg["sources"]}
+    translate_items(store.sorted(), langs, session)
+    store.save()
+    status.save()
+    stats.save()
+    shown = store.sorted(cfg.get("max_items", 300))
+    groups = assign_groups(shown, {**(cfg.get("grouping") or {}), "_keywords": kw})
+    render_all(shown, out, os.getenv("SITE_URL", ""), groups,
+               ctx={"status": status.data, "stats": stats.data,
+                    "severity": cfg.get("severity") or {}, "sources": active,
+                    "retention": cfg.get("retention_days", 30),
+                    "sectors": cfg.get("sectors"), "cfg": cfg, "archive": archive,
+                    "schedule": {**(cfg.get("schedule") or {}),
+                                 **({"minutes": mins} if (mins := cron_minutes(
+                                     Path(__file__).resolve().parent.parent / ".github/workflows/radar.yml")) else {})}})
+    log.info("nowych: %d, usuniętych starych: %d (do archiwum: %d), błędów źródeł: %d",
+             len(new_total), pruned, archived, errors)
+
+    # przy pierwszym uruchomieniu nie spamujemy całą historią
+    if do_notify and not first_run:
+        new_total.sort(key=lambda i: i.published_dt, reverse=True)
+        notify(new_total, session)
+    return 1 if errors and errors == len(active) else 0
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(prog="radar", description="PL Breach Radar")
+    p.add_argument("-c", "--config", default="config.yaml")
+    p.add_argument("--state", default="data/items.json")
+    p.add_argument("--out", default="public")
+    p.add_argument("--no-notify", action="store_true")
+    p.add_argument("--loop", type=int, metavar="MIN", help="uruchamiaj co MIN minut (tryb daemon)")
+    p.add_argument("--status", action="store_true", help="pokaż stan źródeł z ostatniego przebiegu")
+    p.add_argument("--validate", action="store_true", help="sprawdź pliki reported/*.yaml (format + dane osobowe)")
+    p.add_argument("-v", "--verbose", action="store_true")
+    a = p.parse_args()
+    if a.status:
+        print(Status(Path(a.state).parent / "status.json").table())
+        return
+    if a.validate:
+        root = Path(a.config).resolve().parent
+        src = {"id": "reported", "name": "Zgłoszone", "path": "reported"}
+        items, errs = load_reported(src, {"retention_days": 100_000}, root)
+        for i in items:
+            print(f"✔ {i.extra['file']}: {i.title}")
+        for e in errs:
+            print(f"✖ {e}")
+        sys.exit(1 if errs else 0)
+
+    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,
+                        format="%(asctime)s %(levelname)s %(message)s")
+    cfg = yaml.safe_load(Path(a.config).read_text(encoding="utf-8"))
+    cfg["_root"] = str(Path(a.config).resolve().parent)
+
+    if not a.loop:
+        sys.exit(run_once(cfg, Path(a.state), Path(a.out), not a.no_notify))
+    while True:
+        run_once(cfg, Path(a.state), Path(a.out), not a.no_notify)
+        time.sleep(a.loop * 60)
+
+
+if __name__ == "__main__":
+    main()

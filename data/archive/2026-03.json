@@ -1,0 +1,30 @@
+[
+ {
+  "id": "bda538d0c7b86003",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Keller Polska — lynx",
+  "url": "https://www.ransomware.live/group/lynx",
+  "published": "2026-03-13T07:05:31.359684+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: lynx · Sektor: Manufacturing · Domena: www.kellerpolska.pl · Keller Polska, operating for over 20 years, is a leader in the geotechnical market in Poland and this part of Europe. We carry out both small local projects and the largest and most important for the economy. As one of the Keller Gr",
+  "extra": {
+   "domain": "www.kellerpolska.pl",
+   "group": "lynx",
+   "sector": "Manufacturing"
+  }
+ },
+ {
+  "id": "d262cad74079f0a4",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Independent Public Regional Hospital Szczecin: Cyberattack sees Polish hospital revert to ‘paper-based’ system",
+  "url": "https://tvpworld.com/91986106/hospital-in-western-poland-hit-by-cyberattack",
+  "published": "2026-03-08T00:00:00+00:00",
+  "kind": "news",
+  "summary": "hôpital public régional indépendant a été victime d'une cyberattaque samedi soir. Le système informatique a été infecté et certaines données ont été chiffrées par les criminels, bloquant l'accès à celles-ci. L'établissement a été contraint de basculer vers des opérations manuelles sur papier. Les p…",
+  "extra": {
+   "domain": "spwsz.szczecin.pl"
+  }
+ }
+]

@@ -1,0 +1,168 @@
+[
+ {
+  "id": "4f3628412bd3af47",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Ponad 50 tys. złotych kary od UODO dla podstawówki za monitoring wizyjny w salach dydaktycznych",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQVpQRUFDZ2EtRHdpYl9yM2tPQXlBZlBqRmJZLWhSS0pWbW4xWGZ2MTBPeGlxN05ZOUZCam10ZUtVVlVDV3ZFRUJNVEg1THF2MnZvYnM0dTJ4MzRTdDUxVmpNcmtKZEdsdE9yVFhkWExnOXFvcGltTDAxOWZ1WmVmdWp2c1h5ZzFMUm9YNkxpczNqWWhHeWQ0MHhWbkNfWFZCT0hMQWdMWkc0VjF5NFFsMkRHUmp5ZlVGVC13?oc=5",
+  "published": "2026-11-20T08:00:00+00:00",
+  "kind": "news",
+  "summary": "via | Serwis Samorządowy PAP"
+ },
+ {
+  "id": "e16e6ae134e9fa33",
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
+  "title": "Careers360 — 3 609 421 kont",
+  "url": "https://haveibeenpwned.com/Breach/Careers360",
+  "published": "2026-11-20T03:44:54+00:00",
+  "kind": "news",
+  "summary": "Domena: careers360.com · Wyciek z: 2026-11-14 · Academic records, Castes, Email addresses, Genders, Names, Phone numbers",
+  "extra": {
+   "domain": "careers360.com"
+  }
+ },
+ {
+  "id": "23974085ea7f8fb1",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Ośrodek pomocy społecznej ukarany przez UODO. W sieci dane prawie tysiąca osób",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcjU3S3Q1NFQtYU41TzBXczlvU3hXU2RsVUdub2N5d2cxT3lYZTlVdFI2VjB5aUxwcDFzQ0dBSlBPWWluVFU5X2xNOGFBMllNaTNfbUJtTE5yMWFQLTNKRGJYOS1fYjVraXAteXhhMGE3OThIb1NTRWtYOGlNQzVYTFJtSEk1UG4zX2tEUlVKUE9nYy1IRWJNSk43Z20zSm5Ha3VwbzZqbHBSSXBHcWJqS1pBWW5Za0htWXRqWWl5aU4?oc=5",
+  "published": "2026-11-18T08:00:00+00:00",
+  "kind": "news",
+  "summary": "via | Serwis Samorządowy PAP"
+ },
+ {
+  "id": "5a0ce79f7e3d36c6",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Naruszenie przepisów RODO przez Ośrodek Pomocy Społecznej w Legionowie",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE15TlhCYUZMSGFDYlBIMnRVbFdORXltZVZkcU5FOEtqTHk5VnFoa3dtX2Q1ZmdfZFh2R19xYV9BVUZqY1hLUGc?oc=5",
+  "published": "2026-11-16T09:01:15+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "ca50c8929cdb89c2",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "UODO ukarał OPS w Legionowie za ujawnienie danych osób na kwarantannie",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOa0lZN1g3WFF6YTRUelVPSnpNYkJoNV9aNF9Fb0dnN1dLMTQ3cGhYS3A1dWhWSDBlejFaWEFBSUpJVUJTMUoyeEhpVFR0WUtvMlhxeVMwQ0hWdFA4X0M0N05HMm5OZXdpMEFwU0JuRktKUF9Gd1VXZ190RzloalM5QnR1S3pwRW5aMmtRSTJhcHpxcWZDY0pnd2FSVzE0WTNKQ1A2Qmg1NGJycEYwVmJjY212UQ?oc=5",
+  "published": "2026-11-16T08:00:00+00:00",
+  "kind": "news",
+  "summary": "via Prawo.pl"
+ },
+ {
+  "id": "a3f1d45a77a01c05",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Powiatowy Urząd Pracy w Zgorzelcu: Atak na urząd pracy w Zgorzelcu. Nie działa część systemów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-na-urzad-pracy-w-zgorzelcu-nie-dziala-czesc-systemow",
+  "published": "2026-11-13T00:00:00+00:00",
+  "kind": "news",
+  "summary": "Le Powiatowy Urząd Pracy (PUP) de Zgorzelec a été victime d'une cyberattaque externe. L'incident, signalé le 13 novembre 2026, a entraîné des perturbations dans le fonctionnement des systèmes informatiques. Les données des clients potentiellement compromises incluent le nom, le prénom, le numéro PE…",
+  "extra": {
+   "domain": "zgorzelec.praca.gov.pl"
+  }
+ },
+ {
+  "id": "f0faba3c8f4914d5",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Autopay S.A.: Autopay заявила о кибератаке и доступе к данным о платежах — RMF24",
+  "url": "https://ua.news/ru/world/u-polshchi-autopay-zaiavila-pro-kiberataku-ta-dostup-do-danikh-pro-platezhi-rmf24",
+  "published": "2026-11-11T00:00:00+00:00",
+  "kind": "news",
+  "summary": "Autopay S.A., une société polonaise, a signalé une cyberattaque le 11 novembre 2026, impliquant un accès non autorisé à une partie de son infrastructure et à des données de paiement. L'entreprise décrit l'incident comme une attaque de nouvelle génération utilisant massivement des outils d'intellige…",
+  "extra": {
+   "domain": "autopay.pl"
+  }
+ },
+ {
+  "id": "ba877a446a83ef1b",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "ePUAP (Système gouvernemental polonais): Кибератаку на польскую систему ePUAP остановили — Polsat News",
+  "url": "https://ua.news/ru/dovkolo-svitu/u-polshchi-zupinili-kiberataku-na-derzhavnu-sistemu-epuap-polsat-news",
+  "published": "2026-11-10T00:00:00+00:00",
+  "kind": "news",
+  "summary": "Une cyberattaque a été découverte et stoppée sur le système gouvernemental polonais ePUAP. Le ministre de la Digitalisation, Krzysztof Gawkowski, a confirmé que les équipes de sécurité ont agi rapidement pour maintenir la stabilité de l'infrastructure. Des travaux techniques sont actuellement en co…",
+  "extra": {
+   "domain": "epuap.gov.pl"
+  }
+ },
+ {
+  "id": "b3423dd645982587",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Grupa ABS — Panzer",
+  "url": "https://www.ransomware.live/group/Panzer",
+  "published": "2026-11-09T00:55:15.649045+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: Panzer · Sektor: Other · Grupa ABS is a company that operates in the Environmental Services industry. It employs 6-10 people and has $1M-$5M of revenue. The company is headquartered in Czestochowa, Silesian Voivodeship, Poland. Results : 895002 Files Encrypted with 30GBs of Data Taken, (abspo",
+  "extra": {
+   "group": "Panzer",
+   "sector": "Other"
+  }
+ },
+ {
+  "id": "b2713b78c3327e9f",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Ochrona danych osobowych pacjentów. UODO zaprasza na webinar dla sektora ochrony zdrowia",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdlVjY0c4Q0dvclBVcmM5M09WQlFrWlg1elZ6SVByVW8ta2hwZUhvS3VsdXgyNUo4QVgwV0VmVllUTDBLMkFqdlpZa2dhR3lxa0JJa3ZQWTVxN09yX19PQmJiR0FpRXhFcnF3VzQxZ1ctRDBfNnM2SzBJSXFpblczWWRQaGVRZFYzQVpSNXN3bFlEaHpOTkdCN1pKWVBwNzNzdk54SkNTS2JId0l6bWtCZ0dIeWV4T1JjRnVac2pjWldoQ0k?oc=5",
+  "published": "2026-11-05T08:00:00+00:00",
+  "kind": "news",
+  "summary": "via Termedia"
+ },
+ {
+  "id": "d827edf1a3f72e23",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Naruszenie ochrony danych osobowych rekomendujemy zgłosić przez S46",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1DSW5oZkNPeE8zRnR6R3U5eHZqZ1JCS0JVUm03eUpHcFlJYUl3X1E2Zl9uWktVRGZ0elVaWWFIVE8yX2JnLVE?oc=5",
+  "published": "2026-11-03T09:01:43+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "ea5db9ac59919dd2",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "WSA przyznał rację Prezesowi UODO w kwestii skanowania dowodów osobistych przez bank",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5rb2djR1Juc1ZNT0JRTHcyRTN0REszV0JDSldGU1NHaTNyblo1RXNDb0ZmWTBfNUVzMXVtQVFPNlVPNE5oQ2c?oc=5",
+  "published": "2026-11-02T12:00:52+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "4d776375c65319d6",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Brak zapewnienia bezpiecznego przetwarzania danych osobowych skutkuje karą finansową",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE50amwtVFZ5UEF4LThXNU9QNE9tc0RqSEU5NTdyaXlidTBVYklnSzVmdzJwLW9mQzVoZXprb1l1ZkpBR2lsNGc?oc=5",
+  "published": "2026-11-02T09:00:49+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "72c044398ebf26b2",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Phishing na UODO – oszuści wyłudzają dane o monitoringu wizyjnym",
+  "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNY25Tbmd2TVIyaFJyeGlvekthd1I4bDN0ZXgwRVR2ZzNKODdtOFRLcHQwVEZMbkdSNWRJSDVnVDVkXzM5QnktMVNJZzd0NWEwcjFmZi1RSTRGT05JNDVQaUlZak1fZDMzc0UtTmY0UmJCS1JDcGZZeDdrZnJ4TEdzWVNPb3c0ZmRvbkE?oc=5",
+  "published": "2026-11-02T08:00:00+00:00",
+  "kind": "news",
+  "summary": "via Sekurak"
+ },
+ {
+  "id": "635f794c6e3f5496",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "UODO będzie szkolić z przetwarzania danych medycznych",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOG5BS3hXd3k2d1VvSk43d3dEbVlHdnEwRzYzX09OTHhfdDZ3SExWTHBxVkhYUFN0VWhkTlNGWHBWS0Y3aEMtc1JLelF6N2ZtUlNmeUstS2xSYzkxbzRCb296ak5qZjA3a3lWNzVJWDhocFRNUWZ0NjUyMHF5NVhJRENxSDM0emRNUUpUVTMwUXJNU0lFUU0wbVRnTEQ?oc=5",
+  "published": "2026-11-02T08:00:00+00:00",
+  "kind": "news",
+  "summary": "via Prawo.pl"
+ }
+]

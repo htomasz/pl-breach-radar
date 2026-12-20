@@ -1,0 +1,123 @@
+[
+ {
+  "id": "9cf31b5d56ee6d65",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Kara za niezapewnienie niezależności inspektorowi ochrony danych osobowych",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9qbFp4XzR4OGZ6ZDR6blVnaEVsV0xpdUV4VDJua1BvRWlDVXdpdHl2OHdwNWFnMF9ZVE0xOTRBM2huSG9qdEE?oc=5",
+  "published": "2026-08-31T09:00:39+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "1da620f27b092962",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "NSA podtrzymuje decyzję Prezesa UODO w sprawie kary pieniężnej 52 tys. zł dla spółdzielni mieszkaniowej",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9QSXdDMHFsWE1XY2Eyc0dkaFBmN0N0TDN1bUw2TUNORVY1TGJHaGpORzMyemZNTXNqbVNuQlpjZ2tpTllYMVE?oc=5",
+  "published": "2026-08-28T13:47:22+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "8d0a181ba67447c2",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "GB Group S.A — dragonforce",
+  "url": "https://www.ransomware.live/group/dragonforce",
+  "published": "2026-08-13T14:23:49.642302+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: dragonforce · Sektor: Financial Services · Domena: gbgroup.com · GB Group is one of Haiti’s largest private industrial and trading conglomerates. Headquartered in Port-au-Prince, it operates across nine core industries including construction materials, consumer goods, and energy. Recently, th",
+  "extra": {
+   "domain": "gbgroup.com",
+   "group": "dragonforce",
+   "sector": "Financial Services"
+  }
+ },
+ {
+  "id": "93895acf404b31e6",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Prezes UODO skontroluje spółkę MyDr",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1DTWczOEZSVXZKQXZvRUNyZmd3TmhsV0pGUjR5b3M2cWdOQ1NuT3ViWEZ0X0FwdTBRc1ZvV1hPS2ItcEdjd1E?oc=5",
+  "published": "2026-08-13T14:11:29+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "38bc586a13b2bb17",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "ETICOD — Majinahanashi",
+  "url": "https://www.ransomware.live/group/Majinahanashi",
+  "published": "2026-08-12T14:45:13.228674+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: Majinahanashi · Sektor: Not Found · Domena: eticod.pl · Eticod is a family-run, prominent label printing house based in Katowice, Poland, founded in 1994. It specializes in self-adhesive labels, barcodes, thermal transfer ribbons, and advanced packaging...",
+  "extra": {
+   "domain": "eticod.pl",
+   "group": "Majinahanashi",
+   "sector": "Not Found"
+  }
+ },
+ {
+  "id": "be82dde80ba6ead5",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "MSWiA odpowiada Prezesowi UODO w sprawie zastrzeżeń dotyczących zbierania danych policjantów",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1ZdUkxNmR4MTRKRlVhemZLaFdiYy1UUm1kVC0wOHdrR3JVRUtfeVlYNzAxRWtFRWkwSnhKZ1BMUTVPNnlmNHc?oc=5",
+  "published": "2026-08-12T10:20:59+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "181c41190a1b4167",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "MyDr: Incydent MyDr",
+  "url": "https://pro.mydr.pl/portal-info",
+  "published": "2026-08-10T00:00:00+00:00",
+  "kind": "news",
+  "summary": "MyDr enquête sur un incident de données concernant une partie de ses systèmes. L'entreprise a activé ses procédures de réponse aux incidents et collabore avec des experts externes, des autorités compétentes et des conseillers juridiques pour élucider la situation.",
+  "extra": {
+   "domain": "mydr.pl"
+  }
+ },
+ {
+  "id": "685797eb58e88d5a",
+  "source": "cert-pl",
+  "source_name": "CERT Polska",
+  "title": "Uzupełnienie raportu z incydentu w sektorze energii w grudniu 2025 roku",
+  "url": "https://cert.pl/posts/2026/08/uzupelnienie-raportu-incydent-sektor-energii-2025/",
+  "published": "2026-08-08T17:00:00+00:00",
+  "kind": "news",
+  "summary": "Podczas ataku na sektor energetyczny pod koniec 2025 roku doszło także do incydentu w drugiej elektrociepłowni. Publikujemy raport ze szczegółami trwającego ponad trzy miesiące śledztwa, które zaowocowało odkryciem nieobserwowanego dotychczas wektora ataku w postaci prywatnego APN."
+ },
+ {
+  "id": "e90919f609871792",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Mera Metal — qilin",
+  "url": "https://www.ransomware.live/group/qilin",
+  "published": "2026-08-05T18:29:39.074132+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: qilin · Sektor: Manufacturing · Domena: www.merametal.pl · N/A",
+  "extra": {
+   "domain": "www.merametal.pl",
+   "group": "qilin",
+   "sector": "Manufacturing"
+  }
+ },
+ {
+  "id": "045d9eef65220fe9",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Zabka: В Польше произошла кибератака на сеть магазинов Zabka",
+  "url": "https://www.eurointegration.com.ua/rus/news/2026/08/22/7243970/",
+  "published": "2026-08-01T00:00:00+00:00",
+  "kind": "news",
+  "summary": "Les autorités polonaises enquêtent sur une cyberattaque visant la chaîne de magasins Zabka. L'incident, survenu au début du mois d'août, concernait un accès non autorisé à certains systèmes informatiques utilisés pour l'échange d'informations entre le franchisé et le franchisé. L'attaque, attribuée…",
+  "extra": {
+   "domain": "zabka.pl"
+  }
+ }
+]

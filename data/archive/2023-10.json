@@ -1,0 +1,17 @@
+[
+ {
+  "id": "1d2734385e842b85",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "STRUMET — noescape",
+  "url": "https://www.ransomware.live/group/noescape",
+  "published": "2023-10-31T07:19:47.522598+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: noescape · Sektor: Manufacturing · Domena: strumet.pl · Since the beginning of its operations in 1995, the basic area of activity of STRUMET Sp. z o. o. was the production of reusable metal containers used in transport and stora...",
+  "extra": {
+   "domain": "strumet.pl",
+   "group": "noescape",
+   "sector": "Manufacturing"
+  }
+ }
+]

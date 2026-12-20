@@ -1,0 +1,32 @@
+[
+ {
+  "id": "18efb6913fab2ada",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "mgops.sedziszow-mlp.pl — lockbit3",
+  "url": "https://www.ransomware.live/group/lockbit3",
+  "published": "2024-05-25T12:53:27.826401+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: lockbit3 · Sektor: Manufacturing · Domena: sedziszow-mlp.pl · The Social Welfare Center conducts its statutory activities based on applicable regulations. We grant monetary and non-monetary benefits.",
+  "extra": {
+   "domain": "sedziszow-mlp.pl",
+   "group": "lockbit3",
+   "sector": "Manufacturing"
+  }
+ },
+ {
+  "id": "3a582989a2bc88bf",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Starostwo Powiatowe w Świebodzinie — play",
+  "url": "https://www.ransomware.live/group/play",
+  "published": "2024-05-22T00:58:45.911624+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: play · Sektor: Government & Defense · Domena: samorzad.gov.pl · Poland",
+  "extra": {
+   "domain": "samorzad.gov.pl",
+   "group": "play",
+   "sector": "Government & Defense"
+  }
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "f5c022d08b91c78f",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Chemirol — payoutsking",
+  "url": "https://www.ransomware.live/group/payoutsking",
+  "published": "2026-01-14T21:38:25.283934+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: payoutsking · Sektor: Agriculture and Food Production · Domena: chemirol.com · [AI generated] Chemirol is a Polish company acknowledged in the agricultural market for offering a wide variety of services including purchase of agricultural produce, supply of fertilizers, and fuel. It also engag",
+  "extra": {
+   "domain": "chemirol.com",
+   "group": "payoutsking",
+   "sector": "Agriculture and Food Production"
+  }
+ },
+ {
+  "id": "dc71564833c72818",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Delko — sinobi",
+  "url": "https://www.ransomware.live/group/sinobi",
+  "published": "2026-01-05T06:27:15.278219+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: sinobi · Sektor: Retail & E-Commerce · Domena: www.delko.com · Delko is a car repair network that helps people keep their vehicles running smoothly. With friendly local garages across France, they offer complete car maintenance, free estimates, and easy online booking. Their team focuses on f",
+  "extra": {
+   "domain": "www.delko.com",
+   "group": "sinobi",
+   "sector": "Retail & E-Commerce"
+  }
+ }
+]

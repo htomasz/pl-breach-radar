@@ -1,0 +1,44 @@
+[
+ {
+  "id": "6ac5491a83e703e8",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "P********.pl — cloak",
+  "url": "https://www.ransomware.live/group/cloak",
+  "published": "2024-06-30T18:19:10.413616+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: cloak · Sektor: Professional Services · Country: Poland",
+  "extra": {
+   "group": "cloak",
+   "sector": "Professional Services"
+  }
+ },
+ {
+  "id": "00b51c1198f80792",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Agata: Atak hakerski na sklepy Agata. Klienci otrzymali pilną wiadomość - śląskie, ESKA.pl",
+  "url": "https://slaskie.eska.pl/atak-hakerski-w-polsce-na-sklepy-agata-jest-wazna-informacja-dla-klientow-aa-5wBB-Yj4M-wSoK.html",
+  "published": "2024-06-22T00:00:00+00:00",
+  "kind": "news",
+  "summary": "La chaîne de magasins Agata a été victime d'une cyberattaque, ce qui a entraîné une vérification de sécurité pour déterminer si des données client telles que les noms, adresses, numéros de téléphone et adresses e-mail ont été compromises. Les clients sont invités à être vigilants face à d'éventuels…",
+  "extra": {
+   "domain": "agatameble.pl"
+  }
+ },
+ {
+  "id": "81ed7a2c64176402",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "wielton.com.pl — blackbasta",
+  "url": "https://www.ransomware.live/group/blackbasta",
+  "published": "2024-06-17T16:11:44.964015+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: blackbasta · Sektor: Manufacturing · Domena: wielton.com.pl · Wielton S.A. is one of the top three manufacturers of semi-trailers, trailers and car bodies in Europe and is among the top ten manufacturers in the industry. The Wielton Group’s mission is to create and deliver the best transport ",
+  "extra": {
+   "domain": "wielton.com.pl",
+   "group": "blackbasta",
+   "sector": "Manufacturing"
+  }
+ }
+]

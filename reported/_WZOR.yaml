@@ -1,0 +1,24 @@
+# ─── Wzór zgłoszenia ─────────────────────────────────────────────────────────
+# Skopiuj do reported/RRRR-MM-DD-nazwa.yaml (pliki zaczynające się od "_" są pomijane),
+# wypełnij i zrób commit:
+#
+#   git add reported/ && git commit -m "report: Nazwa — co się stało" && git push
+#
+# Z telefonu: GitHub → repo → reported/ → Add file → Create new file.
+# Workflow odpali się sam po pushu, wpis pojawi się na stronie z tagiem [ZGŁOSZONE].
+# ─────────────────────────────────────────────────────────────────────────────
+
+# WYMAGANE
+title: "Nazwa firmy: krótki opis incydentu"   # zacznij od nazwy firmy — wtedy artykuły z mediów
+                                               # o tej samej sprawie trafią do jednego wątku
+date: 2026-12-18                               # kiedy się dowiedziałeś (albo data komunikatu)
+
+# OPCJONALNE
+time: "22:09"                                  # godzina (czas polski); bez niej 12:00
+source: "mail do użytkowników"                 # skąd wiesz: mail, SMS, komunikat na stronie, znajomy…
+url: ""                                        # link do komunikatu, jeśli jest (tylko https://)
+summary: ""                                    # 1–3 zdania, co się stało
+data_leaked: []                                # np. [email, hash hasła, PESEL, adres, telefon]
+incident_dates: ""                             # np. "2026-12-03 – 2026-12-16"
+domain: ""                                     # np. firma.pl — trafi do :check domena.pl
+severity:                                      # 1–5; puste = policz automatycznie

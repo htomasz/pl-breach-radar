@@ -1,0 +1,17 @@
+[
+ {
+  "id": "d868e18ebb960acc",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "koenigstahl.pl — lockbit2",
+  "url": "https://www.ransomware.live/group/lockbit2",
+  "published": "2022-05-29T18:29:43.134845+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: lockbit2 · Sektor: Manufacturing · Domena: koenigstahl.pl",
+  "extra": {
+   "domain": "koenigstahl.pl",
+   "group": "lockbit2",
+   "sector": "Manufacturing"
+  }
+ }
+]

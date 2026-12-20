@@ -1,0 +1,363 @@
+# pl-breach-radar — konfiguracja źródeł
+
+# Ile dni trzymać wpisy w data/items.json i w feedzie
+retention_days: 30
+# Maksymalna liczba wpisów w wygenerowanym feedzie/stronie
+max_items: 300
+# User-Agent przy pobieraniu
+user_agent: "pl-breach-radar/1.0 (+https://github.com/)"
+timeout: 20
+
+# Słowa kluczowe (lowercase, dopasowanie podciągu w tytule + opisie).
+# Stosowane tylko do źródeł z filter: true.
+# Domyślnie dopasowanie tylko w tytule; filter_on: all w źródle = tytuł + opis.
+keywords:
+  - wyciek
+  - wyciekł
+  - włam
+  - ransomware
+  - cyberatak
+  - atak hakerski
+  - ataku hakerskiego
+  - incydent
+  - naruszenie danych
+  - naruszenia danych
+  - dane osobowe
+  - danych osobowych
+  - pesel
+  - okup
+  - leak
+  - breach
+  - haker
+  - zhakow
+  - uodo
+  - kara za wyciek
+
+# Licznik „następna aktualizacja” na stronie. Minuty czytane są automatycznie z cron
+# w .github/workflows/radar.yml — zmieniasz tylko tam. Poniższe minuty to zapas, gdyby
+# workflow nie było (np. Docker bez repo).
+schedule:
+  minutes: [17, 47]     # zapasowe minuty (UTC)
+  delay_minutes: 20     # GitHub potrafi spóźnić cron — do tego czasu licznik pokazuje „w kolejce”
+
+# Wykluczenia (wszystkie źródła; dla pojedynczego: exclude_title / exclude_url w źródle).
+# Dopasowanie podciągu, bez wielkości liter.
+exclude:
+  title:
+    - "jak zastrzec"
+    - "jak sprawdzić"
+    - "jak chronić"
+    - "jak się chronić"
+    - "jak zabezpieczyć"
+    - "jak rozpoznać"
+    - "poradnik"
+    - "krok po kroku"
+    - "ranking"
+    - "najlepsze"
+    - "promocja"
+    - "how to"
+  url:
+    - "/poradnik"
+    - "/porady"
+    - "/ranking"
+    - "/promocje"
+    - "/recenzje"
+
+# Waga wpisów (S1–S5). Puste = wartości domyślne z radar/severity.py
+severity: {}
+#  critical_entities: [orlen, tauron, pge, zus, nfz, szpital, bank, ...]
+#  sensitive_data: [pesel, dowod, paszport, medyczn, cvv, ...]
+
+# Sektory (branże) — tagi #zdrowie itd. i filtr :sector na stronie. Domyślna lista słów
+# jest w radar/sector.py; tu możesz ją zmienić per sektor. Słowo = początek wyrazu
+# („szpital” łapie „szpitala”), „słowo=” = całe słowo. Przykłady:
+#  zdrowie: {extra: [luxmed, medicover]}          # dopisz słowa do domyślnych
+#  edukacja: {keywords: [uczelni, szkoł]}          # zastąp listę
+#  telekom: false                                  # wyłącz sektor
+#  samorzad: {name: samorząd, keywords: [gmin, starostw, powiat]}   # nowy sektor
+sectors: {}
+
+# Grupowanie wpisów o tym samym podmiocie (np. Orlen) w zwijaną listę na stronie
+grouping:
+  enabled: true
+  min_items: 2          # od ilu wpisów tworzyć grupę
+  stopwords: []         # słowa, które nie mają tworzyć grup, np. [Gawkowski]
+  aliases:              # wymuszenie nazwy grupy (klucz: słowo z tytułu)
+    vienna: Vienna Life
+
+sources:
+  # Twoje ręczne zgłoszenia — pliki reported/*.yaml (wzór: reported/_WZOR.yaml)
+  - id: reported
+    name: Zgłoszone
+    type: local_reported
+    path: reported
+    enabled: true
+
+  - id: zts
+    name: Zaufana Trzecia Strona
+    type: rss
+    url: https://zaufanatrzeciastrona.pl/feed/
+    filter: true
+    enabled: true
+
+  - id: niebezpiecznik
+    name: Niebezpiecznik
+    type: rss
+    url: https://feeds.feedburner.com/niebezpiecznik
+    filter: true
+    enabled: true
+
+  - id: sekurak
+    name: Sekurak
+    type: rss
+    url: https://sekurak.pl/feed/
+    filter: true
+    enabled: true
+
+  - id: cyberdefence24
+    name: CyberDefence24
+    type: rss
+    url: https://cyberdefence24.pl/_rss
+    filter: true
+    enabled: true
+
+  # Ofiary ransomware z Polski (deklaracje grup z leak site'ów, nie potwierdzone incydenty)
+  # Darmowe API v2: 1 zapytanie/min/endpoint, tylko użytek prywatny. Dane zmieniają się wolno,
+  # więc odpytujemy co 2 h. Opcjonalnie: darmowy klucz PRO z my.ransomware.live → sekret
+  # RANSOMWARE_LIVE_API_KEY i wpisz url_auth (ścieżkę z dokumentacji api-pro.ransomware.live/docs).
+  - id: ransomware-live-pl
+    name: ransomware.live (PL)
+    type: ransomware_live
+    url: https://api.ransomware.live/v2/countryvictims/PL
+    min_interval_minutes: 120
+    auth_env: RANSOMWARE_LIVE_API_KEY
+    auth_header: X-API-KEY
+    # url_auth: https://api-pro.ransomware.live/...   ← uzupełnij po założeniu klucza
+    filter: false
+    enabled: true
+
+  - id: telepolis
+    name: Telepolis
+    type: rss
+    url: https://www.telepolis.pl/rss
+    filter: true
+    enabled: true
+
+  - id: spidersweb
+    name: Spider's Web
+    type: rss
+    url: https://spidersweb.pl/feed
+    filter: true
+    enabled: true
+
+  - id: antyweb
+    name: Antyweb
+    type: rss
+    url: https://antyweb.pl/feed
+    filter: true
+    enabled: true
+
+  - id: chip
+    name: CHIP
+    type: rss
+    url: https://www.chip.pl/feed
+    filter: true
+    enabled: true
+
+  - id: kapitanhack
+    name: Kapitan Hack
+    type: rss
+    url: https://kapitanhack.pl/feed/
+    filter: true
+    enabled: true
+
+  - id: avlab
+    name: AVLab
+    type: rss
+    url: https://avlab.pl/feed/
+    filter: true
+    enabled: true
+
+  # RODO, kary UODO, sprawy sądowe po wyciekach
+  - id: bezprawnik
+    name: Bezprawnik
+    type: rss
+    url: https://bezprawnik.pl/feed/
+    filter: true
+    enabled: true
+
+  - id: itwiz
+    name: ITwiz
+    type: rss
+    url: https://itwiz.pl/feed/
+    filter: true
+    enabled: true
+
+  # Google News — łapie money.pl, rp.pl, Business Insider i inne serwisy bez własnego RSS
+  - id: googlenews
+    name: Google News
+    type: rss
+    url: https://news.google.com/rss/search?q=wyciek+danych+OR+cyberatak+OR+ransomware+OR+%22atak+hakerski%22&hl=pl&gl=PL&ceid=PL:pl
+    gnews: true          # rozdziela "Tytuł - Wydawca"
+    filter: true
+    enabled: true
+
+  # Google News — decyzje i kary UODO za naruszenia ochrony danych (często jedyny ślad wycieku)
+  - id: googlenews-uodo
+    name: Google News (UODO)
+    type: rss
+    url: https://news.google.com/rss/search?q=UODO+OR+%22naruszenie+ochrony+danych%22+OR+%22kara+za+wyciek%22&hl=pl&gl=PL&ceid=PL:pl
+    gnews: true
+    filter: true
+    keywords: [uodo, naruszeni, wyciek, kar, incydent]
+    enabled: true
+
+  # Dziennik Internautów — prawo i bezpieczeństwo w sieci (dużo poradników, więc tylko z filtrem)
+  - id: dziennik-internautow
+    name: Dziennik Internautów
+    type: rss
+    url: https://di.com.pl/rss
+    filter: true
+    enabled: true
+
+  # Serwisy zagraniczne — tylko wpisy dotyczące Polski
+  - id: bleepingcomputer
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    name: BleepingComputer
+    type: rss
+    url: https://www.bleepingcomputer.com/feed/
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  # DataBreaches.net — serwis wyłącznie o wyciekach (globalnie), tylko wpisy o Polsce
+  - id: databreaches
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    name: DataBreaches.net
+    type: rss
+    url: https://databreaches.net/feed/
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: therecord
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    name: The Record
+    type: rss
+    url: https://therecord.media/feed
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: securityaffairs
+    name: Security Affairs
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    type: rss
+    url: https://securityaffairs.com/feed
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: krebs
+    name: Krebs on Security
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    type: rss
+    url: https://krebsonsecurity.com/feed/
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: darkreading
+    name: Dark Reading
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    type: rss
+    url: https://www.darkreading.com/rss.xml
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: cybernews
+    name: Cybernews
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    type: rss
+    url: https://cybernews.com/feed/
+    require_any: [poland, polish, polska, warsaw]
+    enabled: false       # 403 z adresów GitHub Actions
+
+  - id: thehackernews
+    name: The Hacker News
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    type: rss
+    url: https://feeds.feedburner.com/TheHackersNews
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: securityweek
+    name: SecurityWeek
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    type: rss
+    url: https://www.securityweek.com/feed/
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: helpnetsecurity
+    name: Help Net Security
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    type: rss
+    url: https://www.helpnetsecurity.com/feed/
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  # Hacker News (przez hnrss.org): wątki z >= 100 pkt o włamaniach/wyciekach, globalnie
+  - id: hackernews
+    lang: en             # tłumaczone na polski (Google bez klucza; DeepL/Anthropic jeśli ustawisz klucz)
+    name: Hacker News
+    type: rss
+    url: https://hnrss.org/newest?points=100
+    filter: true
+    keywords: [breach, breached, hacked, hack of, leak, leaked, ransomware, stolen data,
+               data theft, compromised, intrusion, exfiltrat, cyberattack, poland, polish]
+    enabled: true
+
+  # Have I Been Pwned — nowo dodane wycieki baz kont (globalnie, kilka tygodniowo).
+  # domain_suffix: [".pl"] zawęzi do polskich domen.
+  - id: hibp             # bez lang: en — tytuł to nazwa serwisu („TooLost”), nie zdanie do tłumaczenia
+    name: Have I Been Pwned
+    type: hibp
+    url: https://haveibeenpwned.com/api/v3/breaches
+    min_interval_minutes: 180   # ~1 MB, nowe wycieki kilka razy w tygodniu
+    enabled: true
+
+  # Ataki na polskie firmy opisane w mediach (ransomware.live, z linkiem do artykułu)
+  - id: ransomware-live-attacks-pl
+    name: ransomware.live (media)
+    type: ransomware_live_attacks
+    url: https://api.ransomware.live/v2/countrycyberattacks/PL
+    min_interval_minutes: 120
+    auth_env: RANSOMWARE_LIVE_API_KEY
+    auth_header: X-API-KEY
+    # url_auth: https://api-pro.ransomware.live/...
+    enabled: true
+
+  # CISA KEV — podatności aktywnie wykorzystywane w atakach (globalnie, ostatnie 14 dni)
+  - id: cisa-kev
+    name: CISA KEV
+    type: cisa_kev
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    max_age_days: 14
+    min_interval_minutes: 180
+    enabled: true
+
+  # Lista Ostrzeżeń CERT Polska — tylko statystyka (liczba domen phishingowych), bez wpisów
+  - id: certpl_hole
+    name: CERT Polska — Lista Ostrzeżeń
+    type: stat_lines
+    url: https://hole.cert.pl/domains/v2/domains.txt
+    min_interval_minutes: 360   # ~3 MB, statystyka dzienna
+    enabled: true
+
+  # CERT Polska — publikacje i ostrzeżenia (RSS po polsku). Większość to komunikaty CVE,
+  # więc tylko wpisy pasujące do słów kluczowych (incydent, wyciek, kampania, phishing…).
+  - id: cert-pl
+    name: CERT Polska
+    type: rss
+    url: https://cert.pl/rss.xml
+    filter: true
+    filter_on: all
+    keywords: [incydent, wyciek, ransomware, kampani, phishing, oszuś, oszust, atak, naruszeni]
+    exclude_title: ["Podatność w oprogramowaniu", "Podatności w oprogramowaniu"]
+    enabled: true

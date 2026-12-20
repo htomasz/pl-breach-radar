@@ -1,0 +1,42 @@
+[
+ {
+  "id": "9b607c2cd54d8f78",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Publikacja niezanonimizowanych danych osobowych w BIP przyczyną naruszenia RODO",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE50aVFzb3RWb2N6ZkhuYkZVZDhldzM2TUp4OW1OeW9fdXNyVXBXTUhyRDZMY0h3THplbDRHV0hLMW0tYUlUM0E?oc=5",
+  "published": "2026-05-25T13:14:39+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "85172a0003bb38af",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "tvnmedia.com — apt73",
+  "url": "https://www.ransomware.live/group/apt73",
+  "published": "2026-05-22T09:50:34.524704+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: apt73 · Sektor: Technology · Domena: tvnmedia.com · TVN Media is a multimedia company from Panama, engaged in broadcasting, radio, digital media and ...",
+  "extra": {
+   "domain": "tvnmedia.com",
+   "group": "apt73",
+   "sector": "Technology"
+  }
+ },
+ {
+  "id": "d7758b3a5fab0139",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Wysza Szkoa Biznesu National Louis University — nova",
+  "url": "https://www.ransomware.live/group/nova",
+  "published": "2026-05-19T18:33:59.896113+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: nova · Sektor: Education · Domena: wsb-nlu.edu.pl · Wyższa Szkoła Biznesu (WSB-NLU) in Nowy Sącz offers a variety of educational programs including bachelor's, engineering, and master's degrees, as well as postgraduate studies available in RealTime Online format. The institution emphasizes pr",
+  "extra": {
+   "domain": "wsb-nlu.edu.pl",
+   "group": "nova",
+   "sector": "Education"
+  }
+ }
+]

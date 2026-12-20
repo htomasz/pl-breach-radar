@@ -1,0 +1,35 @@
+[
+ {
+  "id": "7f8c5cbba3006964",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Nowa Ruda: Uwaga. Atak cybernetyczny w Urzędzie Miejskim w Nowej Rudzie",
+  "url": "https://klodzko24.eu/wiadomosci/uwaga-atak-cybernetyczny-w-urzedzie-miejskim-w-nowej-rudzie/QERlbEmnuRQShWvTP1TB",
+  "published": "2026-06-23T00:00:00+00:00",
+  "kind": "news",
+  "summary": "L'administration municipale de Nowa Ruda a été victime d'une cyberattaque par ransomware le 23 juin 2026. Cette attaque a chiffré des données sur les serveurs et les ordinateurs des employés, entraînant une situation de crise. Bien que des mesures immédiates aient été prises pour isoler les serveur…",
+  "extra": {
+   "domain": "nowaruda.pl"
+  }
+ },
+ {
+  "id": "9723aff0b44df8af",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Wykorzystanie nieautoryzowanych narzędzi przetwarzania danych powodem naruszenia",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5kSlVTdkpSSXlLVDQ0OFp1U09WRUJOdnlydF8wZFd5R0J1MEp5NkRXQ0k5eUM0cDRXVXUwd08zSGt5bThPZ2c?oc=5",
+  "published": "2026-06-22T13:08:59+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ },
+ {
+  "id": "b342856fb9c92ba9",
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Kara dla Ministra Sprawiedliwości za udostępnienie danych osobowych sędziów",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE04dUlLeHRDem12alduOEg1dTZsczJBd1dLTG84QXI0TktfQUVOWUUwMEhESVpXZTFDbkUxZzBDbXVvR096NWc?oc=5",
+  "published": "2026-06-02T05:58:38+00:00",
+  "kind": "news",
+  "summary": "via UODO"
+ }
+]

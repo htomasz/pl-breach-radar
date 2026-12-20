@@ -1,0 +1,32 @@
+[
+ {
+  "id": "2e833b924c203038",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Powiatowy Urząd Pracy w Żorach — nightspire",
+  "url": "https://www.ransomware.live/group/nightspire",
+  "published": "2025-04-13T20:36:22.589701+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: nightspire · Sektor: Government & Defense · Domena: zory.praca.gov.pl · Powiatowy Urząd Pracy w Żorach(Poland)",
+  "extra": {
+   "domain": "zory.praca.gov.pl",
+   "group": "nightspire",
+   "sector": "Government & Defense"
+  }
+ },
+ {
+  "id": "3efbcf049d28a7ab",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Asseco — hellcat",
+  "url": "https://www.ransomware.live/group/hellcat",
+  "published": "2025-04-05T10:46:59.724650+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: hellcat · Sektor: Technology · Domena: asseco.com · Jiraware <<3 !! We have breached Asseco’s internal systems, stealing sensitive files, communications, financial records, and source material",
+  "extra": {
+   "domain": "asseco.com",
+   "group": "hellcat",
+   "sector": "Technology"
+  }
+ }
+]

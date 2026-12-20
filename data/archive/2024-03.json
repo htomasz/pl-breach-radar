@@ -1,0 +1,32 @@
+[
+ {
+  "id": "fbd02aed0120ab94",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "ALAB laboratoria — raworld",
+  "url": "https://www.ransomware.live/group/raworld",
+  "published": "2024-03-21T00:23:08.545738+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: raworld · Sektor: Healthcare · Domena: alab.pl",
+  "extra": {
+   "domain": "alab.pl",
+   "group": "raworld",
+   "sector": "Healthcare"
+  }
+ },
+ {
+  "id": "c9175e37811e4a0c",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "grupatopex.com — cactus",
+  "url": "https://www.ransomware.live/group/cactus",
+  "published": "2024-03-18T14:56:10.931496+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: cactus · Sektor: Technology · Domena: grupatopex.com · Download link #1: https://***************.onion/ALFA/PROOF/Mirror: https://cactus5dqnqkppa5ayckiyk6dttpqwczdqphv5mxh4dkk5ct544q5aad.onion/ALFA/PROOF/DATA DESCRIPTIONS: Database exports, executive managers personal data, corporate data, fi",
+  "extra": {
+   "domain": "grupatopex.com",
+   "group": "cactus",
+   "sector": "Technology"
+  }
+ }
+]

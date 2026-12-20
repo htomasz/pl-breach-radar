@@ -1,0 +1,30 @@
+[
+ {
+  "id": "e143301d72c107f4",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Big Cheese Studio: Game developer Big Cheese Studio targeted in cyber attack, PAP reports | Reuters",
+  "url": "https://www.reuters.com/technology/cybersecurity/game-developer-big-cheese-studio-targeted-cyber-attack-pap-reports-2025-01-24/",
+  "published": "2025-01-24T00:00:00+00:00",
+  "kind": "news",
+  "summary": "Le développeur de jeux polonais Big Cheese Studio a été victime d'une attaque informatique vendredi matin, qui a entraîné la mise hors ligne de son site web et la compromission de son code de jeu et des données personnelles de ses employés. Les hackers menacent de rendre publiques ces informations…",
+  "extra": {
+   "domain": "bigcheesestudio.com"
+  }
+ },
+ {
+  "id": "d16db54c481526d4",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "www.eurocert.pl — ransomhub",
+  "url": "https://www.ransomware.live/group/ransomhub",
+  "published": "2025-01-15T03:34:08.943268+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: ransomhub · Sektor: Professional Services · Domena: eurocert.pl · [AI generated] Eurocert.pl is a Polish company specializing in the auditing and certification of management systems. They provide a wide range of services including ISO certification for quality management, environmental manage",
+  "extra": {
+   "domain": "eurocert.pl",
+   "group": "ransomhub",
+   "sector": "Professional Services"
+  }
+ }
+]

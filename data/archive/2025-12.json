@@ -1,0 +1,47 @@
+[
+ {
+  "id": "ac3df7039bdcaaa3",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "mostykatowice.pl — lockbit5",
+  "url": "https://www.ransomware.live/group/lockbit5",
+  "published": "2025-12-26T15:40:21.714272+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: lockbit5 · Sektor: Other · Domena: mostykatowice.pl · Spółka Mosty Katowice to jeden z liderów rynku projektowego w Polsce. Na swój sukces pracujemy...",
+  "extra": {
+   "domain": "mostykatowice.pl",
+   "group": "lockbit5",
+   "sector": "Other"
+  }
+ },
+ {
+  "id": "d67ddb1f1a46967b",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "polhun.pl — safepay",
+  "url": "https://www.ransomware.live/group/safepay",
+  "published": "2025-12-24T21:23:43.358297+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: safepay · Sektor: Manufacturing · Domena: polhun.pl · POL-HUN is a well-established Polish manufacturer and distributor of household cleaning products and consumer chemicals. Founded in 1990, the company …",
+  "extra": {
+   "domain": "polhun.pl",
+   "group": "safepay",
+   "sector": "Manufacturing"
+  }
+ },
+ {
+  "id": "ebeb7059e332cfe7",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Duhabex — anubis",
+  "url": "https://www.ransomware.live/group/anubis",
+  "published": "2025-12-05T23:11:40.888094+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: anubis · Sektor: Transportation · Domena: duhabex.pl · Data breach at a Polish international transport and logistics company.",
+  "extra": {
+   "domain": "duhabex.pl",
+   "group": "anubis",
+   "sector": "Transportation"
+  }
+ }
+]

@@ -1,0 +1,45 @@
+[
+ {
+  "id": "b421bf307d4e1266",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Boltech — everest",
+  "url": "https://www.ransomware.live/group/everest",
+  "published": "2026-02-24T19:34:03.696979+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: everest · Sektor: Manufacturing · Domena: boltech.pl · [AI generated] Boltech is a company that provides services for industrial automation and electrical installations. In addition, Boltech offers a range of electrical and energy solutions to various sectors including aviation, automotive, a",
+  "extra": {
+   "domain": "boltech.pl",
+   "group": "everest",
+   "sector": "Manufacturing"
+  }
+ },
+ {
+  "id": "dc4087e51fff521f",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "iSMA CONTROLLI — akira",
+  "url": "https://www.ransomware.live/group/akira",
+  "published": "2026-02-16T14:36:52.560101+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: akira · Sektor: Manufacturing · Domena: ismacontrolli.com · iSMA CONTROLLI S.p.A. specializes in providing a wide range of pr oducts including valves, actuators, sensors, controllers, and sof tware solutions for building management systems. We will upload corporate data soon. Clients' files, ",
+  "extra": {
+   "domain": "ismacontrolli.com",
+   "group": "akira",
+   "sector": "Manufacturing"
+  }
+ },
+ {
+  "id": "cbd3bf66072e9b0a",
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Uniwersytet Warszawski: Gawkowski: zidentyfikowano atak hakerski na część infrastruktury IT Uniwersytetu Warszawskiego",
+  "url": "https://naukawpolsce.pl/aktualnosci/news%2C111749%2Cgawkowski-zidentyfikowano-atak-hakerski-na-czesc-infrastruktury-it",
+  "published": "2026-02-09T00:00:00+00:00",
+  "kind": "news",
+  "summary": "Uniwersytet Warszawski potwierdził obecność złośliwego oprogramowania typu ransomware w swojej infrastrukturze IT, które zostało zidentyfikowane w styczniu 2026 roku. Wicepremier Krzysztof Gawkowski oraz rzeczniczka uczelni dr Anna Modzelewska zaznaczyli, że dotychczasowe ustalenia nie wskazują na…",
+  "extra": {
+   "domain": "uw.edu.pl"
+  }
+ }
+]

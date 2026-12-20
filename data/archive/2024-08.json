@@ -1,0 +1,17 @@
+[
+ {
+  "id": "d1310fedbdcd1a3f",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "briju — helldown",
+  "url": "https://www.ransomware.live/group/helldown",
+  "published": "2024-08-13T07:29:43.625691+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: helldown · Sektor: Professional Services · Domena: briju.pl",
+  "extra": {
+   "domain": "briju.pl",
+   "group": "helldown",
+   "sector": "Professional Services"
+  }
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "6312d65f076e8f37",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Atende Software's — hunters",
+  "url": "https://www.ransomware.live/group/hunters",
+  "published": "2024-10-20T15:07:32.931357+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: hunters · Sektor: Technology · Domena: atende.pl · Country : Poland - Exfiltraded data : yes - Encrypted data : no",
+  "extra": {
+   "domain": "atende.pl",
+   "group": "hunters",
+   "sector": "Technology"
+  }
+ }
+]

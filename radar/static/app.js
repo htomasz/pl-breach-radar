@@ -1,0 +1,425 @@
+/* PL Breach Radar — klawiatura, paleta komend, filtry, motywy */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let R = {};
+  try { R = JSON.parse(document.body.dataset.radar || "{}"); } catch (e) { /* brak danych */ }
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem("radar." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("radar." + k, JSON.stringify(v)); } catch (e) { /* tryb prywatny */ } },
+  };
+  const SECT = R.sectors && typeof R.sectors === "object" ? R.sectors : {};
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const NOW = Date.now() / 1000;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── motywy ─────────────────────────────────────────── */
+  const THEMES = ["green", "amber", "blue"];
+  const setTheme = (t) => { if (!THEMES.includes(t)) return false; document.documentElement.dataset.theme = t; LS.set("theme", t); return true; };
+  setTheme(LS.get("theme", "green"));
+
+  /* ── czas względny ───────────────────────────────────── */
+  const rel = (ts) => {
+    const d = NOW - ts;
+    if (d < 0) return "za chwilę";
+    if (d < 60) return "teraz";
+    if (d < 3600) return Math.floor(d / 60) + "m temu";
+    if (d < 86400) return Math.floor(d / 3600) + "h temu";
+    return Math.floor(d / 86400) + "d temu";
+  };
+  $$(".t[data-ts]").forEach((el) => {
+    const ts = +el.dataset.ts;
+    el.title = new Date(ts * 1000).toLocaleString("pl-PL");
+    if (NOW - ts < 7 * 86400 && !el.closest("table")) {
+      const r = document.createElement("span"); r.className = "rel"; r.textContent = rel(ts); el.appendChild(r);
+    }
+  });
+  $$("table .t[data-ts]").forEach((el) => { el.textContent = rel(+el.dataset.ts); });
+
+  // sprzątanie po usuniętej funkcji „nowe od wizyty”
+  ["lastVisit", "visitBase", "visitFirst"].forEach((k) => { try { localStorage.removeItem("radar." + k); } catch (e) { /* tryb prywatny */ } });
+
+  /* ── stan filtrów (↔ URL hash) ───────────────────────── */
+  const q = $("#q"), sel = $("#s");
+  const st = { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "" };
+  const fmtSince = (s) => s % 604800 === 0 ? s / 604800 + "w" : s % 86400 === 0 ? s / 86400 + "d" : s / 3600 + "h";
+  const parseSince = (a) => { const m = /^(\d+)\s*([hdw])$/i.exec(a || ""); return m ? +m[1] * { h: 3600, d: 86400, w: 604800 }[m[2].toLowerCase()] : null; };
+  const isActive = () => !!(st.q || st.src || st.since || st.rw || st.sev || st.day || st.threads || st.sector);
+
+  function readHash() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    st.q = h.get("q") || ""; st.src = h.get("src") || ""; st.since = parseSince(h.get("since")) || 0;
+    st.rw = h.get("rw") === "1"; st.sev = +(h.get("sev") || 0); st.day = h.get("day") || ""; st.threads = h.get("threads") === "1";
+    st.sector = Object.prototype.hasOwnProperty.call(SECT, h.get("sector") || "") ? h.get("sector") : "";
+    q.value = st.q; sel.value = st.src;
+  }
+  function writeHash() {
+    const h = new URLSearchParams();
+    if (st.q) h.set("q", st.q); if (st.src) h.set("src", st.src); if (st.since) h.set("since", fmtSince(st.since));
+    if (st.rw) h.set("rw", "1"); if (st.sev) h.set("sev", st.sev); if (st.day) h.set("day", st.day); if (st.threads) h.set("threads", "1"); if (st.sector) h.set("sector", st.sector);
+    const s = h.toString();
+    history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
+  }
+
+  function match(a) {
+    if (st.q) {
+      const g = a.closest("details.grp");
+      const txt = (a.textContent + " " + (g ? g.dataset.name : "") + " " + (a.dataset.domain || "")).toLowerCase();
+      if (!st.q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => txt.includes(w))) return false;
+    }
+    if (st.src && a.dataset.src !== st.src) return false;
+    if (st.since && NOW - +a.dataset.ts > st.since) return false;
+    if (st.rw && a.dataset.kind !== "ransomware") return false;
+    if (st.sev && +a.dataset.sev < st.sev) return false;
+    if (st.day && a.dataset.day !== st.day) return false;
+    if (st.threads && !a.closest("details.grp")) return false;
+    if (st.sector && !(a.dataset.sector || "").split(" ").includes(st.sector)) return false;
+    return true;
+  }
+
+  const plural = (n) => n === 1 ? "wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "wpisy" : "wpisów";
+
+  function apply() {
+    const act = isActive();
+    let any = 0;
+    $$("#feed article").forEach((a) => { a.hidden = !match(a); if (!a.hidden && !a.closest("details.grp")) any++; });
+    $$("#feed details.grp").forEach((d) => {
+      const vis = $$("article:not([hidden])", d).length;
+      d.hidden = !vis; if (vis) any++;
+      $(".cnt", d).textContent = "×" + vis;
+      if (act && vis && (st.q || st.day)) d.open = true;   // w trybie "tylko wątki" zostają zwinięte — lista spraw
+    });
+    $$("#feed details.dayg").forEach((d) => {
+      const vis = $$("article:not([hidden])", d).length;
+      d.hidden = !vis;
+      $(".dcnt", d).textContent = vis + " " + plural(vis);
+      if (act) { if (vis) d.open = true; } else { d.open = false; $$("details.grp", d).forEach((g) => (g.open = false)); }
+    });
+    $$(".hm[data-day]").forEach((c) => c.classList.toggle("sel", c.dataset.day === st.day));
+    $$(".sb[data-sector]").forEach((c) => c.classList.toggle("sel", c.dataset.sector === st.sector));
+    const ar = $("#arch"); if (ar) ar.href = "archive.html" + (st.q ? "#q=" + encodeURIComponent(st.q) : "");
+    const on = { all: !act, "24h": st.since === 86400, threads: st.threads, rw: st.rw };
+    $$(".tile[data-act]").forEach((t) => t.classList.toggle("on", !!on[t.dataset.act]));
+    $("#nores").hidden = !!any || !$("#feed article");
+    chips(); writeHash(); fixCursor();
+  }
+
+  function chips() {
+    const box = $("#chips"); const out = [];
+    const add = (label, clear) => out.push([label, clear]);
+    if (st.q) add(`grep "${st.q}"`, () => { st.q = ""; q.value = ""; });
+    if (st.src) add(`src=${sel.options[sel.selectedIndex]?.text || st.src}`, () => { st.src = ""; sel.value = ""; });
+    if (st.since) add(`since=${fmtSince(st.since)}`, () => (st.since = 0));
+    if (st.rw) add("ransomware", () => (st.rw = false));
+    if (st.sev) add(`sev≥${st.sev}`, () => (st.sev = 0));
+    if (st.day) add(`day=${st.day}`, () => (st.day = ""));
+    if (st.threads) add("tylko wątki", () => (st.threads = false));
+    if (st.sector) add(`sector=${SECT[st.sector] || st.sector}`, () => (st.sector = ""));
+    box.innerHTML = "";
+    out.forEach(([label, clear]) => {
+      const c = document.createElement("span"); c.className = "chip"; c.textContent = label;
+      const b = document.createElement("button"); b.textContent = "×"; b.title = "usuń filtr";
+      b.onclick = () => { clear(); apply(); }; c.appendChild(b); box.appendChild(c);
+    });
+  }
+
+  function clearAll() { Object.assign(st, { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "" }); q.value = ""; sel.value = ""; apply(); }
+
+  q.addEventListener("input", () => { st.q = q.value.trim(); apply(); });
+  sel.addEventListener("change", () => { st.src = sel.value; apply(); });
+  $("#xa").onclick = () => $$("details.dayg:not([hidden])").forEach((d) => (d.open = true));
+  $("#xc").onclick = () => $$("#feed details").forEach((d) => (d.open = false));
+  $("#clr").onclick = (e) => { e.preventDefault(); clearAll(); };
+  $$(".hm[data-day]").forEach((c) => (c.onclick = () => { st.day = st.day === c.dataset.day ? "" : c.dataset.day; apply(); }));
+  $$(".sb[data-sector]").forEach((c) => (c.onclick = () => { st.sector = st.sector === c.dataset.sector ? "" : c.dataset.sector; apply(); }));
+  addEventListener("hashchange", () => { readHash(); apply(); });
+
+  /* ── klikane kafelki statystyk ───────────────────────── */
+  const TILE = {
+    all: () => clearAll(),
+    "24h": () => { st.since = st.since === 86400 ? 0 : 86400; apply(); },
+    threads: () => { st.threads = !st.threads; apply(); },
+    rw: () => { st.rw = !st.rw; apply(); },
+    status: () => { const p = $("#p-status"); p.open = !p.open; if (p.open) p.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); },
+  };
+  $$(".tile[data-act]").forEach((t) => t.addEventListener("click", () => TILE[t.dataset.act] && TILE[t.dataset.act]()));
+
+  /* ── kursor j/k ──────────────────────────────────────── */
+  let cur = null;
+  function visibleNav() {
+    return $$(".nav").filter((el) => {
+      if (el.closest("[hidden]")) return false;
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        if (p.tagName === "DETAILS" && !p.open && !(el.tagName === "SUMMARY" && el.parentElement === p)) return false;
+      }
+      return true;
+    });
+  }
+  function setCur(el) {
+    if (cur) cur.classList.remove("cursor");
+    cur = el || null;
+    if (cur) { cur.classList.add("cursor"); cur.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); }
+  }
+  function move(d) {
+    const t = visibleNav(); if (!t.length) return;
+    let i = t.indexOf(cur);
+    i = i < 0 ? (d > 0 ? 0 : t.length - 1) : Math.min(t.length - 1, Math.max(0, i + d));
+    setCur(t[i]);
+  }
+  function fixCursor() { if (cur && !visibleNav().includes(cur)) setCur(null); }
+  const detailsOf = (el) => el.tagName === "SUMMARY" ? el.parentElement : el.closest("details");
+  function activate() {
+    if (!cur) return;
+    if (cur.tagName === "SUMMARY") { const d = cur.parentElement; d.open = !d.open; }
+    else { const a = $("a[href]", cur); if (a && /^https?:/i.test(a.href)) window.open(a.href, "_blank", "noopener,noreferrer"); }
+  }
+  function toggle() { if (!cur) return; const d = detailsOf(cur); if (d) { d.open = !d.open; if (!d.open) setCur($(":scope>summary", d)); } }
+  function goOut() {
+    if (!cur) return;
+    const d = cur.tagName === "SUMMARY" ? cur.parentElement.parentElement.closest("details") : cur.closest("details");
+    if (d) { d.open = false; setCur($(":scope>summary", d)); }
+  }
+  function goIn() {
+    if (!cur || cur.tagName !== "SUMMARY") return;
+    const d = cur.parentElement; d.open = true;
+    const first = visibleNav().find((el) => d.contains(el) && el !== cur); if (first) setCur(first);
+  }
+  document.addEventListener("click", (e) => { const n = e.target.closest(".nav"); if (n) setCur(n); });
+
+  /* ── paleta komend ───────────────────────────────────── */
+  const pal = $("#palette"), pin = $("#pin"), pout = $("#pout");
+  const hist = LS.get("hist", []); let hi = -1; let closeTimer = null;
+  const say = (html, stay) => { pout.innerHTML = html; clearTimeout(closeTimer); if (!stay) closeTimer = setTimeout(closePal, 900); };
+  const ok = (m) => say(`<span class="ok">✔</span> ${esc(m)}`);
+  const err = (m) => say(`<span class="bad">✖</span> ${esc(m)}`, true);
+  function openPal(pre = "") { pal.hidden = false; pin.value = pre; pout.innerHTML = ""; hi = -1; pin.focus(); }
+  function closePal() { pal.hidden = true; clearTimeout(closeTimer); if (document.activeElement === pin) pin.blur(); }
+
+  const HELP = [
+    ["src <id|all>", "filtr źródła"], ["since 24h|7d|2w|all", "okno czasu"], ["sev 1-5", "minimalna waga"],
+    ["rw", "tylko ransomware"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")],
+    ["grep <tekst>", "szukaj"], ["theme green|amber|blue", "motyw"], ["check <domena>", "czy domena jest w danych"],
+    ["open · close", "rozwiń / zwiń"], ["export csv|json", "pobierz dane"], ["status", "panel źródeł"],
+    ["threads", "tylko wątki"], ["clear", "wyczyść filtry"], ["boot", "intro jeszcze raz"],
+  ];
+  const CMDS = {
+    help: () => say(HELP.map(([c, d]) => `<span class="ok">:${esc(c.padEnd(24))}</span>${esc(d)}`).join("\n"), true),
+    src: (a) => {
+      if (!a || a === "all") st.src = "";
+      else {
+        const opt = [...sel.options].find((o) => o.value && (o.value === a || o.text.toLowerCase().startsWith(a.toLowerCase())));
+        if (!opt) return err(`nieznane źródło: ${a} — dostępne: ${[...sel.options].slice(1).map((o) => o.value).join(", ")}`);
+        st.src = opt.value;
+      }
+      sel.value = st.src; apply(); ok("source=" + (st.src || "all"));
+    },
+    since: (a) => {
+      if (!a || a === "all") st.since = 0;
+      else { const s = parseSince(a); if (!s) return err("użycie: :since 24h | 7d | 2w | all"); st.since = s; }
+      apply(); ok("since=" + (st.since ? fmtSince(st.since) : "all"));
+    },
+    sev: (a) => { const n = +a; if (!a || !(n >= 0 && n <= 5)) return err("użycie: :sev 0-5"); st.sev = n; apply(); ok(n ? `sev ≥ ${n}` : "sev: off"); },
+    rw: () => { st.rw = !st.rw; apply(); ok("ransomware only: " + (st.rw ? "on" : "off")); },
+    threads: () => { st.threads = !st.threads; apply(); ok("tylko wątki: " + (st.threads ? "on" : "off")); },
+    day: (a) => { if (a && !/^\d{4}-\d{2}-\d{2}$/.test(a)) return err("użycie: :day 2026-12-18"); st.day = a || ""; apply(); ok("day=" + (st.day || "all")); },
+    sector: (a) => {
+      if (!a || a === "all") st.sector = "";
+      else {
+        const k = a.toLowerCase();
+        const id = Object.keys(SECT).find((s) => s === k || SECT[s].toLowerCase().startsWith(k));
+        if (!id) return err(`nieznany sektor: ${a} — dostępne: ${Object.values(SECT).join(", ")}`);
+        st.sector = id;
+      }
+      apply(); ok("sector=" + (st.sector ? SECT[st.sector] : "all"));
+    },
+    grep: (a) => { st.q = a || ""; q.value = st.q; apply(); ok(st.q ? `grep "${st.q}"` : "grep: off"); },
+    theme: (a) => {
+      const t = a || THEMES[(THEMES.indexOf(document.documentElement.dataset.theme) + 1) % THEMES.length];
+      if (!setTheme(t)) return err("motywy: " + THEMES.join(", ")); ok("theme=" + t);
+    },
+    check: (a) => checkDomain(a),
+    open: () => { $$("#feed details.dayg:not([hidden])").forEach((d) => (d.open = true)); ok("rozwinięto"); },
+    close: () => { $$("#feed details").forEach((d) => (d.open = false)); ok("zwinięto"); },
+    clear: () => { clearAll(); ok("filtry wyczyszczone"); },
+    export: (a) => { const f = a === "json" ? "items.json" : "items.csv"; location.href = f; ok("pobieram " + f); },
+    status: () => { const p = $("#p-status"); p.open = true; closePal(); p.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); },
+    boot: () => { closePal(); boot(true); },
+  };
+  CMDS.g = CMDS.grep; CMDS.s = CMDS.src; CMDS.h = CMDS.help; CMDS["?"] = CMDS.help;
+
+  function run(line) {
+    line = line.trim().replace(/^:/, "");
+    if (!line) return closePal();
+    hist.unshift(line); LS.set("hist", [...new Set(hist)].slice(0, 30));
+    const [c, ...rest] = line.split(/\s+/);
+    const fn = CMDS[c.toLowerCase()];
+    if (!fn) return err(`${c}: command not found — wpisz :help`);
+    fn(rest.join(" "));
+  }
+
+  function checkDomain(raw) {
+    const d = (raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return err("użycie: :check domena.pl");
+    const hits = $$("#feed article").filter((a) => {
+      const dom = (a.dataset.domain || "").replace(/^www\./, "");
+      return (dom && (dom === d || dom.endsWith("." + d))) || a.textContent.toLowerCase().includes(d);
+    });
+    const win = R.retention || 30;
+    if (!hits.length) {
+      return say(`<span class="ok">✔</span> ${esc(d)}: brak trafień (ransomware.live, HIBP, newsy — ostatnie ${win} dni)\n` +
+        `<span class="dim">// to nie gwarancja: sprawdź też <a href="https://haveibeenpwned.com/DomainSearch" target="_blank" rel="noopener">HIBP Domain Search</a></span>`, true);
+    }
+    say(`<span class="bad">✖</span> ${esc(d)}: ${hits.length} ${hits.length === 1 ? "trafienie" : "trafień"}\n` +
+      hits.slice(0, 8).map((a) => { const l = $("a", a); const href = l && /^https?:/i.test(l.href) ? l.href : "#";
+        return `  → [${esc(a.dataset.srcname)}] <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(l ? l.textContent : "")}</a>`; }).join("\n"), true);
+    st.q = d; q.value = d; apply();
+  }
+
+  pin.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); run(pin.value); }
+    else if (e.key === "Escape") { e.preventDefault(); closePal(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (hi < hist.length - 1) pin.value = hist[++hi]; }
+    else if (e.key === "ArrowDown") { e.preventDefault(); hi = Math.max(-1, hi - 1); pin.value = hi < 0 ? "" : hist[hi]; }
+    else if (e.key === "Tab") {
+      e.preventDefault();
+      const w = pin.value.replace(/^:/, "");
+      if (!w.includes(" ")) {
+        const m = Object.keys(CMDS).filter((k) => k.length > 1 && k.startsWith(w));
+        if (m.length === 1) pin.value = m[0] + " "; else if (m.length) say(esc(m.map((k) => ":" + k).join("  ")), true);
+      } else if (/^s(rc)?\s/.test(w)) {
+        const part = w.split(/\s+/)[1] || "";
+        const m = [...sel.options].map((o) => o.value).filter((v) => v && v.startsWith(part));
+        if (m.length === 1) pin.value = "src " + m[0]; else if (m.length) say(esc(m.join("  ")), true);
+      }
+    }
+  });
+  pal.addEventListener("click", (e) => { if (e.target === pal) closePal(); });
+  $("#bcmd").onclick = () => openPal();
+
+  /* ── pomoc ───────────────────────────────────────────── */
+  const help = $("#help");
+  const showHelp = (on) => { help.hidden = !on; };
+  $("#bhelp").onclick = () => showHelp(true);
+  help.addEventListener("click", (e) => { if (e.target === help) showHelp(false); });
+
+  /* ── klawiatura ──────────────────────────────────────── */
+  let gPending = false;
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (document.activeElement || {}).tagName;
+    const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    if (!$("#boot").hidden) { skipBoot(); e.preventDefault(); return; }
+    if (!pal.hidden) return;                        // obsługa w pin keydown
+    if (!help.hidden) { if (e.key === "Escape" || e.key === "?") { showHelp(false); e.preventDefault(); } return; }
+    if (typing) {
+      if (e.key === "Escape") { document.activeElement.blur(); e.preventDefault(); }
+      if (e.key === "Enter" && document.activeElement === q) { q.blur(); move(1); }
+      return;
+    }
+    const k = e.key;
+    if (k === "g") { if (gPending) { setCur(visibleNav()[0]); window.scrollTo({ top: 0 }); gPending = false; } else { gPending = true; setTimeout(() => (gPending = false), 600); } return; }
+    gPending = false;
+    const act = {
+      j: () => move(1), ArrowDown: () => move(1), k: () => move(-1), ArrowUp: () => move(-1),
+      o: activate, Enter: activate, x: toggle, " ": toggle, h: goOut, ArrowLeft: goOut, l: goIn, ArrowRight: goIn,
+      G: () => { const t = visibleNav(); setCur(t[t.length - 1]); },
+      "/": () => q.focus(), ":": () => openPal(), "?": () => showHelp(true),
+      r: () => CMDS.rw(), t: () => CMDS.theme(),
+      Escape: () => { if (isActive()) clearAll(); else setCur(null); },
+    }[k];
+    if (act) { e.preventDefault(); act(); }
+  });
+
+  /* ── boot ────────────────────────────────────────────── */
+  const bootEl = $("#boot"), bootLog = $("#bootlog");
+  let bootTimers = [];
+  function skipBoot() {
+    bootTimers.forEach(clearTimeout); bootTimers = [];
+    bootEl.classList.add("out"); setTimeout(() => { bootEl.hidden = true; bootEl.classList.remove("out"); }, reduced ? 0 : 350);
+  }
+  function boot(force) {
+    if (reduced && !force) return;
+    if (!force && LS.get("booted", false)) return;
+    LS.set("booted", true);
+    const lines = [
+      ["ok", "[  OK  ]", "mounting /dev/feeds"],
+      ["ok", "[  OK  ]", `probing ${R.sources || "?"} sources … ${R.ok ?? "?"} up`],
+      ["ok", "[  OK  ]", `dedupe + filter … ${R.items ?? "?"} items`],
+      ["ok", "[  OK  ]", `grouping … ${R.threads ?? "?"} threads`],
+      ["w", "[ WARN ]", `ransomware claims: ${R.rw ?? "?"} (unverified, leak sites)`],
+      ["ok", "[  OK  ]", "translating headlines EN → PL"],
+      ["hi", "", "radar ready. press ? for help_"],
+    ];
+    bootLog.innerHTML = ""; bootEl.hidden = false;
+    lines.forEach(([c, tag, txt], i) => {
+      bootTimers.push(setTimeout(() => {
+        const row = document.createElement("div");
+        row.innerHTML = (tag ? `<span class="${c}">${tag}</span> ` : `<span class="${c}">`) + esc(txt) + (tag ? "" : "</span>");
+        bootLog.appendChild(row);
+      }, 110 * i));
+    });
+    bootTimers.push(setTimeout(skipBoot, 110 * lines.length + 650));
+  }
+  bootEl.addEventListener("click", skipBoot);
+
+  /* ── licznik następnej aktualizacji ────────────────── */
+  const nextEl = $("#next");
+  const sched = R.schedule || {};
+  const mins = (sched.minutes && sched.minutes.length ? sched.minutes : [17, 47]).slice().sort((a, b) => a - b);
+  const grace = (sched.delay_minutes ?? 20) * 60;
+  let fresh = false;
+  // najbliższy slot crona (UTC) po czasie wygenerowania strony
+  function slotAfter(ts) {
+    const d = new Date(ts * 1000); d.setUTCSeconds(0, 0);
+    for (let h = 0; h < 26; h++) {
+      for (const m of mins) {
+        const c = new Date(d); c.setUTCMinutes(0); c.setUTCHours(d.getUTCHours() + h); c.setUTCMinutes(m);
+        if (c.getTime() / 1000 > ts + 60) return c.getTime() / 1000;
+      }
+    }
+    return ts + 1800;
+  }
+  const mmss = (s) => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + ":" + String(s % 60).padStart(2, "0"); };
+  const hhmm = (ts) => new Date(ts * 1000).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+  function tick() {
+    if (!nextEl || !R.generated || fresh) return;
+    const now = Date.now() / 1000;
+    let slot = slotAfter(R.generated);
+    // jeśli strona długo otwarta, a GitHub nic nie wypuścił, licz od kolejnych slotów
+    while (now > slot + grace) slot = slotAfter(slot);
+    nextEl.hidden = false;
+    if (now < slot) {
+      nextEl.className = "next"; nextEl.title = "Planowany przebieg radaru (cron GitHub Actions)";
+      nextEl.innerHTML = `next run <b>${esc(mmss(slot - now))}</b> · ${esc(hhmm(slot))}`;
+    } else {
+      nextEl.className = "next q"; nextEl.title = "GitHub Actions często opóźnia crony o kilka–kilkanaście minut";
+      nextEl.innerHTML = `run <b>w kolejce</b> +${esc(mmss(now - slot))}`;
+    }
+  }
+  // co 60 s sprawdzamy malutki meta.json — gdy są nowsze dane, proponujemy odświeżenie
+  async function poll() {
+    if (fresh || document.hidden) return;
+    const now = Date.now() / 1000;
+    if (now < slotAfter(R.generated) - 30) return;   // przed slotem nie ma sensu pytać
+    try {
+      const r = await fetch("meta.json?t=" + Math.floor(now), { cache: "no-store" });
+      const m = await r.json();
+      if (m.generated > R.generated) {
+        fresh = true;
+        nextEl.hidden = false; nextEl.className = "next";
+        const diff = m.count - (R.items || 0);
+        nextEl.innerHTML = `<b>nowe dane</b>${diff > 0 ? " · +" + diff : ""}<button type="button" id="reload">odśwież ⟳</button>`;
+        $("#reload").onclick = () => location.reload();
+      }
+    } catch (e) { /* offline / plik jeszcze nie istnieje */ }
+  }
+  tick(); setInterval(tick, 1000);
+  setInterval(poll, 60000); setTimeout(poll, 3000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+
+  /* ── start ───────────────────────────────────────────── */
+  readHash();
+  if (isActive()) apply(); else { chips(); $$('.tile[data-act="all"]').forEach((t) => t.classList.add("on")); }
+  boot(false);
+})();

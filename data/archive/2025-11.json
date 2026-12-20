@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b06df1d4dd43c8b4",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Marlex Human Capital — rhysida",
+  "url": "https://www.ransomware.live/group/rhysida",
+  "published": "2025-11-25T09:49:54.494480+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: rhysida · Sektor: Professional Services · Domena: marlexhc.pl · Marlex Human Capital",
+  "extra": {
+   "domain": "marlexhc.pl",
+   "group": "rhysida",
+   "sector": "Professional Services"
+  }
+ },
+ {
+  "id": "b43af83f055ec319",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "mToilet — chaos",
+  "url": "https://www.ransomware.live/group/chaos",
+  "published": "2025-11-23T19:44:57.785964+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: chaos · Sektor: Retail & E-Commerce · Domena: www.mtoilet.pl · mToilet is a company that operates in the Sporting & Recreational Equipment Retail industry.",
+  "extra": {
+   "domain": "www.mtoilet.pl",
+   "group": "chaos",
+   "sector": "Retail & E-Commerce"
+  }
+ },
+ {
+  "id": "244bc096be1bbd41",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "FRONTROL.COM — clop",
+  "url": "https://www.ransomware.live/group/clop",
+  "published": "2025-11-21T12:51:22.405445+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: clop · Sektor: Professional Services · Domena: FRONTROL.COM · [AI generated] \"FRONTROL.COM\" is an e-commerce platform that specializes in selling high-quality roller shutters for windows and doors. The company aims to produce and sell a wide range of security solutions. With their expertise i",
+  "extra": {
+   "domain": "FRONTROL.COM",
+   "group": "clop",
+   "sector": "Professional Services"
+  }
+ },
+ {
+  "id": "f56118b8ed16e14f",
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "goldenline.com — warlock",
+  "url": "https://www.ransomware.live/group/warlock",
+  "published": "2025-11-06T07:49:10.754767+00:00",
+  "kind": "ransomware",
+  "summary": "Grupa: warlock · Sektor: Technology · Domena: goldenline.com · No description provided.",
+  "extra": {
+   "domain": "goldenline.com",
+   "group": "warlock",
+   "sector": "Technology"
+  }
+ }
+]

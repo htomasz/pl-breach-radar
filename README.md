@@ -1,0 +1,308 @@
+<div align="center">
+
+```
+██████╗ ██╗             ██████╗ ██████╗ ███████╗ █████╗  ██████╗██╗  ██╗
+██╔══██╗██║             ██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔════╝██║  ██║
+██████╔╝██║             ██████╔╝██████╔╝█████╗  ███████║██║     ███████║
+██╔═══╝ ██║             ██╔══██╗██╔══██╗██╔══╝  ██╔══██║██║     ██╔══██║
+██║     ███████╗███████╗██████╔╝██║  ██║███████╗██║  ██║╚██████╗██║  ██║
+╚═╝     ╚══════╝╚══════╝╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+                 ██████╗  █████╗ ██████╗  █████╗ ██████╗
+                 ██╔══██╗██╔══██╗██╔══██╗██╔══██╗██╔══██╗
+                 ██████╔╝███████║██║  ██║███████║██████╔╝
+                 ██╔══██╗██╔══██║██║  ██║██╔══██║██╔══██╗
+                 ██║  ██║██║  ██║██████╔╝██║  ██║██║  ██║
+                 ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝
+```
+
+**`> tail -f /var/log/incidents.pl`**
+
+Agregator polskich doniesień o wyciekach danych, włamaniach i ofiarach ransomware.<br>
+Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
+
+[![radar](https://github.com/htomasz/pl-breach-radar/actions/workflows/radar.yml/badge.svg)](https://github.com/htomasz/pl-breach-radar/actions/workflows/radar.yml)
+[![live](https://img.shields.io/badge/live-htomasz.github.io-3ddc84?style=flat&logo=githubpages&logoColor=white)](https://htomasz.github.io/pl-breach-radar/)
+[![rss](https://img.shields.io/badge/feed-RSS-ffb020?style=flat&logo=rss&logoColor=white)](https://htomasz.github.io/pl-breach-radar/feed.xml)
+[![python](https://img.shields.io/badge/python-3.12-2bb7da?style=flat&logo=python&logoColor=white)](#)
+[![refresh](https://img.shields.io/badge/refresh-%2F30min-ff4d5e?style=flat)](#)
+
+### [`[ ./open --live ]`](https://htomasz.github.io/pl-breach-radar/)
+
+</div>
+
+---
+
+```console
+radar@pl-breach:~$ ./radar --whoami
+[+] 32 źródła          : polskie serwisy security, portale tech, Google News, zagraniczne media,
+                         ransomware.live, HIBP, CISA KEV, CERT Polska
+[+] deduplikacja       : po znormalizowanym URL (bez utm_*, fbclid, końcowych /)
+[+] filtr              : słowa kluczowe w tytule + wykluczenia poradników i promocji
+[+] grupowanie         : ORLEN / Orlenu / Orlenie → jeden wątek, zwijany (też artykuły EN)
+[+] sektory            : #finanse #energetyka #zdrowie #administracja … → filtr :sector
+[+] archiwum           : wpisy starsze niż 30 dni → data/archive/, wyszukiwarka archive.html
+[+] tydzień            : weekly.html + weekly.xml — podsumowanie każdego tygodnia
+[+] alarm źródeł       : źródło padło 6 razy z rzędu → issue na GitHubie, zamyka się samo
+[+] tłumaczenie        : nagłówki EN → PL (Google bez klucza / DeepL / Anthropic)
+[+] output             : index.html · feed.xml · items.json · weekly.xml · archive.html
+[+] severity           : S1–S5 (ransomware, PESEL, infrastruktura krytyczna, liczba redakcji)
+[+] vim-style UI       : j/k · o · x · h/l · gg/G · / · : paleta komend · ? pomoc
+[+] status źródeł      : zielone/czerwone kropki, ostatni sukces, błędy — też `--status` w CLI
+[+] powiadomienia      : ntfy · Telegram · webhook (np. Home Assistant)
+[+] zgłoszenia        : reported/*.yaml → wpis [ZGŁOSZONE] po commicie (lokalny feeder)
+[+] home assistant     : ha.json + gotowy REST sensor i karta Markdown → docs/home-assistant/
+[*] status             : h4ppy hunt1ng_
+```
+
+<div align="center">
+<img src="docs/screenshot.png" alt="PL Breach Radar — podgląd" width="860">
+</div>
+
+## `0x01` // jak to działa
+
+```
+ ┌──────────────┐   co 30 min    ┌──────────────────────────────────────────────┐
+ │ GitHub cron  │ ─────────────▶ │  python -m radar                             │
+ └──────────────┘                │                                              │
+                                 │  fetch ──▶ filter ──▶ dedupe ──▶ translate   │
+  RSS × 14 ─────────────────────▶│              │          │           │        │
+  ransomware.live API (PL) ─────▶│           keywords   items.json  tylko EN    │
+  Have I Been Pwned API ────────▶│           exclude       │                    │
+                                 │                         ▼                    │
+                                 │                       group                  │
+                                 │                         │                    │
+                                 │       index.html · feed.xml · items.json     │
+                                 └─────────────────────────┬────────────────────┘
+                                                           │
+                       ┌───────────────────────────────────┼─────────────────────┐
+                       ▼                                   ▼                     ▼
+                 GitHub Pages                        commit stanu         ntfy / Telegram
+             (htomasz.github.io)                  (data/items.json)         / webhook
+```
+
+## `0x02` // źródła
+
+| | Źródło | Typ | Filtr |
+|:-:|---|---|---|
+| 🇵🇱 | Zaufana Trzecia Strona | RSS | słowa w tytule |
+| 🇵🇱 | Niebezpiecznik | RSS | słowa w tytule |
+| 🇵🇱 | Sekurak | RSS | słowa w tytule |
+| 🇵🇱 | CyberDefence24 | RSS | słowa w tytule |
+| 🇵🇱 | Kapitan Hack · AVLab | RSS | słowa w tytule |
+| ⚖️ | Bezprawnik (RODO, kary UODO) | RSS | słowa w tytule |
+| 🇵🇱 | Dziennik Internautów | RSS | słowa w tytule |
+| 🛡 | CERT Polska (publikacje) | RSS | incydenty i kampanie, bez komunikatów CVE |
+| 🇵🇱 | Telepolis · Spider's Web · Antyweb · CHIP · ITwiz | RSS | słowa w tytule + wykluczenia |
+| 💀 | ransomware.live | API `/v2/countryvictims/PL` | — |
+| 🔓 | Have I Been Pwned | API `/v3/breaches` | nowe wycieki, globalnie |
+| 🌍 | BleepingComputer · The Record · The Hacker News · SecurityWeek · Help Net Security · Security Affairs · Krebs on Security · Dark Reading · Cybernews · DataBreaches.net | RSS | tylko o Polsce → tłumaczone |
+| 🟧 | Hacker News (hnrss) | RSS | ≥100 pkt + słowa EN → tłumaczone |
+| 📰 | Google News (zapytanie PL) | RSS | słowa w tytule — money.pl, rp.pl, BI i inne bez RSS |
+| 📰 | Google News (UODO) | RSS | kary i decyzje UODO za naruszenia danych |
+| 💀 | ransomware.live (media) | API `/v2/countrycyberattacks/PL` | ataki opisane w prasie |
+| ⛓ | CISA KEV | JSON | aktywnie wykorzystywane CVE, ostatnie 14 dni |
+| 🎣 | CERT Polska — Lista Ostrzeżeń | TXT | tylko statystyka: liczba domen phishingowych + sparkline |
+
+> [!WARNING]
+> Wpisy z **ransomware.live** to *deklaracje grup przestępczych* z ich leak site'ów, a nie potwierdzone incydenty.
+> Pojawiają się z opóźnieniem (dni–tygodnie) albo wcale, np. gdy okup zapłacono lub sprawcą jest aktor państwowy.
+
+## `0x03` // obsługa
+
+```text
+ j / k        następny / poprzedni            :src sekurak       filtr źródła (Tab uzupełnia)
+ o, Enter     otwórz link · rozwiń            :since 24h         okno czasu (h/d/w, all)
+ x, Space     zwiń / rozwiń                   :sev 4             minimalna waga S1–S5
+ h / l        poziom wyżej / wejdź            :rw · :threads     tylko ransomware · tylko wątki
+ gg / G       początek / koniec               :day 2026-12-18    jeden dzień (albo klik w heatmapę)
+ /            szukaj (słowa = AND)            :theme amber       green · amber · blue
+ :            paleta komend (↑↓ historia)     :check domena.pl   czy domena jest w danych
+ r · t        ransomware · motyw              :export csv        csv · json
+ ?            pomoc        Esc  wyczyść       :status · :boot    panel źródeł · intro
+```
+
+- **Filtry w URL** — `#q=tauron&src=sekurak&since=7d` otwiera dokładnie ten widok, można podesłać link.
+- **Panele** — heatmapa aktywności z 30 dni, top grupy i sektory ransomware w PL, status każdego źródła z linkiem do jego RSS.
+- **Feedy RSS per wątek i per źródło** — `feeds/group-orlen.xml`, `feeds/source-sekurak.xml`.
+- **Sektory** — panel *sectors* i `:sector zdrowie` (albo `#sector=zdrowie` w URL). Branża jest zgadywana po słowach kluczowych (lista w `radar/sector.py`, zmiany w `config.yaml → sectors`), więc może się pomylić.
+- **Archiwum** — [`archive.html`](https://htomasz.github.io/pl-breach-radar/archive.html): wyszukiwanie po wszystkich wpisach, też tych, które wypadły ze strony po 30 dniach (`data/archive/RRRR-MM.json`).
+- **Tydzień w wyciekach** — [`weekly.html`](https://htomasz.github.io/pl-breach-radar/weekly.html) i RSS [`weekly.xml`](https://htomasz.github.io/pl-breach-radar/weekly.xml): jeden wpis na zamknięty tydzień (pn–nd) z największymi sprawami, ransomware i sektorami.
+- **Alarm o padniętym źródle** — gdy źródło nie odpowiada 6 przebiegów z rzędu (~3 h), workflow otwiera issue „[radar] Źródło nie działa: id” z ostatnim błędem; gdy wróci, issue zamyka się samo. Próg: `--fails` w `.github/workflows/radar.yml`.
+
+## `0x04` // zgłoś incydent (lokalny feeder)
+
+Dostałeś maila „wykryliśmy incydent”, zanim napisały o nim media? Dodaj go sam — jeden plik = jedno zgłoszenie.
+
+```bash
+cp reported/_WZOR.yaml reported/2026-12-18-firma.yaml   # wypełnij
+git add reported/ && git commit -m "report: Firma — co się stało" && git push
+```
+
+```yaml
+title: "Pepper.pl: nieuprawniony dostęp do bazy użytkowników"   # zacznij od nazwy firmy
+date: 2026-12-18
+time: "22:09"                       # opcjonalnie, czas polski
+source: "mail do użytkowników Pepper.pl"
+summary: "Atakujący dostał się przez narzędzie zewnętrznego dostawcy…"
+data_leaked: [nazwa użytkownika, email, hash hasła]
+domain: pepper.pl                   # → działa :check pepper.pl
+severity:                           # 1–5, puste = automatycznie
+```
+
+- Push sam odpala workflow — wpis pojawia się z tagiem **✉ [ZGŁOSZONE]**, także w `ha.json` i RSS.
+- Gdy media opiszą sprawę, artykuły trafią do **tego samego wątku** (dlatego tytuł od nazwy firmy).
+- Edycja pliku = aktualizacja wpisu, usunięcie pliku = usunięcie wpisu. Pliki z `_` na początku to wzory.
+- Z telefonu: GitHub → `reported/` → **Add file → Create new file**.
+- Błędny plik (np. zła data) nie blokuje reszty — widać go na czerwono w panelu **sources**.
+- Lokalnie sprawdzisz plik przed pushem: `python -m radar --validate`.
+
+### Chcesz pomóc? Pull request
+
+Zgłoszenia od innych są mile widziane — **[CONTRIBUTING.md](CONTRIBUTING.md)** opisuje wszystko krok po kroku.
+W skrócie: fork → nowy plik w `reported/` → pull request → automat sprawdza → opiekun akceptuje.
+
+> [!IMPORTANT]
+> **PR nie jest anonimowy** — widać Twoje konto GitHub (i e-mail z commita, jeśli nie używasz adresu *noreply*).
+> Anonimowa ma być **treść**: zero danych Twoich i innych osób. Automat odrzuci m.in. e-maile, telefony,
+> PESEL, numery kont i kart, tokeny w linkach, nagłówki maili i powitania z imieniem, a także PR,
+> który zmienia cokolwiek poza `reported/`. Chcesz zostać niewidoczny? Wyślij zgłoszenie opiekunowi prywatnie.
+
+## `0x05` // home assistant
+
+Dwa wbudowane elementy HA, zero własnego kodu:
+
+1. **Sensor RESTful** — plik `/config/packages/breach_radar.yaml` pobiera co 10 min
+   [`ha.json`](https://htomasz.github.io/pl-breach-radar/ha.json) → `sensor.pl_breach_radar`.
+2. **Karta Markdown** — Dashboard → *Edytuj* → *Dodaj kartę* → *Ręcznie* → wklej YAML z `type: markdown`.
+
+<img src="docs/home-assistant/card-preview.png" width="360" alt="Karta w HA">
+
+Pełna konfiguracja do skopiowania (sensor + karta) i opis atrybutów: **[docs/home-assistant/README.md](docs/home-assistant/README.md)**.
+
+## `0x06` // deploy
+
+<details open>
+<summary><b>☁️ GitHub Actions + Pages</b> — zalecane, zero infrastruktury</summary>
+
+```bash
+# 1. Settings → Pages → Source: GitHub Actions
+# 2. Settings → Actions → General → Workflow permissions: Read and write
+# 3. Actions → radar → Run workflow
+```
+Strona: `https://<login>.github.io/pl-breach-radar/`. Workflow odpala się co 30 minut i po każdym pushu.
+</details>
+
+<details>
+<summary><b>🐳 Docker</b> — homelab, regularny interwał</summary>
+
+```bash
+cp .env.example .env            # opcjonalnie: powiadomienia / klucze
+docker compose up -d --build    # http://<host>:8088
+```
+</details>
+
+<details>
+<summary><b>🐍 Lokalnie</b></summary>
+
+```bash
+pip install -r requirements.txt
+python -m radar                 # jednorazowo
+python -m radar --loop 15 -v    # daemon co 15 min
+python -m radar --no-notify     # bez powiadomień
+```
+</details>
+
+## `0x07` // sekrety (wszystkie opcjonalne)
+
+| Secret | Efekt |
+|---|---|
+| `RANSOMWARE_LIVE_API_KEY` | darmowy klucz PRO z my.ransomware.live (+ `url_auth` w config.yaml) — stabilniejsze niż publiczne API |
+| `DEEPL_API_KEY` | tłumaczenie przez DeepL (Free: klucz kończy się `:fx`) |
+| `ANTHROPIC_API_KEY` | tłumaczenie przez Claude (`TRANSLATE_MODEL`, domyślnie `claude-haiku-5-5`) |
+| `NTFY_URL` · `NTFY_TOKEN` | push przez ntfy |
+| `TELEGRAM_BOT_TOKEN` · `TELEGRAM_CHAT_ID` | wiadomości z bota |
+| `WEBHOOK_URL` | `POST {"items": [...]}`, np. webhook Home Assistanta |
+
+Bez kluczy tłumaczenie idzie przez darmowy, nieoficjalny endpoint Google. Variable `TRANSLATE_BACKEND=none|google` wymusza konkretny tryb.
+Pierwszy przebieg nie wysyła powiadomień, żeby nie zalać Cię historią.
+
+## `0x08` // konfiguracja
+
+Wszystko siedzi w [`config.yaml`](config.yaml):
+
+```yaml
+keywords: [wyciek, włam, ransomware, cyberatak, pesel, okup, ...]
+
+exclude:                        # poradniki, rankingi, promocje
+  title: ["jak zastrzec", "poradnik", "ranking", ...]
+  url:   ["/poradnik", "/promocje", ...]
+
+grouping:
+  min_items: 2
+  stopwords: [Gawkowski]        # nie twórz wątku z tej nazwy
+  aliases: {vienna: Vienna Life}
+
+sources:
+  - id: moje-zrodlo
+    name: Moje źródło
+    type: rss                   # rss | ransomware_live | ransomware_live_attacks | hibp | cisa_kev | stat_lines
+    url: https://example.pl/feed/
+    filter: true                # tylko wpisy pasujące do keywords
+    filter_on: title            # title (domyślnie) | all = tytuł + opis
+    require_any: [poland]       # wpis musi zawierać jedno z tych słów
+    keywords: [breach, hacked]  # własne słowa zamiast globalnych
+    lang: en                    # tłumacz nagłówki na PL
+    exclude_title: ["webinar"]
+    max_age_days: 14            # krótsza retencja dla tego źródła
+  # Bluesky / Mastodon: każdy profil ma RSS, np.
+  #   https://bsky.app/profile/HANDLE.bsky.social/rss · https://infosec.exchange/@USER.rss
+
+severity:                       # puste = domyślne reguły z radar/severity.py
+  critical_entities: [orlen, tauron, zus, nfz, szpital, bank, ...]
+  sensitive_data: [pesel, dowod, paszport, medyczn, cvv, ...]
+```
+
+Zmiana filtrów działa też wstecz: przy każdym przebiegu zapisane wpisy są filtrowane od nowa.
+
+## `0x09` // struktura
+
+```
+.
+├── radar/
+│   ├── __main__.py     # pętla: fetch → filter → translate → group → render → notify
+│   ├── sources.py      # parsery RSS / ransomware.live / HIBP, filtry, wykluczenia
+│   ├── group.py        # wątki po nazwach własnych (z polską odmianą)
+│   ├── sector.py       # sektory po słowach kluczowych
+│   ├── archive.py      # data/archive/RRRR-MM.json
+│   ├── weekly.py       # tydzień w wyciekach (weekly.html / weekly.xml)
+│   ├── alerts.py       # issue o padniętym źródle (tylko stdlib, osobny job)
+│   ├── translate.py    # Google / DeepL / Anthropic
+│   ├── render.py       # HTML, RSS 2.0 (+ per wątek/źródło), JSON, CSV
+│   ├── severity.py     # S1–S5
+│   ├── meta.py         # status źródeł + statystyki dzienne
+│   ├── store.py        # stan w JSON, deduplikacja, retencja
+│   ├── notify.py       # ntfy / Telegram / webhook
+│   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy)
+├── reported/           # Twoje zgłoszenia (*.yaml), wzór: _WZOR.yaml
+├── config.yaml
+├── data/               # items.json · status.json · stats.json · archive/ — commitowane przez bota
+└── .github/workflows/radar.yml
+```
+
+## `0x0A` // testy
+
+```bash
+pip install pytest && python -m pytest -q
+```
+
+---
+
+<div align="center">
+
+```
+[ 0wn3d by n0b0dy · m4d3 w1th ☕ & cr0n · 1337 % uptime n0t guaranteed ]
+```
+
+<sub>Projekt informacyjny. Linkujemy do publicznych artykułów i stron ransomware.live; nie linkujemy do leak site'ów (.onion) ani nie hostujemy wykradzionych danych.</sub>
+
+</div>
