@@ -93,6 +93,11 @@ radar@pl-breach:~$ ./radar --whoami
 | 🇵🇱 | Dziennik Internautów | RSS | słowa w tytule |
 | 🛡 | CERT Polska (publikacje) | RSS | incydenty i kampanie, bez komunikatów CVE |
 | 🇵🇱 | Telepolis · Spider's Web · Antyweb · CHIP · ITwiz | RSS | słowa w tytule + wykluczenia |
+| 🛡 | CERT Orange Polska | RSS | słowa w tytule |
+| 🇵🇱 | Android.com.pl · Instalki.pl · Komputer Świat | RSS | wąskie słowa (`keywords_news`) |
+| 📰 | Business Insider · money.pl · Rzeczpospolita · Gazeta Prawna · TVN24 · RMF24 · Polsat News | RSS | wąskie słowa (`keywords_news`) |
+| 🇬🇧 | Notes from Poland | RSS | słowa EN (cyberattack, data breach…) → tłumaczone |
+| 🌍 | Infosecurity Magazine · The Cyber Express · Hackread · CyberScoop · Graham Cluley · Cybersecurity Dive · Computer Weekly | RSS | tylko o Polsce → tłumaczone |
 | 💀 | ransomware.live | API `/v2/countryvictims/PL` | — |
 | 🔓 | Have I Been Pwned | API `/v3/breaches` | nowe wycieki, globalnie |
 | 🌍 | BleepingComputer · The Record · The Hacker News · SecurityWeek · Help Net Security · Security Affairs · Krebs on Security · Dark Reading · Cybernews · DataBreaches.net | RSS | tylko o Polsce → tłumaczone |

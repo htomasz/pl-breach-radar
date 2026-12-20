@@ -33,6 +33,25 @@ keywords:
   - uodo
   - kara za wyciek
 
+# Słowa dla serwisów ogólnoinformacyjnych (dużo polityki i sportu) — węższe niż „keywords”,
+# żeby nie łapać „okupacyjne”, „włamywacze” czy „smartfon wycieka”. Używane jako *kw_news.
+keywords_news: &kw_news
+  - wyciek danych
+  - wycieku danych
+  - wyciekły dane
+  - wyciekło
+  - cyberatak
+  - atak hakerski
+  - ataku hakerskiego
+  - hakerzy
+  - hakerów
+  - zhakow
+  - ransomware
+  - naruszenie danych
+  - naruszenia danych
+  - danych osobowych
+  - uodo
+
 # Licznik „następna aktualizacja” na stronie. Minuty czytane są automatycznie z cron
 # w .github/workflows/radar.yml — zmieniasz tylko tam. Poniższe minuty to zapas, gdyby
 # workflow nie było (np. Docker bez repo).
@@ -360,4 +379,162 @@ sources:
     filter_on: all
     keywords: [incydent, wyciek, ransomware, kampani, phishing, oszuś, oszust, atak, naruszeni]
     exclude_title: ["Podatność w oprogramowaniu", "Podatności w oprogramowaniu"]
+    enabled: true
+
+  # ── Dodane 2026-12-20 ──────────────────────────────────────────────
+  # CERT Orange Polska — ostrzeżenia i aktualności (wycieki, kampanie phishingowe)
+  - id: cert-orange
+    name: CERT Orange Polska
+    type: rss
+    url: https://cert.orange.pl/feed/
+    filter: true
+    enabled: true
+
+  # Serwisy technologiczne (pojedyncze teksty o wyciekach i atakach na polskie firmy)
+  - id: android-com-pl
+    name: Android.com.pl
+    type: rss
+    url: https://android.com.pl/feed/
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: instalki
+    name: Instalki.pl
+    type: rss
+    url: https://www.instalki.pl/feed/
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: komputerswiat
+    name: Komputer Świat
+    type: rss
+    url: https://www.komputerswiat.pl/.feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  # Media ogólne i biznesowe — wąskie słowa (*kw_news), bo to głównie polityka i sport
+  - id: businessinsider-pl
+    name: Business Insider Polska
+    type: rss
+    url: https://businessinsider.com.pl/.feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: money
+    name: money.pl
+    type: rss
+    url: https://www.money.pl/rss/
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: rp
+    name: Rzeczpospolita
+    type: rss
+    url: https://www.rp.pl/rss_main
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: gazetaprawna
+    name: Gazeta Prawna
+    type: rss
+    url: https://www.gazetaprawna.pl/.feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: tvn24
+    name: TVN24
+    type: rss
+    url: https://tvn24.pl/najnowsze.xml
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: rmf24
+    name: RMF24
+    type: rss
+    url: https://www.rmf24.pl/feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: polsatnews
+    name: Polsat News
+    type: rss
+    url: https://www.polsatnews.pl/rss/wszystkie.xml
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  # Notes from Poland — anglojęzyczny serwis o Polsce, więc bez require_any
+  - id: notesfrompoland
+    name: Notes from Poland
+    type: rss
+    url: https://notesfrompoland.com/feed/
+    lang: en             # tłumaczone na polski
+    filter: true
+    keywords: [cyberattack, cyber attack, hacker, hacked, data breach, data leak, leaked data, ransomware]
+    enabled: true
+
+  # Kolejne serwisy zagraniczne — tylko wpisy dotyczące Polski
+  - id: infosecurity
+    name: Infosecurity Magazine
+    type: rss
+    url: https://www.infosecurity-magazine.com/rss/news/
+    lang: en             # tłumaczone na polski
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: cyberexpress
+    name: The Cyber Express
+    type: rss
+    url: https://thecyberexpress.com/feed/
+    lang: en             # tłumaczone na polski
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: hackread
+    name: Hackread
+    type: rss
+    url: https://hackread.com/feed/
+    lang: en             # tłumaczone na polski
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: cyberscoop
+    name: CyberScoop
+    type: rss
+    url: https://cyberscoop.com/feed/
+    lang: en             # tłumaczone na polski
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: grahamcluley
+    name: Graham Cluley
+    type: rss
+    url: https://grahamcluley.com/feed/
+    lang: en             # tłumaczone na polski
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: cybersecuritydive
+    name: Cybersecurity Dive
+    type: rss
+    url: https://www.cybersecuritydive.com/feeds/news/
+    lang: en             # tłumaczone na polski
+    require_any: [poland, polish, polska, warsaw]
+    enabled: true
+
+  - id: computerweekly
+    name: Computer Weekly (security)
+    type: rss
+    url: https://www.computerweekly.com/rss/IT-security.xml
+    lang: en             # tłumaczone na polski
+    require_any: [poland, polish, polska, warsaw]
     enabled: true
