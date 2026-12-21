@@ -29,7 +29,7 @@ def public_row(i: Item) -> dict:
     extra = {k: i.extra[k] for k in ("orig_title", "domain", "group", "sector") if i.extra.get(k)}
     if extra:
         d["extra"] = extra
-    if (cat := (i.extra.get("ai") or {}).get("cat")) in ("poradnik", "reklama"):
+    if (cat := (i.extra.get("ai") or {}).get("cat")) in ("poradnik", "reklama", "inne"):
         d["cat"] = cat
     return d
 

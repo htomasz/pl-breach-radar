@@ -340,7 +340,7 @@ def _attack_panel(items: list[Item]) -> str:
 
 
 def _filtered_panel(items: list[Item], sev_cfg: dict) -> str:
-    """Wpisy, które AI uznało za poradnik/reklamę — ukryte z listy, ale do podejrzenia (AI się myli)."""
+    """Wpisy, które AI uznało za poradnik, reklamę albo rzecz nie na temat — ukryte z listy, ale do podejrzenia (AI się myli)."""
     if not items:
         return ""
     cats = Counter((i.extra.get("ai") or {}).get("cat", "") for i in items)
@@ -459,7 +459,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     )
     # informacja o AI tylko wtedy, gdy AI faktycznie coś oceniło (bez sekretów CF nic się nie zmienia)
     filtered = ctx.get("filtered") or []
-    ai_note = (" Wpisy ocenia model AI (Cloudflare) i może się mylić; poradniki i reklamy są "
+    ai_note = (" Wpisy ocenia model AI (Cloudflare) i może się mylić; poradniki, reklamy i wpisy nie na temat są "
                f'<a href="#p-ai">w panelu „odfiltrowane”</a> ({len(filtered)}).'
                if filtered or any(i.extra.get("ai") for i in items) else "")
     boot_info = json.dumps({"items": len(items), "threads": len(members), "rw": n_rw,
