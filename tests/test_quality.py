@@ -95,6 +95,18 @@ def test_twins_do_nothing_when_ai_is_disabled():
     assert "ai" not in late.extra
 
 
+def test_keywords_catch_data_theft_without_the_word_leak():
+    from pathlib import Path
+
+    import yaml
+
+    from radar.sources import matches
+    cfg = yaml.safe_load((Path(__file__).parent.parent / "config.yaml").read_text(encoding="utf-8"))
+    for title in ("ENEL-MED informuje o kradzieży danych pacjentów", "Trivago Deals potwierdza kradzież danych użytkowników",
+                  "CyberFolks informuje o kolejnym ataku z użyciem AI. Zagrożone dane klientów", "Cybernapad na bank"):
+        assert matches(title, cfg["keywords"]) and matches(title, cfg["keywords_news"]), title
+
+
 # ── branże i waga ───────────────────────────────────
 
 def test_sector_question_has_hints_and_several_titles():

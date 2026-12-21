@@ -38,6 +38,14 @@ keywords:
   - haktywi           # haktywiści / haktywizm (np. ZTS o Killnecie)
   - wykradzi          # wykradziono, wykradzione
   - skradzion
+  - kradzież danych   # „ENEL-MED informuje o kradzieży danych pacjentów”
+  - kradzieży danych
+  - dane klientów
+  - danych klientów
+  - dane pacjentów
+  - danych pacjentów
+  - danych użytkowników
+  - cybernapad
   - uodo
   - kara za wyciek
 
@@ -58,6 +66,14 @@ keywords_news: &kw_news
   - naruszenie danych
   - naruszenia danych
   - danych osobowych
+  - kradzież danych
+  - kradzieży danych
+  - dane klientów
+  - danych klientów
+  - dane pacjentów
+  - danych pacjentów
+  - danych użytkowników
+  - cybernapad
   - uodo
 
 # Licznik „następna aktualizacja” na stronie. Gdy cron w .github/workflows/radar.yml ma
