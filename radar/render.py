@@ -394,6 +394,12 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         f'<button class="tile {"g" if ok_all else "r"}" data-act="status" title="Status źródeł"><b>{okc}/{len(sources_cfg)}</b>źródeł ok</button>'
         + _phish_tile(ctx.get("stats") or {})
     )
+    # informacja o AI tylko wtedy, gdy AI faktycznie coś oceniło (bez sekretów CF nic się nie zmienia)
+    filtered = ctx.get("filtered") or []
+    ai_note = (" Wiadomości ocenia model AI (Cloudflare Workers AI): poradniki i reklamy są ukryte "
+               f'<a href="#p-ai">w panelu „odfiltrowane”</a> pod listą ({len(filtered)}), a wątki łączą '
+               "wpisy o tej samej firmie. AI może się mylić."
+               if filtered or any(i.extra.get("ai") for i in items) else "")
     boot_info = json.dumps({"items": len(items), "threads": len(members), "rw": n_rw,
                             "sources": len(sources_cfg), "ok": okc,
                             "retention": ctx.get("retention", 30),
@@ -419,7 +425,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div class="thead">
 <div class="prompt"><b>radar@pl-breach</b>:<em>~</em>$ tail -f /var/log/incidents.pl<span class="cur"></span></div>
 <h1>PL<span>_</span>BREACH<span>_</span>RADAR<span class="live">LIVE · {generated}</span><span class="next" id="next" hidden></span></h1>
-<p class="sub">{DESC}. Wpisy <span class="rwtxt">ransomware</span> to deklaracje grup przestępczych z leak site'ów, nie potwierdzone incydenty.</p>
+<p class="sub">{DESC}. Wpisy <span class="rwtxt">ransomware</span> to deklaracje grup przestępczych z leak site'ów, nie potwierdzone incydenty.{ai_note}</p>
 </div>
 <div class="stats">{stats_tiles}</div>
 </section>

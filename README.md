@@ -69,7 +69,10 @@ radar@pl-breach:~$ ./radar --whoami
   ransomware.live API (PL) ─────▶│           keywords   items.json  tylko EN    │
   Have I Been Pwned API ────────▶│           exclude       │                    │
                                  │                         ▼                    │
-                                 │                       group                  │
+                                 │   AI: incydent / poradnik / reklama + firma  │
+                                 │   (Cloudflare, opcjonalnie; raz na wpis)     │
+                                 │                         ▼                    │
+                                 │       group (po firmie od AI albo regułami)  │
                                  │                         │                    │
                                  │       index.html · feed.xml · items.json     │
                                  └─────────────────────────┬────────────────────┘
@@ -250,6 +253,15 @@ Bez sekretów albo przy awarii / wyczerpaniu limitu radar działa jak dotąd (gr
 a niesklasyfikowane wpisy czekają na kolejny przebieg. Wynik modelu jest ściśle walidowany: firma musi
 występować w tytule/opisie wpisu, a z odpowiedzi nie są brane żadne linki ani HTML.
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
+
+Co trafia do AI, a co nie:
+- **trafia**: tylko publiczne nagłówki i początek opisu (do 300 znaków) newsów z feedów — te same,
+  które są na stronie; prompt i format: [`radar/ai.py`](radar/ai.py) (`SYSTEM`),
+- **nie trafia**: wpisy z leak site'ów ransomware, CISA KEV i Twoje zgłoszenia z `reported/`,
+  żadne sekrety ani dane z repo,
+- strona mówi o tym wprost: gdy AI cokolwiek oceniło, w nagłówku jest informacja z linkiem do panelu
+  „odfiltrowane”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (kategoria, firma, data, typ ataku).
+- test połączenia z własnym tokenem: `python -m radar.ai` (3 przykładowe wpisy, wynik na ekranie).
 
 ## `0x08` // konfiguracja
 
