@@ -24,6 +24,7 @@ from .weekly import PL
 _MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
            "października", "listopada", "grudnia")
 _VIA = re.compile(r"^via\s+(.{2,60})$")
+SHOWN = 5       # tyle wpisów najnowszej sprawy widać na stronie firmy bez rozwijania
 CLAIM = ("Jedyna informacja o tej sprawie pochodzi od przestępców, którzy wpisali firmę na swoją stronę. "
          "Nikt jej nie potwierdził i może być nieprawdziwa.")
 
@@ -65,7 +66,7 @@ def _link(i: Item) -> str:
 # ───────────────────────────── strona główna ─────────────────────────────
 
 def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = None) -> str:
-    """Pierwszy ekran: wyszukiwarka firm, poradnik i najważniejsze sprawy ostatnich 7 dni."""
+    """Pierwszy ekran: najpierw co wyciekło (wyszukiwarka, sprawy z 7 dni), potem co z tym zrobić."""
     cards = []
     for c, its in companies.top(now, sev_cfg):
         n = outlets(its)
@@ -81,9 +82,10 @@ def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = No
 <div class="inp find"><input id="fq" type="search" maxlength="60" aria-labelledby="fh" aria-describedby="fnote" placeholder="np. Tauron, ALAB, Booking" autocomplete="off" spellcheck="false"></div>
 <div id="fres" role="status"></div>
 <p class="fnote" id="fnote">Wpisz nazwę firmy, a nie swoje dane. Szukanie działa w Twojej przeglądarce i niczego nie wysyła.</p>
-<p class="cta"><a class="btn" href="co-zrobic.html">Moje dane wyciekły. Co robić?</a> <a class="btn alt" href="firmy.html">Wszystkie firmy ({len(companies.list)})</a></p>
-{guide.rules()}
 {week}
+<h2>Co z tym zrobić</h2>
+<p class="cta"><a class="btn" href="co-zrobic.html">Moje dane wyciekły. Co robić?</a></p>
+{guide.rules()}
 </section>"""
 
 
@@ -105,13 +107,19 @@ def _case(c: Company, its: list[Item], open_title: bool, attacks: dict[str, str]
         rows = "".join(f'<li>{data_tags([k], "../")} <span class="dim">'
                        f'{m} {pl(m, "wpis", "wpisy", "wpisów")}</span></li>' for k, m in data.items())
         parts.append(f'<h3>Jakie dane mogły wyciec</h3><ul class="dlist">{rows}</ul>')
-    rows = "".join(
+    elif open_title and not c.claims_only:
+        parts.append("<p>Z zebranych wpisów nie wynika, jakie dane wyciekły.</p>")
+    rows = [
         f'<li><span class="hd">{day(i.published_dt)} · {escape(outlet(i))}'
         + (' · <span class="rwtxt">deklaracja przestępców</span>' if i.kind == "ransomware" else "")
-        + f"</span>{_link(i)}</li>" for i in its)
-    lst = f'<ul class="hist">{rows}</ul>'
-    parts.append(lst if open_title else
-                 f'<details><summary>Pokaż wpisy ({len(its)})</summary>{lst}</details>')
+        + f"</span>{_link(i)}</li>" for i in its]
+    # najnowsza sprawa: kilka wpisów od razu, reszta zwinięta, żeby „co zrobić” nie uciekło daleko w dół
+    head, rest = (rows[:SHOWN], rows[SHOWN:]) if open_title else ([], rows)
+    if head:
+        parts.append(f'<ul class="hist">{"".join(head)}</ul>')
+    if rest:
+        label = f"Pokaż pozostałe wpisy ({len(rest)})" if head else f"Pokaż wpisy ({len(rest)})"
+        parts.append(f'<details><summary>{label}</summary><ul class="hist">{"".join(rest)}</ul></details>')
     return f'<section class="week">{"".join(parts)}</section>'
 
 
@@ -128,9 +136,11 @@ def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], att
                  f'z {src} {pl(src, "źródła", "źródeł", "źródeł")}. Ostatnie: {day(c.items[0].published_dt)}.</p>')
         what = f" Mogły wyciec: {', '.join(KINDS[k] for k in data[:5])}." if data else ""
         desc = f"{c.name}: doniesienia o wyciekach i atakach, stan na {day(c.items[0].published_dt)}.{what} Sprawdź, co zrobić."
-    history = "".join(_case(c, its, k == 0, attacks, attack_of) for k, its in enumerate(cases))
+    latest, *older = [_case(c, its, k == 0, attacks, attack_of) for k, its in enumerate(cases)]
+    history = f'<h2>Wcześniejsze sprawy</h2>{"".join(older)}' if older else ""
     body = f"""<div class="prose">{intro}
 <p class="share"><button type="button" class="btn alt" id="share" hidden>Wyślij komuś tę stronę</button> <span id="shared" role="status"></span></p>
+{latest}
 <section class="week todo"><h2>{'Na wszelki wypadek' if c.claims_only else 'Jesteś klientem? Zrób to teraz'}</h2>{guide.short_tips(data, "../")}</section>
 {guide.rules("../")}
 {history}

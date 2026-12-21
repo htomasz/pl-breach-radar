@@ -97,7 +97,8 @@ def test_separate_cases_on_company_page(tmp_path):
     items = [_i("Nowa sprawa: e-maile", "ALAB", 2, data=["email"]), _i("Stara sprawa: PESEL", "ALAB", 200, data=["pesel"])]
     page = _render(tmp_path, items)("firma/alab.html")
     assert page.count('<section class="week">') == 2 and page.index("Nowa sprawa") < page.index("Stara sprawa")
-    todo = page[page.index("Jesteś klientem"):page.index("Nowa sprawa")]
+    todo = page[page.index("Jesteś klientem"):page.index("Stara sprawa")]
+    assert page.index("Nowa sprawa") < page.index("Jesteś klientem")
     assert guide.BY_KIND["email"][0] in todo and guide.BY_KIND["pesel"][0] not in todo     # porady z najnowszej sprawy
 
 
@@ -170,3 +171,13 @@ def test_three_rules_are_on_home_company_and_guide(tmp_path):
 def test_prescription_abuse_is_not_a_medical_leak():
     # prawdziwa ocena AI z 21.12.2026: wpis o wystawianiu recept na cudze dane dostał „zdrowie”
     assert leak.leaked(_i("Recepty na silne leki i cudze dane. Lekarz ukarany przez UODO", "UODO", data=["zdrowie"])) == []
+
+
+def test_leaks_come_before_advice(tmp_path):
+    read = _render(tmp_path, [_i(f"Wyciek PESEL {n}", "Tauron", 1 + n / 10, data=["pesel"]) for n in range(8)])
+    home, firm = read("index.html"), read("firma/tauron.html")
+    bar = home.split('class="tbar"')[1].split("</div>")[0]
+    assert 'href="co-zrobic.html"' in bar and 'href="firmy.html"' in bar
+    assert home.index('id="fq"') < home.index('class="cards"') < home.index('class="btn"') < home.index('class="rules"')
+    assert firm.index("Jakie dane mogły wyciec") < firm.index("Jesteś klientem") < firm.index('class="rules"')
+    assert "Pokaż pozostałe wpisy (3)" in firm and "Wcześniejsze sprawy" not in firm

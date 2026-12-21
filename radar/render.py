@@ -478,7 +478,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div id="boot" hidden><pre id="bootlog"></pre></div>
 <main>
 <section class="term">
-<div class="tbar"><i></i><i></i><i></i><span class="prompt"><b>radar@pl-breach</b>:<em>~</em>$ tail -f /var/log/incidents.pl<span class="cur"></span></span><span class="kb">press <kbd>?</kbd> for help</span></div>
+<div class="tbar"><i></i><i></i><i></i><span class="prompt"><b>radar@pl-breach</b>:<em>~</em>$ tail -f /var/log/incidents.pl<span class="cur"></span></span><nav class="tnav" aria-label="Na skróty"><a href="co-zrobic.html">Co zrobić, gdy wyciekło</a><a href="firmy.html">Wszystkie firmy</a></nav><span class="kb">press <kbd>?</kbd> for help</span></div>
 <div class="thead">
 <h1>PL<span>_</span>BREACH<span>_</span>RADAR<span class="live">LIVE · {generated}</span><span class="next" id="next" hidden></span></h1>
 <p class="sub">{DESC}. Wpisy <span class="rwtxt">ransomware</span> to deklaracje przestępców z leak site'ów, nie potwierdzone incydenty.{ai_note}</p>
