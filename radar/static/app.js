@@ -344,7 +344,7 @@
     });
     const win = R.retention || 30;
     if (!hits.length) {
-      return say(`<span class="ok">✔</span> ${esc(d)}: brak trafień (ransomware.live, HIBP, newsy — ostatnie ${win} dni)\n` +
+      return say(`<span class="ok">✔</span> ${esc(d)}: brak trafień (ransomware.live, HIBP, newsy — ostatnie ${win} dni) · <a href="archive.html#q=${encodeURIComponent(d)}">szukaj w archiwum</a>\n` +
         `<span class="dim">// to nie gwarancja: sprawdź też <a href="https://haveibeenpwned.com/DomainSearch" target="_blank" rel="noopener">HIBP Domain Search</a></span>`, true);
     }
     say(`<span class="bad">✖</span> ${esc(d)}: ${hits.length} ${hits.length === 1 ? "trafienie" : "trafień"}\n` +

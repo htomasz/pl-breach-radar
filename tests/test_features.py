@@ -81,10 +81,11 @@ def test_archive_add_dedupe_and_store_expired(tmp_path):
     exp = st.expired(30)
     assert [i.title for i in exp] == ["Stary wpis"]
     a = Archive(tmp_path / "archive")
-    assert a.add(exp) == 1 and a.add(exp) == 0
+    ids = {exp[0].id}
+    assert a.add(exp) == ids and a.add(exp) == ids and len(a.items()) == 1
     assert a.months() == [old[:7]]
     assert a.items()[0].title == "Stary wpis"
-    assert st.prune(30) == 1
+    assert st.remove(ids) == 1 and st.remove(ids) == 0
 
 
 def test_archive_rejects_bad_month(tmp_path):
@@ -102,7 +103,7 @@ def test_render_archive_outputs(tmp_path):
     out = tmp_path / "pub"
     render_all([_i("Bieżący wpis")], out, ctx={"archive": a})
     idx = json.loads((out / "archive" / "index.json").read_text())
-    assert idx == {"months": [{"month": "2026-10", "count": 1}]}
+    assert idx == {"months": [{"month": "2026-12", "count": 1}, {"month": "2026-10", "count": 1}]}
     assert json.loads((out / "archive" / "2026-10.json").read_text())[0]["title"] == "Archiwalny wpis"
     page = (out / "archive.html").read_text()
     assert "Content-Security-Policy" in page and "archive.js?v=" in page and (out / "archive.js").exists()

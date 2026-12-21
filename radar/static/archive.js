@@ -1,65 +1,128 @@
-/* PL Breach Radar — wyszukiwarka w archiwum (wszystkie miesiące + bieżące wpisy).
+/* PL Breach Radar — archiwum: drzewo rok → miesiąc → dzień i wyszukiwarka po całości.
+   Plik miesiąca pobierany jest dopiero po rozwinięciu miesiąca, a wszystkie — dopiero przy szukaniu.
    Dane wstawiane tylko przez textContent; linki wyłącznie http(s). */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
-  const q = $("#aq"), res = $("#ares"), info = $("#ainfo");
+  const q = $("#aq"), res = $("#ares"), tree = $("#atree"), info = $("#ainfo");
   const MAX = 300;
-  let rows = [];
+  const MONTHS = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień",
+    "wrzesień", "październik", "listopad", "grudzień"];
   try { const t = localStorage.getItem("radar.theme"); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) { /* brak */ }
 
-  const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
+  const plural = (n) => n === 1 ? "wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "wpisy" : "wpisów";
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const dayOf = (d) => String(d.published || "").slice(0, 10);     // dzień w UTC, jak na stronie głównej
 
-  async function load() {
-    const idx = (await getJSON("archive/index.json")) || { months: [] };
-    const cur = await getJSON("items.json");
-    const parts = await Promise.all(idx.months.map((m) => getJSON(`archive/${encodeURIComponent(m.month)}.json`)));
-    const seen = new Set();
-    for (const list of [cur ? cur.items : [], ...parts]) {
-      for (const d of list || []) {
-        if (!d || seen.has(d.id)) continue;
-        seen.add(d.id);
-        const ex = d.extra || {};
-        rows.push({ d, ts: Date.parse(d.published) || 0,
-          hay: [d.title, d.summary, d.source_name, ex.orig_title, ex.domain, d.group].filter(Boolean).join(" ").toLowerCase() });
-      }
+  let months = [];                    // [{month: "2026-12", count}] od najnowszego
+  const cache = new Map();            // miesiąc → Promise z wpisami
+  function loadMonth(m) {
+    if (!cache.has(m)) {
+      const p = getJSON(`archive/${encodeURIComponent(m)}.json`);
+      p.catch(() => cache.delete(m));  // błąd sieci: kolejne rozwinięcie spróbuje jeszcze raz
+      cache.set(m, p);
     }
-    rows.sort((a, b) => b.ts - a.ts);
-    const first = rows.length ? new Date(rows[rows.length - 1].ts).toLocaleDateString("pl-PL") : "—";
-    info.textContent = `// ${rows.length} wpisów od ${first} · ${idx.months.length} mies. w archiwum`;
-    const h = new URLSearchParams(location.hash.slice(1)).get("q");
-    if (h) q.value = h;
-    render();
+    return cache.get(m);
   }
 
-  function render() {
-    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = words.length ? rows.filter((r) => words.every((w) => r.hay.includes(w))) : rows.slice(0, 50);
+  function row(d, withDate) {
+    const a = el("article"), c = el("div", "c");
+    const ts = Date.parse(d.published) || 0;
+    const t = el("div", "t", !ts ? "" : withDate ? dayOf(d) : String(d.published).slice(11, 16));
+    if (ts) t.title = new Date(ts).toLocaleString("pl-PL");
+    c.append(el("span", "tag", `[${d.source_name || d.source}]${d.cat ? " · " + d.cat : ""}`));
+    const l = el("a", "", d.title || "");
+    const u = safe(d.url); if (u) { l.href = u; l.target = "_blank"; l.rel = "noopener noreferrer nofollow"; }
+    c.append(l);
+    if (d.summary && !d.summary.startsWith("Article URL:")) c.append(el("div", "sum", d.summary));
+    a.append(t, c);
+    if (d.kind === "ransomware") a.className = "rw";
+    return a;
+  }
+
+  /* ── drzewo ─────────────────────────────────────────── */
+  function branch(cls, label, count, fill) {
+    const d = el("details", "dayg " + cls), s = el("summary", "day");
+    s.append(el("span", "dchev", "▶"), label, el("span", "dcnt", `${count} ${plural(count)}`));
+    const body = el("div", "dbody"); d.append(s, body);
+    let done = false;
+    d.addEventListener("toggle", async () => {
+      if (!d.open || done) return;
+      done = true;
+      try { await fill(body); } catch (e) { done = false; body.textContent = ""; body.append(el("p", "dim", "// nie udało się wczytać — zwiń i rozwiń jeszcze raz")); }
+    });
+    return d;
+  }
+
+  async function fillMonth(body, m) {
+    body.textContent = ""; body.append(el("p", "dim", "// ładuję…"));
+    const rows = await loadMonth(m);
+    const days = new Map();
+    for (const d of rows) { const k = dayOf(d); if (!days.has(k)) days.set(k, []); days.get(k).push(d); }
+    body.textContent = "";
+    for (const k of [...days.keys()].sort().reverse()) {
+      const list = days.get(k);
+      body.append(branch("ad", k, list.length, (b) => { b.textContent = ""; b.append(...list.map((d) => row(d, false))); }));
+    }
+  }
+
+  function buildTree() {
+    const years = new Map();
+    for (const m of months) { const y = m.month.slice(0, 4); if (!years.has(y)) years.set(y, []); years.get(y).push(m); }
+    let first = true;
+    for (const [y, ms] of years) {
+      const d = branch("ay", y, ms.reduce((s, m) => s + m.count, 0), (body) => {
+        body.append(...ms.map((m) => branch("am", MONTHS[+m.month.slice(5, 7) - 1] || m.month, m.count, (b) => fillMonth(b, m.month))));
+      });
+      tree.append(d);
+      if (first) { d.open = true; first = false; }      // najnowszy rok od razu rozwinięty
+    }
+  }
+
+  /* ── wyszukiwarka po całości ─────────────────────────── */
+  let all = null;
+  async function everything() {
+    if (all) return all;
+    const parts = await Promise.all(months.map((m) => loadMonth(m.month)));
+    const rows = parts.flat().map((d) => { const ex = d.extra || {};
+      return { d, hay: [d.title, d.summary, d.source_name, ex.orig_title, ex.domain, d.cat, dayOf(d)].filter(Boolean).join(" ").toLowerCase() }; });
+    rows.sort((a, b) => (Date.parse(b.d.published) || 0) - (Date.parse(a.d.published) || 0));
+    all = rows;
+    return all;
+  }
+
+  let run = 0;
+  async function render() {
+    const text = q.value.trim(), words = text.toLowerCase().split(/\s+/).filter(Boolean), my = ++run;
+    history.replaceState(null, "", words.length ? "#q=" + encodeURIComponent(text) : location.pathname + location.search);
+    tree.hidden = !!words.length;
     res.textContent = "";
-    for (const { d, ts } of hits.slice(0, MAX)) {
-      const a = document.createElement("article");
-      const t = document.createElement("div"); t.className = "t";
-      t.textContent = ts ? new Date(ts).toLocaleDateString("pl-PL") : "";
-      const c = document.createElement("div"); c.className = "c";
-      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = `[${d.source_name || d.source}]`;
-      const l = document.createElement("a"); l.textContent = d.title || "";
-      const u = safe(d.url); if (u) { l.href = u; l.target = "_blank"; l.rel = "noopener noreferrer nofollow"; }
-      c.append(tag, l);
-      if (d.summary && !d.summary.startsWith("Article URL:")) {
-        const s = document.createElement("div"); s.className = "sum"; s.textContent = d.summary; c.append(s);
-      }
-      a.append(t, c); res.append(a);
+    if (!words.length) return;
+    res.append(el("p", "dim", "// szukam…"));
+    let rows;
+    try { rows = await everything(); } catch (e) {
+      if (my === run) { res.textContent = ""; res.append(el("p", "dim", "// nie udało się wczytać całego archiwum — spróbuj ponownie")); }
+      return;
     }
-    if (words.length) {
-      const p = document.createElement("p"); p.className = "dim";
-      p.textContent = hits.length > MAX ? `// ${hits.length} trafień, pokazuję ${MAX}` : `// ${hits.length} trafień`;
-      res.prepend(p);
-      history.replaceState(null, "", "#q=" + encodeURIComponent(q.value.trim()));
-    }
+    if (my !== run) return;                               // w międzyczasie wpisano coś innego
+    const hits = rows.filter((r) => words.every((w) => r.hay.includes(w)));
+    res.textContent = "";
+    res.append(el("p", "dim", `// trafień: ${hits.length}${hits.length > MAX ? `, pokazuję ${MAX} najnowszych` : ""}`),
+      ...hits.slice(0, MAX).map((r) => row(r.d, true)));
+  }
+
+  async function start() {
+    try { months = (await getJSON("archive/index.json")).months || []; } catch (e) { info.textContent = "// nie udało się wczytać archiwum — odśwież stronę"; return; }
+    const n = months.reduce((s, m) => s + m.count, 0);
+    info.textContent = months.length ? `// ${n} ${plural(n)} od ${months[months.length - 1].month}` : "// archiwum jest puste";
+    buildTree();
+    const h = new URLSearchParams(location.hash.slice(1)).get("q");
+    if (h) { q.value = h; render(); }
   }
 
   let tmr = null;
-  q.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(render, 120); });
-  load();
+  q.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(render, 150); });
+  start();
 })();

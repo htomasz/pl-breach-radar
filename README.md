@@ -40,7 +40,7 @@ radar@pl-breach:~$ ./radar --whoami
 [+] filtr              : słowa kluczowe w tytule + wykluczenia poradników i promocji
 [+] grupowanie         : ORLEN / Orlenu / Orlenie → jeden wątek, zwijany (też artykuły EN)
 [+] sektory            : #finanse #energetyka #zdrowie #administracja … → filtr :sector
-[+] archiwum           : wpisy starsze niż 30 dni → data/archive/, wyszukiwarka archive.html
+[+] archiwum           : wszystkie wpisy na stałe → data/archive/, wyszukiwarka archive.html
 [+] tydzień            : weekly.html + weekly.xml — podsumowanie każdego tygodnia
 [+] alarm źródeł       : źródło padło 6 razy z rzędu → issue na GitHubie, zamyka się samo
 [+] tłumaczenie        : nagłówki EN → PL (Google bez klucza / DeepL / Anthropic)
@@ -137,7 +137,7 @@ radar@pl-breach:~$ ./radar --whoami
 - **Panele** — heatmapa aktywności z 30 dni, top grupy i sektory ransomware w PL, status każdego źródła z linkiem do jego RSS.
 - **Feedy RSS per wątek i per źródło** — `feeds/group-orlen.xml`, `feeds/source-sekurak.xml`.
 - **Branże i typ ataku** — znaczniki przy wpisach i na zwiniętych wątkach (`TAURON ×24 włamanie #energetyka`); klik filtruje, drugi klik wyłącza. To samo w panelach *sectors* i *attacks*, w palecie (`:sector zdrowie`, `:attack wyciek`) i w URL (`#sector=zdrowie&attack=wyciek`). Branżę firmy określa AI z zamkniętej listy, raz na firmę ([`data/firms.json`](data/firms.json)); gdy firma jest nieznana, decydują słowa kluczowe (`radar/sector.py`, zmiany w `config.yaml → sectors`). Pomyłkę poprawisz w `config.yaml → firm_sectors` — to wygrywa ze wszystkim.
-- **Archiwum** — [`archive.html`](https://htomasz.github.io/pl-breach-radar/archive.html): wyszukiwanie po wszystkich wpisach, też tych, które wypadły ze strony po 30 dniach (`data/archive/RRRR-MM.json`).
+- **Archiwum** — [`archive.html`](https://htomasz.github.io/pl-breach-radar/archive.html): wszystkie zebrane wpisy w drzewie rok → miesiąc → dzień; plik miesiąca pobiera się dopiero po rozwinięciu. Wyszukiwarka przeszukuje całość (słowa, domena, data `2026-12-05`).
 - **Tydzień w wyciekach** — [`weekly.html`](https://htomasz.github.io/pl-breach-radar/weekly.html) i RSS [`weekly.xml`](https://htomasz.github.io/pl-breach-radar/weekly.xml): jeden wpis na zamknięty tydzień (pn–nd) z największymi sprawami, ransomware i sektorami.
 - **Alarm o padniętym źródle** — gdy źródło nie odpowiada 6 przebiegów z rzędu (~3 h), workflow otwiera issue „[radar] Źródło nie działa: id” z ostatnim błędem; gdy wróci, issue zamyka się samo. Próg: `--fails` w `.github/workflows/radar.yml`.
 
@@ -392,6 +392,19 @@ severity:                       # puste = domyślne reguły z radar/severity.py
 
 Zmiana filtrów działa też wstecz: przy każdym przebiegu zapisane wpisy są filtrowane od nowa.
 
+### Gdzie są dane
+
+Raz zebrany wpis nie jest kasowany. Zanim zniknie z jednego pliku, musi być zapisany w następnym.
+
+| Plik | Co zawiera | Gdzie widać |
+|---|---|---|
+| `data/items.json` | ostatnie 30 dni (`retention_days`), komplet pól | strona główna, RSS, JSON, CSV, tydzień, archiwum |
+| `data/archive/RRRR-MM.json` | wszystko starsze, na stałe, komplet pól (ocena AI, tłumaczenie) | `archive.html`, `weekly.html` |
+| `data/rejected/RRRR-MM.json` | wpisy odrzucone po zmianie słów kluczowych lub wykluczeń | nigdzie; wracają same, gdy filtr znów je przepuszcza |
+
+Uszkodzony plik miesiąca nie jest nadpisywany: wpisy czekają w `items.json`, a w logu jest błąd `archiwum: …`.
+Wyjątek: usunięcie pliku z `reported/` usuwa zgłoszenie ze strony (treść zostaje w historii gita).
+
 ## `0x09` // struktura
 
 ```
@@ -403,7 +416,7 @@ Zmiana filtrów działa też wstecz: przy każdym przebiegu zapisane wpisy są f
 │   ├── ai.py           # klasyfikacja AI: incydent/poradnik/reklama + firma (Cloudflare)
 │   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)
 │   ├── sector.py       # lista branż; słowa kluczowe, gdy firma nieznana
-│   ├── archive.py      # data/archive/RRRR-MM.json
+│   ├── archive.py      # trwałe pliki miesięczne: data/archive/, data/rejected/
 │   ├── weekly.py       # tydzień w wyciekach (weekly.html / weekly.xml)
 │   ├── alerts.py       # issue o padniętym źródle (tylko stdlib, osobny job)
 │   ├── translate.py    # Google / DeepL / Anthropic
@@ -415,7 +428,7 @@ Zmiana filtrów działa też wstecz: przy każdym przebiegu zapisane wpisy są f
 │   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy)
 ├── reported/           # Twoje zgłoszenia (*.yaml), wzór: _WZOR.yaml
 ├── config.yaml
-├── data/               # items.json · status.json · stats.json · archive/ — commitowane przez bota
+├── data/               # items.json · status.json · stats.json · firms.json · archive/ · rejected/ — commitowane przez bota
 └── .github/workflows/radar.yml
 ```
 

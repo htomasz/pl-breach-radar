@@ -42,16 +42,16 @@ class Store:
         return new
 
     def expired(self, retention_days: int) -> list[Item]:
-        """Wpisy, które prune() zaraz usunie — do archiwum."""
+        """Wpisy starsze niż retencja — do archiwum."""
         cutoff = datetime.now(timezone.utc) - timedelta(days=retention_days)
         return [v for v in self.items.values() if v.published_dt < cutoff]
 
-    def prune(self, retention_days: int) -> int:
-        cutoff = datetime.now(timezone.utc) - timedelta(days=retention_days)
-        old = [k for k, v in self.items.items() if v.published_dt < cutoff]
-        for k in old:
+    def remove(self, ids: set[str]) -> int:
+        """Usuwa wpisy po id — wywoływane dopiero po zapisaniu ich w archiwum."""
+        hit = [k for k in self.items if k in ids]
+        for k in hit:
             del self.items[k]
-        return len(old)
+        return len(hit)
 
     def retain(self, keep) -> int:
         """Usuwa wpisy, dla których keep(item) zwraca False (np. po zmianie filtra)."""

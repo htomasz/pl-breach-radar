@@ -1,12 +1,14 @@
-"""Archiwum wpisów starszych niż retencja: data/archive/RRRR-MM.json (po miesiącu publikacji).
+"""Trwałe archiwum: data/archive/RRRR-MM.json (po miesiącu publikacji), z kompletem pól.
 
-Trafiają tu tylko wpisy, które wypadły ze strony przez retencję (nie te odrzucone filtrem
-ani CISA KEV z krótszym max_age_days). Format jest celowo chudy: bez pól, których strona
-archiwum nie pokazuje. Plik miesiąca to posortowana lista — git dobrze ją diffuje.
+Zasada: wpis znika ze stanu (data/items.json) dopiero wtedy, gdy jest już zapisany w pliku miesiąca.
+Ta sama klasa obsługuje data/rejected/ — wpisy odrzucone po zmianie słów kluczowych; nie trafiają
+na stronę, a gdy filtr znów je przepuszcza, wracają.
+Na stronę (public/archive/) idzie chuda wersja: public_row().
 """
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import tempfile
@@ -14,17 +16,34 @@ from pathlib import Path
 
 from .models import Item
 
+log = logging.getLogger(__name__)
+
 _MONTH = re.compile(r"^\d{4}-\d{2}$")
 FIELDS = ("id", "source", "source_name", "title", "url", "published", "kind")
 
 
-def _slim(i: Item) -> dict:
+def public_row(i: Item) -> dict:
+    """Pola potrzebne wyszukiwarce archive.html — bez pól roboczych."""
     d = {k: getattr(i, k) for k in FIELDS}
-    d["summary"] = (i.summary or "")[:300]
+    d["summary"] = (i.summary or "")[:500]
     extra = {k: i.extra[k] for k in ("orig_title", "domain", "group", "sector") if i.extra.get(k)}
     if extra:
         d["extra"] = extra
+    if (cat := (i.extra.get("ai") or {}).get("cat")) in ("poradnik", "reklama"):
+        d["cat"] = cat
     return d
+
+
+def _merge(old: dict, new: dict) -> dict:
+    """Ten sam wpis pobrany drugi raz nie kasuje tego, co już wiemy (ocena AI, tłumaczenie, dłuższy opis)."""
+    out = {**old, **{k: v for k, v in new.items() if v not in ("", None)}}
+    out["extra"] = {**(old.get("extra") or {}), **(new.get("extra") or {})}
+    out["summary"] = max(old.get("summary") or "", new.get("summary") or "", key=len)
+    out["first_seen"] = min(filter(None, (old.get("first_seen"), new.get("first_seen"))), default="")
+    if out["extra"].get("orig_title"):       # świeżo pobrany oryginał EN nie zastępuje tłumaczenia
+        src = new if (new.get("extra") or {}).get("orig_title") else old
+        out["title"], out["summary"] = src["title"], src.get("summary") or ""
+    return out
 
 
 class Archive:
@@ -36,30 +55,57 @@ class Archive:
             return []
         return sorted(p.stem for p in self.path.glob("*.json") if _MONTH.match(p.stem))
 
+    def _read(self, month: str) -> list[dict]:
+        if not _MONTH.match(month):
+            raise ValueError(month)
+        try:
+            rows = json.loads((self.path / f"{month}.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return []
+        if not isinstance(rows, list):
+            raise ValueError(f"{month}.json: to nie lista")
+        return rows
+
     def load(self, month: str) -> list[dict]:
         if not _MONTH.match(month):
             raise ValueError(month)
         try:
-            return json.loads((self.path / f"{month}.json").read_text(encoding="utf-8"))
-        except (FileNotFoundError, json.JSONDecodeError):
+            return self._read(month)
+        except ValueError:          # uszkodzony plik nie blokuje strony (add() go nie nadpisze)
+            log.error("archiwum: %s/%s.json jest uszkodzony", self.path.name, month)
             return []
 
-    def add(self, items: list[Item]) -> int:
-        """Dopisuje wpisy (bez duplikatów po id). Zwraca liczbę nowych w archiwum."""
+    def add(self, items: list[Item]) -> set[str]:
+        """Dopisuje wpisy (bez duplikatów po id). Zwraca id wpisów, które na pewno są w plikach —
+        tylko te wolno usunąć ze stanu. Uszkodzonego pliku nie nadpisuje."""
         by_month: dict[str, list[Item]] = {}
         for i in items:
             by_month.setdefault(i.published[:7], []).append(i)
-        added = 0
+        saved: set[str] = set()
         for month, its in by_month.items():
-            if not _MONTH.match(month):
+            try:
+                before = self._read(month)
+            except ValueError:
+                log.error("archiwum: nie zapisuję do %s/%s.json (uszkodzony albo zła data) — %d wpisów "
+                          "zostaje w items.json", self.path.name, month, len(its))
                 continue
-            rows = {d["id"]: d for d in self.load(month)}
+            rows = {d["id"]: d for d in before}
             for i in its:
-                if i.id not in rows:
-                    added += 1
-                rows[i.id] = _slim(i)
-            self._save(month, sorted(rows.values(), key=lambda d: d["published"], reverse=True))
-        return added
+                new = i.to_dict()
+                rows[i.id] = _merge(rows[i.id], new) if i.id in rows else new
+            out = sorted(rows.values(), key=lambda d: d["published"], reverse=True)
+            if out != before:
+                self._save(month, out)
+            saved |= {i.id for i in its}
+        return saved
+
+    def drop(self, ids: set[str]) -> None:
+        """Usuwa wpisy z plików — dopiero gdy są już zapisane gdzie indziej (powrót odrzuconych)."""
+        for month in self.months() if ids else []:
+            rows = self.load(month)
+            left = [d for d in rows if d["id"] not in ids]
+            if len(left) != len(rows):
+                self._save(month, left)
 
     def items(self, months: list[str] | None = None) -> list[Item]:
         out = []

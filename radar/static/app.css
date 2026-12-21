@@ -111,6 +111,7 @@ table.st{width:100%;border-collapse:collapse;font:12px/1.6 var(--mono);margin:8p
 .dbody{padding-bottom:8px}
 
 article,.grp>summary{display:grid;grid-template-columns:78px 1fr;gap:0 14px;padding:10px 12px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+article{content-visibility:auto;contain-intrinsic-size:auto 80px}
 article:hover{background:rgba(255,255,255,.025);border-left-color:var(--acc2)}
 .t{font:12px/1.9 var(--mono);color:var(--dim);white-space:nowrap}
 .rel{display:block;font-size:10.5px;line-height:1.2;color:var(--dim);opacity:.8}
@@ -191,6 +192,9 @@ dt{color:var(--amb);white-space:nowrap}dd{margin:0;color:var(--mut)}
 .week h2{font:600 14px var(--mono);color:var(--acc);margin:0 0 8px}.week h3{font:12px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}
 .week ol,.week ul{margin:0;padding-left:22px;line-height:1.6}.week a{color:var(--fg)}.week a:hover{color:var(--acc)}
 #ares article{grid-template-columns:96px 1fr}
+#atree .dbody{margin-left:9px;padding:0 0 4px 12px;border-left:1px dashed var(--line)}
+#atree .day{padding:8px 6px}#atree .ay>.day{font-size:15px;font-weight:600}#atree .ad>.day{color:var(--mut)}#atree .ad>.day:hover{color:var(--fg)}
+@media(max-width:640px){#ares article{grid-template-columns:1fr}#atree .dbody{margin-left:4px;padding-left:8px}}
 
 /* nowe od Twojej wizyty — dyskretnie: pasek po lewej, „+N” przy wątku, jedna linia pod paskiem */
 article.is-new{border-left-color:var(--new);background:rgba(199,146,234,.045)}

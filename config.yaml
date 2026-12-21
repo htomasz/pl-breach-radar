@@ -1,9 +1,9 @@
 # pl-breach-radar — konfiguracja źródeł
 
-# Ile dni trzymać wpisy w data/items.json i w feedzie
+# Ile dni pokazywać na stronie, w RSS, JSON i CSV (data/items.json); starsze przechodzą na stałe do data/archive/RRRR-MM.json
 retention_days: 30
-# Maksymalna liczba wpisów w wygenerowanym feedzie/stronie
-max_items: 300
+# Bezpiecznik rozmiaru strony (przy normalnym ruchu nieosiągany)
+max_items: 2000
 # User-Agent przy pobieraniu
 user_agent: "pl-breach-radar/1.0 (+https://github.com/)"
 timeout: 20

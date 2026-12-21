@@ -75,7 +75,7 @@ def test_store_dedupe_prune_roundtrip(tmp_path):
     old = Item("t", "T", "Old", "https://x.pl/old", (now - timedelta(days=60)).isoformat())
     assert len(st.add([a, old])) == 2
     assert st.add([a2]) == []           # ten sam URL po normalizacji
-    assert st.prune(30) == 1
+    assert st.remove({i.id for i in st.expired(30)}) == 1
     st.save()
     st2 = Store(tmp_path / "s.json")
     assert [i.title for i in st2.sorted()] == ["A"]

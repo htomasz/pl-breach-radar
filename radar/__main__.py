@@ -18,7 +18,7 @@ from .group import assign_groups
 from .meta import Stats, Status
 from .notify import notify
 from .render import render_all
-from .models import parse_iso
+from .models import Item, parse_iso
 from .sector import sector_names
 from .sources import fetch_source, fetch_stat, load_reported, passes_filter, set_excludes
 from .store import Store
@@ -112,18 +112,27 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # ponowne przefiltrowanie zapisanych wpisów — zmiana keywords/filter_on działa też wstecz
     srcs = {s["id"]: s for s in cfg["sources"]}
     kw = cfg.get("keywords", [])
-    refiltered = store.retain(lambda i: i.kind != "news" or i.source not in srcs
-                              or passes_filter(i.extra.get("orig_title", i.title),
-                                               i.extra.get("orig_summary", i.summary),
-                                               srcs[i.source], kw, i.url))
-    # krótsza retencja dla wybranych źródeł (np. CISA KEV)
+
+    def rejected_now(i: Item) -> bool:
+        return (i.kind == "news" and i.source in srcs
+                and not passes_filter(i.extra.get("orig_title", i.title),
+                                      i.extra.get("orig_summary", i.summary), srcs[i.source], kw, i.url))
+
+    # nic nie przepada: ze stanu usuwamy tylko to, co jest już zapisane w data/rejected/ albo data/archive/
+    rejected = Archive(state.parent / "rejected")
+    archive = Archive(state.parent / "archive")
+    back = [i for i in rejected.items() if i.source in srcs and not rejected_now(i)]   # filtr poluzowany
+    store.add(back)
+    refiltered = store.remove(rejected.add([i for i in store.items.values() if rejected_now(i)]))
+    # krótsza retencja dla wybranych źródeł (np. CISA KEV) i ogólna retencja → archiwum
     now = datetime.now(timezone.utc)
     max_age = {s["id"]: s["max_age_days"] for s in cfg["sources"] if s.get("max_age_days")}
-    refiltered += store.retain(lambda i: i.source not in max_age
-                               or (now - parse_iso(i.published)).days < max_age[i.source])
-    archive = Archive(state.parent / "archive")
-    archived = archive.add([i for i in store.expired(cfg.get("retention_days", 30)) if i.kind != "kev"])
-    pruned = store.prune(cfg.get("retention_days", 30)) + refiltered
+    old = {i.id: i for i in store.expired(cfg.get("retention_days", 30))}
+    old |= {i.id: i for i in store.items.values()
+            if i.source in max_age and (now - parse_iso(i.published)).days >= max_age[i.source]}
+    archived = store.remove(archive.add(list(old.values())))
+    # stare artykuły, które feed wciąż podaje, idą prosto do archiwum — to nie są nowe wpisy
+    new_total = [i for i in new_total if i.id in store.items]
     # tłumaczenie wpisów ze źródeł z lang != pl (tylko nieprzetłumaczonych, wynik zostaje w stanie)
     langs = {s["id"]: s.get("lang", "pl") for s in cfg["sources"]}
     translate_items(store.sorted(), langs, session)
@@ -139,22 +148,25 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     firms.save()
     cfg["_firms"] = firms
     store.save()
+    rejected.drop({i.id for i in back})     # dopiero po zapisaniu stanu
     status.save()
     stats.save()
-    shown_all = store.sorted(cfg.get("max_items", 300))
-    shown = [i for i in shown_all if not hidden(i, hide)]
-    filtered = [i for i in shown_all if hidden(i, hide)]
+    # strona pokazuje cały stan (retention_days); max_items to tylko bezpiecznik rozmiaru
+    state_all = store.sorted()
+    recent = state_all[: cfg.get("max_items", 2000)]
+    shown = [i for i in recent if not hidden(i, hide)]
+    filtered = [i for i in recent if hidden(i, hide)]
     groups = assign_groups(shown, {**(cfg.get("grouping") or {}), "_keywords": kw})
     render_all(shown, out, os.getenv("SITE_URL", ""), groups,
                ctx={"status": status.data, "stats": stats.data, "filtered": filtered,
                     "severity": cfg.get("severity") or {}, "sources": active,
-                    "retention": cfg.get("retention_days", 30),
+                    "retention": cfg.get("retention_days", 30), "state": state_all, "hide": hide,
                     "sectors": cfg.get("sectors"), "firms": firms, "cfg": cfg, "archive": archive,
                     "schedule": {**(cfg.get("schedule") or {}),
                                  **({"minutes": mins} if (mins := cron_minutes(
                                      Path(__file__).resolve().parent.parent / ".github/workflows/radar.yml")) else {})}})
-    log.info("nowych: %d, usuniętych starych: %d (do archiwum: %d), błędów źródeł: %d",
-             len(new_total), pruned, archived, errors)
+    log.info("nowych: %d, do archiwum: %d, odrzuconych filtrem: %d (przywróconych: %d), na stronie: %d z %d, "
+             "błędów źródeł: %d", len(new_total), archived, refiltered, len(back), len(shown), len(state_all), errors)
 
     # przy pierwszym uruchomieniu nie spamujemy całą historią
     if do_notify and not first_run:

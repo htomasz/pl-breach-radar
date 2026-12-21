@@ -12,6 +12,8 @@ from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from .ai import hidden
+from .archive import public_row
 from .models import Item, parse_iso
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
@@ -285,7 +287,7 @@ def _rw_panel(items: list[Item]) -> str:
     return (f'<div class="cols"><div><div class="ph">top grupy</div>{_bars(groups)}</div>'
             f'<div><div class="ph">sektory</div>{_bars(sectors)}</div></div>'
             f'<div class="dim">// {len(rw)} {_pl(len(rw), "deklaracja", "deklaracje", "deklaracji")} '
-            f'z leak site\'ów, okno retencji · źródło: ransomware.live</div>')
+            f'z leak site\'ów, ostatnie 30 dni · źródło: ransomware.live</div>')
 
 
 def _status_panel(status: dict, sources: list[dict]) -> str:
@@ -388,6 +390,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     sev_cfg = ctx.get("severity") or {}
     sources_cfg = ctx.get("sources") or []
     status = ctx.get("status") or {}
+    # heatmapa i panel ransomware: cały stan, także gdy max_items przytnie listę
+    state = [i for i in ctx.get("state") or items if not hidden(i, ctx.get("hide") or ())]
     sev = {i.id: item_severity(i, sev_cfg) for i in items}
     names = sector_names(ctx.get("sectors"))
     sectors = assign_sectors(items, ctx.get("sectors"), ctx.get("firms"), groups)
@@ -503,8 +507,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <p id="seen" class="seen" hidden></p>
 
 <section class="panels">
-<details class="panel" id="p-heat"><summary class="nav"><span class="dchev">▶</span>activity <span class="dim">// 30 dni</span></summary><div class="pbody">{_heatmap(items)}</div></details>
-<details class="panel" id="p-rw"><summary class="nav"><span class="dchev">▶</span>ransomware.pl <span class="dim">// grupy i sektory</span></summary><div class="pbody">{_rw_panel(items)}</div></details>
+<details class="panel" id="p-heat"><summary class="nav"><span class="dchev">▶</span>activity <span class="dim">// 30 dni</span></summary><div class="pbody">{_heatmap(state)}</div></details>
+<details class="panel" id="p-rw"><summary class="nav"><span class="dchev">▶</span>ransomware.pl <span class="dim">// grupy i sektory</span></summary><div class="pbody">{_rw_panel(state)}</div></details>
 <details class="panel" id="p-sect"><summary class="nav"><span class="dchev">▶</span>sectors <span class="dim">// branże</span></summary><div class="pbody">{_sector_panel(items, sectors, names)}</div></details>
 <details class="panel" id="p-atk"><summary class="nav"><span class="dchev">▶</span>attacks <span class="dim">// typ ataku</span></summary><div class="pbody">{_attack_panel(items)}</div></details>
 <details class="panel" id="p-status"><summary class="nav"><span class="dchev">▶</span>sources <span class="dim">// status</span><i class="dot {"ok" if okc == len(sources_cfg) else "bad"}"></i></summary><div class="pbody">{status_html}</div></details>
@@ -566,26 +570,31 @@ def _subpage(path: Path, title: str, body: str, script: str | None = None) -> No
 </body></html>""", encoding="utf-8")
 
 
-def write_archive(archive, out_dir: Path) -> int:
-    """public/archive/RRRR-MM.json + index.json — strona archive.html dociąga je na żądanie."""
+def write_archive(archive, out_dir: Path, state: list[Item] | None = None) -> int:
+    """public/archive/RRRR-MM.json (archiwum + bieżące 30 dni) i index.json z liczbą wpisów.
+    Strona archive.html pobiera plik miesiąca dopiero po jego rozwinięciu albo przy szukaniu."""
     d = out_dir / "archive"
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True)
-    months = archive.months() if archive else []
+    rows = {i.id: i for i in (archive.items() if archive else [])}
+    rows.update({i.id: i for i in state or []})
+    by_month: dict[str, list[Item]] = {}
+    for i in sorted(rows.values(), key=lambda i: i.published_dt, reverse=True):
+        by_month.setdefault(i.published_dt.strftime("%Y-%m"), []).append(i)
     index = []
-    for m in months:
-        rows = archive.load(m)
-        (d / f"{m}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        index.append({"month": m, "count": len(rows)})
-    (d / "index.json").write_text(json.dumps({"months": index[::-1]}), encoding="utf-8")
+    for m, its in by_month.items():
+        (d / f"{m}.json").write_text(json.dumps([public_row(i) for i in its], ensure_ascii=False,
+                                                separators=(",", ":")), encoding="utf-8")
+        index.append({"month": m, "count": len(its)})
+    (d / "index.json").write_text(json.dumps({"months": index}), encoding="utf-8")
     body = ("""<div class="bar"><div class="inp"><label for="aq">$ grep -i</label>"""
             """<input id="aq" type="search" placeholder="firma, domena, pesel…" autocomplete="off" spellcheck="false"></div></div>"""
-            """<p class="dim" id="ainfo">// ładuję archiwum…</p><section id="ares"></section>"""
-            """<p class="dim">// archiwum = wpisy starsze niż retencja strony + bieżące wpisy · """
+            """<p class="dim" id="ainfo">// ładuję archiwum…</p><section id="ares"></section><section id="atree"></section>"""
+            """<p class="dim">// wszystkie zebrane wpisy, rok → miesiąc → dzień (UTC) · szukać można też po dacie, np. 2026-12-05 · """
             """<a href="archive/index.json">json</a></p>""")
     _subpage(out_dir / "archive.html", "archiwum", body, "archive.js")
-    return len(months)
+    return len(index)
 
 
 def render_all(items: list[Item], out_dir: Path, site_url: str = "",
@@ -604,10 +613,12 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     write_sub_feeds(items, out_dir, site_url, groups)
     write_html(items, out_dir / "index.html", groups, ctx)
     archive = ctx.get("archive")
-    write_archive(archive, out_dir)
-    # tydzień: stan + archiwum z ostatnich ~3 miesięcy (8 tygodni wstecz wychodzi poza retencję)
-    hist = {i.id: i for i in (archive.items(archive.months()[-3:]) if archive else [])}
-    hist.update({i.id: i for i in items})
+    state = ctx.get("state") or items
+    write_archive(archive, out_dir, state)
+    # tydzień: cały stan + archiwum z ostatnich miesięcy (8 tygodni wychodzi poza retencję)
+    hist = {i.id: i for i in (archive.items(archive.months()[-4:]) if archive else [])}
+    hist.update({i.id: i for i in state})
+    hist = {k: i for k, i in hist.items() if not hidden(i, ctx.get("hide") or ())}
     ws = weeks(list(hist.values()), ctx.get("cfg") or {"sectors": ctx.get("sectors"),
                                                        "severity": ctx.get("severity")})
     write_weekly_rss(ws, out_dir / "weekly.xml", site_url)
