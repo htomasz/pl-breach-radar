@@ -222,8 +222,15 @@ article.is-new{border-left-color:var(--new);background:rgba(199,146,234,.045)}
 .cmeta{font-size:14px;color:var(--mut)}
 .ctitle{display:block;color:var(--mut);font-size:15px}
 .cdata{display:block;font-size:14px;color:var(--mut);margin-top:5px}
+/* sprawy z 7 dni: ciasno i drobno; telefon ma odrobinę większe litery */
+.start h2.wk{font-size:14px;margin:14px 0 5px}
+.cards li{padding:6px 0;line-height:1.4}.cards .cname{font-size:14px;display:inline-block;padding:2px 0}
+.cards .ctitle{font-size:13px}.cards .cmeta,.cards .cdata{font-size:12px}.cards .cdata{margin-top:2px}
+.cards .dt{font-size:11px!important;line-height:1.4!important;padding:0 5px;margin-bottom:2px}
 @media(min-width:760px){   /* sprawa w jednej linii: firma, tytuł (ucięty wielokropkiem), dane, źródła */
- .cards li{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+ .start h2.wk{font-size:13px}
+ .cards li{display:flex;align-items:baseline;gap:10px;white-space:nowrap;padding:2px 0}
+ .cards .cname,.cards .ctitle{font-size:12px}.cards .cmeta,.cards .cdata{font-size:11px}
  .cards .cname,.cards .cdata,.cards .cmeta{flex:none;margin:0}.cards .cmeta{order:1}
  .cards .cname{max-width:220px;overflow:hidden;text-overflow:ellipsis}
  .cards .ctitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}

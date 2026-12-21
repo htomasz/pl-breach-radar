@@ -74,7 +74,7 @@ def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = No
             f'<span class="cmeta">{n} {pl(n, "źródło", "źródła", "źródeł")} · {day(its[0].published_dt, False)}</span>'
             f'<span class="ctitle" title="{escape(its[0].title)}">{escape(its[0].title)}</span>'
             + (f'<span class="cdata">Mogły wyciec: {tags}</span>' if tags else "") + "</li>")
-    week = (f'<h2>Najważniejsze w ostatnich 7 dniach</h2><ol class="cards">{"".join(cards)}</ol>' if cards else "")
+    week = (f'<h2 class="wk">Najważniejsze w ostatnich 7 dniach</h2><ol class="cards">{"".join(cards)}</ol>' if cards else "")
     return f"""<section class="start" id="start">
 <h2 id="fh">Sprawdź firmę, sklep lub urząd</h2>
 <div class="inp find"><input id="fq" type="search" maxlength="60" aria-labelledby="fh" aria-describedby="fnote" placeholder="np. Tauron, ALAB, Booking" autocomplete="off" spellcheck="false"></div>
