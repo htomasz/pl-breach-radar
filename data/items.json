@@ -12,6 +12,23 @@
   "first_seen": "2026-12-20T22:53:36+00:00"
  },
  {
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "QSR24h — Wallstreet",
+  "url": "https://www.ransomware.live/group/Wallstreet",
+  "published": "2026-12-20T18:58:21.436625+00:00",
+  "summary": "Grupa: Wallstreet · Sektor: Hospitality · QSR24h specializes in quality assurance and rework services for the automobile industry, operating 24 hours a day, 365 days a year. Their offerings include sorting, reworking, end-of-line checks, and material logistics, among others, aimed at enhancing supplier quality and process optimization. The…",
+  "kind": "ransomware",
+  "extra": {
+   "group": "Wallstreet",
+   "domain": "",
+   "sector": "Hospitality",
+   "attackdate": ""
+  },
+  "id": "e9fed7f01d5adec1",
+  "first_seen": "2026-12-21T00:05:42+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wieluń: Wyciek danych z systemu parkingowego. Spółka mówi o możliwej sprzedaży bazy",
@@ -3789,22 +3806,6 @@
   },
   "id": "f4fc4b05ff123ba4",
   "first_seen": "2026-12-18T19:59:57+00:00"
- },
- {
-  "source": "cisa-kev",
-  "source_name": "CISA KEV",
-  "title": "CVE-2026-145693 — Microsoft Exchange Server: Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
-  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
-  "published": "2026-12-07T00:00:00+00:00",
-  "summary": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, all…",
-  "kind": "kev",
-  "extra": {
-   "cve": "CVE-2026-145693",
-   "ransomware_use": false,
-   "vendor": "Microsoft"
-  },
-  "id": "1c3222dc6889e87f",
-  "first_seen": "2026-12-18T20:42:06+00:00"
  },
  {
   "source": "ransomware-live-attacks-pl",
