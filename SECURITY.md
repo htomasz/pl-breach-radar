@@ -19,5 +19,9 @@ To nie jest miejsce na zgłaszanie wycieków w firmach. Od tego jest [CONTRIBUTI
 - Treść z feedów jest traktowana jako wroga: escapowanie w HTML, linki tylko `http(s)`, CSP bez skryptów inline.
   Pilnują tego testy z wrogimi danymi w `tests/` i `tests/js/`.
 - Paczki Pythona i narzędzia CI są instalowane z hashami, a akcje GitHub przypięte do pełnego SHA.
+- Wrogi wpis nie zatrzyma radaru: znaki sterujące, niemożliwe daty i zepsute linki są czyszczone, a każde źródło ma
+  limit czasu, rozmiaru i liczby wpisów (`tests/test_hostile.py`).
+- Kod, który czyta obce serwery i ma sekrety, nie ma prawa zapisu do repo. Dane zapisuje osobny job bez sekretów.
+- Wpis wyglądający na polecenie dla AI jest oceniany osobno, więc nie wpływa na ocenę innych.
 - Każdy job w Actions dostaje tylko potrzebne uprawnienia. Kod z PR nie ma dostępu do sekretów.
 - Automatyczne skany: CodeQL, Bandit, Ruff, pip-audit, Gitleaks, zizmor, OpenSSF Scorecard.

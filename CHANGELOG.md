@@ -9,6 +9,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 - Trzy zasady bez wyjątków (2FA, każde hasło inne, menedżer haseł) na starcie, stronach firm i w poradniku.
 - Znaczniki rodzajów danych (PESEL, hasło, karta…) przy wpisach, wątkach i firmach, także w `items.json` i `items.csv`.
 - Stały adres dla każdej firmy (`firma/<nazwa>.html`), spis firm i `sitemap.xml`.
+- Bezpieczeństwo: jeden złośliwy lub zepsuty wpis nie zatrzyma już radaru, klucz API nie idzie za przekierowaniem
+  na inny serwer, sekrety są wycinane z komunikatów błędów, a job czytający internet nie ma prawa zapisu do repo.
 
 ## [1.0.0] – 2026-12-21
 
