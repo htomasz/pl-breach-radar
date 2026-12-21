@@ -23,6 +23,7 @@ Heurystyka:
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import timedelta
 
@@ -235,27 +236,50 @@ def _label(s: str, forms: Counter, doms: Counter, titles: list[str], stop: set[s
 
 # ───────────────────────────── grupowanie po firmie od AI ─────────────────────────────
 
-_KEY_DROP = {"sa", "s", "a", "sp", "z", "o", "oo", "spółka", "spolka", "akcyjna", "group", "inc", "ltd",
+def fold(s: str) -> str:
+    """Bez wielkości liter i znaków diakrytycznych: Nestlé → nestle, Ikeą → ikea."""
+    s = unicodedata.normalize("NFKD", s.casefold().replace("ł", "l"))
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+_KEY_DROP = {"sa", "s", "a", "sp", "z", "o", "oo", "spolka", "akcyjna", "group", "grupa", "inc", "ltd",
              "plc", "ag", "gmbh", "se", "llc", "corp", "corporation", "company", "co",
              "pl", "com", "eu", "net", "org", "io", "gov", "www"}
-_GENERIC = {"bank", "grupa", "urząd", "ministerstwo", "szpital", "gmina", "miasto", "uniwersytet",
-            "sąd", "policja", "państwo", "spółka", "firma", "sklep", "portal", "serwis"}
+# słowa, które same nie są nazwą firmy (w postaci z firm_key: bez ogonków i końcówek)
+GENERIC = {stem(fold(w)) for w in (
+    "bank", "urząd", "ministerstwo", "resort", "szpital", "klinika", "gmina", "miasto", "uniwersytet",
+    "sąd", "policja", "państwo", "rząd", "firma", "sklep", "portal", "serwis", "producent", "ubezpieczyciel",
+    "polskie", "polska", "narodowy", "krajowy")}
 
 
 def firm_key(name: str) -> tuple[str, ...]:
-    """Tauron S.A. / TAURON / Tauronu → ("tauron",); biznes.gov.pl → ("biznes",)."""
-    words = [w for w in re.findall(r"\w+", name.casefold()) if w not in _KEY_DROP]
+    """Tauron S.A. / Grupa TAURON / Tauronu → ("tauron",); biznes.gov.pl → ("biznes",)."""
+    words = [w for w in re.findall(r"\w+", fold(name)) if w not in _KEY_DROP]
     return tuple(stem(w) for w in words)
 
 
-def _canon(keys: set[tuple[str, ...]]) -> dict[tuple[str, ...], tuple[str, ...]]:
-    """TAURON Sprzedaż → Tauron (krótszy klucz będący początkiem dłuższego), ale nie „Bank X” → „Bank”."""
+def canon_keys(keys: set[tuple[str, ...]]) -> dict[tuple[str, ...], tuple[str, ...]]:
+    """Jedna firma = jeden klucz: TAURON Sprzedaż → Tauron (krótszy klucz będący początkiem dłuższego),
+    ale nie „Bank X” → „Bank”; krótkie nazwy na -a w odmianie: Ikei → Ikea."""
     out = {}
-    for k in sorted(keys, key=len):
+    for k in sorted(keys, key=lambda k: (len(k), k)):
+        nom = (k[0][:-1] + "a",) if len(k) == 1 and len(k[0]) >= 4 and k[0][-1] in "iyeo" else None
+        if nom in keys:
+            out[k] = nom
+            continue
         base = next((b for b in out.values() if len(b) < len(k) and k[:len(b)] == b
-                     and len(b[0]) >= 4 and b[0] not in _GENERIC), None)
+                     and len(b[0]) >= 4 and b[0] not in GENERIC), None)
         out[k] = base or k
     return out
+
+
+def best_form(forms: Counter, key: tuple[str, ...]) -> str:
+    """Najlepszy zapis nazwy: mianownik („Douglas”, nie „Douglasa”), potem najczęstszy."""
+    folded = {fold(f) for f in forms}
+
+    def inflected(f: str) -> bool:
+        return any(fold(f) == g + s for g in folded for s in _SUFFIXES)
+    return max(forms, key=lambda f: (firm_key(f) == key, not inflected(f), forms[f], -len(f), f))
 
 
 def _clusters(items: list[Item], window: timedelta) -> list[list[Item]]:
@@ -276,11 +300,11 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
         return {}
     min_items = cfg.get("min_items", 2)
     window = timedelta(days=cfg.get("window_days", 7))
-    aliases = {stem(k): v for k, v in (cfg.get("aliases") or {}).items()}
+    aliases = {stem(fold(k)): v for k, v in (cfg.get("aliases") or {}).items()}
 
     news = [i for i in items if i.kind == "news"]
     firm = {i.id: f for i in news if (f := (i.extra.get("ai") or {}).get("firm")) and firm_key(f)}
-    canon = _canon({firm_key(f) for f in firm.values()})
+    canon = canon_keys({firm_key(f) for f in firm.values()})
     by_key: dict[tuple, list[Item]] = defaultdict(list)
     for i in news:
         if i.id in firm:
@@ -290,10 +314,10 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
     clusters = []    # (klucz, etykieta, członkowie)
     used_labels: set[str] = set()
     for key, its in by_key.items():
+        name = best_form(Counter(firm[i.id] for i in its), key)    # ta sama nazwa we wszystkich wątkach firmy
         for n, cl in enumerate(reversed(_clusters(its, window))):   # najnowszy klaster bez daty w nazwie
-            forms = Counter(firm[i.id] for i in cl)
             label = aliases.get(key[0]) if len(key) == 1 and key[0] in aliases else None
-            label = label or max(forms, key=lambda f: (firm_key(f) == key, forms[f], -len(f)))
+            label = label or name
             if label.isupper() and len(label) > 4 and " " not in label:
                 label = label.capitalize()        # TAURON → Tauron, jak w regułach
             if n or label in used_labels:
@@ -319,7 +343,8 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
     for it in rest:
         if it.id in result or it.kind != "news":
             continue
-        caps = {stem(w) for w, _, cap, _d in _tokens(it.title) if cap}
+        caps = {stem(fold(w)) for w, _, cap, _d in _tokens(it.title) if cap}
+        caps |= {k[0] for c in caps if (k := canon.get((c,))) and len(k) == 1}      # Ikei → ikea
         hit = [c for c in clusters if c[0] and set(c[0]) <= caps and near(it, c[2])]
         if hit:
             result[it.id] = max(hit, key=lambda c: len(c[2]))[1]

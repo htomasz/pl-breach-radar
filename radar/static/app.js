@@ -10,6 +10,7 @@
     set(k, v) { try { localStorage.setItem("radar." + k, JSON.stringify(v)); } catch (e) { /* tryb prywatny */ } },
   };
   const SECT = R.sectors && typeof R.sectors === "object" ? R.sectors : {};
+  const ATK = R.attacks && typeof R.attacks === "object" ? R.attacks : {};
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const NOW = Date.now() / 1000;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -73,23 +74,24 @@
 
   /* ── stan filtrów (↔ URL hash) ───────────────────────── */
   const q = $("#q"), sel = $("#s");
-  const st = { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", fresh: false };
+  const st = { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh: false };
   const fmtSince = (s) => s % 604800 === 0 ? s / 604800 + "w" : s % 86400 === 0 ? s / 86400 + "d" : s / 3600 + "h";
   const parseSince = (a) => { const m = /^(\d+)\s*([hdw])$/i.exec(a || ""); return m ? +m[1] * { h: 3600, d: 86400, w: 604800 }[m[2].toLowerCase()] : null; };
-  const isActive = () => !!(st.q || st.src || st.since || st.rw || st.sev || st.day || st.threads || st.sector || st.fresh);
+  const isActive = () => !!(st.q || st.src || st.since || st.rw || st.sev || st.day || st.threads || st.sector || st.attack || st.fresh);
 
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
     st.q = h.get("q") || ""; st.src = h.get("src") || ""; st.since = parseSince(h.get("since")) || 0;
     st.rw = h.get("rw") === "1"; st.sev = +(h.get("sev") || 0); st.day = h.get("day") || ""; st.threads = h.get("threads") === "1";
     st.sector = Object.prototype.hasOwnProperty.call(SECT, h.get("sector") || "") ? h.get("sector") : "";
+    st.attack = Object.prototype.hasOwnProperty.call(ATK, h.get("attack") || "") ? h.get("attack") : "";
     st.fresh = h.get("new") === "1" && newTotal > 0;
     q.value = st.q; sel.value = st.src;
   }
   function writeHash() {
     const h = new URLSearchParams();
     if (st.q) h.set("q", st.q); if (st.src) h.set("src", st.src); if (st.since) h.set("since", fmtSince(st.since));
-    if (st.rw) h.set("rw", "1"); if (st.sev) h.set("sev", st.sev); if (st.day) h.set("day", st.day); if (st.threads) h.set("threads", "1"); if (st.sector) h.set("sector", st.sector); if (st.fresh) h.set("new", "1");
+    if (st.rw) h.set("rw", "1"); if (st.sev) h.set("sev", st.sev); if (st.day) h.set("day", st.day); if (st.threads) h.set("threads", "1"); if (st.sector) h.set("sector", st.sector); if (st.attack) h.set("attack", st.attack); if (st.fresh) h.set("new", "1");
     const s = h.toString();
     history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
   }
@@ -107,6 +109,7 @@
     if (st.day && a.dataset.day !== st.day) return false;
     if (st.threads && !a.closest("details.grp")) return false;
     if (st.sector && !(a.dataset.sector || "").split(" ").includes(st.sector)) return false;
+    if (st.attack && a.dataset.attack !== st.attack) return false;
     if (st.fresh && !a.classList.contains("is-new")) return false;
     return true;
   }
@@ -131,7 +134,8 @@
       if (act) { if (vis) d.open = true; } else { d.open = d.classList.contains("has-new"); $$("details.grp", d).forEach((g) => (g.open = false)); }
     });
     $$(".hm[data-day]").forEach((c) => c.classList.toggle("sel", c.dataset.day === st.day));
-    $$(".sb[data-sector]").forEach((c) => c.classList.toggle("sel", c.dataset.sector === st.sector));
+    $$(".sb[data-sector], .sect[data-sector]").forEach((c) => c.classList.toggle("sel", c.dataset.sector === st.sector));
+    $$(".sb[data-attack], .sect[data-attack]").forEach((c) => c.classList.toggle("sel", c.dataset.attack === st.attack));
     const ar = $("#arch"); if (ar) ar.href = "archive.html" + (st.q ? "#q=" + encodeURIComponent(st.q) : "");
     const on = { all: !act, "24h": st.since === 86400, threads: st.threads, rw: st.rw };
     $$(".tile[data-act]").forEach((t) => t.classList.toggle("on", !!on[t.dataset.act]));
@@ -150,6 +154,7 @@
     if (st.day) add(`day=${st.day}`, () => (st.day = ""));
     if (st.threads) add("tylko wątki", () => (st.threads = false));
     if (st.sector) add(`sector=${SECT[st.sector] || st.sector}`, () => (st.sector = ""));
+    if (st.attack) add(`attack=${ATK[st.attack] || st.attack}`, () => (st.attack = ""));
     if (st.fresh) add("tylko nowe", () => (st.fresh = false));
     box.innerHTML = "";
     out.forEach(([label, clear]) => {
@@ -174,7 +179,7 @@
     p.append(btn);
   }
 
-  function clearAll() { Object.assign(st, { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", fresh: false }); q.value = ""; sel.value = ""; apply(); }
+  function clearAll() { Object.assign(st, { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh: false }); q.value = ""; sel.value = ""; apply(); }
 
   q.addEventListener("input", () => { st.q = q.value.trim(); apply(); });
   sel.addEventListener("change", () => { st.src = sel.value; apply(); });
@@ -182,7 +187,13 @@
   $("#xc").onclick = () => $$("#feed details").forEach((d) => (d.open = false));
   $("#clr").onclick = (e) => { e.preventDefault(); clearAll(); };
   $$(".hm[data-day]").forEach((c) => (c.onclick = () => { st.day = st.day === c.dataset.day ? "" : c.dataset.day; apply(); }));
-  $$(".sb[data-sector]").forEach((c) => (c.onclick = () => { st.sector = st.sector === c.dataset.sector ? "" : c.dataset.sector; apply(); }));
+  // znaczniki przy wpisach i wiersze w panelach: klik = filtr, drugi klik = wyłącz
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest(".sb[data-sector], .sect[data-sector], .sb[data-attack], .sect[data-attack]"); if (!c) return;
+    e.preventDefault();                               // znacznik w nagłówku wątku go nie rozwija
+    const k = c.dataset.attack ? "attack" : "sector";
+    st[k] = st[k] === c.dataset[k] ? "" : c.dataset[k]; apply();
+  });
   addEventListener("hashchange", () => { readHash(); apply(); });
 
   /* ── klikane kafelki statystyk ───────────────────────── */
@@ -248,7 +259,7 @@
 
   const HELP = [
     ["src <id|all>", "filtr źródła"], ["since 24h|7d|2w|all", "okno czasu"], ["sev 1-5", "minimalna waga"],
-    ["rw", "tylko ransomware"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")],
+    ["rw", "tylko ransomware"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")], ["attack <typ|all>", "typ ataku: " + Object.values(ATK).join(", ")],
     ["grep <tekst>", "szukaj"], ["theme green|amber|blue", "motyw"], ["check <domena>", "czy domena jest w danych"],
     ["open · close", "rozwiń / zwiń"], ["export csv|json", "pobierz dane"], ["status", "panel źródeł"],
     ["threads", "tylko wątki"], ["new", "tylko nowe od poprzedniego wejścia"], ["forget", "zapomnij, co widziałeś (localStorage)"],
@@ -288,6 +299,16 @@
         st.sector = id;
       }
       apply(); ok("sector=" + (st.sector ? SECT[st.sector] : "all"));
+    },
+    attack: (a) => {
+      if (!a || a === "all") st.attack = "";
+      else {
+        const k = a.toLowerCase();
+        const id = Object.keys(ATK).find((s) => s === k || ATK[s].toLowerCase() === k);
+        if (!id) return err(`nieznany typ ataku: ${a} — dostępne: ${Object.values(ATK).join(", ")}`);
+        st.attack = id;
+      }
+      apply(); ok("attack=" + (st.attack ? ATK[st.attack] : "all"));
     },
     grep: (a) => { st.q = a || ""; q.value = st.q; apply(); ok(st.q ? `grep "${st.q}"` : "grep: off"); },
     theme: (a) => {

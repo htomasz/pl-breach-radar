@@ -136,7 +136,7 @@ radar@pl-breach:~$ ./radar --whoami
 - **Filtry w URL** — `#q=tauron&src=sekurak&since=7d` otwiera dokładnie ten widok, można podesłać link.
 - **Panele** — heatmapa aktywności z 30 dni, top grupy i sektory ransomware w PL, status każdego źródła z linkiem do jego RSS.
 - **Feedy RSS per wątek i per źródło** — `feeds/group-orlen.xml`, `feeds/source-sekurak.xml`.
-- **Sektory** — panel *sectors* i `:sector zdrowie` (albo `#sector=zdrowie` w URL). Branża jest zgadywana po słowach kluczowych (lista w `radar/sector.py`, zmiany w `config.yaml → sectors`), więc może się pomylić.
+- **Branże i typ ataku** — znaczniki przy wpisach i na zwiniętych wątkach (`TAURON ×24 włamanie #energetyka`); klik filtruje, drugi klik wyłącza. To samo w panelach *sectors* i *attacks*, w palecie (`:sector zdrowie`, `:attack wyciek`) i w URL (`#sector=zdrowie&attack=wyciek`). Branżę firmy określa AI z zamkniętej listy, raz na firmę ([`data/firms.json`](data/firms.json)); gdy firma jest nieznana, decydują słowa kluczowe (`radar/sector.py`, zmiany w `config.yaml → sectors`). Pomyłkę poprawisz w `config.yaml → firm_sectors` — to wygrywa ze wszystkim.
 - **Archiwum** — [`archive.html`](https://htomasz.github.io/pl-breach-radar/archive.html): wyszukiwanie po wszystkich wpisach, też tych, które wypadły ze strony po 30 dniach (`data/archive/RRRR-MM.json`).
 - **Tydzień w wyciekach** — [`weekly.html`](https://htomasz.github.io/pl-breach-radar/weekly.html) i RSS [`weekly.xml`](https://htomasz.github.io/pl-breach-radar/weekly.xml): jeden wpis na zamknięty tydzień (pn–nd) z największymi sprawami, ransomware i sektorami.
 - **Alarm o padniętym źródle** — gdy źródło nie odpowiada 6 przebiegów z rzędu (~3 h), workflow otwiera issue „[radar] Źródło nie działa: id” z ostatnim błędem; gdy wróci, issue zamyka się samo. Próg: `--fails` w `.github/workflows/radar.yml`.
@@ -337,6 +337,12 @@ i powiadomień (do podejrzenia w panelu „odfiltrowane” pod listą), a wpisy 
 Bez sekretów albo przy awarii / wyczerpaniu limitu radar działa jak dotąd (grupowanie regułami),
 a niesklasyfikowane wpisy czekają na kolejny przebieg. Wynik modelu jest ściśle walidowany: firma musi
 występować w tytule/opisie wpisu, a z odpowiedzi nie są brane żadne linki ani HTML.
+
+**Branże firm.** Po klasyfikacji radar pyta AI o branżę firm, których jeszcze nie ma w `data/firms.json`
+(nazwa + jeden przykładowy tytuł). Każda firma jest sprawdzana raz, także gdy odpowiedź brzmi „nie wiem”;
+usunięcie jej z pliku oznacza pytanie od nowa. Model nie szuka w internecie, więc przy małych firmach
+może się mylić. Wyłączenie: `ai.sectors: false`.
+
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 
 Co trafia do AI, a co nie:
@@ -395,7 +401,8 @@ Zmiana filtrów działa też wstecz: przy każdym przebiegu zapisane wpisy są f
 │   ├── sources.py      # parsery RSS / ransomware.live / HIBP, filtry, wykluczenia
 │   ├── group.py        # wątki: po firmie od AI (okno czasowe) albo po nazwach własnych
 │   ├── ai.py           # klasyfikacja AI: incydent/poradnik/reklama + firma (Cloudflare)
-│   ├── sector.py       # sektory po słowach kluczowych
+│   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)
+│   ├── sector.py       # lista branż; słowa kluczowe, gdy firma nieznana
 │   ├── archive.py      # data/archive/RRRR-MM.json
 │   ├── weekly.py       # tydzień w wyciekach (weekly.html / weekly.xml)
 │   ├── alerts.py       # issue o padniętym źródle (tylko stdlib, osobny job)

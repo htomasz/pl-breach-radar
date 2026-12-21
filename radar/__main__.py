@@ -13,11 +13,13 @@ import yaml
 
 from .ai import classify_items, hidden
 from .archive import Archive
+from .firms import Firms
 from .group import assign_groups
 from .meta import Stats, Status
 from .notify import notify
 from .render import render_all
 from .models import parse_iso
+from .sector import sector_names
 from .sources import fetch_source, fetch_stat, load_reported, passes_filter, set_excludes
 from .store import Store
 from .translate import translate_items
@@ -128,10 +130,17 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
     ai_cfg = cfg.get("ai") or {}
     classify_items(store.sorted(), ai_cfg, session)
+    hide = ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else []
+    # branża: AI pytane raz o każdą nową firmę, wynik w data/firms.json
+    firms = Firms(state.parent / "firms.json", cfg.get("firm_sectors"))
+    firms.apply_fixes(store.sorted())
+    firms.classify([i for i in store.sorted() if not hidden(i, hide)], ai_cfg,
+                   sector_names(cfg.get("sectors")), session)
+    firms.save()
+    cfg["_firms"] = firms
     store.save()
     status.save()
     stats.save()
-    hide = ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else []
     shown_all = store.sorted(cfg.get("max_items", 300))
     shown = [i for i in shown_all if not hidden(i, hide)]
     filtered = [i for i in shown_all if hidden(i, hide)]
@@ -140,7 +149,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
                ctx={"status": status.data, "stats": stats.data, "filtered": filtered,
                     "severity": cfg.get("severity") or {}, "sources": active,
                     "retention": cfg.get("retention_days", 30),
-                    "sectors": cfg.get("sectors"), "cfg": cfg, "archive": archive,
+                    "sectors": cfg.get("sectors"), "firms": firms, "cfg": cfg, "archive": archive,
                     "schedule": {**(cfg.get("schedule") or {}),
                                  **({"minutes": mins} if (mins := cron_minutes(
                                      Path(__file__).resolve().parent.parent / ".github/workflows/radar.yml")) else {})}})

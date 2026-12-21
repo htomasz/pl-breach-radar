@@ -36,7 +36,7 @@ def summarize(items: list[Item], start: datetime, cfg: dict) -> dict:
     its = [i for i in items if start <= i.published_dt < end and i.kind != "kev"]
     its.sort(key=lambda i: i.published_dt, reverse=True)
     groups = assign_groups(its, {**(cfg.get("grouping") or {}), "_keywords": cfg.get("keywords", [])})
-    sectors = assign_sectors(its, cfg.get("sectors"))
+    sectors = assign_sectors(its, cfg.get("sectors"), cfg.get("_firms"), groups)
     names = sector_names(cfg.get("sectors"))
     sev_cfg = cfg.get("severity") or {}
     members: dict[str, list[Item]] = {}

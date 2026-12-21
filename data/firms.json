@@ -1,0 +1,305 @@
+{
+ "firms": {
+  "1password": {
+   "name": "1Password",
+   "sector": "it"
+  },
+  "alab": {
+   "name": "ALAB",
+   "sector": "zdrowie"
+  },
+  "arimr": {
+   "name": "ARiMR",
+   "sector": "administracja"
+  },
+  "arte": {
+   "name": "ARTE",
+   "sector": "media"
+  },
+  "at t": {
+   "name": "AT&T",
+   "sector": "telekom"
+  },
+  "au10tix": {
+   "name": "AU10TIX",
+   "sector": "it"
+  },
+  "autopa": {
+   "name": "Autopay",
+   "sector": "finanse"
+  },
+  "axpo": {
+   "name": "Axpo",
+   "sector": "energetyka"
+  },
+  "biznes": {
+   "name": "biznes.gov.pl",
+   "sector": "administracja"
+  },
+  "booking": {
+   "name": "Booking.com",
+   "sector": "uslugi"
+  },
+  "breachforums": {
+   "name": "BreachForums",
+   "sector": ""
+  },
+  "bromc": {
+   "name": "Bromcom",
+   "sector": "edukacja"
+  },
+  "caix geral de depositos cgd": {
+   "name": "Caixa Geral de Depositos (CGD)",
+   "sector": "finanse"
+  },
+  "carlsberg polsk": {
+   "name": "Carlsberg Polska",
+   "sector": "produkcja"
+  },
+  "cisco": {
+   "name": "Cisco",
+   "sector": "it"
+  },
+  "coinbase": {
+   "name": "Coinbase",
+   "sector": "finanse"
+  },
+  "comarch": {
+   "name": "Comarch",
+   "sector": "it"
+  },
+  "credit agricole": {
+   "name": "Crédit Agricole",
+   "sector": "finanse"
+  },
+  "cyberfolks": {
+   "name": "CyberFolks",
+   "sector": "it"
+  },
+  "decathlon": {
+   "name": "Decathlon",
+   "sector": "handel"
+  },
+  "deichmann": {
+   "name": "Deichmann",
+   "sector": "handel"
+  },
+  "deloitte": {
+   "name": "Deloitte",
+   "sector": "uslugi"
+  },
+  "departament sprawiedliwosci usa": {
+   "name": "Departament Sprawiedliwości USA",
+   "sector": "administracja"
+  },
+  "doordash": {
+   "name": "DoorDash",
+   "sector": "uslugi"
+  },
+  "douglas": {
+   "name": "Douglas",
+   "sector": "handel"
+  },
+  "edenred": {
+   "name": "Edenred",
+   "sector": "finanse"
+  },
+  "etoro": {
+   "name": "eToro",
+   "sector": "finanse"
+  },
+  "eurostar": {
+   "name": "Eurostar",
+   "sector": "transport"
+  },
+  "faktur": {
+   "name": "Faktura.pl",
+   "sector": "it"
+  },
+  "fnatic": {
+   "name": "Fnatic",
+   "sector": "media"
+  },
+  "govee": {
+   "name": "Govee",
+   "sector": "produkcja"
+  },
+  "hashicorp": {
+   "name": "HashiCorp",
+   "sector": "it"
+  },
+  "ikea": {
+   "name": "IKEA",
+   "sector": "handel"
+  },
+  "impel": {
+   "name": "Grupa Impel",
+   "sector": "uslugi"
+  },
+  "jysk": {
+   "name": "JYSK",
+   "sector": "handel"
+  },
+  "kfc": {
+   "name": "KFC",
+   "sector": "uslugi"
+  },
+  "klinik bizet": {
+   "name": "klinika Bizet",
+   "sector": "zdrowie"
+  },
+  "konami": {
+   "name": "Konami",
+   "sector": "media"
+  },
+  "lifestance": {
+   "name": "LifeStance",
+   "sector": "zdrowie"
+  },
+  "liverpool fc": {
+   "name": "Liverpool FC",
+   "sector": "media"
+  },
+  "lot": {
+   "name": "LOT",
+   "sector": "transport"
+  },
+  "nestle": {
+   "name": "Nestlé",
+   "sector": "produkcja"
+  },
+  "olx": {
+   "name": "OLX",
+   "sector": "handel"
+  },
+  "omeg": {
+   "name": "OMEGA",
+   "sector": "produkcja"
+  },
+  "omzrik": {
+   "name": "OMZRiK",
+   "sector": ""
+  },
+  "orlen": {
+   "name": "Orlen",
+   "sector": "energetyka"
+  },
+  "pepper": {
+   "name": "Pepper.pl",
+   "sector": "handel"
+  },
+  "pizz hut": {
+   "name": "Pizza Hut",
+   "sector": "uslugi"
+  },
+  "polregio": {
+   "name": "POLREGIO",
+   "sector": "transport"
+  },
+  "polsk sieci elektroenergetyczne": {
+   "name": "Polskie Sieci Elektroenergetyczne",
+   "sector": "energetyka"
+  },
+  "polsk spolki energetyczne": {
+   "name": "polskie spółki energetyczne",
+   "sector": "energetyka"
+  },
+  "pzh": {
+   "name": "PZH",
+   "sector": "administracja"
+  },
+  "redis": {
+   "name": "Redis",
+   "sector": "it"
+  },
+  "redsys": {
+   "name": "Redsys",
+   "sector": "finanse"
+  },
+  "rolex": {
+   "name": "Rolex",
+   "sector": "produkcja"
+  },
+  "ryanair": {
+   "name": "Ryanair",
+   "sector": "transport"
+  },
+  "smartspot": {
+   "name": "Smartspot",
+   "sector": "handel"
+  },
+  "szpital na brochow": {
+   "name": "szpital na Brochowie",
+   "sector": "zdrowie"
+  },
+  "tauron": {
+   "name": "Tauron",
+   "sector": "energetyka"
+  },
+  "thermomix": {
+   "name": "Thermomix",
+   "sector": "produkcja"
+  },
+  "trend micro": {
+   "name": "Trend Micro",
+   "sector": "it"
+  },
+  "uodo": {
+   "name": "UODO",
+   "sector": "administracja"
+  },
+  "urzad skarbow": {
+   "name": "urząd skarbowy",
+   "sector": "administracja"
+  },
+  "utk": {
+   "name": "UTK",
+   "sector": "administracja"
+  },
+  "vienn life": {
+   "name": "Vienna Life",
+   "sector": "finanse"
+  },
+  "wizz air": {
+   "name": "Wizz Air",
+   "sector": "transport"
+  }
+ },
+ "items": {
+  "3d6f9a77a74f7af6": "ALAB",
+  "41d61435abcb6359": "ALAB",
+  "c3baf369e258044a": "ALAB",
+  "850e9e4845a53e68": "ALAB",
+  "d2267b85be09c32f": "ALAB",
+  "9b132a8ec2069ca5": "ALAB",
+  "663e76d344a9090a": "ALAB",
+  "a623c3d2f04deff6": "ALAB",
+  "caf0cccb9addec47": "ALAB",
+  "77b2b72dc4766f84": "ALAB",
+  "4c0a5bd92c414760": "ALAB",
+  "533c01f8b5e01ff9": "ALAB",
+  "10dfc0276608ed60": "ALAB",
+  "4a35452ac77317a9": "Vienna Life",
+  "5dc4e64ed9ac2c3c": "Vienna Life",
+  "1700cbae1a7d33cd": "Vienna Life",
+  "0c85c9e965860158": "Vienna Life",
+  "74db53671eb5ce12": "Vienna Life",
+  "35117da120b62cb5": "Vienna Life",
+  "7bde6380f0a2be5d": "Vienna Life",
+  "e70e83840d563bf4": "Douglas",
+  "567928686c826eac": "Douglas",
+  "90688690fef7157c": "Thermomix",
+  "89af229602535ef6": "biznes.gov.pl",
+  "cf12c06add56a237": "biznes.gov.pl",
+  "b1ee869b4c587692": "biznes.gov.pl",
+  "a76dcc98058fa160": "biznes.gov.pl",
+  "6aff271d32a5803d": "biznes.gov.pl",
+  "a40d87953e84ddc2": "Polskie Sieci Elektroenergetyczne",
+  "5ee88e0fc525fc70": "Redis",
+  "492277eac06b2372": "Smartspot",
+  "b3cba7d68301677e": "Smartspot",
+  "cd8ab0bb6a494b00": "UODO",
+  "862fc2c91b920f9b": "UODO",
+  "f75f8f459aefc3ab": "BreachForums"
+ }
+}

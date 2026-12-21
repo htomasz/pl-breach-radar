@@ -56,7 +56,7 @@ SYSTEM = (
     "lub dalszym ciągu takiej sprawy; 'poradnik' = porady, jak się chronić, poradniki, analizy ogólne, "
     "wywiady i rankingi bez nowego incydentu; 'reklama' = promocja produktu, usługi, webinaru, "
     "konferencji lub konkursu; 'inne' = cała reszta (np. premiery sprzętu, polityka bez incydentu).\n"
-    "- firm: nazwa poszkodowanej firmy lub instytucji w mianowniku (np. 'Tauron', 'ALAB', 'biznes.gov.pl') "
+    "- firm: nazwa poszkodowanej firmy lub instytucji w mianowniku (np. 'Tauron', 'IKEA', a nie 'Ikei', 'biznes.gov.pl') "
     "TYLKO jeśli jest wprost w t, o lub s; inaczej pusty tekst \"\". Nie zgaduj na podstawie wiedzy własnej.\n"
     "- date: data zdarzenia RRRR-MM-DD, tylko jeśli jest wprost podana; inaczej pusty tekst \"\".\n"
     "- attack: wyciek | ransomware | ddos | wlamanie | phishing | inne.\n"
@@ -209,14 +209,14 @@ def _payload(batch: list[Item]) -> list[dict]:
     return rows
 
 
-def _cloudflare(batch: list[Item], account: str, token: str, model: str, session: requests.Session,
-                plain: bool = False):
-    """plain=False: JSON Mode ze schematem; plain=True: zwykła odpowiedź tekstowa (zapas)."""
-    body = {"messages": [{"role": "system", "content": SYSTEM},
-                         {"role": "user", "content": json.dumps(_payload(batch), ensure_ascii=False)}],
-            "max_tokens": 120 * len(batch) + 200, "temperature": 0}
-    if not plain:
-        body["response_format"] = {"type": "json_schema", "json_schema": schema(len(batch))}
+def _post(session: requests.Session, account: str, token: str, model: str,
+          system: str, rows: list[dict], json_schema: dict | None, max_tokens: int):
+    """Jedno zapytanie. json_schema=None: zwykła odpowiedź tekstowa (zapas dla JSON Mode)."""
+    body = {"messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": json.dumps(rows, ensure_ascii=False)}],
+            "max_tokens": max_tokens, "temperature": 0}
+    if json_schema:
+        body["response_format"] = {"type": "json_schema", "json_schema": json_schema}
     r = session.post(
         f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}",
         headers={"Authorization": f"Bearer {token}"}, json=body,
@@ -240,6 +240,18 @@ def credentials() -> tuple[str, str] | None:
     return account, token
 
 
+def cloudflare(cfg: dict, session: requests.Session):
+    """call(system, rows, schemat | None, max_tokens) → odpowiedź; None bez sekretów albo przy złym modelu."""
+    creds = credentials()
+    if not creds:
+        return None
+    model = cfg.get("model") or DEFAULT_MODEL
+    if not _MODEL.match(model) or ".." in model:
+        log.warning("AI: niepoprawna nazwa modelu w config.yaml — pomijam klasyfikację")
+        return None
+    return lambda system, rows, js, max_tokens: _post(session, *creds, model, system, rows, js, max_tokens)
+
+
 def needs(i: Item) -> bool:
     a = i.extra.get("ai") or {}
     i.extra.pop("ai_try", None)    # licznik z pierwszej wersji (pusta lista od modelu) — próbujemy od nowa
@@ -255,15 +267,13 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     if not todo:
         return 0
     if call is None:
-        creds = credentials()
-        if not creds:
+        ask = cloudflare(cfg, session)
+        if ask is None:
             log.info("AI: brak CF_ACCOUNT_ID/CF_AI_TOKEN — %d wpisów bez klasyfikacji (działają reguły)", len(todo))
             return 0
-        model = cfg.get("model") or DEFAULT_MODEL
-        if not _MODEL.match(model) or ".." in model:
-            log.warning("AI: niepoprawna nazwa modelu w config.yaml — pomijam klasyfikację")
-            return 0
-        call = lambda b, plain=False: _cloudflare(b, *creds, model, session, plain)  # noqa: E731
+
+        def call(b, plain=False):
+            return ask(SYSTEM, _payload(b), None if plain else schema(len(b)), 120 * len(b) + 200)
     size = max(1, min(int(cfg.get("batch", 15)), 25))
     done, stats = 0, Counter()
     for k in range(0, len(todo), size):

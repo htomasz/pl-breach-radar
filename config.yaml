@@ -96,6 +96,13 @@ severity: {}
 #  samorzad: {name: samorząd, keywords: [gmin, starostw, powiat]}   # nowy sektor
 sectors: {}
 
+# Branża konkretnej firmy — wygrywa z AI i słowami kluczowymi, działa też na stare wpisy.
+# Id branży: finanse, energetyka, zdrowie, administracja, handel, telekom, edukacja, transport,
+# it, produkcja, media, uslugi (albo Twoje z `sectors`). "" = bez branży. Przykłady:
+#  Faktura.pl: it
+#  Comarch: [it, uslugi]
+firm_sectors: {}
+
 # Grupowanie wpisów o tym samym podmiocie (np. Orlen) w zwijaną listę na stronie
 grouping:
   enabled: true
@@ -113,6 +120,8 @@ ai:
   model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   batch: 15             # wpisów w jednym zapytaniu (max 25)
   max_per_run: 60       # limit na przebieg — chroni dzienny przydział
+  sectors: true         # AI określa branżę: jedno pytanie na nową firmę, wynik w data/firms.json
+  max_firms_per_run: 50
   hide: [poradnik, reklama]   # te kategorie znikają z listy, RSS i powiadomień (panel „odfiltrowane”)
 
 sources:

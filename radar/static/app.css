@@ -177,7 +177,9 @@ dt{color:var(--amb);white-space:nowrap}dd{margin:0;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.cur,.live:before{animation:none}*{transition:none!important}}
 
 /* sektory */
-.sect{font:10.5px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-right:8px;vertical-align:1px}
+.sect{font:10.5px/1.5 var(--mono);color:var(--mut);background:none;border:1px solid var(--line);border-radius:3px;padding:0 5px;margin:0 8px 0 0;vertical-align:1px;cursor:pointer}
+.sect:hover,.sect.sel{color:var(--acc);border-color:var(--acc)}.atk{color:var(--acc2)}
+.gh .sect,.gh .sev{margin:0}
 .sects{display:grid;gap:1px;margin:10px 0}
 .sb{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(80px,140px) 1fr 28px;gap:8px;font:12px/1.7 var(--mono);cursor:pointer;border-radius:4px;padding:0 6px}
 .sb:hover,.sb:focus-visible{background:rgba(var(--acc-rgb),.07);color:var(--fg)}

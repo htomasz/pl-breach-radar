@@ -1,4 +1,5 @@
-"""Sektory (bank, energetyka, zdrowie…) przypisywane po słowach kluczowych.
+"""Sektory (bank, energetyka, zdrowie…): z firmy (config / AI, radar/firms.py), a gdy firma
+jest nieznana — po słowach kluczowych.
 
 Liczone przy każdym renderze, nie zapisywane w stanie — zmiana listy w config.yaml
 (klucz `sectors`) działa od razu także na stare wpisy. Dopasowanie to początek słowa,
@@ -11,7 +12,12 @@ from __future__ import annotations
 
 import re
 
+from typing import TYPE_CHECKING
+
 from .models import Item
+
+if TYPE_CHECKING:
+    from .firms import Firms
 
 # id → (nazwa, słowa). Kolejność = kolejność na stronie.
 DEFAULT: dict[str, tuple[str, list[str]]] = {
@@ -28,7 +34,7 @@ DEFAULT: dict[str, tuple[str, list[str]]] = {
     ]),
     "zdrowie": ("zdrowie", [
         "szpital", "klinik", "alab", "diagnosty", "laborator", "przychodni", "nfz", "medyczn",
-        "medycyn", "pacjent", "lekar", "zdrowot", "aptek", "health", "hospital", "medical",
+        "medycyn", "pacjent", "lekar", "zdrowot", "aptek", "health", "hospital=", "hospitals=", "medical",
         "pharma",
     ]),
     "administracja": ("administracja", [
@@ -36,7 +42,7 @@ DEFAULT: dict[str, tuple[str, list[str]]] = {
         "samorząd", "powiat", "zus", "krus", "epuap", "mobywatel", "policj", "wojsk",
         "prokurat", "sąd", "government", "municipal", "public sector",
     ]),
-    "handel": ("e-commerce", [
+    "handel": ("handel", [
         "sklep", "e-commerce", "ecommerce", "allegro", "temu", "shein", "zalando", "douglas",
         "decathlon", "jysk", "pepper", "booking", "empik", "thermomix", "zamówie", "retail",
         "shop", "store",
@@ -57,6 +63,16 @@ DEFAULT: dict[str, tuple[str, list[str]]] = {
     "it": ("IT i hosting", [
         "comarch", "cyberfolks", "hosting", "home.pl", "ovh", "oprogramowani", "software",
         "saas", "chmur", "cloud", "dostawc it",
+    ]),
+    "produkcja": ("produkcja", [
+        "fabryk", "browar", "manufactur",
+    ]),
+    "media": ("media i rozrywka", [
+        "telewizj", "wydawnictw", "klub piłkarsk", "entertainment", "gaming",
+    ]),
+    "uslugi": ("usługi", [
+        "kancelari", "hotel", "restaurac", "hospitality", "professional services", "business services",
+        "consulting",
     ]),
 }
 
@@ -86,12 +102,19 @@ def sector_names(cfg: dict | None = None) -> dict[str, str]:
     return {sid: name for sid, name, _ in _compile(cfg)}
 
 
-def assign_sectors(items: list[Item], cfg: dict | None = None) -> dict[str, list[str]]:
+def assign_sectors(items: list[Item], cfg: dict | None = None, firms: Firms | None = None,
+                   groups: dict[str, str] | None = None) -> dict[str, list[str]]:
     """{item.id: [sektor, …]} — tylko wpisy z co najmniej jednym sektorem (bez CISA KEV)."""
     table = _compile(cfg)
+    names, groups = {sid for sid, _, _ in table}, groups or {}
     out: dict[str, list[str]] = {}
     for i in items:
         if i.kind == "kev":
+            continue
+        known = firms.of_item(i, groups.get(i.id)) if firms else None
+        if known is not None and (not known or names & set(known)):
+            if hits := [s for s in known if s in names]:
+                out[i.id] = hits
             continue
         head = " ".join([i.title, i.extra.get("orig_title") or "",
                          i.extra.get("domain") or "", i.extra.get("sector") or ""]).lower()
