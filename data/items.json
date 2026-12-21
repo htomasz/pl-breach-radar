@@ -2,6 +2,42 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Czy w 2027 r. unijne przepisy doprowadzą do wycieku naszych wyszukiwań w Google? Polski badacz: złamałem anonimizację",
+  "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQM1d5Z1gtcjZralV3UnpUMHNiaUx0ZmFkNFR2M3ZVdGZCZE5FMUt2NjBUd1ZlVUQzbVpFNVFhV0ZDSy1pbGNZcnRMdUdJUS15RXlFb2dpZi05OGRwOU5nb2tsMld2YmR0TlBsb3RwM0I0eTh2T1ZNd2dYNkJVT2ZfV0ROSXA4eWFGZnBHSmV6bUZxLU5VNE5DVUtOSGhGZkZXWkctX2ktQWt3VEFSMW5oVzN6ZFBSSVhBQkdkR1RHY1E3NnRIWlVUSWZhQUh4NGNaNkFjVUJadERIc2ZYa3BRSTJVS0tVU2x0TnJv?oc=5",
+  "published": "2026-12-21T06:00:08+00:00",
+  "summary": "via Gazeta Prawna",
+  "kind": "news",
+  "extra": {},
+  "id": "ccdb0c502f2343f4",
+  "first_seen": "2026-12-21T06:05:28+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Rolex zhakowany. Wyciekły dane klientów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/rolex-zhakowany-wyciekly-dane-klientow",
+  "published": "2026-12-21T05:49:34+00:00",
+  "summary": "Rolex padł ofiarą cyberataku, w wyniku którego doszło do naruszenia bezpieczeństwa danych klientów. Znany producent zegarków ostrzega przed konsekwencjami wycieku.",
+  "kind": "news",
+  "extra": {},
+  "id": "c675b7348ab005b3",
+  "first_seen": "2026-12-21T06:05:19+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Rolex zhakowany. Wyciekły dane klientów",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPd2dPZk1kaWY2OGRLQVpFa25HeFFMSUpkZURERWxuMDlJWEU1Wk9Dd3FwbmtmT0c5OUV1Nm5qS0dYWDhOWkZsSlhtU0tmNzVGZ05nTjhxbFlJSkpSdzJDanEwWE41WHdHYjZyNHFqOUhpT045WU1ISER4bElKZUZIQzE1bktnQ3ZNbXFaNjdOclFnbE00bGtTNGhKZEpDY2J2?oc=5",
+  "published": "2026-12-21T05:49:34+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {},
+  "id": "3bf17e654cf85d82",
+  "first_seen": "2026-12-21T06:05:28+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych w sieci kosmetycznej. Hakerzy uzyskali dostęp do informacji klientów",
   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOVkF2MHRBeGdhakJ2b1FpM3dEZFQ3Tk9oYXAwLWhyaHJnaEVndi1WVnFtdWVWRXdRVmFCWXNZa21BWnAxVmR0bjh0X19CR1dNNnp2TnFDQmRwbkUtRkR4SXotVHlGN3hVSHlBYW9GYjNCRXdTWlUwOFNmQnVRbldReWdON0FPQXFSR0FkV2xCSEVVTzdiODdsX1hDR2pVTEFkUEZ4LU96LWZCU1RtNUx0czhkYTFDUUNWbVY3UlFrWnRyYWVBUXB5VDVGTW1qWTY2QVBPZG84TXdiRFNEZjlYdkFzMnY4Zw?oc=5",
   "published": "2026-12-20T22:09:41+00:00",
@@ -1867,6 +1903,18 @@
   "extra": {},
   "id": "37a693dfcf325fd8",
   "first_seen": "2026-12-18T19:48:23+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na Orlen. Możliwe problemy z płatnościami",
+  "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVG1NVHNiN2ZmeUd0SmRaUGJSdFFheWZQeVF2cGFoZzJ5T1hTc01seHNfQ1ZYYXZmSGtTbzN0b0tzcTFXcUkyYUNpcEZXRDF5Yl9BQmQzT2JKSTFrZWp5MXptc2N5azFRZWJSN3lYaUx1b0ZBQ1Z2QmZ6ZzdDSjAwQg?oc=5",
+  "published": "2026-12-17T11:46:14+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {},
+  "id": "7cf36cba346bb95e",
+  "first_seen": "2026-12-21T06:05:28+00:00"
  },
  {
   "source": "cyberdefence24",
