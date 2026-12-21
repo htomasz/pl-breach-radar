@@ -40,25 +40,24 @@
   // sprzątanie po starej, usuniętej wersji „nowe od wizyty” (18.12)
   ["lastVisit", "visitBase", "visitFirst"].forEach((k) => { try { localStorage.removeItem("radar." + k); } catch (e) { /* tryb prywatny */ } });
 
-  /* ── nowe od Twojej ostatniej wizyty ─────────────────────
-     W przeglądarce (localStorage) są tylko dwie liczby: seenActive = ostatnia aktywność,
-     seenBase = koniec poprzedniej wizyty. Nic nie wychodzi poza przeglądarkę.
-     F5 / powrót w ciągu 30 min = ta sama wizyta (znaczniki zostają); wiele kart dzieli stan.
-     Nowy = radar zobaczył go po seenBase i jest opublikowany najwyżej 48 h przed nią
+  /* ── nowe od Twojego poprzedniego wejścia ─────────────────
+     W przeglądarce (localStorage) są tylko dwie liczby: seenGen = wersja danych (R.generated),
+     którą ostatnio widziałeś, i seenAt = kiedy. Nic nie wychodzi poza przeglądarkę.
+     Każde załadowanie strony (też F5) to „widziane”: następne pokaże tylko to, co doszło
+     od tamtej wersji danych. Wiele kart dzieli stan.
+     Nowy = radar zobaczył go po seenGen i jest opublikowany najwyżej 48 h przed nią
      (stare artykuły z nowo dodanego źródła nie udają nowych). */
-  const SESSION = 1800, FRESH = 172800;
+  const FRESH = 172800;
   const num = (k) => { const v = LS.get(k, 0); return typeof v === "number" && Number.isFinite(v) && v > 0 && v <= NOW + 86400 ? v : 0; };
-  const seenActive = num("seenActive");
-  let seenBase = seenActive ? (NOW - seenActive > SESSION ? seenActive : num("seenBase")) : 0;
-  let remember = true;
-  const touch = () => { if (remember) LS.set("seenActive", Math.floor(Date.now() / 1000)); };
-  LS.set("seenBase", seenBase); touch();
-  addEventListener("pagehide", touch);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) touch(); });
-  setInterval(() => { if (!document.hidden) touch(); }, 300000);
+  const GEN = Number.isFinite(+R.generated) && +R.generated > 0 ? +R.generated : Math.floor(NOW);
+  // migracja z wersji „sesja 30 min”: ostatnia aktywność służy za punkt odniesienia raz
+  const legacy = num("seenActive");
+  ["seenBase", "seenActive"].forEach((k) => { try { localStorage.removeItem("radar." + k); } catch (e) { /* tryb prywatny */ } });
+  const seenBase = num("seenGen") || legacy;
+  const seenAt = num("seenAt") || legacy;
+  LS.set("seenGen", Math.max(seenBase, GEN)); LS.set("seenAt", Math.floor(NOW));
   const forgetSeen = () => {
-    remember = false;
-    ["seenBase", "seenActive"].forEach((k) => { try { localStorage.removeItem("radar." + k); } catch (e) { /* tryb prywatny */ } });
+    ["seenGen", "seenAt"].forEach((k) => { try { localStorage.removeItem("radar." + k); } catch (e) { /* tryb prywatny */ } });
   };
   const isNew = (a) => !!seenBase && +a.dataset.fs > seenBase && +a.dataset.ts > seenBase - FRESH;
   const nowe = (n) => n === 1 ? "nowy wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe wpisy" : "nowych wpisów";
@@ -68,7 +67,7 @@
     const n = $$("article.is-new", g).length;
     if (!n) return;
     const b = document.createElement("span"); b.className = "gnew"; b.textContent = "+" + n;
-    b.title = n + " od Twojej wizyty"; const gn = $(".gname", g); if (gn) gn.after(b);
+    b.title = n + " od Twojego poprzedniego wejścia"; const gn = $(".gname", g); if (gn) gn.after(b);
   });
   $$("#feed details.dayg").forEach((d) => d.classList.toggle("has-new", !!$("article.is-new", d)));
 
@@ -128,7 +127,7 @@
       const vis = $$("article:not([hidden])", d).length;
       d.hidden = !vis;
       $(".dcnt", d).textContent = vis + " " + plural(vis);
-      // bez filtrów: dni z nowymi od Twojej wizyty są rozwinięte, reszta zwinięta
+      // bez filtrów: dni z nowymi od poprzedniego wejścia są rozwinięte, reszta zwinięta
       if (act) { if (vis) d.open = true; } else { d.open = d.classList.contains("has-new"); $$("details.grp", d).forEach((g) => (g.open = false)); }
     });
     $$(".hm[data-day]").forEach((c) => c.classList.toggle("sel", c.dataset.day === st.day));
@@ -164,10 +163,10 @@
   function seenLine() {
     const p = $("#seen"); if (!p) return;
     p.textContent = ""; p.hidden = false;
-    if (!seenBase) { p.textContent = "// nowe wpisy zaznaczymy przy Twojej następnej wizycie"; return; }
-    const ago = rel(seenBase);
-    if (!newTotal) { p.textContent = `// od Twojej wizyty (${ago}): nic nowego`; return; }
-    p.append(`// od Twojej wizyty (${ago}): `);
+    if (!seenBase) { p.textContent = "// nowe wpisy zaznaczymy przy Twoim następnym wejściu"; return; }
+    const ago = rel(seenAt || seenBase);
+    if (!newTotal) { p.textContent = `// od poprzedniego wejścia (${ago}): nic nowego`; return; }
+    p.append(`// od poprzedniego wejścia (${ago}): `);
     const b = document.createElement("b"); b.textContent = `${newTotal} ${nowe(newTotal)}`; p.append(b, " · ");
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn";
     btn.textContent = st.fresh ? "pokaż wszystko" : "pokaż tylko nowe";
@@ -252,7 +251,7 @@
     ["rw", "tylko ransomware"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")],
     ["grep <tekst>", "szukaj"], ["theme green|amber|blue", "motyw"], ["check <domena>", "czy domena jest w danych"],
     ["open · close", "rozwiń / zwiń"], ["export csv|json", "pobierz dane"], ["status", "panel źródeł"],
-    ["threads", "tylko wątki"], ["new", "tylko nowe od Twojej wizyty"], ["forget", "zapomnij czas wizyty (localStorage)"],
+    ["threads", "tylko wątki"], ["new", "tylko nowe od poprzedniego wejścia"], ["forget", "zapomnij, co widziałeś (localStorage)"],
     ["clear", "wyczyść filtry"], ["boot", "intro jeszcze raz"],
   ];
   const CMDS = {
@@ -275,10 +274,10 @@
     rw: () => { st.rw = !st.rw; apply(); ok("ransomware only: " + (st.rw ? "on" : "off")); },
     threads: () => { st.threads = !st.threads; apply(); ok("tylko wątki: " + (st.threads ? "on" : "off")); },
     new: () => {
-      if (!newTotal) return err(seenBase ? "nic nowego od Twojej wizyty" : "pierwsza wizyta — nowe zaznaczymy następnym razem");
+      if (!newTotal) return err(seenBase ? "nic nowego od poprzedniego wejścia" : "pierwsze wejście — nowe zaznaczymy następnym razem");
       st.fresh = !st.fresh; apply(); ok("tylko nowe: " + (st.fresh ? "on" : "off"));
     },
-    forget: () => { forgetSeen(); ok("zapomniano czas wizyty"); },
+    forget: () => { forgetSeen(); ok("zapomniano — następne wejście jak pierwsze"); },
     day: (a) => { if (a && !/^\d{4}-\d{2}-\d{2}$/.test(a)) return err("użycie: :day 2026-12-18"); st.day = a || ""; apply(); ok("day=" + (st.day || "all")); },
     sector: (a) => {
       if (!a || a === "all") st.sector = "";
@@ -480,7 +479,7 @@
   if (isActive()) apply();
   else {
     chips(); seenLine(); $$('.tile[data-act="all"]').forEach((t) => t.classList.add("on"));
-    $$("#feed details.dayg.has-new").forEach((d) => (d.open = true));   // dni z nowymi od Twojej wizyty
+    $$("#feed details.dayg.has-new").forEach((d) => (d.open = true));   // dni z nowymi od poprzedniego wejścia
   }
   boot(false);
 })();

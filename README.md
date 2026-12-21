@@ -129,10 +129,10 @@ radar@pl-breach:~$ ./radar --whoami
  :            paleta komend (↑↓ historia)     :check domena.pl   czy domena jest w danych
  r · t        ransomware · motyw              :export csv        csv · json
  ?            pomoc        Esc  wyczyść       :status · :boot    panel źródeł · intro
-                                              :new · :forget     tylko nowe · zapomnij wizytę
+                                              :new · :forget     tylko nowe · zapomnij
 ```
 
-- **Nowe od Twojej wizyty** — wpisy, które doszły od poprzedniej wizyty, mają fioletowy pasek po lewej, wątek dostaje „+N”, a dni z nowymi są rozwinięte; pod paskiem: „od Twojej wizyty (1h temu): 7 nowych · pokaż tylko nowe” (`#new=1`, `:new`). F5 albo powrót w ciągu 30 min to ta sama wizyta. W przeglądarce (localStorage) są tylko dwie liczby — czas wizyty; nic nie jest wysyłane, `:forget` je kasuje. Pierwsza wizyta i tryb incognito niczego nie zaznaczają.
+- **Nowe od poprzedniego wejścia** — wpisy, które doszły od poprzedniego załadowania strony, mają fioletowy pasek po lewej, wątek dostaje „+N”, a dni z nowymi są rozwinięte; pod paskiem: „od poprzedniego wejścia (5h temu): 7 nowych · pokaż tylko nowe” (`#new=1`, `:new`). Każde załadowanie (też F5) oznacza wszystko jako widziane — przy następnym zostają tylko świeże. W przeglądarce (localStorage) są tylko dwie liczby — wersja danych i czas wejścia; nic nie jest wysyłane, `:forget` je kasuje. Pierwsze wejście i tryb incognito niczego nie zaznaczają.
 - **Filtry w URL** — `#q=tauron&src=sekurak&since=7d` otwiera dokładnie ten widok, można podesłać link.
 - **Panele** — heatmapa aktywności z 30 dni, top grupy i sektory ransomware w PL, status każdego źródła z linkiem do jego RSS.
 - **Feedy RSS per wątek i per źródło** — `feeds/group-orlen.xml`, `feeds/source-sekurak.xml`.
