@@ -18,12 +18,12 @@
   "arimr": {
    "name": "ARiMR",
    "sector": "administracja",
-   "v": 1
+   "v": 2
   },
   "arte": {
    "name": "ARTE",
    "sector": "media",
-   "v": 1
+   "v": 2
   },
   "at t": {
    "name": "AT&T",
@@ -67,8 +67,8 @@
   },
   "bromc": {
    "name": "Bromcom",
-   "sector": "it",
-   "v": 1
+   "sector": "edukacja",
+   "v": 2
   },
   "caix geral de depositos cgd": {
    "name": "Caixa Geral de Depositos (CGD)",
@@ -83,7 +83,7 @@
   "cisco": {
    "name": "Cisco",
    "sector": "it",
-   "v": 1
+   "v": 2
   },
   "coinbase": {
    "name": "Coinbase",
@@ -108,7 +108,7 @@
   "decathlon": {
    "name": "Decathlon",
    "sector": "handel",
-   "v": 1
+   "v": 2
   },
   "deichmann": {
    "name": "Deichmann",
@@ -193,7 +193,7 @@
   "klinik bizet": {
    "name": "klinika Bizet",
    "sector": "zdrowie",
-   "v": 1
+   "v": 2
   },
   "konami": {
    "name": "Konami",
@@ -208,7 +208,7 @@
   "lifestance": {
    "name": "LifeStance",
    "sector": "zdrowie",
-   "v": 1
+   "v": 2
   },
   "liverpool fc": {
    "name": "Liverpool FC",
@@ -218,7 +218,7 @@
   "lot": {
    "name": "LOT",
    "sector": "transport",
-   "v": 1
+   "v": 2
   },
   "mrit": {
    "name": "MRiT",
@@ -243,7 +243,7 @@
   "omzrik": {
    "name": "OMZRiK",
    "sector": "",
-   "v": 1
+   "v": 2
   },
   "orlen": {
    "name": "Orlen",
@@ -283,7 +283,7 @@
   "pzh": {
    "name": "PZH",
    "sector": "zdrowie",
-   "v": 1
+   "v": 2
   },
   "redis": {
    "name": "Redis",
@@ -303,7 +303,7 @@
   "ryanair": {
    "name": "Ryanair",
    "sector": "transport",
-   "v": 1
+   "v": 2
   },
   "saxo": {
    "name": "Saxo",
@@ -313,7 +313,7 @@
   "smartspot": {
    "name": "Smartspot",
    "sector": "handel",
-   "v": 1
+   "v": 2
   },
   "szpital na brochow": {
    "name": "szpital na Brochowie",
@@ -353,17 +353,22 @@
   "utk": {
    "name": "UTK",
    "sector": "transport",
-   "v": 1
+   "v": 2
   },
   "vienn life": {
    "name": "Vienna Life",
    "sector": "finanse",
    "v": 2
   },
+  "wielun": {
+   "name": "Wieluń",
+   "sector": "administracja",
+   "v": 2
+  },
   "wizz air": {
    "name": "Wizz Air",
    "sector": "transport",
-   "v": 1
+   "v": 2
   }
  }
 }

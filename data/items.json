@@ -2,6 +2,27 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych klientów z sieci IKEA",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNXzhZU0daeExTRkhwYXBYaUQtTWJMTk03aFF2ZTR4eUFaWWNqam5fQnV3T1FFNEotQ2Nwamk3eVQ3OG03a0pFVVBfd0lqLTBIRWtCYWtzV2lHUC1XR0lTWWdDSzFwNllkRFI4dGFJRDA2MUdNNzk4Wm1sSHhJblhDb21VVV9mSTFt?oc=5",
+  "published": "2026-12-21T22:20:00+00:00",
+  "summary": "via Trojmiasto.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
+  "id": "21a149718adc2159",
+  "first_seen": "2026-12-21T22:25:55+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "IKEA potwierdza cyberatak. Polscy klienci mają czekać na wiadomość",
   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcHlXb0ZrdThtUGRJVm9tTWhJdlVHZWU4QUlNUWZyNGdJN2Z3QWlxSThPQzM3TVFZUTdzMWgzUHRNTFFVY0FVMWRyd25tQzRTLUdSWDQ5THpoSWVTTENPZzA3Z1BsWGJFLUppWE9YdUNlb3FleGFrc1FTc1FNMjdQRVZacDFHMUZUS0ZoU24tRTNjYTZCWmk3RjlDeUd1aHF0clJqX2xJc2ZadnE0d2hHQnNKS1ViU3ZoRGtNdGRES1BieW5O?oc=5",
   "published": "2026-12-21T21:50:00+00:00",
@@ -914,9 +935,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
     "attack": "inne",
     "data": []
@@ -935,7 +956,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
@@ -956,7 +977,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
@@ -977,9 +998,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
     "attack": "inne",
     "data": []
@@ -998,7 +1019,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -1019,7 +1040,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "eToro",
     "date": null,
@@ -1040,7 +1061,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Korea Hydro & Nuclear Power",
     "date": null,
@@ -1061,9 +1082,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Korea Hydro & Nuclear Power",
     "date": null,
     "attack": "wyciek",
     "data": []
@@ -1082,7 +1103,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
@@ -1103,9 +1124,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
-    "firm": "Microsoft",
+    "firm": null,
     "date": null,
     "attack": "inne",
     "data": []
@@ -1124,7 +1145,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -1145,11 +1166,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
-    "firm": "Orlen, Tauron",
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
     "date": null,
-    "attack": "wyciek",
+    "attack": "inne",
     "data": []
    }
   },
@@ -1166,9 +1187,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
-    "firm": "Google",
+    "firm": null,
     "date": null,
     "attack": "inne",
     "data": []
@@ -1187,7 +1208,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
@@ -1208,7 +1229,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
@@ -1231,11 +1252,11 @@
    "orig_title": "Multiple Bangladeshi banks suspend digital services to address cyberattack risks",
    "translated": "google",
    "ai": {
-    "v": 3,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "ddos",
+    "attack": "wlamanie",
     "data": []
    }
   },
@@ -1252,7 +1273,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
@@ -1273,7 +1294,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -1311,9 +1332,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Wieluń",
     "date": null,
     "attack": "wyciek",
     "data": []
@@ -1332,7 +1353,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -1353,7 +1374,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -1374,8 +1395,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "poradnik",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wyciek",
@@ -1395,7 +1416,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Deichmann, JYSK, Douglas",
     "date": null,
@@ -1416,7 +1437,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Deichmann, JYSK, Douglas",
     "date": null,
@@ -1437,7 +1458,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1460,7 +1481,7 @@
    "domain": "nestle.com",
    "pwn_count": 1048287,
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Nestlé",
     "date": "2026-12-07",
@@ -1485,7 +1506,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -1506,7 +1527,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
@@ -1527,7 +1548,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1548,10 +1569,10 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Faktura.pl",
-    "date": "2026-12-19",
+    "date": null,
     "attack": "wyciek",
     "data": []
    }
@@ -1571,14 +1592,12 @@
    "orig_title": "1Password to stop using Linux devices after fake job interview led to breach",
    "translated": "google",
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
-    "attack": "wyciek",
-    "data": [
-     "haslo"
-    ]
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "73562f1d93a25fb8",
@@ -1594,7 +1613,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "OLX",
     "date": null,
@@ -1615,7 +1634,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "OLX",
     "date": null,
@@ -1636,7 +1655,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1657,11 +1676,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
+    "attack": "inne",
     "data": []
    }
   },
@@ -1678,7 +1697,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1699,7 +1718,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1720,7 +1739,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1741,7 +1760,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "inne",
     "firm": null,
     "date": null,
@@ -1762,10 +1781,10 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "faktura.pl",
-    "date": "2026-12-17",
+    "date": null,
     "attack": "wyciek",
     "data": []
    }
