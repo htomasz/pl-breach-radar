@@ -43,6 +43,8 @@ jobs:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RANSOMWARE_LIVE_API_KEY: ${{ secrets.RANSOMWARE_LIVE_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}   # klasyfikacja AI (token: tylko Workers AI)
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           TRANSLATE_BACKEND: ${{ vars.TRANSLATE_BACKEND }}   # puste = auto (DeepL > Anthropic > Google)
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python -m radar

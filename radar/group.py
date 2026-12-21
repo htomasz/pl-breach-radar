@@ -14,6 +14,8 @@ Heurystyka:
 - wpis trafia do największej pasującej grupy (Orlen wygrywa z „Gawkowski”),
 - etykieta: mianownik (Thermomixa → Thermomix), domena (biznes.gov.pl), a gdy po nazwie
   prawie zawsze stoi to samo drugie słowo — dwa słowa (Trend Micro, Wizz Air),
+- wpisy, dla których AI (radar/ai.py) podało firmę, grupuje się po tej firmie, w oknie czasowym
+  (window_days, domyślnie 7 dni przerwy) — reguły powyżej działają dla reszty i gdy AI nie działa,
 - przetłumaczone wpisy (EN → PL) liczą też oryginalny tytuł, a wpis bez nazwy w tytule
   („Polscy giganci energetyczni…”) dołącza do istniejącej grupy, jeśli jej nazwa jest
   w oryginalnym tytule albo na początku opisu („Orlen and Tauron have been hit…”).
@@ -22,6 +24,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
+from datetime import timedelta
 
 from .models import Item
 
@@ -96,11 +99,8 @@ def _stopped(w: str, s: str, stop: set[str]) -> bool:
     return s in stop or low in stop or low.split("-")[0] in stop   # PESEL-e, PESEL-em
 
 
-def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
-    """Zwraca {item.id: nazwa_grupy} tylko dla wpisów, które trafiły do grupy."""
-    cfg = cfg or {}
-    if not cfg.get("enabled", True):
-        return {}
+def _rule_groups(items: list[Item], cfg: dict) -> dict[str, str]:
+    """Grupowanie regułami (nazwy własne w tytułach) — fallback dla wpisów bez firmy od AI."""
     min_items = cfg.get("min_items", 2)
     stop = DEFAULT_STOP | {s.lower() for s in cfg.get("stopwords", [])}
     stop |= {stem(k) for k in cfg.get("_keywords", [])}  # „Cyberatak”, „Wyciek” to nie podmioty
@@ -231,3 +231,98 @@ def _label(s: str, forms: Counter, doms: Counter, titles: list[str], stop: set[s
         w = w.capitalize()
     w2 = _second_word(s, titles, stop)
     return f"{w} {w2}" if w2 else w
+
+
+# ───────────────────────────── grupowanie po firmie od AI ─────────────────────────────
+
+_KEY_DROP = {"sa", "s", "a", "sp", "z", "o", "oo", "spółka", "spolka", "akcyjna", "group", "inc", "ltd",
+             "plc", "ag", "gmbh", "se", "llc", "corp", "corporation", "company", "co",
+             "pl", "com", "eu", "net", "org", "io", "gov", "www"}
+_GENERIC = {"bank", "grupa", "urząd", "ministerstwo", "szpital", "gmina", "miasto", "uniwersytet",
+            "sąd", "policja", "państwo", "spółka", "firma", "sklep", "portal", "serwis"}
+
+
+def firm_key(name: str) -> tuple[str, ...]:
+    """Tauron S.A. / TAURON / Tauronu → ("tauron",); biznes.gov.pl → ("biznes",)."""
+    words = [w for w in re.findall(r"\w+", name.casefold()) if w not in _KEY_DROP]
+    return tuple(stem(w) for w in words)
+
+
+def _canon(keys: set[tuple[str, ...]]) -> dict[tuple[str, ...], tuple[str, ...]]:
+    """TAURON Sprzedaż → Tauron (krótszy klucz będący początkiem dłuższego), ale nie „Bank X” → „Bank”."""
+    out = {}
+    for k in sorted(keys, key=len):
+        base = next((b for b in out.values() if len(b) < len(k) and k[:len(b)] == b
+                     and len(b[0]) >= 4 and b[0] not in _GENERIC), None)
+        out[k] = base or k
+    return out
+
+
+def _clusters(items: list[Item], window: timedelta) -> list[list[Item]]:
+    items = sorted(items, key=lambda i: i.published_dt)
+    out: list[list[Item]] = []
+    for i in items:
+        if out and i.published_dt - out[-1][-1].published_dt <= window:
+            out[-1].append(i)
+        else:
+            out.append([i])
+    return out
+
+
+def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
+    """Zwraca {item.id: nazwa_grupy} tylko dla wpisów, które trafiły do grupy."""
+    cfg = cfg or {}
+    if not cfg.get("enabled", True):
+        return {}
+    min_items = cfg.get("min_items", 2)
+    window = timedelta(days=cfg.get("window_days", 7))
+    aliases = {stem(k): v for k, v in (cfg.get("aliases") or {}).items()}
+
+    news = [i for i in items if i.kind == "news"]
+    firm = {i.id: f for i in news if (f := (i.extra.get("ai") or {}).get("firm")) and firm_key(f)}
+    canon = _canon({firm_key(f) for f in firm.values()})
+    by_key: dict[tuple, list[Item]] = defaultdict(list)
+    for i in news:
+        if i.id in firm:
+            by_key[canon[firm_key(firm[i.id])]].append(i)
+
+    # klastry: ta sama firma, kolejne wpisy nie dalej niż `window` od poprzedniego
+    clusters = []    # (klucz, etykieta, członkowie)
+    used_labels: set[str] = set()
+    for key, its in by_key.items():
+        for n, cl in enumerate(reversed(_clusters(its, window))):   # najnowszy klaster bez daty w nazwie
+            forms = Counter(firm[i.id] for i in cl)
+            label = aliases.get(key[0]) if len(key) == 1 and key[0] in aliases else None
+            label = label or max(forms, key=lambda f: (firm_key(f) == key, forms[f], -len(f)))
+            if label.isupper() and len(label) > 4 and " " not in label:
+                label = label.capitalize()        # TAURON → Tauron, jak w regułach
+            if n or label in used_labels:
+                label = f"{label} ({cl[0].published_dt:%d.%m})"
+            used_labels.add(label)
+            clusters.append((key, label, cl))
+
+    result = {i.id: label for _, label, cl in clusters for i in cl}
+
+    def near(i: Item, cl: list[Item]) -> bool:
+        return cl[0].published_dt - window <= i.published_dt <= cl[-1].published_dt + window
+
+    # reszta: reguły; grupa z reguł o tej samej firmie (Tauron) dołącza do klastra AI
+    rest = [i for i in items if i.id not in firm]
+    by_id = {i.id: i for i in rest}
+    for iid, lbl in _rule_groups(rest, cfg).items():
+        it = by_id[iid]
+        k = firm_key(lbl)
+        k = canon.get(k, k)
+        hit = [c for c in clusters if c[0] == k and near(it, c[2])]
+        result[iid] = max(hit, key=lambda c: len(c[2]))[1] if hit else lbl
+    # pojedyncze wpisy bez firmy od AI: dołącz do klastra, jeśli nazwa firmy jest w tytule
+    for it in rest:
+        if it.id in result or it.kind != "news":
+            continue
+        caps = {stem(w) for w, _, cap, _d in _tokens(it.title) if cap}
+        hit = [c for c in clusters if c[0] and set(c[0]) <= caps and near(it, c[2])]
+        if hit:
+            result[it.id] = max(hit, key=lambda c: len(c[2]))[1]
+
+    sizes = Counter(result.values())
+    return {k: v for k, v in result.items() if sizes[v] >= min_items}

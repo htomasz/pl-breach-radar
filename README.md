@@ -224,12 +224,32 @@ python -m radar --no-notify     # bez powiadomień
 | `RANSOMWARE_LIVE_API_KEY` | darmowy klucz PRO z my.ransomware.live (+ `url_auth` w config.yaml) — stabilniejsze niż publiczne API |
 | `DEEPL_API_KEY` | tłumaczenie przez DeepL (Free: klucz kończy się `:fx`) |
 | `ANTHROPIC_API_KEY` | tłumaczenie przez Claude (`TRANSLATE_MODEL`, domyślnie `claude-haiku-5-5`) |
+| `CF_ACCOUNT_ID` · `CF_AI_TOKEN` | klasyfikacja AI przez Cloudflare Workers AI (poniżej) |
 | `NTFY_URL` · `NTFY_TOKEN` | push przez ntfy |
 | `TELEGRAM_BOT_TOKEN` · `TELEGRAM_CHAT_ID` | wiadomości z bota |
 | `WEBHOOK_URL` | `POST {"items": [...]}`, np. webhook Home Assistanta |
 
 Bez kluczy tłumaczenie idzie przez darmowy, nieoficjalny endpoint Google. Variable `TRANSLATE_BACKEND=none|google` wymusza konkretny tryb.
 Pierwszy przebieg nie wysyła powiadomień, żeby nie zalać Cię historią.
+
+### Klasyfikacja AI (opcjonalna, darmowa)
+
+Każdy nowy news trafia raz do małego modelu na Cloudflare Workers AI (darmowe 10 000 neuronów
+dziennie, Cloudflare nie trenuje na tych danych). Model ocenia, czy to **incydent**, **poradnik**,
+**reklama** czy **inne**, i podaje poszkodowaną firmę. Poradniki i reklamy znikają z listy, RSS
+i powiadomień (do podejrzenia w panelu „odfiltrowane” pod listą), a wpisy o tej samej firmie
+łączą się w jeden wątek, jeśli dzieli je najwyżej `grouping.window_days` dni.
+
+1. Załóż darmowe konto na dash.cloudflare.com → **AI → Workers AI → Use REST API**.
+2. **Create a Workers AI API Token** (szablon ma tylko uprawnienia *Workers AI – Read* i *Workers AI – Edit*,
+   nic więcej nie dodawaj) → skopiuj token. Skopiuj też **Account ID** z tej samej strony.
+3. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**:
+   `CF_AI_TOKEN` = token, `CF_ACCOUNT_ID` = Account ID.
+
+Bez sekretów albo przy awarii / wyczerpaniu limitu radar działa jak dotąd (grupowanie regułami),
+a niesklasyfikowane wpisy czekają na kolejny przebieg. Wynik modelu jest ściśle walidowany: firma musi
+występować w tytule/opisie wpisu, a z odpowiedzi nie są brane żadne linki ani HTML.
+Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 
 ## `0x08` // konfiguracja
 
@@ -274,9 +294,10 @@ Zmiana filtrów działa też wstecz: przy każdym przebiegu zapisane wpisy są f
 ```
 .
 ├── radar/
-│   ├── __main__.py     # pętla: fetch → filter → translate → group → render → notify
+│   ├── __main__.py     # pętla: fetch → filter → translate → ai → group → render → notify
 │   ├── sources.py      # parsery RSS / ransomware.live / HIBP, filtry, wykluczenia
-│   ├── group.py        # wątki po nazwach własnych (z polską odmianą)
+│   ├── group.py        # wątki: po firmie od AI (okno czasowe) albo po nazwach własnych
+│   ├── ai.py           # klasyfikacja AI: incydent/poradnik/reklama + firma (Cloudflare)
 │   ├── sector.py       # sektory po słowach kluczowych
 │   ├── archive.py      # data/archive/RRRR-MM.json
 │   ├── weekly.py       # tydzień w wyciekach (weekly.html / weekly.xml)

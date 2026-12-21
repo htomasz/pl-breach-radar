@@ -11,6 +11,7 @@ from pathlib import Path
 import requests
 import yaml
 
+from .ai import classify_items, hidden
 from .archive import Archive
 from .group import assign_groups
 from .meta import Stats, Status
@@ -124,13 +125,19 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # tłumaczenie wpisów ze źródeł z lang != pl (tylko nieprzetłumaczonych, wynik zostaje w stanie)
     langs = {s["id"]: s.get("lang", "pl") for s in cfg["sources"]}
     translate_items(store.sorted(), langs, session)
+    # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
+    ai_cfg = cfg.get("ai") or {}
+    classify_items(store.sorted(), ai_cfg, session)
     store.save()
     status.save()
     stats.save()
-    shown = store.sorted(cfg.get("max_items", 300))
+    hide = ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else []
+    shown_all = store.sorted(cfg.get("max_items", 300))
+    shown = [i for i in shown_all if not hidden(i, hide)]
+    filtered = [i for i in shown_all if hidden(i, hide)]
     groups = assign_groups(shown, {**(cfg.get("grouping") or {}), "_keywords": kw})
     render_all(shown, out, os.getenv("SITE_URL", ""), groups,
-               ctx={"status": status.data, "stats": stats.data,
+               ctx={"status": status.data, "stats": stats.data, "filtered": filtered,
                     "severity": cfg.get("severity") or {}, "sources": active,
                     "retention": cfg.get("retention_days", 30),
                     "sectors": cfg.get("sectors"), "cfg": cfg, "archive": archive,
@@ -142,6 +149,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
 
     # przy pierwszym uruchomieniu nie spamujemy całą historią
     if do_notify and not first_run:
+        new_total = [i for i in new_total if not hidden(i, hide)]   # bez poradników i reklam
         new_total.sort(key=lambda i: i.published_dt, reverse=True)
         notify(new_total, session)
     return 1 if errors and errors == len(active) else 0

@@ -295,6 +295,19 @@ def _sector_panel(items: list[Item], sectors: dict[str, list[str]], names: dict[
             f'dopasowanie po słowach kluczowych (config.yaml → sectors), może się mylić</div>')
 
 
+def _filtered_panel(items: list[Item], sev_cfg: dict) -> str:
+    """Wpisy, które AI uznało za poradnik/reklamę — ukryte z listy, ale do podejrzenia (AI się myli)."""
+    if not items:
+        return ""
+    cats = Counter((i.extra.get("ai") or {}).get("cat", "") for i in items)
+    what = " · ".join(f"{escape(c)} {n}" for c, n in cats.most_common())
+    rows = "".join(_article(i, item_severity(i, sev_cfg), show_date=True) for i in items)
+    return (f'<section class="panels"><details class="panel" id="p-ai"><summary class="nav"><span class="dchev">▶</span>'
+            f'odfiltrowane <span class="dim">// AI: {what} — nie wyciek? kliknij, żeby sprawdzić</span></summary>'
+            f'<div class="pbody">{rows}<div class="dim">// klasyfikacja modelem językowym (Cloudflare Workers AI), '
+            f'może się mylić · config.yaml → ai.hide</div></div></details></section>')
+
+
 def _phish_tile(stats: dict) -> str:
     series = [v for _, v in sorted(stats.get("certpl_hole", {}).items())][-14:]
     if not series:
@@ -429,6 +442,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 </section>
 
 <section id="feed">{feed or '<p class="empty">// brak wpisów</p>'}</section>
+{_filtered_panel(ctx.get("filtered") or [], sev_cfg)}
 <p class="nores" id="nores" hidden>// grep: brak dopasowań — <a href="#" id="clr">wyczyść filtry</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a></p>
 
 <footer><span>$ generated {generated}</span><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>

@@ -103,6 +103,17 @@ grouping:
   stopwords: []         # słowa, które nie mają tworzyć grup, np. [Gawkowski]
   aliases:              # wymuszenie nazwy grupy (klucz: słowo z tytułu)
     vienna: Vienna Life
+  window_days: 7        # wpisy o tej samej firmie dalej niż 7 dni od poprzedniego = nowy wątek (tylko AI)
+
+# Klasyfikacja AI (Cloudflare Workers AI, darmowe 10 000 neuronów/dzień ≈ kilkaset wpisów).
+# Działa tylko z sekretami CF_ACCOUNT_ID i CF_AI_TOKEN (README → „Klasyfikacja AI”);
+# bez nich albo przy awarii API wszystko działa jak dotąd (grupowanie regułami).
+ai:
+  enabled: true
+  model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  batch: 15             # wpisów w jednym zapytaniu (max 25)
+  max_per_run: 60       # limit na przebieg — chroni dzienny przydział
+  hide: [poradnik, reklama]   # te kategorie znikają z listy, RSS i powiadomień (panel „odfiltrowane”)
 
 sources:
   # Twoje ręczne zgłoszenia — pliki reported/*.yaml (wzór: reported/_WZOR.yaml)
