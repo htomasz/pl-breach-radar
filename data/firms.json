@@ -13,18 +13,21 @@
   },
   "alab": {
    "name": "ALAB",
-   "sector": "it",
-   "v": 1
+   "sector": "zdrowie",
+   "v": 3,
+   "region": "pl"
   },
   "arimr": {
    "name": "ARiMR",
    "sector": "administracja",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "arte": {
    "name": "ARTE",
    "sector": "media",
-   "v": 2
+   "v": 3,
+   "region": "swiat"
   },
   "at t": {
    "name": "AT&T",
@@ -76,12 +79,14 @@
   "breachforums": {
    "name": "BreachForums",
    "sector": "it",
-   "v": 1
+   "v": 3,
+   "region": "swiat"
   },
   "bromc": {
    "name": "Bromcom",
    "sector": "edukacja",
-   "v": 2
+   "v": 3,
+   "region": "swiat"
   },
   "caix geral de depositos cgd": {
    "name": "Caixa Geral de Depositos (CGD)",
@@ -98,7 +103,8 @@
   "cisco": {
    "name": "Cisco",
    "sector": "it",
-   "v": 2
+   "v": 3,
+   "region": "swiat"
   },
   "coinbase": {
    "name": "Coinbase",
@@ -127,7 +133,8 @@
   "decathlon": {
    "name": "Decathlon",
    "sector": "handel",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "deichmann": {
    "name": "Deichmann",
@@ -149,8 +156,9 @@
   },
   "doordash": {
    "name": "DoorDash",
-   "sector": "handel",
-   "v": 1
+   "sector": "uslugi",
+   "v": 3,
+   "region": "swiat"
   },
   "douglas": {
    "name": "Douglas",
@@ -184,8 +192,9 @@
   },
   "fnatic": {
    "name": "Fnatic",
-   "sector": "it",
-   "v": 1
+   "sector": "media",
+   "v": 3,
+   "region": "pl"
   },
   "govee": {
    "name": "Govee",
@@ -219,13 +228,15 @@
   },
   "kfc": {
    "name": "KFC",
-   "sector": "handel",
-   "v": 1
+   "sector": "uslugi",
+   "v": 3,
+   "region": "pl"
   },
   "klinik bizet": {
    "name": "klinika Bizet",
    "sector": "zdrowie",
-   "v": 2
+   "v": 3,
+   "region": "swiat"
   },
   "konami": {
    "name": "Konami",
@@ -242,7 +253,8 @@
   "lifestance": {
    "name": "LifeStance",
    "sector": "zdrowie",
-   "v": 2
+   "v": 3,
+   "region": "swiat"
   },
   "liverpool fc": {
    "name": "Liverpool FC",
@@ -253,7 +265,8 @@
   "lot": {
    "name": "LOT",
    "sector": "transport",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "mrit": {
    "name": "MRiT",
@@ -281,8 +294,9 @@
   },
   "omzrik": {
    "name": "OMZRiK",
-   "sector": "",
-   "v": 2
+   "sector": "administracja",
+   "v": 3,
+   "region": "pl"
   },
   "orlen": {
    "name": "Orlen",
@@ -304,8 +318,9 @@
   },
   "pizz hut": {
    "name": "Pizza Hut",
-   "sector": "handel",
-   "v": 1
+   "sector": "uslugi",
+   "v": 3,
+   "region": "pl"
   },
   "polregio": {
    "name": "POLREGIO",
@@ -327,7 +342,8 @@
   "pzh": {
    "name": "PZH",
    "sector": "zdrowie",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "redis": {
    "name": "Redis",
@@ -350,7 +366,8 @@
   "ryanair": {
    "name": "Ryanair",
    "sector": "transport",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "saxo": {
    "name": "Saxo",
@@ -361,7 +378,8 @@
   "smartspot": {
    "name": "Smartspot",
    "sector": "handel",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "szpital na brochow": {
    "name": "szpital na Brochowie",
@@ -396,7 +414,8 @@
   "uodo": {
    "name": "UODO",
    "sector": "administracja",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "urzad skarbow": {
    "name": "urząd skarbowy",
@@ -406,7 +425,8 @@
   "utk": {
    "name": "UTK",
    "sector": "transport",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   },
   "vienn life": {
    "name": "Vienna Life",
@@ -423,7 +443,8 @@
   "wizz air": {
    "name": "Wizz Air",
    "sector": "transport",
-   "v": 2
+   "v": 3,
+   "region": "pl"
   }
  }
 }

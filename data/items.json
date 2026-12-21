@@ -1002,6 +1002,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "b9ad214a260fccea",
@@ -1085,6 +1089,10 @@
     "firm": "Carlsberg Polska",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -1170,6 +1178,12 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "nazwisko"
+    ]
    }
   },
   "id": "7ad0eb5c64d1d548",
@@ -1191,6 +1205,13 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "nazwisko"
+    ]
    }
   },
   "id": "3ff151b0641b84a3",
@@ -1212,6 +1233,13 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "nazwisko"
+    ]
    }
   },
   "id": "ea27c84bb068d4f9",
@@ -1338,6 +1366,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "c675b7348ab005b3",
@@ -1402,6 +1434,10 @@
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -1546,6 +1582,15 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "1dc4b4f7e08bb4b9",
@@ -1567,6 +1612,15 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "2012ee3945d561b5",
@@ -1699,6 +1753,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "3fc514cb79d15ebe",
@@ -1742,6 +1800,10 @@
     "firm": "OLX",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -1848,6 +1910,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "7c253167024dd429",
@@ -1910,6 +1976,10 @@
     "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -2059,6 +2129,10 @@
     "firm": "Pepper.pl",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -4700,11 +4774,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "946049e81ad071f4",
@@ -4720,11 +4795,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "bd78e089c45ecaf4",
@@ -4740,11 +4816,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ORLEN",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "b7d56d9f4de27326",
@@ -4760,11 +4837,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ORLEN",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "61d907207e6f4d6c",
@@ -4780,11 +4858,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "4a35452ac77317a9",
@@ -4800,11 +4881,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "5dc4e64ed9ac2c3c",
@@ -4820,11 +4904,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "37a693dfcf325fd8",
@@ -4840,11 +4925,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "7cf36cba346bb95e",
@@ -4860,11 +4946,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "b55d371e26f673bd",
@@ -4880,11 +4967,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "POLREGIO",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ]
    }
   },
   "id": "0ead0eaa35383cd2",
@@ -4900,11 +4990,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "POLREGIO",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ]
    }
   },
   "id": "1f2cc308430463b9",
@@ -4920,11 +5013,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "OMEGA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "d72ce41834777f40",
@@ -4940,11 +5034,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "OMEGA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "3cc28418eadb3bc5",
@@ -4960,11 +5055,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "OMEGA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "b04e252e689dd520",
@@ -4980,11 +5076,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Departament Sprawiedliwości USA",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "0f6199e955aee379",
@@ -5002,11 +5099,12 @@
    "domain": "tauron.pl",
    "victim": "TAURON Sprzedaż",
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "TAURON",
+    "firm": "TAURON Sprzedaż",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    },
    "translated": "google"
   },
@@ -5025,11 +5123,12 @@
    "domain": "orlen.pl",
    "victim": "Orlen",
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    },
    "translated": "google",
    "orig_title": "Orlen: Polish energy giant Orlen hit by major cyberattack ‘from the east’"
@@ -5095,11 +5194,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "3be89f371cb5321b",
@@ -5115,11 +5215,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "1700cbae1a7d33cd",
@@ -5135,11 +5236,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Trend Micro",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "ab63d44cf62fb45e",
@@ -5155,11 +5257,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Trend Micro",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "cc22a72bb9f41425",
@@ -5175,11 +5278,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "97f5794f9d044d04",
@@ -5195,11 +5299,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "0c85c9e965860158",
@@ -5215,11 +5320,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "3121cae46b3320bc",
@@ -5235,11 +5341,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "47f700a320b0864c",
@@ -5255,11 +5362,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "86f229ca6ca5b745",
@@ -5275,11 +5383,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
-    "firm": "Vienna Life",
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "74db53671eb5ce12",
@@ -5295,11 +5404,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
-    "date": null,
-    "attack": "wyciek"
+    "date": "2026-12-05",
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
    }
   },
   "id": "cefd421a70010852",
@@ -5315,11 +5427,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
-    "date": null,
-    "attack": "wyciek"
+    "date": "2026-12-05",
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
    }
   },
   "id": "eb9d0f5e6ec333dd",
@@ -5335,11 +5450,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "35117da120b62cb5",
@@ -5355,11 +5471,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Trend Micro",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "ea03374c90157a38",
@@ -5375,11 +5492,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Autopay",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ]
    }
   },
   "id": "89189b195494f600",
@@ -5747,11 +5867,15 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ]
    }
   },
   "id": "233316e95afd9b8e",
@@ -5767,11 +5891,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "99c5ef79f480be92",
@@ -5787,11 +5912,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Redsys",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ]
    }
   },
   "id": "9d01c7dbae89ac40",
@@ -5807,11 +5935,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "HashiCorp",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "50c395c36158b259",
@@ -5827,11 +5956,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "f3dd62db8ed65ef8",
@@ -5847,11 +5977,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglasa",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "d5b27da2a95104e4",
@@ -5867,11 +5998,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "0cab2657bc0e29ed",
@@ -5887,11 +6019,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "7bde6380f0a2be5d",
