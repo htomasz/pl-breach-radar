@@ -1,5 +1,85 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "„Drastyczny wzrost cyberataków”. Są nowe rekomendacje dla spółek Skarbu Państwa",
+  "url": "https://www.rmf24.pl/fakty/polska/news-drastyczny-wzrost-cyberatakow-sa-nowe-rekomendacje-dla-spole,nIdn,1031256",
+  "published": "2026-12-21T11:37:00+00:00",
+  "summary": "„Drastyczny wzrost cyberataków”. Są nowe rekomendacje dla spółek Skarbu Państwa",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "76eb90ce4e1e4bd7",
+  "first_seen": "2026-12-21T12:05:38+00:00"
+ },
+ {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Nowe wytyczne dla spółek po cyberatakach. Minister mówi o 19 punktach",
+  "url": "https://businessinsider.com.pl/technologie/ministerstwo-wydaje-wytyczne-dla-spolek-to-sposob-na-ochrone-przed-cyberatakiem/vg2zvvg",
+  "published": "2026-12-21T11:28:06+00:00",
+  "summary": "W związku z cyberatakami na spółki Orlen i Tauron w ubiegłym tygodniu Ministerstwo Aktywów Państwowych opracowało wytyczne dla spółek Skarbu Państwa dotyczące odporności cyfrowej. Zalecenia mają 19 punktów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "bd234ea09f4dc56e",
+  "first_seen": "2026-12-21T12:05:36+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Rząd reaguje na cyberataki. 19 rekomendacji dla państwowych spółek",
+  "url": "https://cyberdefence24.pl/polityka-i-prawo/polska/rzad-reaguje-na-cyberataki-19-rekomendacji-dla-panstwowych-spolek",
+  "published": "2026-12-21T11:26:56+00:00",
+  "summary": "Ministerstwo Aktywów Państwowych opracowało 19 rekomendacji dotyczących zwiększenia odporności cyfrowej spółek Skarbu Państwa. To efekt spotkania przedstawicieli rządu z prezesami państwowych spółek po cyberatakach na Orlen i Tauron. Minister Wojciech Balczun alarmuje, że wykorzystanie agentów AI przez cyberprzestępców znacząco zmieniło skalę zagrożeń dla infrastruktury państwowej.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "da227130d1a59563",
+  "first_seen": "2026-12-21T12:05:19+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Lekarz wystawiał recepty na dane mężczyzny, którego nie leczył. UODO nałożył ponad 20 tys. zł kary",
+  "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWWJmcDkxX2Q3WTZpYXVKVWpOLXNYeFF4cUVEanRQdGxsSzhFNjBjWEx2Z3U1ekd1SDNtY1JZdl8tazdQUXo1NmtJcDZtbzRkSVNDVTRQRlk4eHR3Qk40Ujg5bFlNQi1MSkVLRzR6YlZuZlRaQ3R4TU9yd2V3VWI4SmlXMGZNWFNGTEp0bUFEelVMMWFiV1JPeW1YajMtWDR4ZFM1eDZnOTlMbUVaNXNVZWlkTXZiUlZrWXV2Vjl4Ni01NFFtdnJXbDJWUU5uVTg?oc=5",
+  "published": "2026-12-21T11:22:02+00:00",
+  "summary": "via Co w Zdrowiu",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "UODO",
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "584ca0c6f4381890",
+  "first_seen": "2026-12-21T12:05:26+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Lekarz nie odpowiadał na wezwania UODO. Dostał ponad 20 tys. zł kary",
@@ -6447,6 +6527,26 @@
   },
   "id": "8b5bcb8e86fabdd8",
   "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Poważny wyciek danych z polskiego urzędu. Mam już dość słuchania, że \"warto zastrzec PESEL\"",
+  "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9mYUNlQzl4VERLY0xfVGdRSjNjU2MxczR3QlZWU0YyTmlHdTZyenhESTJJWnJIbFB6TEUtdEhocGV3LXpJWGQzM1pOWDRrTUZFdGRYWUxINERKU0ZCYnNNOVVwRXI3ZW1zNUdQX0tjZjhWOUxrblpj?oc=5",
+  "published": "2026-12-09T08:00:00+00:00",
+  "summary": "via Spider's Web",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "3fa39117bad22fe7",
+  "first_seen": "2026-12-21T12:05:26+00:00"
  },
  {
   "source": "kapitanhack",
