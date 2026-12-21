@@ -3304,6 +3304,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "b1dfdda6881f8286",
@@ -3324,6 +3328,10 @@
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -3367,6 +3375,12 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "127d43223a58895c",
@@ -3387,6 +3401,10 @@
     "firm": "1Password",
     "date": null,
     "attack": "phishing",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -6987,11 +7005,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "f94cbab553467b7d",
@@ -7007,11 +7026,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "9af7db21366327cc",
@@ -7027,11 +7047,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "3d5a98d69bd85eec",
@@ -7047,11 +7068,15 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon"
+    ]
    }
   },
   "id": "f3cb956df3b503a8",
@@ -7067,11 +7092,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Nestlé",
     "date": null,
-    "attack": "wyciek"
+    "attack": "ransomware",
+    "data": []
    }
   },
   "id": "8730a6a445d45467",
@@ -7087,11 +7113,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Nestlé",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "ea9ab89bf4cd026f",
@@ -7109,11 +7136,12 @@
    "domain": "biznes.gov.pl",
    "victim": "biznes.gov.pl",
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    },
    "translated": "google",
    "orig_title": "biznes.gov.pl: Польща розслідує кібератаку на ключовий державний портал для бізнесу • Медіа•Хаб"
@@ -7149,11 +7177,14 @@
    "domain": "breached.st",
    "pwn_count": 330428,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "BreachForums",
+    "firm": null,
     "date": "2026-12-03",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ]
    }
   },
   "id": "f75f8f459aefc3ab",
@@ -7186,11 +7217,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB Laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "80848ce8ae29cb41",
@@ -7206,11 +7238,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "3d6f9a77a74f7af6",
@@ -7226,11 +7259,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "41d61435abcb6359",
@@ -7246,11 +7280,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "c3baf369e258044a",
@@ -7266,11 +7301,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "7ddb8d540d0d43f5",
@@ -7286,11 +7322,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Alab",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "78745484db42fc06",
@@ -7306,11 +7343,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "850e9e4845a53e68",
@@ -7326,11 +7364,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "d5521d6094613697",
@@ -7346,11 +7385,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "d2267b85be09c32f",
@@ -7366,11 +7406,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB Laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "55c795f0bdece156",
@@ -7386,11 +7427,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
    }
   },
   "id": "20cd2ad80e7a92cd",
@@ -7406,11 +7450,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "7d7f776aa40ac30f",
@@ -7426,11 +7471,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "0644564fa7d0a758",
@@ -7446,11 +7492,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "9b132a8ec2069ca5",
@@ -7466,11 +7513,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB Laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "e3e7880855d62620",
@@ -7486,11 +7534,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "c9503e5be9768eb8",
@@ -7506,11 +7555,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
    }
   },
   "id": "e9daff039a32db43",
@@ -7526,11 +7578,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "878048bb7dacd69b",
@@ -7546,11 +7599,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
    }
   },
   "id": "663e76d344a9090a",
@@ -7566,11 +7622,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "a623c3d2f04deff6",
@@ -7586,11 +7643,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "9c5c8d59c1fa2fb8",
@@ -7606,11 +7664,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB Laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "1a0a07bf52991d95",
@@ -7626,11 +7685,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "b027273dc427f03f",
@@ -7646,11 +7706,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "caf0cccb9addec47",
@@ -7666,11 +7727,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "11e73c8c74fee226",
@@ -7686,11 +7748,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "77b2b72dc4766f84",
@@ -7706,11 +7769,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB Laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "40a52d0f2544adb5",
@@ -7726,11 +7790,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "4c0a5bd92c414760",
@@ -7746,11 +7811,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "533c01f8b5e01ff9",
@@ -7766,11 +7832,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "4ac03e67e5da35e4",
@@ -7786,11 +7853,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
    }
   },
   "id": "10dfc0276608ed60",
@@ -7806,11 +7876,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f9b267a8c1f7ca53",
