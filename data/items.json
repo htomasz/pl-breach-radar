@@ -1,5 +1,65 @@
 [
  {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberatak, rosyjski ślad i lekcja dla Orlenu. Ekspertka ocenia reakcję spółki",
+  "url": "https://energetyka24.com/gospodarka/spolki/cyberatak-rosyjski-slad-i-lekcja-dla-orlenu-ekspertka-ocenia-reakcje-spolki",
+  "published": "2026-12-21T18:30:03+00:00",
+  "summary": "Choć Orlen zdołał już opanować problemy i naprawić szkody wynikające z cyberataku z 17 grudnia, to zdarzenie wywołało pytania o cyberbezpieczeństwo sektora energetycznego. „_Nie każde zakłócenie funkcjonowania przedsiębiorstwa świadczy o skuteczności działań sprawców. Część zakłóceń może być rezultatem świadomej decyzji zarządczej_” – zaznacza dr hab. Justyna Marzec, ekspertka w Instytucie Polity…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "ac035d4674eb87c0",
+  "first_seen": "2026-12-21T18:31:44+00:00"
+ },
+ {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberatak na stronę internetową Polskich Sieci Elektroenergetycznych",
+  "url": "https://www.rmf24.pl/fakty/polska/news-cyberatak-na-strone-internetowa-polskich-sieci-elektroenerge,nIdn,1031321",
+  "published": "2026-12-21T18:27:00+00:00",
+  "summary": "Cyberatak na stronę internetową Polskich Sieci Elektroenergetycznych",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "a40d87953e84ddc2",
+  "first_seen": "2026-12-21T18:31:40+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w AU10TIX dotknął klientów Coinbase, Saxo i Payoneer",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNlJET1dyV2pyZUtXQ3ZPa21mSEFoQ19tdk9DMjE2NTc4SEpvUDR4UmR1LW5sb1Boc05qVVl5VS1qTzlfSDJiQXlEbmxEWVVJZGpPUld4WWE1RjBRTWl0dV9rOFcxVnV5NS1LOUhpekd3akxYa3Z5akZBWDhWYTRnWVdqZFpVTVJ2SkhlR1hjSUt2dw?oc=5",
+  "published": "2026-12-21T17:33:46+00:00",
+  "summary": "via Pasquale Pillitteri",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "AU10TIX",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "42aeb9cc4210b0b2",
+  "first_seen": "2026-12-21T18:30:32+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "IKEA potwierdziła wyciek danych klientów. Doszło do niego u zewnętrznego dostawcy usług",
