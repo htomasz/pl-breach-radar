@@ -271,7 +271,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
     "attack": "wlamanie"
    }
@@ -713,7 +713,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "UODO",
     "date": null,
     "attack": "inne"
    }
@@ -813,7 +813,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "UODO",
     "date": null,
     "attack": "inne"
    }
@@ -2459,7 +2459,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": "MRiT",
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek"
    }
@@ -2499,7 +2499,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek"
    }
@@ -2519,7 +2519,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": "ministerstwo",
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek"
    }
@@ -2559,7 +2559,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": "resort",
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek"
    }
@@ -2719,7 +2719,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek"
    }
@@ -2921,7 +2921,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Thermomix",
     "date": null,
     "attack": "wyciek"
    }
@@ -4123,7 +4123,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Redis",
     "date": null,
     "attack": "wlamanie"
    }
@@ -4263,7 +4263,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek"
    }
@@ -4283,7 +4283,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek"
    }
@@ -4595,7 +4595,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek"
    }
@@ -4675,7 +4675,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek"
    }
@@ -4755,7 +4755,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek"
    }
@@ -4815,7 +4815,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek"
    }
@@ -5367,7 +5367,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek"
    }
@@ -5407,7 +5407,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Douglas",
     "date": null,
     "attack": "wyciek"
    }
@@ -5567,7 +5567,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Douglas",
     "date": null,
     "attack": "wyciek"
    }
@@ -5981,7 +5981,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Smartspot",
     "date": null,
     "attack": "wyciek"
    }
@@ -6041,7 +6041,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "Smartspot",
     "date": null,
     "attack": "wyciek"
    }
@@ -6421,7 +6421,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "BreachForums",
     "date": "2026-12-03",
     "attack": "wyciek"
    }
@@ -6478,7 +6478,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wlamanie"
    }
@@ -6498,7 +6498,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6518,7 +6518,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6578,7 +6578,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6618,7 +6618,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6718,7 +6718,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6818,7 +6818,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6838,7 +6838,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6918,7 +6918,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6958,7 +6958,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -6998,7 +6998,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -7018,7 +7018,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
@@ -7058,7 +7058,7 @@
    "ai": {
     "v": 1,
     "cat": "incydent",
-    "firm": null,
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek"
    }
