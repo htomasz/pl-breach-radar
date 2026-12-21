@@ -23,6 +23,7 @@ import json
 import logging
 import os
 import re
+from collections import Counter
 from datetime import date, timedelta
 
 import requests
@@ -56,33 +57,37 @@ SYSTEM = (
     "wywiady i rankingi bez nowego incydentu; 'reklama' = promocja produktu, usługi, webinaru, "
     "konferencji lub konkursu; 'inne' = cała reszta (np. premiery sprzętu, polityka bez incydentu).\n"
     "- firm: nazwa poszkodowanej firmy lub instytucji w mianowniku (np. 'Tauron', 'ALAB', 'biznes.gov.pl') "
-    "TYLKO jeśli jest wprost w t, o lub s; inaczej null. Nie zgaduj na podstawie wiedzy własnej.\n"
-    "- date: data zdarzenia RRRR-MM-DD, tylko jeśli jest wprost podana; inaczej null.\n"
+    "TYLKO jeśli jest wprost w t, o lub s; inaczej pusty tekst \"\". Nie zgaduj na podstawie wiedzy własnej.\n"
+    "- date: data zdarzenia RRRR-MM-DD, tylko jeśli jest wprost podana; inaczej pusty tekst \"\".\n"
     "- attack: wyciek | ransomware | ddos | wlamanie | phishing | inne.\n"
-    "Odpowiedz wyłącznie obiektem JSON {\"items\": [{\"id\":..., \"cat\":..., \"firm\":..., \"date\":..., "
-    "\"attack\":...}]} z jednym elementem dla każdego wpisu."
+    "Odpowiedz wyłącznie obiektem JSON {\"wyniki\": [{\"id\": 1, \"cat\": \"...\", \"firm\": \"...\", "
+    "\"date\": \"...\", \"attack\": \"...\"}, ...]} — DOKŁADNIE jeden element dla KAŻDEGO wpisu, "
+    "w tej samej kolejności i z tym samym id. Nigdy nie zwracaj pustej listy."
 )
 
-SCHEMA = {
-    "type": "object",
-    "properties": {
-        "items": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "id": {"type": "integer"},
-                    "cat": {"type": "string", "enum": list(CATS)},
-                    "firm": {"type": ["string", "null"]},
-                    "date": {"type": ["string", "null"]},
-                    "attack": {"type": "string", "enum": list(ATTACKS)},
+def schema(n: int) -> dict:
+    """Schemat JSON Mode. Bez typów-unii (string|null) i bez klucza „items” — z takim schematem
+    Workers AI oddawało pustą listę; minItems/maxItems wymuszają element dla każdego wpisu."""
+    return {
+        "type": "object",
+        "properties": {
+            "wyniki": {
+                "type": "array", "minItems": n, "maxItems": n,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": "integer"},
+                        "cat": {"type": "string", "enum": list(CATS)},
+                        "firm": {"type": "string"},
+                        "date": {"type": "string"},
+                        "attack": {"type": "string", "enum": list(ATTACKS)},
+                    },
+                    "required": ["id", "cat", "firm", "date", "attack"],
                 },
-                "required": ["id", "cat", "firm", "date", "attack"],
-            },
-        }
-    },
-    "required": ["items"],
-}
+            }
+        },
+        "required": ["wyniki"],
+    }
 
 
 # ───────────────────────────── walidacja ─────────────────────────────
@@ -125,27 +130,68 @@ def valid_date(d, i: Item) -> str | None:
     return d if pub - timedelta(days=3 * 365) <= dt <= pub + timedelta(days=1) else None
 
 
-def parse_response(payload, batch: list[Item]) -> dict[str, dict]:
-    """{item.id: wynik} tylko dla poprawnych elementów; reszta jest pomijana (fallback na reguły)."""
+def _extract_json(text: str):
+    """Tryb bez schematu: model może dodać tekst wokół JSON-a — bierzemy pierwszy obiekt/tablicę."""
+    text = text.strip()
+    try:
+        return json.loads(text)
+    except ValueError:
+        pass
+    starts = [k for k in (text.find("{"), text.find("[")) if k >= 0]
+    if not starts:
+        raise ValueError("brak JSON w odpowiedzi")
+    k = min(starts)
+    end = text.rfind("}" if text[k] == "{" else "]")
+    return json.loads(text[k:end + 1])
+
+
+def _rows(payload) -> list:
     if isinstance(payload, str):
-        payload = json.loads(payload)
-    if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
-        raise ValueError("odpowiedź bez listy items")
+        payload = _extract_json(payload)
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for key in ("wyniki", "items", "results"):
+            if isinstance(payload.get(key), list):
+                return payload[key]
+    raise ValueError("odpowiedź bez listy wyników")
+
+
+def parse_response(payload, batch: list[Item], stats: Counter | None = None) -> dict[str, dict]:
+    """{item.id: wynik} tylko dla poprawnych elementów; reszta jest pomijana (fallback na reguły).
+    stats (opcjonalnie) zbiera powody odrzucenia — do logu, bez treści wpisów."""
+    stats = stats if stats is not None else Counter()
+    rows = _rows(payload)
+    stats["zwrócone"] += len(rows)
     out: dict[str, dict] = {}
-    for el in payload["items"][: len(batch)]:
+    for el in rows[: len(batch) * 2]:
         if not isinstance(el, dict):
+            stats["nie_obiekt"] += 1
             continue
         idx = el.get("id")
+        if isinstance(idx, str) and idx.strip().isdigit():
+            idx = int(idx)
         if not isinstance(idx, int) or isinstance(idx, bool) or not 1 <= idx <= len(batch):
+            stats["złe_id"] += 1
             continue
         it = batch[idx - 1]
-        cat, attack = el.get("cat"), el.get("attack")
-        if it.id in out or cat not in CATS:
+        cat = el.get("cat")
+        cat = cat.strip().lower() if isinstance(cat, str) else cat
+        attack = el.get("attack")
+        attack = attack.strip().lower() if isinstance(attack, str) else attack
+        if it.id in out:
+            stats["duplikat"] += 1
             continue
-        out[it.id] = {"v": VERSION, "cat": cat,
-                      "firm": valid_firm(el.get("firm"), it),
+        if cat not in CATS:
+            stats["zła_kategoria"] += 1
+            continue
+        firm = valid_firm(el.get("firm"), it)
+        if el.get("firm") and not firm:
+            stats["firma_odrzucona"] += 1
+        out[it.id] = {"v": VERSION, "cat": cat, "firm": firm,
                       "date": valid_date(el.get("date"), it),
                       "attack": attack if attack in ATTACKS else "inne"}
+    stats["poprawne"] += len(out)
     return out
 
 
@@ -163,15 +209,18 @@ def _payload(batch: list[Item]) -> list[dict]:
     return rows
 
 
-def _cloudflare(batch: list[Item], account: str, token: str, model: str, session: requests.Session):
+def _cloudflare(batch: list[Item], account: str, token: str, model: str, session: requests.Session,
+                plain: bool = False):
+    """plain=False: JSON Mode ze schematem; plain=True: zwykła odpowiedź tekstowa (zapas)."""
+    body = {"messages": [{"role": "system", "content": SYSTEM},
+                         {"role": "user", "content": json.dumps(_payload(batch), ensure_ascii=False)}],
+            "max_tokens": 120 * len(batch) + 200, "temperature": 0}
+    if not plain:
+        body["response_format"] = {"type": "json_schema", "json_schema": schema(len(batch))}
     r = session.post(
         f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}",
-        headers={"Authorization": f"Bearer {token}"},
-        json={"messages": [{"role": "system", "content": SYSTEM},
-                           {"role": "user", "content": json.dumps(_payload(batch), ensure_ascii=False)}],
-              "response_format": {"type": "json_schema", "json_schema": SCHEMA},
-              "max_tokens": 120 * len(batch) + 200, "temperature": 0},
-        timeout=90, allow_redirects=False)
+        headers={"Authorization": f"Bearer {token}"}, json=body,
+        timeout=120, allow_redirects=False)
     if r.status_code != 200:
         # bez treści odpowiedzi w logu — mogłaby zawierać echo zapytania
         raise RuntimeError(f"HTTP {r.status_code}")
@@ -193,7 +242,8 @@ def credentials() -> tuple[str, str] | None:
 
 def needs(i: Item) -> bool:
     a = i.extra.get("ai") or {}
-    return i.kind == "news" and a.get("v") != VERSION and i.extra.get("ai_try", 0) < MAX_TRIES
+    i.extra.pop("ai_try", None)    # licznik z pierwszej wersji (pusta lista od modelu) — próbujemy od nowa
+    return i.kind == "news" and a.get("v") != VERSION and i.extra.get("ai_fail", 0) < MAX_TRIES
 
 
 def classify_items(items: list[Item], cfg: dict, session: requests.Session, call=None) -> int:
@@ -213,29 +263,38 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
         if not _MODEL.match(model) or ".." in model:
             log.warning("AI: niepoprawna nazwa modelu w config.yaml — pomijam klasyfikację")
             return 0
-        call = lambda b: _cloudflare(b, *creds, model, session)  # noqa: E731
+        call = lambda b, plain=False: _cloudflare(b, *creds, model, session, plain)  # noqa: E731
     size = max(1, min(int(cfg.get("batch", 15)), 25))
-    done = 0
+    done, stats = 0, Counter()
     for k in range(0, len(todo), size):
         batch = todo[k:k + size]
-        try:
-            raw = call(batch)
-        except Exception as e:  # sieć, limit dzienny (429), zły token — bez kar dla wpisów
-            log.warning("AI: zapytanie nieudane (%s) — reszta poczeka do następnego przebiegu",
-                        type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:60])
-            break
-        try:
-            res = parse_response(raw, batch)
-        except Exception as e:  # AI to dodatek — błąd nie blokuje zbierania
-            log.warning("AI: zła odpowiedź dla paczki %d wpisów: %s", len(batch), type(e).__name__)
-            res = {}
+        res: dict[str, dict] = {}
+        # najpierw JSON Mode ze schematem, a gdy nic z niego nie przejdzie — zwykła odpowiedź tekstowa
+        for plain in (False, True):
+            try:
+                raw = call(batch, plain=plain)
+            except Exception as e:  # sieć, limit dzienny (429), zły token — bez kar dla wpisów
+                log.warning("AI: zapytanie nieudane (%s) — reszta poczeka do następnego przebiegu",
+                            type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:60])
+                log.info("AI: sklasyfikowano %d z %d wpisów", done, len(todo))
+                return done
+            try:
+                res = parse_response(raw, batch, stats)
+            except Exception as e:  # AI to dodatek — błąd nie blokuje zbierania
+                stats["zły_format"] += 1
+                log.warning("AI: zła odpowiedź (%s) dla paczki %d wpisów", type(e).__name__, len(batch))
+            if res:
+                stats["tryb_tekst" if plain else "tryb_schemat"] += 1
+                break
         for i in batch:
             if i.id in res:
                 i.extra["ai"] = res[i.id]
-                i.extra.pop("ai_try", None)
+                i.extra.pop("ai_fail", None)
                 done += 1
             else:
-                i.extra["ai_try"] = i.extra.get("ai_try", 0) + 1
+                i.extra["ai_fail"] = i.extra.get("ai_fail", 0) + 1
+    # same liczby, bez treści wpisów — wystarczą do diagnozy, gdy coś jest nie tak
+    log.info("AI: diagnostyka %s", ", ".join(f"{k}={v}" for k, v in sorted(stats.items())) or "-")
     log.info("AI: sklasyfikowano %d z %d wpisów", done, len(todo))
     return done
 
@@ -243,3 +302,19 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
 def hidden(i: Item, hide: list[str] | tuple[str, ...]) -> bool:
     """Wpis, który AI uznało za poradnik/reklamę (kategorie z config.yaml → ai.hide)."""
     return i.kind == "news" and (i.extra.get("ai") or {}).get("cat") in set(hide or ())
+
+
+if __name__ == "__main__":
+    # Test połączenia: python -m radar.ai  (CF_ACCOUNT_ID i CF_AI_TOKEN w zmiennych środowiskowych)
+    import sys
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    sample = [Item("t", "T", "Cyberatak na Tauron. Możliwy wyciek danych klientów", "https://x.pl/1",
+                   "2026-12-17T10:00:00+00:00"),
+              Item("t", "T", "Jak zastrzec PESEL? Poradnik krok po kroku", "https://x.pl/2",
+                   "2026-12-17T10:00:00+00:00"),
+              Item("t", "T", "Webinar: wygraj darmowy audyt bezpieczeństwa", "https://x.pl/3",
+                   "2026-12-17T10:00:00+00:00")]
+    n = classify_items(sample, {"enabled": True}, requests.Session())
+    for i in sample:
+        print(f"{i.title[:50]:50} → {i.extra.get('ai')}")
+    sys.exit(0 if n == len(sample) else 1)
