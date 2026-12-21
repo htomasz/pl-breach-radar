@@ -17,7 +17,6 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 [![radar](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/radar.yml?branch=main&label=radar&style=flat&logo=githubactions&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/radar.yml)
 [![źródła](https://img.shields.io/endpoint?url=https%3A%2F%2Fhtomasz.github.io%2Fpl-breach-radar%2Fbadges%2Fsources.json&style=flat)](https://htomasz.github.io/pl-breach-radar/)
 [![wpisy](https://img.shields.io/endpoint?url=https%3A%2F%2Fhtomasz.github.io%2Fpl-breach-radar%2Fbadges%2Fitems.json&style=flat)](https://htomasz.github.io/pl-breach-radar/)
-
 [![testy](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/tests.yml?branch=main&label=testy&style=flat&logo=pytest&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/tests.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/codeql.yml?branch=main&label=CodeQL&style=flat&logo=github&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/codeql.yml)
 [![Python security](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/python-security.yml?branch=main&label=Python%20security&style=flat&logo=python&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/python-security.yml)
@@ -25,7 +24,6 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 [![zizmor](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/zizmor.yml?branch=main&label=zizmor&style=flat&logo=githubactions&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/zizmor.yml)
 [![Docker](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/docker.yml?branch=main&label=Docker&style=flat&logo=docker&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/docker.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/htomasz/pl-breach-radar/badge)](https://scorecard.dev/viewer/?uri=github.com/htomasz/pl-breach-radar)
-
 [![licencja](https://img.shields.io/github/license/htomasz/pl-breach-radar?label=licencja&style=flat)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.12-2bb7da?style=flat&logo=python&logoColor=white)](requirements.txt)
 [![refresh](https://img.shields.io/badge/refresh-%2F1h-ff4d5e?style=flat)](.github/workflows/radar.yml)
