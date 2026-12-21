@@ -30,6 +30,10 @@ keywords:
   - breach
   - haker
   - zhakow
+  - zhackow           # Niebezpiecznik: „Autopay zhackowany”
+  - haktywi           # haktywiści / haktywizm (np. ZTS o Killnecie)
+  - wykradzi          # wykradziono, wykradzione
+  - skradzion
   - uodo
   - kara za wyciek
 
@@ -138,6 +142,8 @@ sources:
     type: rss
     url: https://zaufanatrzeciastrona.pl/feed/
     filter: true
+    filter_on: all       # mało wpisów, tytuły rzadko zawierają słowa kluczowe
+    exclude_title: ["weekendowa lektura", "wygraj"]   # przeglądy linków i konkursy
     enabled: true
 
   - id: niebezpiecznik
@@ -240,6 +246,7 @@ sources:
     url: https://news.google.com/rss/search?q=wyciek+danych+OR+cyberatak+OR+ransomware+OR+%22atak+hakerski%22&hl=pl&gl=PL&ceid=PL:pl
     gnews: true          # rozdziela "Tytuł - Wydawca"
     filter: true
+    exclude_title: ["poranny briefing", "co zrobić w przypadku"]
     enabled: true
 
   # Google News — decyzje i kary UODO za naruszenia ochrony danych (często jedyny ślad wycieku)
