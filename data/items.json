@@ -1,5 +1,25 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdziła wyciek danych klientów. Doszło do niego u zewnętrznego dostawcy usług",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNFkxTXF2dXQ1YmVEUmYzUHYySmNIVUN6em9RcFFmWk55M2NQTmk4YTMydlVZN0Vlc0dsMENtYklCLUJLdlREdUpzcHhET1JHb0YweGM3TE15dnl6ckk2MEdRbEVQQ2EyS3lsVUdsZTlZc05VV3JrdV96akRNNWV6ZEpoT25IWFpBaU03UmN6Sl9KMDRHMFZsRVFpZm1icVBiNFZ5TkViOUZlc2IyMDFqTEY0eXpYa2g0dWt6SXlR?oc=5",
+  "published": "2026-12-21T17:32:52+00:00",
+  "summary": "via Euronews.com",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "5ed3ace3112d6163",
+  "first_seen": "2026-12-21T18:00:26+00:00"
+ },
+ {
   "source": "money",
   "source_name": "money.pl",
   "title": "Lawinowy przyrost cyberataków. KNF: klientów banków czeka duża zmiana",
