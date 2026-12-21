@@ -210,6 +210,11 @@
    "sector": "transport",
    "v": 1
   },
+  "mrit": {
+   "name": "MRiT",
+   "sector": "administracja",
+   "v": 1
+  },
   "nestle": {
    "name": "Nestlé",
    "sector": "produkcja",
