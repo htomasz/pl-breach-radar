@@ -1,5 +1,45 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Atak hakerów. Skradziono dane uczestników programu Ikea Family",
+  "url": "https://www.rmf24.pl/fakty/swiat/news-atak-hakerow-skradziono-dane-uczestnikow-programu-ikea-famil,nIdn,1031328",
+  "published": "2026-12-21T19:30:00+00:00",
+  "summary": "Atak hakerów. Skradziono dane uczestników programu Ikea Family",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ikea",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "036e16cc28ebb611",
+  "first_seen": "2026-12-21T20:00:54+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Ponad 200 mln członków programu IKEA Family. Doszło do wycieku danych",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYXM1VWhWMUxxT0hwU1hkcjVJVktVbGQ3QnFXZVlUaFYtY1BPeDJWR3l4eUZZMVNBVFRxTUVUZ18xWmhBTFpXc0FHVDlTeTJDWTZVUjlMMkxSM3VBc0JhM3MzMFo4MWkwdlpxTFRma1p2bWFIRnIwaG81VHhwNVprS2tuOFI2eHBBNEh0X1JKMHN1MnBOYzVKSGpWQjc3OEZQNDU3SDRtckdCbkdGRUdtQ1RGbjU?oc=5",
+  "published": "2026-12-21T19:22:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "33121de6f7cb9362",
+  "first_seen": "2026-12-21T20:00:36+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych może być teraz wszędzie. Tak ograniczysz ryzyko przy zakupach",
