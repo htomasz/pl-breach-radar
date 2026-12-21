@@ -20,6 +20,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
   nazwy firm rozpoznawane w odmianie (Żabce, Thermomiksa), jedna ocena dla tego samego artykułu z dwóch źródeł.
 - Wpisy nie na temat (premiery gier i telefonów, polityka) trafiają do panelu „odfiltrowane”.
 - Poprawione branże (ALAB to zdrowie, nie IT) i waga („piloci” to nie LOT, „oszustwo” to nie ZUS).
+- Dzienny bezpiecznik zużycia AI (8000 z 10 000 darmowych neuronów, część zarezerwowana dla nowych wpisów).
+- Samoczynne porównanie trzech modeli Workers AI, wynik w `data/ai-models.json`.
 - Pomiar trafności AI na ręcznie ocenionych wpisach (`python -m radar.evaluate`, Actions → ocena AI).
 
 ## [1.0.0] – 2026-12-21

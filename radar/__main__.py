@@ -11,8 +11,10 @@ from pathlib import Path
 import requests
 import yaml
 
-from .ai import classify_items, hidden, recheck_items
+from . import compare
+from .ai import classify_items, hidden, needs, recheck_items
 from .archive import Archive
+from .budget import Budget
 from .firms import Firms
 from .group import assign_groups
 from .meta import Stats, Status, safe_error
@@ -137,7 +139,8 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     langs = {s["id"]: s.get("lang", "pl") for s in cfg["sources"]}
     translate_items(store.sorted(), langs, session)
     # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
-    ai_cfg = cfg.get("ai") or {}
+    ai_cfg = dict(cfg.get("ai") or {})
+    ai_cfg["_budget"] = budget = Budget(state.parent / "ai-usage.json", ai_cfg)
     # rated= tylko gdy bliźniak (ten sam tytuł z innego źródła) jest już oceniony w stanie
     classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
                    rated=[i for i in store.sorted() if i.extra.get("ai")])
@@ -181,6 +184,10 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
         new_total = [i for i in new_total if not hidden(i, hide)]   # bez poradników i reklam
         new_total.sort(key=lambda i: i.published_dt, reverse=True)
         notify(new_total, session)
+    # na końcu, gdy strona jest gotowa: porównanie modeli, tylko bez zaległości i w granicach bezpiecznika
+    compare.run(ai_cfg, budget, state.parent / "ai-models.json", session,
+                backlog=sum(needs(i) for i in store.sorted() + archived_news))
+    budget.save()
     return 1 if errors and errors == len(active) else 0
 
 

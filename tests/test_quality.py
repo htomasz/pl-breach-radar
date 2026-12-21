@@ -6,6 +6,7 @@ import pytest
 from radar import ai, evaluate
 from radar.firms import HINTS, Firms
 from radar.group import fold, same_word
+from radar.leak import validate
 from radar.models import Item
 from radar.sector import sector_names
 from radar.severity import item_severity
@@ -146,7 +147,8 @@ def test_gold_set_is_consistent_and_scored():
     assert len(rows) >= 60
     for it, g in rows:
         assert set(g["cat"]) <= set(ai.CATS) and set(g["attack"]) <= set(ai.ATTACKS), it.title
-        it.extra["ai"] = {"cat": g["cat"][0], "firm": g["firm"][0] or None, "attack": g["attack"][0]}
+        it.extra["ai"] = {"cat": g["cat"][0], "firm": g["firm"][0] or None, "attack": g["attack"][0],
+                          "data": validate(g.get("data", []), ai._source_text(it))}
         for name in g["firm"][0].split(","):          # kontrola w kodzie nie może odrzucać dobrych odpowiedzi
             assert not name or ai.valid_firm(name.strip(), it), (name, it.title)
     total, wrong = evaluate.score(rows)

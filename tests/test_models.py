@@ -1,0 +1,156 @@
+"""Dzienny bezpiecznik neuronów i samoczynne porównanie modeli AI."""
+import json
+
+import pytest
+import requests
+
+from radar import ai, compare, evaluate
+from radar.budget import PRICES, UNKNOWN_PRICE, Budget, neurons
+from radar.firms import Firms
+from radar.models import Item
+from radar.sector import sector_names
+
+LLAMA, OSS, GEMMA = ai.DEFAULT_MODEL, "@cf/openai/gpt-oss-120b", "@cf/google/gemma-4-26b-a4b-it"
+
+
+@pytest.fixture(autouse=True)
+def _secrets(monkeypatch):
+    monkeypatch.setenv("CF_ACCOUNT_ID", "0" * 32)
+    monkeypatch.setenv("CF_AI_TOKEN", "sekret-token")
+
+
+class Api:
+    """Udaje Cloudflare. status_for(model, body) → kod HTTP, shape → kształt odpowiedzi."""
+    def __init__(self, status_for=lambda m, b: 200, shape="response", usage=(1000, 500)):
+        self.status_for, self.shape, self.usage, self.sent = status_for, shape, usage, []
+
+    def post(self, url, headers, json, timeout, allow_redirects):  # noqa: A002
+        import json as js
+        model = url.split("/ai/run/")[1]
+        self.sent.append((model, json))
+        status = self.status_for(model, json)
+        rows = js.loads(json["messages"][1]["content"])
+        text = js.dumps({"wyniki": [{"id": r["id"], "cat": "incydent", "firm": "", "date": "", "attack": "wyciek", "data": ""}
+                                    for r in rows]})
+        result = {"response": {"response": js.loads(text)}, "choices": {"choices": [{"message": {"content": text}}]},
+                  "output": {"output": [{"type": "reasoning", "content": [{"text": "myślę {"}]},
+                                        {"type": "message", "content": [{"text": text}]}]}}[self.shape]
+        names = ("input_tokens", "output_tokens") if self.shape == "output" else ("prompt_tokens", "completion_tokens")
+        if self.usage:
+            result["usage"] = dict(zip(names, self.usage))
+
+        class R:
+            status_code = status
+
+            def json(self):
+                return {"success": True, "result": result}
+        return R()
+
+
+def _items(n):
+    return [Item("s", "S", f"Wyciek danych numer {k}", f"https://x.pl/{k}", "2026-12-20T10:00:00+00:00") for k in range(n)]
+
+
+# ── bezpiecznik ──────────────────────────────────────
+
+def test_prices_and_unknown_model_is_expensive():
+    assert neurons(LLAMA, 1_000_000, 0) == PRICES[LLAMA][0]
+    assert neurons("@cf/x/nowy", 0, 1_000_000) == UNKNOWN_PRICE[1] > max(b for _, b in PRICES.values())
+
+
+def test_budget_reserves_room_for_new_items_and_resets_daily(tmp_path, monkeypatch):
+    p = tmp_path / "ai-usage.json"
+    b = Budget(p, {"daily_neurons": 1000, "reserve_new": 300})
+    b.add(600)
+    assert b.allows(300) and not b.allows(300, backlog=True) and not b.allows(500)
+    b.save()
+    assert Budget(p, {"daily_neurons": 1000}).used == 600
+    monkeypatch.setattr(Budget, "today", staticmethod(lambda: "2099-01-01"))
+    assert Budget(p, {"daily_neurons": 1000}).used == 0
+    p.write_text("[]")
+    assert Budget(p).used == 0
+
+
+@pytest.mark.parametrize("shape", ["response", "choices", "output"])
+def test_real_tokens_are_counted_for_every_answer_shape(shape):
+    b = Budget(None, {})
+    api = Api(shape=shape)
+    assert ai.classify_items(_items(3), {"enabled": True, "_budget": b}, api) == 3
+    assert b.used == pytest.approx(neurons(LLAMA, 1000, 500), abs=0.1)
+
+
+def test_no_request_after_the_limit_and_no_penalty_for_items():
+    b = Budget(None, {"daily_neurons": 10})
+    api, items = Api(), _items(3)
+    assert ai.classify_items(items, {"enabled": True, "_budget": b}, api) == 0
+    assert not api.sent and all("ai_fail" not in i.extra for i in items)
+    f = Firms()
+    items[0].extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": "Orlen"}
+    assert f.classify(items, {"enabled": True, "_budget": b}, sector_names(), api) == 0 and not api.sent
+
+
+def test_missing_usage_is_estimated_and_timeout_is_counted():
+    b = Budget(None, {})
+    ai.classify_items(_items(3), {"enabled": True, "_budget": b}, Api(usage=None))
+    assert b.used > 10
+
+    class Slow:
+        def post(self, *a, **k):
+            raise requests.ReadTimeout("za długo")
+    before = b.used
+    ai.classify_items(_items(3), {"enabled": True, "_budget": b}, Slow())
+    assert b.used > before                          # model mógł już policzyć odpowiedź
+    before = b.used
+    ai.classify_items(_items(3), {"enabled": True, "_budget": b}, Api(lambda m, r: 429))
+    assert b.used == before                         # odrzucone zapytanie nic nie kosztuje
+
+
+def test_model_without_json_mode_is_asked_in_plain_text():
+    api = Api(lambda m, b: 400 if "response_format" in b else 200, shape="choices")
+    items = _items(2)
+    assert ai.classify_items(items, {"enabled": True, "model": OSS}, api) == 2
+    schema_req, plain_req = api.sent[0][1], api.sent[1][1]
+    assert schema_req["reasoning_effort"] == "low" and "reasoning_effort" not in plain_req
+    assert plain_req["max_tokens"] > 3000
+
+
+# ── porównanie ───────────────────────────────────────
+
+CFG = {"enabled": True, "compare": [LLAMA, OSS, GEMMA], "batch": 15}
+
+
+def test_compare_one_model_per_run_once_and_only_without_backlog(tmp_path):
+    p, api, b = tmp_path / "ai-models.json", Api(), Budget(None, {"daily_neurons": 9000})
+    assert compare.run(CFG, b, p, api, backlog=5) is None and not api.sent
+    assert [compare.run(CFG, b, p, api, 0) for _ in range(4)] == [LLAMA, OSS, GEMMA, None]
+    data = json.loads(p.read_text())["modele"]
+    n = len(evaluate.load())
+    assert set(data) == {LLAMA, OSS, GEMMA} and data[OSS]["wpisy"] == n and data[OSS]["bez_odpowiedzi"] == 0
+    assert set(data[OSS]["wynik"]) == {"kategoria", "firma", "atak", "dane"} and data[OSS]["pomylki"]
+    assert data[OSS]["tokeny"][0] == 1000 * -(-n // 15) and not data[OSS]["tokeny_szacowane"]
+    assert b.used > 0 and "sekret-token" not in p.read_text()
+
+
+def test_compare_waits_for_budget_and_gives_up_after_three_errors(tmp_path):
+    p, api = tmp_path / "m.json", Api(lambda m, b: 503)
+    assert compare.run(CFG, Budget(None, {"daily_neurons": 1600}), p, api, 0) is None and not api.sent
+    b, one = Budget(None, {"daily_neurons": 9000}), {**CFG, "compare": [LLAMA]}
+    for _ in range(5):
+        assert compare.run(one, b, p, api, 0) is None
+    assert len(api.sent) == compare.MAX_TRIES
+    assert json.loads(p.read_text())["modele"][LLAMA]["proby"] == 3
+
+
+def test_compare_is_off_without_secrets_list_or_with_bad_name(tmp_path, monkeypatch):
+    api, b = Api(), Budget(None, {})
+    assert compare.run({**CFG, "compare": []}, b, tmp_path / "m", api, 0) is None
+    assert compare.run({**CFG, "compare": ["../../evil", 5]}, b, tmp_path / "m", api, 0) is None
+    monkeypatch.delenv("CF_AI_TOKEN")
+    assert compare.run(CFG, b, tmp_path / "m", api, 0) is None and not api.sent
+
+
+def test_changing_model_does_not_reopen_rated_items():
+    it = _items(1)[0]
+    it.extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": None}
+    api = Api()
+    assert ai.recheck_items([it], {"enabled": True, "model": GEMMA}, api) == [] and not api.sent

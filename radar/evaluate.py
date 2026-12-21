@@ -46,6 +46,8 @@ def check(answer: dict | None, gold: dict) -> dict[str, bool]:
     if gold["cat"] == ["incydent"]:
         out["firma"] = any(_firms(a.get("firm")) == _firms(f) for f in gold["firm"])
         out["atak"] = a.get("attack") in gold["attack"]
+        if "data" in gold:          # tylko wpisy, w których pada nazwa jakichś danych
+            out["dane"] = sorted(a.get("data") or []) == sorted(gold["data"])
     return out
 
 
@@ -61,8 +63,9 @@ def score(rows: list[tuple[Item, dict]]) -> tuple[dict[str, tuple[int, int]], li
             t[0] += ok
             t[1] += 1
         if bad := [k for k, ok in res.items() if not ok]:
-            got = f"{a['cat']} / {a['firm'] or '-'} / {a['attack']}" if a else "brak odpowiedzi"
+            got = f"{a['cat']} / {a['firm'] or '-'} / {a['attack']} / {','.join(a.get('data') or []) or '-'}" if a else "brak odpowiedzi"
             want = " / ".join("|".join(x or "-" for x in gold[k]) for k in ("cat", "firm", "attack"))
+            want += " / " + (",".join(gold["data"]) or "-" if "data" in gold else "dowolne")
             wrong.append(f"{it.title[:80]}\n    źle: {', '.join(bad)}; model: {got}; wzorzec: {want}")
     return {k: (a, b) for k, (a, b) in total.items()}, wrong
 

@@ -50,8 +50,17 @@ na podstawie wersji z dłuższym opisem, a drugi wpis dostaje tę samą ocenę.
 **Pomiar trafności.** `tests/ocena/wpisy.json` to prawdziwe wpisy z ręcznie ustaloną poprawną odpowiedzią.
 Po zmianie promptu albo modelu uruchom **Actions → ocena AI → Run workflow** (można podać inny model)
 albo lokalnie `python -m radar.evaluate`. Wynik: ile kategorii, firm i typów ataku się zgadza oraz lista pomyłek.
-Jeden pomiar zużywa ok. 1000 neuronów (szacunek), niczego nie zapisuje i nie zmienia strony. Gdy radar pomyli się na stronie,
+Jeden pomiar zużywa zwykle ok. 1000–1500 neuronów (szacunek, poza dziennym bezpiecznikiem radaru), niczego nie zapisuje i nie zmienia strony. Gdy radar pomyli się na stronie,
 dopisz ten wpis do wzorca.
+
+**Dzienny bezpiecznik.** Radar liczy zużyte neurony (`data/ai-usage.json`, dni w UTC) i przerywa pytania po
+`ai.daily_neurons` (8000 z darmowych 10 000). Zaległe oceny i porównanie modeli zostawiają z tego jeszcze
+`ai.reserve_new` dla nowych wpisów. Po dojściu do limitu wpisy grupują reguły, a AI wraca następnego dnia.
+
+**Porównanie modeli** dzieje się samo: gdy nie ma zaległych ocen i starcza limitu, radar sprawdza po jednym modelu
+z `ai.compare` na przebieg, raz na wersję promptu. Wynik (trafność, odpowiedzi w złym formacie, tokeny, neurony i lista
+pomyłek) jest w `data/ai-models.json`. Modelu radar sam nie zmienia: wpisz wybrany w `ai.model`. Zmiana modelu
+nie uruchamia ponownej oceny starych wpisów.
 
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 

@@ -159,6 +159,14 @@ ai:
   batch: 15             # wpisów w jednym zapytaniu (max 25)
   max_per_run: 60       # limit na przebieg — chroni dzienny przydział
   recheck_per_run: 40   # zaległe wpisy (stara wersja oceny, archiwum bez oceny) na przebieg; 0 = wyłącz
+  daily_neurons: 8000   # dzienny bezpiecznik (Cloudflare daje za darmo 10 000, reset o 00:00 UTC)
+  reserve_new: 1500     # tyle z bezpiecznika zostaje zawsze dla nowych wpisów
+  # Modele porównywane same z siebie na tests/ocena/wpisy.json, gdy nie ma zaległości; wynik w data/ai-models.json.
+  # Raz na wersję promptu. `model` wyżej zmieniasz ręcznie; nie uruchamia to ponownej oceny wpisów. [] = wyłącz
+  compare:
+    - "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    - "@cf/openai/gpt-oss-120b"
+    - "@cf/google/gemma-4-26b-a4b-it"
   sectors: true         # AI określa branżę: jedno pytanie na nową firmę, wynik w data/firms.json
   max_firms_per_run: 50
   hide: [poradnik, reklama, inne]   # te kategorie znikają z listy, RSS i powiadomień (panel „odfiltrowane”)
