@@ -9,8 +9,10 @@
   "kind": "news",
   "summary": "Le développeur de jeux polonais Big Cheese Studio a été victime d'une attaque informatique vendredi matin, qui a entraîné la mise hors ligne de son site web et la compromission de son code de jeu et des données personnelles de ses employés. Les hackers menacent de rendre publiques ces informations…",
   "extra": {
-   "domain": "bigcheesestudio.com"
-  }
+   "domain": "bigcheesestudio.com",
+   "victim": "Big Cheese Studio"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "d16db54c481526d4",

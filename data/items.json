@@ -63,6 +63,29 @@
   "first_seen": "2026-12-21T21:58:51+00:00"
  },
  {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Największy bank Portugalii zamyka stronę internetową i aplikację po cyberataku",
+  "url": "https://www.cgd.pt/",
+  "published": "2026-12-21T20:57:27+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Portugal's largest bank shuts website and app after cyberattack",
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "bank Portugalii",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
+  },
+  "id": "c5220f5fe3035b1f",
+  "first_seen": "2026-12-21T23:00:33+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Polacy mają problem. Chodzi o wyciek danych klientów IKEA Family",
@@ -120,6 +143,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "64e614ebb15e4e16",
@@ -141,6 +168,13 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "ebb9cbe4ed59dd2a",
@@ -267,6 +301,12 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email"
+    ]
    }
   },
   "id": "036e16cc28ebb611",
@@ -393,6 +433,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "a40d87953e84ddc2",
@@ -456,6 +500,14 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko"
+    ]
    }
   },
   "id": "8942c01ccd852635",
@@ -476,6 +528,10 @@
     "firm": "Trivago",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -519,6 +575,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "ab7d098d4de1d27f",
@@ -561,6 +621,15 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "f7510a37d18b9087",
@@ -603,6 +672,14 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "nazwisko",
+     "urodzenie"
+    ]
    }
   },
   "id": "09805df0aef5e5f9",
@@ -624,6 +701,14 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "nazwisko",
+     "urodzenie"
+    ]
    }
   },
   "id": "4ee7e3b311737bae",
@@ -644,6 +729,10 @@
     "firm": "Caixa Geral de Depositos",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -687,6 +776,14 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "email",
+     "urodzenie"
+    ]
    }
   },
   "id": "8786c341c57b5c2c",
@@ -731,6 +828,12 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "13b3914300d0595b",
@@ -3739,11 +3842,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Comarch",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "0e786d7b411e4ac0",
@@ -3759,11 +3863,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Comarch",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "0685b1edf21b16f8",
@@ -3779,11 +3884,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "45bee5efa22787d0",
@@ -3799,11 +3905,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "bb67c077f34fa294",
@@ -3819,11 +3926,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Comarch",
     "date": "2026-12-07",
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f12f2d276fcfddc7",
@@ -3839,11 +3947,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Comarch",
-    "date": null,
-    "attack": "wyciek"
+    "date": "2026-12-07",
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "a6fc2ac6ae49a7d8",
@@ -3859,11 +3968,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Crédit Agricole",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "konto"
+    ]
    }
   },
   "id": "af831428fde77e55",
@@ -3879,11 +3991,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Crédit Agricole",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "konto"
+    ]
    }
   },
   "id": "29cfbcd8979237b0",
@@ -3899,11 +4014,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "50dc60116dcb292f",
@@ -3919,11 +4035,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Axpo",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "ce1a40c057998cad",
@@ -3939,11 +4056,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "60505bc98c90f35a",
@@ -3959,11 +4077,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "b85a6060ed269ade",
@@ -3979,11 +4098,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "a95e1e8f9fef5740",
@@ -3999,11 +4119,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "7bd2daa68ee791d9",
@@ -4019,11 +4140,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "76f07b89a5117539",
@@ -4039,11 +4161,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "69056a4c7bb08048",
@@ -4059,11 +4182,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "6efd5e9625f6fd04",
@@ -4079,11 +4203,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "360ff9631486aba7",
@@ -4099,11 +4224,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "3379463a8021d253",
@@ -4119,11 +4245,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "af5c79026b6ef35b",
@@ -4139,11 +4266,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "b684559844df2d12",
@@ -4159,11 +4287,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "96c57085085ea734",
@@ -4179,11 +4308,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "Tauron",
+    "firm": "TAURON",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "7e0a214209c848c5",
@@ -4199,11 +4329,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "Tauron",
+    "firm": "TAURON",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "df472a2016ad7fa4",
@@ -4219,11 +4350,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "677aae312e64f535",
@@ -4239,11 +4371,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "270403fc83991285",
@@ -4259,11 +4392,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "26ceaca8ba2e40ff",
@@ -4279,11 +4413,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "5defbdf37e777e20",
@@ -4299,11 +4434,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Booking.com",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
    }
   },
   "id": "18e8bfb766c03314",
@@ -4319,11 +4457,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Booking.com",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
    }
   },
   "id": "b8c157aa60698394",
@@ -4339,11 +4480,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "2e8ee5ed0c28f4c2",
@@ -4361,11 +4503,12 @@
    "orig_title": "Poland’s Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
    "translated": "google",
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "1ed2567a2790f0b7",
@@ -4381,11 +4524,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "1a438be2c83c8249",
@@ -4401,11 +4545,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "2d90c8faf1ad0a70",
@@ -4421,11 +4566,16 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Liverpool FC",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko"
+    ]
    }
   },
   "id": "0c7b88150455299b",
@@ -4441,11 +4591,16 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Liverpool FC",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko"
+    ]
    }
   },
   "id": "131d936912db094a",
@@ -4461,11 +4616,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Redis",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "5c9c7ae3833e6d09",
@@ -4481,11 +4637,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Redis",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "5ee88e0fc525fc70",
@@ -4501,11 +4658,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "a764a0c9311eac03",
@@ -4521,11 +4679,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "7dde7a1ef2dac486",
@@ -4848,7 +5007,8 @@
     "firm": "TAURON",
     "date": null,
     "attack": "wyciek"
-   }
+   },
+   "translated": "google"
   },
   "id": "66737f7c230bb258",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -4856,7 +5016,7 @@
  {
   "source": "ransomware-live-attacks-pl",
   "source_name": "ransomware.live (media)",
-  "title": "Orlen: Polish energy giant Orlen hit by major cyberattack ‘from the east’",
+  "title": "Orlen: Polski gigant energetyczny Orlen dotknięty poważnym cyberatakiem „ze wschodu”",
   "url": "https://tvpworld.com/97088461/polish-energy-giant-orlen-hit-by-major-cyberattack",
   "published": "2026-12-17T00:00:00+00:00",
   "summary": "Le géant polonais de l'énergie Orlen a été frappé par une cyberattaque majeure, entraînant la fermeture temporaire de certains systèmes informatiques et perturbant le commerce du gaz, notamment à la raffinerie de Płock. L'attaque a également menacé le fonctionnement des paiements par carte dans ses…",
@@ -4870,7 +5030,9 @@
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie"
-   }
+   },
+   "translated": "google",
+   "orig_title": "Orlen: Polish energy giant Orlen hit by major cyberattack ‘from the east’"
   },
   "id": "b8f47f2ba13de9d5",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -6692,7 +6854,7 @@
  {
   "source": "ransomware-live-attacks-pl",
   "source_name": "ransomware.live (media)",
-  "title": "biznes.gov.pl: Польща розслідує кібератаку на ключовий державний портал для бізнесу • Медіа•Хаб",
+  "title": "biznes.gov.pl: Polska prowadzi śledztwo w sprawie cyberataku na kluczowy państwowy portal dla biznesu • Media•Hub",
   "url": "https://news.hab.media/262137-poljshcha_rozsliduje_kiberataku_na_kljuchovij_derzhavnij_portal_dlja_biznesu",
   "published": "2026-12-11T00:00:00+00:00",
   "summary": "Le Ministre de la Numérisation de Pologne, Krzysztof Gawkowski, a annoncé qu'un portail clé pour les entrepreneurs polonais, biznes.gov.pl, avait été temporairement mis hors ligne suite à la détection d'une cyberattaque sérieuse. Les autorités travaillent actuellement à l'analyse de cet incident po…",
@@ -6706,7 +6868,9 @@
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wlamanie"
-   }
+   },
+   "translated": "google",
+   "orig_title": "biznes.gov.pl: Польща розслідує кібератаку на ключовий державний портал для бізнесу • Медіа•Хаб"
   },
   "id": "16973a6c765a09e7",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -7791,7 +7955,7 @@
  {
   "source": "ransomware-live-attacks-pl",
   "source_name": "ransomware.live (media)",
-  "title": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A.: Vienna Lifeへのサイバー攻撃、ポーランド顧客のデータが不正な手に渡った可能性 — BigGo ファイナンス",
+  "title": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A.: Cyberatak na Vienna Life mógł pozostawić dane polskich klientów w niepowołanych rękach — BigGo Finance",
   "url": "https://finance.biggo.jp/news/e9fc5a97-e236-438f-b1c6-4011f8ce55c1",
   "published": "2026-12-05T00:00:00+00:00",
   "summary": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A. a annoncé qu'une cyberattaque a potentiellement exposé les données personnelles de certains clients polonais. L'incident a été détecté le 5 décembre et l'attaque confirmée trois jours plus tard. Les informations compromises peuvent inclure des noms,…",
@@ -7805,7 +7969,9 @@
     "firm": "Vienna Life",
     "date": null,
     "attack": "wlamanie"
-   }
+   },
+   "translated": "google",
+   "orig_title": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A.: Vienna Lifeへのサイバー攻撃、ポーランド顧客のデータが不正な手に渡った可能性 — BigGo ファイナンス"
   },
   "id": "8eb19d880bbadf92",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -8276,7 +8442,7 @@
  {
   "source": "ransomware-live-attacks-pl",
   "source_name": "ransomware.live (media)",
-  "title": "Institut National de Santé Publique de Pologne (PZH): Cyber incident detected at Poland’s National Institute of Public Health",
+  "title": "Institut National de Santé Publique de Pologne (PZH): Wykryto incydent cybernetyczny w Narodowym Instytucie Zdrowia Publicznego",
   "url": "https://ua.news/en/world/u-pols-komu-instituti-gromadskogo-zdorovia-viiavili-kiberintsident-rmf24",
   "published": "2026-11-30T00:00:00+00:00",
   "summary": "Un incident de cybersécurité a été détecté au sein de l'Institut National de Santé Publique de Pologne (PZH). L'incident est survenu le 30 novembre. Bien que des mesures préventives aient été prises, notamment la déconnexion de l'intégration avec des systèmes externes, les services clés, y compris…",
@@ -8290,7 +8456,9 @@
     "firm": "PZH",
     "date": "2026-11-30",
     "attack": "inne"
-   }
+   },
+   "translated": "google",
+   "orig_title": "Institut National de Santé Publique de Pologne (PZH): Cyber incident detected at Poland’s National Institute of Public Health"
   },
   "id": "da4bc89a4c798a90",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -8380,7 +8548,7 @@
  {
   "source": "ransomware-live-attacks-pl",
   "source_name": "ransomware.live (media)",
-  "title": "Urząd Transportu Kolejowego (UTK): Autoritatea Feroviară din Polonia confirmă un atac cibernetic și scurgerea de date din sistemele UTK",
+  "title": "Urząd Transportu Kolejowego (UTK): Zarząd kolei potwierdza cyberatak i wyciek danych z systemów UTK",
   "url": "https://mobilitate.eu/autoritatea-feroviara-polonia-12826/",
   "published": "2026-11-26T00:00:00+00:00",
   "summary": "L'Urząd Transportu Kolejowego (UTK), l'autorité polonaise de régulation du transport ferroviaire, a subi un incident de cybersécurité le 26 novembre 2026. Des personnes non autorisées ont accédé à une partie des systèmes informatiques et ont extrait des données. Les informations compromises incluen…",
@@ -8394,7 +8562,9 @@
     "firm": "UTK",
     "date": "2026-11-26",
     "attack": "wyciek"
-   }
+   },
+   "translated": "google",
+   "orig_title": "Urząd Transportu Kolejowego (UTK): Autoritatea Feroviară din Polonia confirmă un atac cibernetic și scurgerea de date din sistemele UTK"
   },
   "id": "8e6481b457ed6e0b",
   "first_seen": "2026-12-18T20:42:06+00:00"

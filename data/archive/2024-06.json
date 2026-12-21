@@ -26,8 +26,10 @@
   "kind": "news",
   "summary": "La chaîne de magasins Agata a été victime d'une cyberattaque, ce qui a entraîné une vérification de sécurité pour déterminer si des données client telles que les noms, adresses, numéros de téléphone et adresses e-mail ont été compromises. Les clients sont invités à être vigilants face à d'éventuels…",
   "extra": {
-   "domain": "agatameble.pl"
-  }
+   "domain": "agatameble.pl",
+   "victim": "Agata"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "81ed7a2c64176402",

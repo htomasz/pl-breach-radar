@@ -146,8 +146,10 @@
   "kind": "news",
   "summary": "La police cybernétique polonaise a confirmé une cyberattaque contre le système de traitement de l'eau dans la ville de Wołkowice, située dans le voïvodie de Silésie. L'information concernant cet incident remonte à octobre 2026. Par ailleurs, l'Institut national de santé publique polonais a égalemen…",
   "extra": {
-   "domain": "wojkowickiewody.pl"
-  }
+   "domain": "wojkowickiewody.pl",
+   "victim": "Système de traitement de l'eau de Wołkowice"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "0af50f84b98fa83a",

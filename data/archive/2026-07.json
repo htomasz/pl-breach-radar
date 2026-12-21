@@ -36,8 +36,10 @@
   "kind": "news",
   "summary": "La PaKK-MED, une association de centres de soins primaires, a été victime d'une attaque par ransomware qui a touché ses systèmes informatiques. L'incident est survenu le 21 juillet 2026. Bien que l'attaque ait entraîné un risque potentiel de fuite de données personnelles (noms, numéros PESEL, donné…",
   "extra": {
-   "domain": "pakkmed.pl"
-  }
+   "domain": "pakkmed.pl",
+   "victim": "PaKK-MED"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "90c8b84fb8698307",

@@ -162,8 +162,10 @@
   "kind": "news",
   "summary": "Le SPZOZ Warszawa-Ursynów, qui gère six cabinets médicaux et un centre de traitement à Varsovie, a été victime d'une cyberattaque par ransomware qui a affecté son serveur de messagerie. Le logiciel malveillant a chiffré la correspondance stockée, et il existe un risque potentiel de fuite de données…",
   "extra": {
-   "domain": "zozursynow.pl"
-  }
+   "domain": "zozursynow.pl",
+   "victim": "SPZOZ Warszawa-Ursynów"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "19c04b88a47f53e3",
@@ -187,7 +189,9 @@
   "kind": "news",
   "summary": "Zdrowit S.A. a été victime d'un incident de sécurité impliquant un accès non autorisé à ses systèmes informatiques et le chiffrement d'une partie de ses ressources. La société a confirmé que des procédures de sécurité ont permis de stopper les actions non autorisées. Bien que le groupe de ransomwar…",
   "extra": {
-   "domain": "zdrowit.pl"
-  }
+   "domain": "zdrowit.pl",
+   "victim": "Zdrowit S.A."
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  }
 ]

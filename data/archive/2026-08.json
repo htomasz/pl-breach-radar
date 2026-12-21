@@ -89,8 +89,10 @@
   "kind": "news",
   "summary": "MyDr enquête sur un incident de données concernant une partie de ses systèmes. L'entreprise a activé ses procédures de réponse aux incidents et collabore avec des experts externes, des autorités compétentes et des conseillers juridiques pour élucider la situation.",
   "extra": {
-   "domain": "mydr.pl"
-  }
+   "domain": "mydr.pl",
+   "victim": "MyDr"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "685797eb58e88d5a",
@@ -131,7 +133,9 @@
   "kind": "news",
   "summary": "Les autorités polonaises enquêtent sur une cyberattaque visant la chaîne de magasins Zabka. L'incident, survenu au début du mois d'août, concernait un accès non autorisé à certains systèmes informatiques utilisés pour l'échange d'informations entre le franchisé et le franchisé. L'attaque, attribuée…",
   "extra": {
-   "domain": "zabka.pl"
-  }
+   "domain": "zabka.pl",
+   "victim": "Zabka"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  }
 ]

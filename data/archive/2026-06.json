@@ -9,8 +9,10 @@
   "kind": "news",
   "summary": "L'administration municipale de Nowa Ruda a été victime d'une cyberattaque par ransomware le 23 juin 2026. Cette attaque a chiffré des données sur les serveurs et les ordinateurs des employés, entraînant une situation de crise. Bien que des mesures immédiates aient été prises pour isoler les serveur…",
   "extra": {
-   "domain": "nowaruda.pl"
-  }
+   "domain": "nowaruda.pl",
+   "victim": "Nowa Ruda"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "9723aff0b44df8af",

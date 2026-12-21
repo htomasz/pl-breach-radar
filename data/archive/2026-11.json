@@ -95,8 +95,10 @@
   "kind": "news",
   "summary": "Le Powiatowy Urząd Pracy (PUP) de Zgorzelec a été victime d'une cyberattaque externe. L'incident, signalé le 13 novembre 2026, a entraîné des perturbations dans le fonctionnement des systèmes informatiques. Les données des clients potentiellement compromises incluent le nom, le prénom, le numéro PE…",
   "extra": {
-   "domain": "zgorzelec.praca.gov.pl"
-  }
+   "domain": "zgorzelec.praca.gov.pl",
+   "victim": "Powiatowy Urząd Pracy w Zgorzelcu"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "f0faba3c8f4914d5",
@@ -108,8 +110,10 @@
   "kind": "news",
   "summary": "Autopay S.A., une société polonaise, a signalé une cyberattaque le 11 novembre 2026, impliquant un accès non autorisé à une partie de son infrastructure et à des données de paiement. L'entreprise décrit l'incident comme une attaque de nouvelle génération utilisant massivement des outils d'intellige…",
   "extra": {
-   "domain": "autopay.pl"
-  }
+   "domain": "autopay.pl",
+   "victim": "Autopay S.A."
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "ba877a446a83ef1b",
@@ -121,8 +125,10 @@
   "kind": "news",
   "summary": "Une cyberattaque a été découverte et stoppée sur le système gouvernemental polonais ePUAP. Le ministre de la Digitalisation, Krzysztof Gawkowski, a confirmé que les équipes de sécurité ont agi rapidement pour maintenir la stabilité de l'infrastructure. Des travaux techniques sont actuellement en co…",
   "extra": {
-   "domain": "epuap.gov.pl"
-  }
+   "domain": "epuap.gov.pl",
+   "victim": "ePUAP (Système gouvernemental polonais)"
+  },
+  "first_seen": "2026-12-21T23:00:42+00:00"
  },
  {
   "id": "b3423dd645982587",
