@@ -1,5 +1,41 @@
 [
  {
+  "source": "android-com-pl",
+  "source_name": "Android.com.pl",
+  "title": "Szef Microsoftu ostrzega. „AI za bardzo ułatwia cyberataki… cyberbezpieczeństwo musi być tańsze”",
+  "url": "https://android.com.pl/tech/1118440-szef-microsoftu-ostrzega-przed-ai/",
+  "published": "2026-12-21T06:43:24+00:00",
+  "summary": "Sztuczna inteligencja zmienia reguły gry w cyberprzestrzeni szybciej, niż większość firm zdążyła się przygotować. W związku z tym najnowsze ostrzeżenie szefa Microsoftu brzmi bardzo poważnie. Szef Microsoftu apeluje w sprawie AI Coraz częściej pojawiają się sygnały, że rozwój sztucznej inteligencji działa nie tylko na korzyść biznesu i nauki, ale także znacząco ułatwia życie osobom o […] Artykuł…",
+  "kind": "news",
+  "extra": {},
+  "id": "89904cb933d65de6",
+  "first_seen": "2026-12-21T07:05:46+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "SOC nie musi być drogi – AI, logi i szybsza reakcja na incydenty",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/soc-nie-musi-byc-drogi-ai-logi-i-szybsza-reakcja-na-incydenty",
+  "published": "2026-12-21T06:41:54+00:00",
+  "summary": "Żyjemy w czasach wojny hybrydowej, w której cyberprzestrzeń stała się pełnoprawnym polem walki obok dezinformacji, presji migracyjnej i sabotażu. Dla firm i instytucji oznacza to, że nie chodzi już o to, „czy” nastąpi atak, lecz „kiedy” i jak szybko uda się go wykryć.",
+  "kind": "news",
+  "extra": {},
+  "id": "98e19efc672631c1",
+  "first_seen": "2026-12-21T07:05:34+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Poranny briefing: wyciek danych Ikea Family sprzed 31.08.2024, zamknięta E134, nocą bez Ring 3",
+  "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNU1JwZUJkVEtBVnVlTUNTZzlSa0hpeXF2V1BMemp6YnBGRHFYNUpkdy1MRGM4YmJUUDF6enZFaW1weWxpZlowVWNOczJjcHNPNVdBZ3VDbVJXMVlORGZzZ2ZEZnZhSS1MUGlSTmlZbmRnM3Q2N3FlVWpJa3c1cktfbnRXb2NMMGV3V2FiSFY5X05sZ25pajZrZVNNdGwyWkJtZzhaRUlDdVlXRURScUpteWF3S0loWlZVZGlQZXJHa2hWa3dnREZGX1JSZjVJVlVrRDlRNEpuZw?oc=5",
+  "published": "2026-12-21T06:06:55+00:00",
+  "summary": "via Moja Norwegia",
+  "kind": "news",
+  "extra": {},
+  "id": "ad48fa07fe288455",
+  "first_seen": "2026-12-21T07:05:40+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Czy w 2027 r. unijne przepisy doprowadzą do wycieku naszych wyszukiwań w Google? Polski badacz: złamałem anonimizację",
