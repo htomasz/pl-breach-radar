@@ -14,7 +14,7 @@ companies:
 
 # Kody z Google Search Console i Bing Webmaster Tools (metoda „tag HTML”, sama wartość content). Są publiczne.
 seo:
-  google: ""
+  google: "EMT372zQ6WCWhWLBSQFW4F5yBgzVUM2tpJN3dKt-zHM"
   bing: ""
 
 # Słowa kluczowe (lowercase, dopasowanie podciągu w tytule + opisie).
