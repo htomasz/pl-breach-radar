@@ -21,7 +21,10 @@ ID_URL = ("https://www.gov.pl/web/gov/"
 CERT_URL = "https://incydent.cert.pl/"
 UODO_URL = "https://uodo.gov.pl/pl/138/155"
 
+CERT_GUIDE_URL = "https://cert.pl/posts/2022/01/kompleksowo-o-haslach/"
+
 SOURCES = [
+    ("CERT Polska: kompleksowo o hasłach", CERT_GUIDE_URL),
     ("Gov.pl: zastrzeż swój numer PESEL", PESEL_URL),
     ("Gov.pl: kradzież tożsamości, unieważnij dowód", ID_URL),
     ("Gov.pl: jak zgłaszać fałszywe SMS-y",
@@ -55,11 +58,14 @@ STEPS = [
      "pieniądze z bankomatu. Gdy sam bierzesz kredyt, cofasz zastrzeżenie na wybrany czas.</p>"),
     ("haslo", "Zmień hasło, wszędzie gdzie było takie samo",
      "<p>Zacznij od serwisu, z którego wyciekło, i od skrzynki e-mail. Potem zmień je na każdej stronie, na której "
-     "było takie samo lub podobne. Każde konto powinno mieć inne hasło, a pamiętać je może menedżer haseł.</p>"
+     "było takie samo lub podobne. Każde konto musi mieć inne hasło.</p>"
+     f"<p>Tylu haseł nikt nie zapamięta, dlatego użyj menedżera haseł: sam je wymyśla, zapisuje i wpisuje. "
+     f"Hasło główne ułóż z całego zdania i zrób kopię zapasową bazy, żeby nie stracić dostępu razem z telefonem. "
+     f"{_a(CERT_GUIDE_URL, 'Więcej radzi CERT Polska')}.</p>"
      "<p>Na stronę logowania wejdź samodzielnie. Nie klikaj w link do „zmiany hasła” z wiadomości.</p>"),
     ("2fa", "Włącz logowanie dwuetapowe",
      "<p>W ustawieniach konta szukaj „weryfikacja dwuetapowa” lub „2FA”. Samo hasło przestaje wtedy wystarczać. "
-     "Najpierw włącz je w poczcie, banku i mediach społecznościowych. Kodu nie podawaj nikomu, także „pracownikowi banku”.</p>"),
+     "Zacznij od poczty, banku i mediów społecznościowych, a potem włącz je wszędzie, gdzie się da. Kodu nie podawaj nikomu, także „pracownikowi banku”.</p>"),
     ("oszusci", "Uważaj na wiadomości i telefony",
      "<p>Po wycieku oszuści znają Twoje prawdziwe dane, więc brzmią wiarygodnie. Gdy ktoś dzwoni „z banku” albo "
      "„z firmy, z której wyciekło”, rozłącz się i zadzwoń na numer z oficjalnej strony.</p>"
@@ -102,6 +108,20 @@ BY_KIND: dict[str, tuple[str, str]] = {
 }
 
 
+# zasady na zawsze, nie tylko po wycieku: strona główna, strony firm i początek poradnika
+RULES = [
+    ("Włącz 2FA. Wszędzie.", "Samo wykradzione hasło nie wystarczy wtedy, żeby wejść na Twoje konto."),
+    ("Nigdy nie używaj tego samego hasła dwa razy. Nigdzie.", "Inaczej jeden wyciek otwiera wszystkie Twoje konta."),
+    ("Używaj menedżera haseł.", "Wymyśli i zapamięta je za Ciebie. Ty pamiętasz jedno, długie: co najmniej 14 znaków."),
+]
+
+
+def rules(root: str = "", more: bool = True) -> str:
+    rows = "".join(f"<li><b>{t}</b> <span>{d}</span></li>" for t, d in RULES)
+    link = f'<p><a href="{root}co-zrobic.html#krok-haslo">Jak to zrobić?</a></p>' if more else ""
+    return f'<section class="rules"><h2>Trzy zasady bez wyjątków</h2><ol>{rows}</ol>{link}</section>'
+
+
 def short_tips(kinds: list[str], root: str = "") -> str:
     """Krótka lista „co zrobić” na stronę firmy. Bez znanych rodzajów danych: kroki dla każdego."""
     if kinds:
@@ -120,6 +140,8 @@ def body() -> str:
     toc = " ".join(f'<a class="dt" href="#{k}">{escape(name)}</a>' for k, name in KINDS.items())
     src = "".join(f"<li>{_a(u, t)}</li>" for t, u in SOURCES)
     return f"""<div class="prose">
+{rules(more=False)}
+<h2>Po wycieku, krok po kroku</h2>
 <p class="lead">Zrób te pięć rzeczy po kolei. Większość zajmuje kilka minut i nic nie kosztuje.</p>
 <ol class="steps">{steps}</ol>
 <h2 id="rodzaje">Co wyciekło? Wybierz</h2>

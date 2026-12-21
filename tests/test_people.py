@@ -75,7 +75,7 @@ def test_companies_merge_forms_and_skip_non_victims():
 
 def test_shared_article_does_not_assign_data_to_every_company():
     both = _i("Wyciek z Orlenu i Tauronu", "Orlen, Tauron", data=["pesel"])
-    c = Companies().build([both, _i("Orlen", "Orlen", 2, data=["email"])])
+    c = Companies().build([both, _i("Orlen: wyciekły e-maile", "Orlen", 2, data=["email"])])
     assert {x.name: list(x.data()) for x in c.list} == {"Orlen": ["email"], "Tauron": []}
     assert c.of_item(both) is None and c.of_group([both, both]) is None
     assert c.of_group(c.list[0].items).name == "Orlen"
@@ -94,7 +94,7 @@ def test_slug_is_stable_and_merged_company_redirects(tmp_path):
 
 
 def test_separate_cases_on_company_page(tmp_path):
-    items = [_i("Nowa sprawa", "ALAB", 2, data=["email"]), _i("Stara sprawa", "ALAB", 200, data=["pesel"])]
+    items = [_i("Nowa sprawa: e-maile", "ALAB", 2, data=["email"]), _i("Stara sprawa: PESEL", "ALAB", 200, data=["pesel"])]
     page = _render(tmp_path, items)("firma/alab.html")
     assert page.count('<section class="week">') == 2 and page.index("Nowa sprawa") < page.index("Stara sprawa")
     todo = page[page.index("Jesteś klientem"):page.index("Nowa sprawa")]
@@ -158,3 +158,15 @@ def test_site_url_and_redirect_reject_bad_input(tmp_path):
         redirect(tmp_path / "a.html", "https://evil.example")
     _render(tmp_path, [_i("Wyciek", "Tauron")], site="")
     assert not (tmp_path / "sitemap.xml").exists()
+
+
+def test_three_rules_are_on_home_company_and_guide(tmp_path):
+    read = _render(tmp_path, [_i("Wyciek", "Tauron")])
+    for p in ("index.html", "firma/tauron.html", "co-zrobic.html"):
+        assert all(title in read(p) for title, _ in guide.RULES), p
+    assert 'href="../co-zrobic.html#krok-haslo"' in read("firma/tauron.html") and 'id="krok-haslo"' in read("co-zrobic.html")
+
+
+def test_prescription_abuse_is_not_a_medical_leak():
+    # prawdziwa ocena AI z 21.12.2026: wpis o wystawianiu recept na cudze dane dostał „zdrowie”
+    assert leak.leaked(_i("Recepty na silne leki i cudze dane. Lekarz ukarany przez UODO", "UODO", data=["zdrowie"])) == []

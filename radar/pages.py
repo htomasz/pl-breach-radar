@@ -82,6 +82,7 @@ def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = No
 <div id="fres" role="status"></div>
 <p class="fnote" id="fnote">Wpisz nazwę firmy, a nie swoje dane. Szukanie działa w Twojej przeglądarce i niczego nie wysyła.</p>
 <p class="cta"><a class="btn" href="co-zrobic.html">Moje dane wyciekły. Co robić?</a> <a class="btn alt" href="firmy.html">Wszystkie firmy ({len(companies.list)})</a></p>
+{guide.rules()}
 {week}
 </section>"""
 
@@ -131,6 +132,7 @@ def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], att
     body = f"""<div class="prose">{intro}
 <p class="share"><button type="button" class="btn alt" id="share" hidden>Wyślij komuś tę stronę</button> <span id="shared" role="status"></span></p>
 <section class="week todo"><h2>{'Na wszelki wypadek' if c.claims_only else 'Jesteś klientem? Zrób to teraz'}</h2>{guide.short_tips(data, "../")}</section>
+{guide.rules("../")}
 {history}
 <p class="note">Lista powstaje automatycznie: firmę i rodzaj danych rozpoznaje AI na podstawie nagłówków i początku artykułów, więc może się pomylić.
 Obecność na niej nie znaczy, że firma zawiniła. Szczegóły sprawdź w źródle i w komunikacie firmy.

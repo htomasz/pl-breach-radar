@@ -33,7 +33,7 @@ EVIDENCE: dict[str, re.Pattern] = {k: re.compile(rx, re.I) for k, rx in {
     "pesel": r"\bpesel",
     "dowod": r"dow(ód|od)\w* (osobist|tożsamo)|(numer|seri)\w*.{0,25}\bdowod|paszport|passport|\bid cards?\b|"
              r"identity (card|document)|dokument\w* tożsamo",
-    "zdrowie": r"medyczn|zdrowot|o zdrowiu|stan\w* zdrowia|wynik\w* bada|recept|diagnoz|medical|health",
+    "zdrowie": r"medyczn|zdrowot|o zdrowiu|stan\w* zdrowia|wynik\w* bada|diagnoz|medical|health",
     "karta": r"kart\w* (płatnicz|kredytow|bankow|debetow)|(dan\w+|numer\w*) kart\b|\bcvv|\bcvc\b|"
              r"(credit|debit|payment) cards?",
     "haslo": r"\bhas(ło|ła|eł|łem|łami|łach)\b|password",
@@ -81,7 +81,9 @@ def leaked(i: Item) -> list[str]:
         return [k for k in KINDS if k in found]
     a = i.extra.get("ai") or {}
     data = a.get("data") if a.get("cat") == "incydent" else None
-    return [k for k in KINDS if k in data] if isinstance(data, list) else []
+    # sprawdzane też tutaj: zaostrzenie EVIDENCE działa od razu na wpisy ocenione wcześniej
+    text = " ".join([i.title, str(i.extra.get("orig_title") or ""), i.summary or ""])
+    return validate(data, text) if isinstance(data, list) else []
 
 
 def union(items: list[Item]) -> dict[str, int]:

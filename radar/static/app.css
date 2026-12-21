@@ -237,3 +237,7 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 .prose details summary{cursor:pointer;color:var(--acc2)}
 .note{font-size:14px;color:var(--mut)}
 .firms li{padding:7px 0;border-top:1px solid var(--line)}
+.rules{border:2px solid var(--acc);border-radius:10px;background:rgba(var(--acc-rgb),.07);padding:14px 18px;margin:18px 0}
+.start .rules h2,.prose .rules h2{font:700 19px/1.35 var(--sans);color:var(--acc);margin:0 0 8px}
+.rules ol{margin:0;padding-left:24px}.rules li{margin:8px 0}.rules li::marker{color:var(--acc);font-weight:700}
+.rules b{display:block;font-size:18px;line-height:1.35;color:var(--fg)}.rules span{color:var(--mut);font-size:15px}.rules p{margin:8px 0 0}
