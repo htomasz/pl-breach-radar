@@ -7,7 +7,7 @@ services:
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
     command: ["--loop", "30"]
-    env_file: .env          # NTFY_URL / TELEGRAM_* / WEBHOOK_URL — wszystkie opcjonalne
+    env_file: .env          # NTFY_URL / TELEGRAM_* / WEBHOOK_URL / CF_* (AI) — wszystkie opcjonalne
     volumes:
       - ./data:/app/data
       - ./public:/app/public

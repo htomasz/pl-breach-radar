@@ -205,8 +205,49 @@ Strona: `https://<login>.github.io/pl-breach-radar/`. Workflow odpala się co 30
 
 ```bash
 cp .env.example .env            # opcjonalnie: powiadomienia / klucze
+chmod 600 .env                  # sekrety czyta tylko właściciel
+nano .env                       # np. odkomentuj CF_ACCOUNT_ID= i CF_AI_TOKEN= (klasyfikacja AI)
 docker compose up -d --build    # http://<host>:8088
+docker compose logs -f radar | grep "AI:"   # czy AI działa
 ```
+AI działa tak samo jak w Actions — kontener musi tylko mieć wyjście do `api.cloudflare.com:443`.
+Po zmianie `.env`: `docker compose up -d` (restart wczytuje zmienne).
+</details>
+
+<details>
+<summary><b>📦 LXC (np. Proxmox) bez Dockera</b> — systemd</summary>
+
+```bash
+apt install -y python3-venv git
+useradd -r -m -d /opt/radar radar && cd /opt/radar
+sudo -u radar git clone https://github.com/htomasz/pl-breach-radar.git app && cd app
+sudo -u radar python3 -m venv .venv && sudo -u radar .venv/bin/pip install --require-hashes -r requirements.lock
+install -m 600 -o radar -g radar .env.example /opt/radar/radar.env   # uzupełnij CF_* itd.
+sudo -u radar bash -c 'set -a; . /opt/radar/radar.env; set +a; .venv/bin/python -m radar.ai'   # test AI
+```
+
+`/etc/systemd/system/pl-breach-radar.service`:
+```ini
+[Service]
+User=radar
+WorkingDirectory=/opt/radar/app
+EnvironmentFile=/opt/radar/radar.env
+ExecStart=/opt/radar/app/.venv/bin/python -m radar --loop 30
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/radar/app/data /opt/radar/app/public
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+```bash
+systemctl daemon-reload && systemctl enable --now pl-breach-radar
+journalctl -u pl-breach-radar -f | grep "AI:"
+```
+Stronę z `public/` wystaw np. przez Nginx (`nginx.conf` w repo). Sekrety leżą tylko w
+`/opt/radar/radar.env` (prawa 600), poza katalogiem repo.
 </details>
 
 <details>
@@ -217,6 +258,13 @@ pip install -r requirements.txt
 python -m radar                 # jednorazowo
 python -m radar --loop 15 -v    # daemon co 15 min
 python -m radar --no-notify     # bez powiadomień
+
+# z klasyfikacją AI (token wpisywany niewidocznie, nie trafia do historii powłoki):
+read -rsp "CF token: " CF_AI_TOKEN; echo
+read -rp "Account ID: " CF_ACCOUNT_ID
+export CF_AI_TOKEN CF_ACCOUNT_ID
+python -m radar.ai              # test połączenia
+python -m radar
 ```
 </details>
 
@@ -243,11 +291,28 @@ dziennie, Cloudflare nie trenuje na tych danych). Model ocenia, czy to **incyden
 i powiadomień (do podejrzenia w panelu „odfiltrowane” pod listą), a wpisy o tej samej firmie
 łączą się w jeden wątek, jeśli dzieli je najwyżej `grouping.window_days` dni.
 
-1. Załóż darmowe konto na dash.cloudflare.com → **AI → Workers AI → Use REST API**.
-2. **Create a Workers AI API Token** (szablon ma tylko uprawnienia *Workers AI – Read* i *Workers AI – Edit*,
-   nic więcej nie dodawaj) → skopiuj token. Skopiuj też **Account ID** z tej samej strony.
-3. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**:
-   `CF_AI_TOKEN` = token, `CF_ACCOUNT_ID` = Account ID.
+**Konfiguracja Cloudflare krok po kroku** (ok. 5 minut, bez karty płatniczej):
+
+1. Wejdź na **dash.cloudflare.com** → *Sign up* → potwierdź e-mail. Darmowy plan wystarcza, nie trzeba
+   dodawać żadnej domeny.
+2. W menu po lewej: **AI → Workers AI** (w nowszym panelu: *Build → AI → Workers AI*) → przycisk
+   **Use REST API**.
+3. Na tej stronie, w sekcji *Get Account ID*, skopiuj **Account ID** (32 znaki, 0-9 i a-f).
+   To identyfikator, a nie hasło — sam w sobie nic nie daje.
+4. Kliknij **Create a Workers AI API Token** → sprawdź, że w uprawnieniach są tylko
+   *Account → Workers AI → Read* i *Account → Workers AI → Edit* (nic więcej nie dodawaj, żadnych
+   uprawnień do stref/DNS) → **Create API Token** → **Copy API Token**.
+   Token pokazuje się tylko raz; traktuj go jak hasło (nie wklejaj w czat, issue ani do repo).
+   Wyciekł? *My Profile → API Tokens → Roll / Delete* i wpisz nowy wszędzie, gdzie go używasz.
+5. Gdzie go wpisać — zależy, gdzie działa radar:
+   - **GitHub Actions**: repo → **Settings → Secrets and variables → Actions → New repository secret**:
+     `CF_AI_TOKEN` = token, `CF_ACCOUNT_ID` = Account ID. Workflow sam je podaje (tylko krokowi
+     „Zbierz źródła”).
+   - **Docker / LXC / lokalnie**: zmienne środowiskowe `CF_AI_TOKEN` i `CF_ACCOUNT_ID` — szczegóły
+     w sekcji `0x06` // deploy. Plik `.env` jest w `.gitignore`, więc nie trafi do repo.
+6. Sprawdź połączenie (lokalnie, z ustawionymi zmiennymi): `python -m radar.ai` → trzy przykładowe
+   wpisy powinny wyjść jako *incydent*, *poradnik* i *reklama*. W GitHub Actions w logu kroku
+   „Zbierz źródła” szukaj linii `AI: sklasyfikowano N z M wpisów` i `AI: diagnostyka …`.
 
 Bez sekretów albo przy awarii / wyczerpaniu limitu radar działa jak dotąd (grupowanie regułami),
 a niesklasyfikowane wpisy czekają na kolejny przebieg. Wynik modelu jest ściśle walidowany: firma musi
