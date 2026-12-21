@@ -69,11 +69,11 @@ def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = No
     cards = []
     for c, its in companies.top(now, sev_cfg):
         n = outlets(its)
-        tags = data_tags(c.data(its), limit=4)
+        tags = data_tags(c.data(its), limit=3)
         cards.append(
             f'<li><a class="cname" href="firma/{c.slug}.html">{escape(c.name)}</a>'
             f'<span class="cmeta">{n} {pl(n, "źródło", "źródła", "źródeł")} · {day(its[0].published_dt, False)}</span>'
-            f'<span class="ctitle">{escape(its[0].title)}</span>'
+            f'<span class="ctitle" title="{escape(its[0].title)}">{escape(its[0].title)}</span>'
             + (f'<span class="cdata">Mogły wyciec: {tags}</span>' if tags else "") + "</li>")
     week = (f'<h2>Najważniejsze w ostatnich 7 dniach</h2><ol class="cards">{"".join(cards)}</ol>' if cards else "")
     return f"""<section class="start" id="start">

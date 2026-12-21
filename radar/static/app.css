@@ -219,6 +219,13 @@ article.is-new{border-left-color:var(--new);background:rgba(199,146,234,.045)}
 .cmeta{font-size:14px;color:var(--mut)}
 .ctitle{display:block;color:var(--mut);font-size:15px}
 .cdata{display:block;font-size:14px;color:var(--mut);margin-top:5px}
+@media(min-width:760px){   /* sprawa w jednej linii: firma, tytuł (ucięty wielokropkiem), dane, źródła */
+ .cards li{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+ .cards .cname,.cards .cdata,.cards .cmeta{flex:none;margin:0}.cards .cmeta{order:1}
+ .cards .cname{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+ .cards .ctitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .cards .dt{margin:0 0 0 5px}
+}
 .dt{display:inline-block;font:600 12.5px/1.5 var(--sans)!important;color:var(--amb)!important;border:1px solid rgba(255,176,32,.45);border-radius:4px;padding:0 7px;margin:0 6px 4px 0;text-decoration:none!important}
 a.dt:hover{background:rgba(255,176,32,.12)}
 .dl{margin-top:5px;font-size:13px}
