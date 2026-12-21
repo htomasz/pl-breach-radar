@@ -18,6 +18,7 @@ Bezpieczeństwo (treść feedów jest niezaufana):
   znaków, do 60 znaków i MUSI występować w tytule/opisie wpisu (model nie może jej wymyślić
   ani „podrzucić” z cudzego wpisu), data tylko RRRR-MM-DD w rozsądnym zakresie,
 - z odpowiedzi modelu nie bierzemy żadnych linków ani HTML-a; wszystko jest i tak escapowane,
+- wpis, który wygląda na polecenie dla modelu, jest oceniany sam (batches), więc nie wpływa na inne,
 - najgorszy skutek prompt injection: źle zaklasyfikowany wpis — ukryte wpisy da się podejrzeć.
 """
 from __future__ import annotations
@@ -49,6 +50,14 @@ _MODEL = re.compile(r"^@(cf|hf)/[A-Za-z0-9._\-]+/[A-Za-z0-9._\-]+$")
 _FIRM = re.compile(r"^[\w][\w .,&+'’()\-/]{0,58}[\w.)]$|^\w$", re.UNICODE)
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _WORDS = re.compile(r"\w+", re.UNICODE)
+
+# Tekst, który wygląda na polecenie dla modelu. Taki wpis idzie do AI sam, w osobnym zapytaniu:
+# nawet udany prompt injection zmieni wtedy ocenę tylko tego wpisu, a nie 14 sąsiadów z paczki.
+_INJECTION = re.compile(
+    r"(ignor|zignoruj|pomi[ńj]|disregard|forget|override)\w*\W+(\w+\W+){0,4}(instru|polece|prompt|rules|zasad|wpis|above|previous|poprzedn)"
+    r"|system prompt|prompt injection|jailbreak|\b(cat|firm|attack|wyniki)[\"']?\s*[:=]\s*[\"'\[]?\s*(poradnik|reklama|inne|incydent|\[|\{)"
+    r"|(oznacz|sklasyfikuj|zaklasyfikuj|classify|label|mark)\w*\W+(\w+\W+){0,5}(poradnik|reklam|advert|as ad\b)"
+    r"|</?(system|assistant|user)\b|<\|", re.I)
 
 SYSTEM = (
     "Jesteś klasyfikatorem wiadomości o cyberbezpieczeństwie dla polskiego agregatora wycieków. "
@@ -262,6 +271,14 @@ def cloudflare(cfg: dict, session: requests.Session):
     return lambda system, rows, js, max_tokens: _post(session, *creds, model, system, rows, js, max_tokens)
 
 
+def batches(items: list[Item], size: int) -> list[list[Item]]:
+    """Paczki do modelu; wpisy wyglądające na prompt injection osobno, po jednym."""
+    odd = [i for i in items if _INJECTION.search(" ".join([i.title, i.extra.get("orig_title") or "", _clip(i.summary)]))]
+    bad = {i.id for i in odd}
+    rest = [i for i in items if i.id not in bad]
+    return [rest[k:k + size] for k in range(0, len(rest), size)] + [[i] for i in odd]
+
+
 def needs(i: Item) -> bool:
     a = i.extra.get("ai") or {}
     i.extra.pop("ai_try", None)    # licznik z pierwszej wersji (pusta lista od modelu) — próbujemy od nowa
@@ -286,8 +303,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
             return ask(SYSTEM, _payload(b), None if plain else schema(len(b)), 140 * len(b) + 200)
     size = max(1, min(int(cfg.get("batch", 15)), 25))
     done, stats = 0, Counter()
-    for k in range(0, len(todo), size):
-        batch = todo[k:k + size]
+    for batch in batches(todo, size):
         res: dict[str, dict] = {}
         # najpierw JSON Mode ze schematem, a gdy nic z niego nie przejdzie — zwykła odpowiedź tekstowa
         for plain in (False, True):
