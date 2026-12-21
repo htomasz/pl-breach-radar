@@ -1,5 +1,17 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Rolex: przestępcy celują w rynek dóbr ultraluksusowych",
+  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaHpyNWZMOWJ6TThzUTJDZENCVDZycHdpbmI2ZG9NQVp1V0ZuTnRlX19XejlYSHMtV2x3OXpzWlVqLTFsaE84V3Bua3FFTUNjTWdwRk9nN05wTGdpaUNZYWxyUTBrWVZSbk9jVHRjaS1OWWpBSTdzYVFHV1k1SGNUNUVnS1JmWUtLaXZLUEtVQXpPWU9COU9yZm1FdjZmcUFmM2pZZVdHX1M1UElBdXRoMHRvRkJDeEtQU0N4Rkl0dkoxUjVha2g0?oc=5",
+  "published": "2026-12-21T07:16:19+00:00",
+  "summary": "via Computerworld.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "838c3456ed6c2966",
+  "first_seen": "2026-12-21T08:05:37+00:00"
+ },
+ {
   "source": "android-com-pl",
   "source_name": "Android.com.pl",
   "title": "Szef Microsoftu ostrzega. „AI za bardzo ułatwia cyberataki… cyberbezpieczeństwo musi być tańsze”",
