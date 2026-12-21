@@ -7,7 +7,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9qbFp4XzR4OGZ6ZDR6blVnaEVsV0xpdUV4VDJua1BvRWlDVXdpdHl2OHdwNWFnMF9ZVE0xOTRBM2huSG9qdEE?oc=5",
   "published": "2026-08-31T09:00:39+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "1da620f27b092962",
@@ -17,7 +19,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9QSXdDMHFsWE1XY2Eyc0dkaFBmN0N0TDN1bUw2TUNORVY1TGJHaGpORzMyemZNTXNqbVNuQlpjZ2tpTllYMVE?oc=5",
   "published": "2026-08-28T13:47:22+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "8d0a181ba67447c2",
@@ -42,7 +46,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1DTWczOEZSVXZKQXZvRUNyZmd3TmhsV0pGUjR5b3M2cWdOQ1NuT3ViWEZ0X0FwdTBRc1ZvV1hPS2ItcEdjd1E?oc=5",
   "published": "2026-08-13T14:11:29+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "38bc586a13b2bb17",
@@ -90,7 +96,9 @@
   "url": "https://cert.pl/posts/2026/08/uzupelnienie-raportu-incydent-sektor-energii-2025/",
   "published": "2026-08-08T17:00:00+00:00",
   "kind": "news",
-  "summary": "Podczas ataku na sektor energetyczny pod koniec 2025 roku doszło także do incydentu w drugiej elektrociepłowni. Publikujemy raport ze szczegółami trwającego ponad trzy miesiące śledztwa, które zaowocowało odkryciem nieobserwowanego dotychczas wektora ataku w postaci prywatnego APN."
+  "summary": "Podczas ataku na sektor energetyczny pod koniec 2025 roku doszło także do incydentu w drugiej elektrociepłowni. Publikujemy raport ze szczegółami trwającego ponad trzy miesiące śledztwa, które zaowocowało odkryciem nieobserwowanego dotychczas wektora ataku w postaci prywatnego APN.",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:20+00:00"
  },
  {
   "id": "e90919f609871792",

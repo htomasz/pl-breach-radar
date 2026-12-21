@@ -7,7 +7,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1fdkdUeDZBYU84WVBhT2M5Z2lrSDRmd0pHcG11OXgtZWlLbmVqOTNtZkRNellLNWtzbVBaMUZFZXMzWWR4Unc?oc=5",
   "published": "2026-09-30T07:47:36+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "b55344feb161578f",
@@ -42,7 +44,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5EV3hPUnF1em1hU2V5MUpaYmZVNVU5ZjduQnMwLTJ5Y3lERmxWeGFuS0tlWExPWGRFU2kwOUtWV2NmSm5pQ2c?oc=5",
   "published": "2026-09-29T12:30:34+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "724bde38a4e7d72a",
@@ -52,7 +56,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE8yQVdnczlRaVdTMkRScFNZSkxrVDJKSTJUdGx3djhiVEZQQnJBYV9MSWJtajg0dTUxTHNya3l4ZFl0T3AxaFE?oc=5",
   "published": "2026-09-28T08:02:30+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "684d1a770e621167",
@@ -72,7 +78,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1rMUR5UndkeGVhaXlhQmtZeGlmU2ZhTEx6NWJGanN6X3VzbUhVZ1pEM1hZTllpSk9aRTFSYTFuX0d2QnYyQ0E?oc=5",
   "published": "2026-09-25T13:32:22+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "79298e8aea4fdd0c",
@@ -92,7 +100,9 @@
   "url": "https://cert.pl/posts/2026/09/mikrotrick-analiza-techniczna/",
   "published": "2026-09-22T14:00:00+00:00",
   "kind": "news",
-  "summary": "Opisujemy techniczne szczegóły łańcucha MikroTrick, złożonego z podatności CVE-2026-67279 i CVE-2026-86060, które w połączeniu pozwalały przejąć pełną kontrolę nad urządzeniem bez uwierzytelnienia. Wyjaśniamy mechanizm obserwowanych w internecie ataków, przebieg skoordynowanego ujawnienia obu podatn"
+  "summary": "Opisujemy techniczne szczegóły łańcucha MikroTrick, złożonego z podatności CVE-2026-67279 i CVE-2026-86060, które w połączeniu pozwalały przejąć pełną kontrolę nad urządzeniem bez uwierzytelnienia. Wyjaśniamy mechanizm obserwowanych w internecie ataków, przebieg skoordynowanego ujawnienia obu podatności oraz praktyczną rolę agentów LLM w badaniach RouterOS.",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:20+00:00"
  },
  {
   "id": "405ae738197ac907",
@@ -102,7 +112,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1NNmJQeldaSEpJSnJlNjhRRThGQjdINGZSemdrd0VKWDNsbEVNTmE3eGlZYlFzNlNEV0szbFFZYjFSZ2RFTGc?oc=5",
   "published": "2026-09-16T09:47:18+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "0e23e324e2b5a42e",
@@ -112,7 +124,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5fRko3c2ZXdTNqaHhEdlkwc2dSQ0J5UzVOeVd3WDFRdGpOeWFnY1ZSQ2lfYWstNTIxaVFLb0tmTmRoTXc3cmc?oc=5",
   "published": "2026-09-04T10:01:03+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "3c0846e513eeeea3",
@@ -122,7 +136,9 @@
   "url": "https://cert.pl/posts/2026/09/nowosci-cert-polska/",
   "published": "2026-09-02T10:00:00+00:00",
   "kind": "news",
-  "summary": "W CERT Polska stale rozwijamy dostępne narzędzia i tworzymy nowe rozwiązania, które pomagają zapobiegać incydentom, a kiedy już do nich dojdzie - skutecznie reagować. Dziś swoją premierę ma serwis wiedza.cert.pl, czyli kompendium wiedzy o zagrożeniach, incydentach i metodach prewencji. W moje.cert.p"
+  "summary": "W CERT Polska stale rozwijamy dostępne narzędzia i tworzymy nowe rozwiązania, które pomagają zapobiegać incydentom, a kiedy już do nich dojdzie - skutecznie reagować. Dziś swoją premierę ma serwis wiedza.cert.pl, czyli kompendium wiedzy o zagrożeniach, incydentach i metodach prewencji. W moje.cert.pl również pojawia się nowa funkcjonalność związana z podatnościami.",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:20+00:00"
  },
  {
   "id": "d2ff332a64e5f167",
@@ -155,7 +171,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1fUVVWcEJ0cVVISUlidTZiTmlibkRYZTFvaVF6X3BmVWxIQ3ZScE9oNGQ3amM4VGtfeFczWWYxVUFOVU9heEE?oc=5",
   "published": "2026-09-01T13:54:49+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
   "id": "34f97d8f124a0c50",
