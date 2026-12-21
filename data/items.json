@@ -1,5 +1,25 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Hakerzy zyskali potężną broń. AI zmienia zasady cyberbezpieczeństwa",
+  "url": "https://cyfrowa.rp.pl/ai/art45666461-hakerzy-zyskali-potezna-bron-ai-zmienia-zasady-cyberbezpieczenstwa",
+  "published": "2026-12-21T09:43:31+00:00",
+  "summary": "Kolejne przedsiębiorstwa informują o cyberatakach i wyciekach danych klientów. Rozwój sztucznej inteligencji pozwolił cyberprzestępcom zwiększyć skalę działań, przyspieszyć ataki i znacząco obniżyć ich koszty. Eksperci ostrzegają, że kończy się era cyberbezpieczeństwa opartego przede wszystkim na pracy człowieka. Firmy muszą zmienić sposób ochrony swoich systemów, a na reakcję mają coraz częściej…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "c38179cce281fbac",
+  "first_seen": "2026-12-21T09:46:33+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Okup za dane blisko pół miliona kont eToro. Sprawcy żądają 450 tys. dolarów",
@@ -158,6 +178,28 @@
   },
   "id": "3bf17e654cf85d82",
   "first_seen": "2026-12-21T06:05:28+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Wiele banków w Bangladeszu zawiesza usługi cyfrowe, aby zaradzić ryzyku cyberataków",
+  "url": "https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661",
+  "published": "2026-12-21T03:14:44+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "orig_title": "Multiple Bangladeshi banks suspend digital services to address cyberattack risks",
+   "translated": "google",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "99b170705692d71a",
+  "first_seen": "2026-12-21T09:46:27+00:00"
  },
  {
   "source": "googlenews",
@@ -1271,7 +1313,15 @@
   "published": "2026-12-18T13:00:00+00:00",
   "summary": "via Fakt",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Thermomix",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "d8df423bcedf9c17",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1283,7 +1333,15 @@
   "published": "2026-12-18T12:39:15+00:00",
   "summary": "via TVN24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "d1d673ea5d822774",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1295,7 +1353,15 @@
   "published": "2026-12-18T12:28:00+00:00",
   "summary": "via Biznes Wprost",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "8175f20ae11afe91",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1307,7 +1373,15 @@
   "published": "2026-12-18T12:17:12+00:00",
   "summary": "via Business Insider Polska",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "0a57e2688ca822db",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1319,7 +1393,15 @@
   "published": "2026-12-18T12:09:47+00:00",
   "summary": "via Wiadomości Onet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "95c98631118c670c",
   "first_seen": "2026-12-18T21:19:22+00:00"
  },
@@ -1331,7 +1413,15 @@
   "published": "2026-12-18T12:00:11+00:00",
   "summary": "Grupa Impel opublikowała komunikat dotyczący „incydentu cyberbezpieczeństwa”. Stwierdzono nieuprawniony dostęp do infrastruktury informatycznej. Co wiadomo o sprawie?",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Grupa Impel",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "e4b3dd1a5798bfb3",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -1343,7 +1433,15 @@
   "published": "2026-12-18T11:56:00+00:00",
   "summary": "via Newsmax Polska",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "MRiT",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "89af229602535ef6",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1355,7 +1453,15 @@
   "published": "2026-12-18T11:54:40+00:00",
   "summary": "via Interia Biznes",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "biznes.gov.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "286a77bca52f295d",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1367,7 +1473,15 @@
   "published": "2026-12-18T11:50:00+00:00",
   "summary": "via Bankier.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "cf12c06add56a237",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1379,7 +1493,15 @@
   "published": "2026-12-18T11:44:15+00:00",
   "summary": "via Wiadomości Onet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ministerstwo",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "b1ee869b4c587692",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1391,7 +1513,15 @@
   "published": "2026-12-18T11:44:15+00:00",
   "summary": "via Howl.link",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Biznes.gov.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "da33b38cee928c92",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1403,7 +1533,15 @@
   "published": "2026-12-18T11:44:04+00:00",
   "summary": "via Business Insider Polska",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "resort",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "a76dcc98058fa160",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1415,7 +1553,15 @@
   "published": "2026-12-18T11:21:47+00:00",
   "summary": "via Next Gazeta.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "biznes.gov.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "f015befb9563e9fd",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1427,7 +1573,15 @@
   "published": "2026-12-18T11:14:00+00:00",
   "summary": "via Computerworld.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Deloitte",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "040d7dbaa8094b3f",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1439,7 +1593,15 @@
   "published": "2026-12-18T11:11:43+00:00",
   "summary": "Cyberatak na portal Biznes.gov.pl mógł doprowadzić do ujawnienia danych osobowych około 5 tys. osób, w tym numerów PESEL. Ministerstwo Rozwoju i Technologii poinformowało o incydencie odpowiednie służby i użytkowników, których dane mogły zostać przejęte. Trwa ustalanie skali i skutków ataku.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "biznes.gov.pl",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "44d5e4f8d9b13204",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -1451,7 +1613,15 @@
   "published": "2026-12-18T11:02:25+00:00",
   "summary": "via TOK FM",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "fcbec581fecb64d5",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1463,7 +1633,15 @@
   "published": "2026-12-18T10:35:16+00:00",
   "summary": "W obliczu rosnącej liczby cyberataków rząd przygotowuje nowe rekomendacje dotyczące cyberbezpieczeństwa oraz zmiany w przepisach. Premier Donald Tusk, odnosząc się do incydentów w Orlenie i Tauronie, zapowiedział działania mające zwiększyć ochronę instytucji publicznych i spółek Skarbu Państwa oraz skuteczność działania służb.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "20c4db52ac5eeecb",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -1475,7 +1653,15 @@
   "published": "2026-12-18T10:32:30+00:00",
   "summary": "via Rzeczpospolita",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Edenred",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "c3f4c36b8146ff2a",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1487,7 +1673,15 @@
   "published": "2026-12-18T09:58:00+00:00",
   "summary": "via Tysol.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "6aff271d32a5803d",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1501,7 +1695,14 @@
   "kind": "news",
   "extra": {
    "orig_title": "Polish state energy firms Orlen and Tauron hit by cyberattacks",
-   "translated": "google"
+   "translated": "google",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "b1dfdda6881f8286",
   "first_seen": "2026-12-20T19:58:54+00:00"
@@ -1514,7 +1715,15 @@
   "published": "2026-12-18T09:16:00+00:00",
   "summary": "via RMF FM",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "02914f7789355d31",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1526,7 +1735,15 @@
   "published": "2026-12-18T08:38:24+00:00",
   "summary": "Incydent miał miejsce w listopadzie 2026, teraz pojawiło się szczegółowe opracowanie ścieżki ataku. W telegraficznym skrócie (celowo pominąłem różne ślepe uliczki, po których czasem błądził atakujący): Do pracownika-programisty zgłosił się fałszywy rekruter z LinkedIn, z super ofertą pracy Pracownik uruchomił “zadanie programistyczne” na swoim prywatnym komputerze W zadaniu było złośliwe... Artyk…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "1Password",
+    "date": null,
+    "attack": "phishing"
+   }
+  },
   "id": "e9770161072411d5",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -1538,7 +1755,15 @@
   "published": "2026-12-18T07:51:55+00:00",
   "summary": "Podczas cyberataku na ORLEN sprawcy wykorzystali oprogramowanie ransomware – przekazał wicepremier i minister cyfryzacji Krzysztof Gawkowski. Pełnomocnik rządu ds. cyberbezpieczeństwa wskazał, że przywracane są usługi spółki. Podobnie ma to wyglądać w przypadku Tauronu.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "ransomware"
+   }
+  },
   "id": "d5148fd21b8f1bc8",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -1550,7 +1775,15 @@
   "published": "2026-12-18T07:15:00+00:00",
   "summary": "Wysłał wiadomość cudzymi lampkami choinkowymi. Haker przejął LED-y Govee",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Govee",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "f79838c87af18780",
   "first_seen": "2026-12-18T20:20:57+00:00"
  },
@@ -1562,7 +1795,15 @@
   "published": "2026-12-18T07:00:00+00:00",
   "summary": "via Lublin112",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "TAURON",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "0d25319b9b586980",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1574,7 +1815,15 @@
   "published": "2026-12-18T06:00:00+00:00",
   "summary": "Żabka bierze polską ligę League of Legends. \"Nikt nie zhakował tego konta. Przejęliśmy je. Ligę też\"",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "493bc6901edf31d3",
   "first_seen": "2026-12-18T20:20:57+00:00"
  },
@@ -1586,7 +1835,15 @@
   "published": "2026-12-18T06:00:00+00:00",
   "summary": "via Bankier.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "90688690fef7157c",
   "first_seen": "2026-12-18T21:38:52+00:00"
  },
@@ -1598,7 +1855,15 @@
   "published": "2026-12-18T05:32:06+00:00",
   "summary": "Problemy na stacjach ORLEN po ataku hakerskim mają stopniowo znikać. Spółka wznowiła wydawanie paliw w bazach, a pełna funkcjonalność systemów będzie przywracana krok po kroku.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ORLEN",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "653a1b5fbeb16f69",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -1610,7 +1875,15 @@
   "published": "2026-12-18T05:30:00+00:00",
   "summary": "via Portal Płock",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "TAURON",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "f8c5b0c9de8b887c",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1622,7 +1895,15 @@
   "published": "2026-12-18T05:28:00+00:00",
   "summary": "via Biznes Wprost",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "ac7da6c4101d6eb6",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1634,7 +1915,15 @@
   "published": "2026-12-18T05:24:46+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Thermomix",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "45f8a7eee5dbb104",
   "first_seen": "2026-12-18T21:19:22+00:00"
  },
@@ -1806,7 +2095,15 @@
   "published": "2026-12-17T21:43:38+00:00",
   "summary": "via Magazyn MANAGER+",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron, Comarch",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "7078018a716a4b4e",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1818,7 +2115,15 @@
   "published": "2026-12-17T20:15:00+00:00",
   "summary": "Wysłałeś Bookingowi zdjęcie paszportu i selfie? Hakerzy mogli je zobaczyć",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Booking",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "753a1835fa44cb0c",
   "first_seen": "2026-12-18T20:20:57+00:00"
  },
@@ -1830,7 +2135,15 @@
   "published": "2026-12-17T20:15:00+00:00",
   "summary": "via Spider's Web",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Booking",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "21f024ada1ea2f94",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1842,7 +2155,15 @@
   "published": "2026-12-17T20:00:00+00:00",
   "summary": "via Fakt",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "831589408959373a",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1854,7 +2175,15 @@
   "published": "2026-12-17T19:52:48+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "f8036978c93bddd3",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1866,7 +2195,15 @@
   "published": "2026-12-17T19:47:58+00:00",
   "summary": "via Interia Biznes",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Booking.com",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "940893a76ddf8d05",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1878,7 +2215,15 @@
   "published": "2026-12-17T19:32:07+00:00",
   "summary": "Cyberfolks informuje (wytłuszczenia moje): W nocy z 12 na 13 grudnia 2026 r. odnotowaliśmy incydent bezpieczeństwa polegający na uzyskaniu przez osobę nieuprawnioną dostępu do jednego z serwerów wykorzystywanych do świadczenia usług hostingowych. Korzystając z luki w oprogramowaniu klienta (popularny system open-source wraz z dodatkami), atakujący umieścił na serwerze złośliwe oprogramowanie,...…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "CyberFolks",
+    "date": "2026-12-13",
+    "attack": "wlamanie"
+   }
+  },
   "id": "ba66d6b70376f878",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -1890,7 +2235,15 @@
   "published": "2026-12-17T19:32:00+00:00",
   "summary": "via Sekurak",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "CyberFolks",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "81e8140e5964f8c9",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1902,7 +2255,15 @@
   "published": "2026-12-17T19:19:53+00:00",
   "summary": "via TVN24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "9bd545fa6213c412",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1914,7 +2275,15 @@
   "published": "2026-12-17T18:29:08+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Booking.com",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "dc2ac5fbdf54df1f",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1926,7 +2295,15 @@
   "published": "2026-12-17T17:47:11+00:00",
   "summary": "Comarch poinformował część klientów o incydencie bezpieczeństwa w BI Point. Aktywność osoby nieuprawnionej objęła m.in. informacje o kontrahentach, sprzedaży i zakupach. „Obecnie strona webowa BI Point jest niedostępna” – podkreśla Sekurak.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Comarch",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "0e786d7b411e4ac0",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -1938,7 +2315,15 @@
   "published": "2026-12-17T17:47:11+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Comarch",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "0685b1edf21b16f8",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1950,7 +2335,15 @@
   "published": "2026-12-17T17:42:44+00:00",
   "summary": "via Strefa Biznesu",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "45bee5efa22787d0",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1962,7 +2355,15 @@
   "published": "2026-12-17T17:34:13+00:00",
   "summary": "via Next Gazeta.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "bb67c077f34fa294",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1974,7 +2375,15 @@
   "published": "2026-12-17T17:23:56+00:00",
   "summary": "Fragmenty z informacji wysyłanej do części klientów: 7 grudnia 2026 r. wykryliśmy i zatrzymaliśmy nieuprawniony dostęp do Comarch BI Point. Odnotowaliśmy aktywność osoby nieuprawnionej w tabelach z informacjami o kontrahentach, sprzedaży i zakupach. W związku z tym, ze względów bezpieczeństwa zdecydowaliśmy się wyłączyć dostęp do Comarch BI Point. Po weryfikacji... Artykuł Comarch informuje o inc…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Comarch",
+    "date": "2026-12-07",
+    "attack": "wlamanie"
+   }
+  },
   "id": "f12f2d276fcfddc7",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -1986,7 +2395,15 @@
   "published": "2026-12-17T17:23:00+00:00",
   "summary": "via Sekurak",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Comarch",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "a6fc2ac6ae49a7d8",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -1998,7 +2415,15 @@
   "published": "2026-12-17T17:21:10+00:00",
   "summary": "Nawet 400 tys. użytkowników francuskiej aplikacji finansowej Linxo mogło zostać dotkniętych cyberatakiem. Przestępcy uzyskali dostęp do danych osobowych, numerów rachunków bankowych, sald oraz historii transakcji. Firma należąca do grupy Crédit Agricole zapewnia, że hasła do bankowości elektronicznej nie zostały przejęte.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Crédit Agricole",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "af831428fde77e55",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2010,7 +2435,15 @@
   "published": "2026-12-17T17:21:10+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Crédit Agricole",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "29cfbcd8979237b0",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2022,7 +2455,15 @@
   "published": "2026-12-17T17:08:00+00:00",
   "summary": "via Fakt",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "50dc60116dcb292f",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2034,7 +2475,15 @@
   "published": "2026-12-17T17:06:58+00:00",
   "summary": "Axpo, spółka z branży energetycznej działająca w Polsce, padła ofiarą cyberataku. Okoliczności incydentu są wyjaśniane. Zdarzenie miało nie mieć wpływ na dostarczanie energii.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "ce1a40c057998cad",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2046,7 +2495,15 @@
   "published": "2026-12-17T16:46:27+00:00",
   "summary": "Na stronie internetowej operatora energetycznego Tauron pojawiło się niepokojące oświadczenie. Firma poinformowała o ataku hakerskim, jaki miał miejsce w ostatnich dniach.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "60505bc98c90f35a",
   "first_seen": "2026-12-18T20:20:59+00:00"
  },
@@ -2058,7 +2515,15 @@
   "published": "2026-12-17T16:44:17+00:00",
   "summary": "Orlen potwierdził poważny cyberatak na swoją infrastrukturę. Rafinerie i zakłady energetyczne pracują bez zakłóceń, ale część systemów IT została prewencyjnie wyłączona. Klienci mogą napotkać przejściowe problemy z płatnościami kartą na stacjach paliw. Business Insider Polska poinformował, że za incydentem mogą stać rosyjscy hakerzy, a atak może być elementem wojny hybrydowej. Dotychczas nie prze…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "b85a6060ed269ade",
   "first_seen": "2026-12-18T20:44:17+00:00"
  },
@@ -2070,7 +2535,15 @@
   "published": "2026-12-17T16:44:05+00:00",
   "summary": "Wyciekły dane z rządowego systemu dane.biznes.gov.pl. Minister finansów i gospodarki informuje o incydencie osoby, rozsyłając specjalne komunikaty.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "biznes.gov.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "a95e1e8f9fef5740",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2082,7 +2555,15 @@
   "published": "2026-12-17T16:44:05+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "biznes.gov.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "7bd2daa68ee791d9",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2094,7 +2575,15 @@
   "published": "2026-12-17T16:34:00+00:00",
   "summary": "via TVP Info",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "76f07b89a5117539",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2106,7 +2595,15 @@
   "published": "2026-12-17T16:30:00+00:00",
   "summary": "via Newsmax Polska",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "69056a4c7bb08048",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2118,7 +2615,15 @@
   "published": "2026-12-17T16:29:00+00:00",
   "summary": "via Strefa Inwestorów",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "6efd5e9625f6fd04",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
