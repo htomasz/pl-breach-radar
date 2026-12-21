@@ -8,7 +8,13 @@
   "summary": "Grupa cyberprzestępcza Emperador twierdzi, że weszła w posiadanie danych ponad 486 tys. kont użytkowników popularnej platformy inwestycyjnej eToro. Za ich nieujawnienie żąda 450 tys. dolarów. Firma przekonuje jednak, że informacje, którymi dysponują przestępcy, odpowiadają danym dostępnym publicznie w serwisie.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "eToro",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "7ad0eb5c64d1d548",
   "first_seen": "2026-12-21T09:30:26+00:00"
@@ -22,7 +28,13 @@
   "summary": "via Computerworld.pl",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Rolex",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "838c3456ed6c2966",
   "first_seen": "2026-12-21T08:05:37+00:00"
@@ -36,7 +48,13 @@
   "summary": "Sztuczna inteligencja zmienia reguły gry w cyberprzestrzeni szybciej, niż większość firm zdążyła się przygotować. W związku z tym najnowsze ostrzeżenie szefa Microsoftu brzmi bardzo poważnie. Szef Microsoftu apeluje w sprawie AI Coraz częściej pojawiają się sygnały, że rozwój sztucznej inteligencji działa nie tylko na korzyść biznesu i nauki, ale także znacząco ułatwia życie osobom o […] Artykuł…",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "89904cb933d65de6",
   "first_seen": "2026-12-21T07:05:46+00:00"
@@ -50,7 +68,13 @@
   "summary": "Żyjemy w czasach wojny hybrydowej, w której cyberprzestrzeń stała się pełnoprawnym polem walki obok dezinformacji, presji migracyjnej i sabotażu. Dla firm i instytucji oznacza to, że nie chodzi już o to, „czy” nastąpi atak, lecz „kiedy” i jak szybko uda się go wykryć.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "98e19efc672631c1",
   "first_seen": "2026-12-21T07:05:34+00:00"
@@ -64,7 +88,13 @@
   "summary": "via Moja Norwegia",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ikea",
+    "date": "2024-08-31",
+    "attack": "wyciek"
+   }
   },
   "id": "ad48fa07fe288455",
   "first_seen": "2026-12-21T07:05:40+00:00"
@@ -78,7 +108,13 @@
   "summary": "via Gazeta Prawna",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "ccdb0c502f2343f4",
   "first_seen": "2026-12-21T06:05:28+00:00"
@@ -92,7 +128,13 @@
   "summary": "Rolex padł ofiarą cyberataku, w wyniku którego doszło do naruszenia bezpieczeństwa danych klientów. Znany producent zegarków ostrzega przed konsekwencjami wycieku.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Rolex",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "c675b7348ab005b3",
   "first_seen": "2026-12-21T06:05:19+00:00"
@@ -106,7 +148,13 @@
   "summary": "via CyberDefence24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Rolex",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "3bf17e654cf85d82",
   "first_seen": "2026-12-21T06:05:28+00:00"
@@ -120,7 +168,13 @@
   "summary": "via Wiadomości Handlowe",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "088e11ca1efadf9e",
   "first_seen": "2026-12-20T22:53:36+00:00"
@@ -151,7 +205,13 @@
   "summary": "via INFO Wieluń",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "ad2bc0690da88606",
   "first_seen": "2026-12-20T16:05:27+00:00"
@@ -165,7 +225,13 @@
   "summary": "via Geekweek Interia",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "211e5c27a8bd4d8c",
   "first_seen": "2026-12-20T16:05:27+00:00"
@@ -179,7 +245,13 @@
   "summary": "Od końca listopada do połowy grudnia 2026 r. o naruszeniach danych klientów poinformowały trzy znane sieci handlowe: Deichmann, JYSK i Douglas. Każda z nich opisała inny incydent, ale we wszystkich przypadkach doszło do wycieku danych, które można wykorzystać do wiarygodnych oszustw.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Deichmann, JYSK, Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "1dc4b4f7e08bb4b9",
   "first_seen": "2026-12-20T12:05:19+00:00"
@@ -193,7 +265,13 @@
   "summary": "via CyberDefence24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Deichmann, JYSK, Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "2012ee3945d561b5",
   "first_seen": "2026-12-20T12:05:26+00:00"
@@ -207,7 +285,13 @@
   "summary": "via Interia Biznes",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "22860a26fdaa53d7",
   "first_seen": "2026-12-20T12:05:26+00:00"
@@ -223,7 +307,13 @@
   "extra": {
    "domain": "nestle.com",
    "pwn_count": 1048287,
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Nestle",
+    "date": "2026-12-07",
+    "attack": "wyciek"
+   }
   },
   "id": "aa26dc82ae8518a3",
   "first_seen": "2026-12-20T08:05:27+00:00"
@@ -237,7 +327,13 @@
   "summary": "via Niezależna",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "b0925f7afa505826",
   "first_seen": "2026-12-20T08:05:23+00:00"
@@ -251,7 +347,13 @@
   "summary": "via CEO Magazyn",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "JYSK",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "f3cc2aa0226f126b",
   "first_seen": "2026-12-20T00:05:22+00:00"
@@ -265,7 +367,13 @@
   "summary": "via ANDROID.COM.PL",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "c64560764455a36a",
   "first_seen": "2026-12-19T16:05:34+00:00"
@@ -279,7 +387,13 @@
   "summary": "Jedna z najstarszych polskich platform do wystawiania i przechowywania dokumentów księgowych poinformowała o poważnym incydencie bezpieczeństwa. 19 grudnia Faktura.pl poinformowała, że w wyniku błędu wykrytego dwa dni wcześniej nieuprawniona osoba mogła pobrać część dokumentów przechowywanych w serwisie. To jeden z kilkunastu ataków, które w ostatnich tygodniach dotknęły polskie firmy i instytucj…",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Faktura.pl",
+    "date": "2026-12-19",
+    "attack": "wyciek"
+   }
   },
   "id": "3fc514cb79d15ebe",
   "first_seen": "2026-12-20T19:58:49+00:00"
@@ -295,7 +409,13 @@
   "extra": {
    "orig_title": "1Password to stop using Linux devices after fake job interview led to breach",
    "translated": "google",
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "1Password",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "73562f1d93a25fb8",
   "first_seen": "2026-12-19T21:05:38+00:00"
@@ -309,7 +429,13 @@
   "summary": "OLX informuje posiadaczy kont o wycieku ich danych osobowych. Incydent obejmuje również numery identyfikacji podatkowej NIP. Osoba nieuprawniona nie tylko posiadała dostęp, ale również pobrała dane.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "OLX",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "b3d217099003079c",
   "first_seen": "2026-12-19T14:42:43+00:00"
@@ -323,7 +449,13 @@
   "summary": "via CyberDefence24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "OLX",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "3b9a790e421b402b",
   "first_seen": "2026-12-19T14:42:51+00:00"
@@ -337,7 +469,13 @@
   "summary": "via CEO Magazyn",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "f699db8b8fd4ba3b",
   "first_seen": "2026-12-19T14:05:26+00:00"
@@ -351,7 +489,13 @@
   "summary": "via Zero.pl",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "6e496f06b40f2309",
   "first_seen": "2026-12-19T13:05:27+00:00"
@@ -365,7 +509,13 @@
   "summary": "via Money.pl",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "19b26519e623ab9a",
   "first_seen": "2026-12-19T13:05:27+00:00"
@@ -379,7 +529,13 @@
   "summary": "Poważny incydent bezpieczeństwa w serwisie Faktura.pl. Nieuprawniona osoba uzyskała dostęp do części dokumentów przechowywanych przez użytkowników platformy. Aż 94 proc. pobranych plików pochodzi z lat 2008-2022.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "7c253167024dd429",
   "first_seen": "2026-12-19T13:05:19+00:00"
@@ -393,7 +549,13 @@
   "summary": "via CyberDefence24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "08b0f20a82c4ef21",
   "first_seen": "2026-12-19T13:05:27+00:00"
@@ -407,7 +569,13 @@
   "summary": "Wygląda na to, że Google ma coraz większy problem z utrzymaniem w tajemnicy specyfikacji swoich nadchodzących smartfonów.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "e4ebda4b35dfcf32",
   "first_seen": "2026-12-19T12:05:20+00:00"
@@ -421,7 +589,13 @@
   "summary": "Serwis faktura.pl poinformował poważnym incydencie bezpieczeństwa: 17 grudnia wykryliśmy i usunęliśmy błąd, który umożliwił nieuprawnionej osobie pobranie części dokumentów z serwisu. 94% pobranych plików pochodziło z lat 2008–2022. Incydent nie objął faktur z 2026 roku, haseł, danych kart płatniczych ani certyfikatów KSeF. Sam serwis / firma działa od przeszło 25... Artykuł Duży wyciek danych fi…",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "faktura.pl",
+    "date": "2026-12-17",
+    "attack": "wyciek"
+   }
   },
   "id": "b52aff0ea92411f7",
   "first_seen": "2026-12-19T12:05:16+00:00"
@@ -435,7 +609,13 @@
   "summary": "via Sekurak",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "446f9191c4cfc6c2",
   "first_seen": "2026-12-19T12:05:25+00:00"
@@ -449,7 +629,13 @@
   "summary": "via Sekurak",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "faktura.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "0b9b27755e89bf3a",
   "first_seen": "2026-12-19T13:05:27+00:00"
@@ -463,7 +649,13 @@
   "summary": "via Devstock Academy",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Pepper.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "188f5456b1eab31d",
   "first_seen": "2026-12-19T13:05:27+00:00"
@@ -477,7 +669,13 @@
   "summary": "via TOK FM",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "szpital na Brochowie",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "3b46591875f1b98e",
   "first_seen": "2026-12-19T16:05:34+00:00"
@@ -491,7 +689,13 @@
   "summary": "via wnp.pl",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "fa52f14735272daa",
   "first_seen": "2026-12-19T14:42:51+00:00"
@@ -505,7 +709,13 @@
   "summary": "via Money.pl",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "42a1cc30d47b2d78",
   "first_seen": "2026-12-19T08:41:19+00:00"
@@ -519,7 +729,13 @@
   "summary": "Doszło do cyberataku na znany wśród fanów zakupów serwis Pepper.pl. Atakujący uzyskał dostęp do danych użytkowników i mógł je skopiować – ostrzega platforma.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Pepper.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "7937bd1aa9bf6953",
   "first_seen": "2026-12-19T07:05:18+00:00"
@@ -533,7 +749,13 @@
   "summary": "via CyberDefence24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Pepper.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "78fdfae469cc22e9",
   "first_seen": "2026-12-19T07:05:25+00:00"
@@ -547,7 +769,13 @@
   "summary": "Firma współpracująca z siecią sklepów IKEA padła ofiarą cyberataku, w wyniku którego osoby nieuprawnione uzyskały dostęp do danych. Incydent dotyczy informacji na temat klientów partnerów. IKEA została zawiadomiona o zdarzeniu. Trwa jego analiza.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "c1a72dda61d25027",
   "first_seen": "2026-12-19T06:24:13+00:00"
@@ -561,7 +789,13 @@
   "summary": "via CyberDefence24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "fe26d8ef9c581843",
   "first_seen": "2026-12-19T06:24:20+00:00"
@@ -575,7 +809,13 @@
   "summary": "Pepper poinformował właśnie swoich użytkowników: 16 grudnia 2026 r., podczas rutynowego audytu bezpieczeństwa, stwierdziliśmy, że nieuprawniona osoba trzecia uzyskała dostęp do części naszych systemów. Dostęp ten rozpoczął się w nocy z 3 na 4 grudnia 2026 r. Atakujący dostał się do systemów przez narzędzie zewnętrznego dostawcy, z którego korzystamy wewnętrznie,... Artykuł Włamanie do pepper.pl –…",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "pepper.pl",
+    "date": "2026-12-04",
+    "attack": "wlamanie"
+   }
   },
   "id": "5b478e39de8bd508",
   "first_seen": "2026-12-18T23:44:04+00:00"
@@ -589,7 +829,13 @@
   "summary": "via Sekurak",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "pepper.pl",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "6ddb65dea02c4bca",
   "first_seen": "2026-12-18T23:44:53+00:00"
@@ -605,7 +851,13 @@
   "extra": {
    "orig_title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
    "translated": "google",
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "polskie spółki energetyczne",
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "7174ad189a4027eb",
   "first_seen": "2026-12-18T23:44:56+00:00"
@@ -637,7 +889,13 @@
   "extra": {
    "orig_title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
    "translated": "google",
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Redis",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "c226ed6d151d5ba2",
   "first_seen": "2026-12-18T23:45:00+00:00"
@@ -668,7 +926,13 @@
   "summary": "Jak opisuje piątkowy „New York Times”, jednostka rosyjskiej Federalnej Służby Bezpieczeństwa (FSB), znana jako Centrum 16, zmieniła charakter działalności i obok szpiegowania prowadzi obecnie destrukcyjne cyberataki. Grupę łączono wcześniej z uderzeniami w infrastrukturę energetyczną Polski i Wielkiej Brytanii.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": "FSB",
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "740cad26073e2699",
   "first_seen": "2026-12-20T19:58:52+00:00"
@@ -684,7 +948,13 @@
   "extra": {
    "orig_title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
    "translated": "google",
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "afe857d90ebd04a0",
   "first_seen": "2026-12-18T20:12:53+00:00"
@@ -698,7 +968,13 @@
   "summary": "via Super Biznes",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "aabf2657e21dc8ad",
   "first_seen": "2026-12-18T20:42:02+00:00"
@@ -714,7 +990,13 @@
   "extra": {
    "orig_title": "British tax agency was hacked and never told 8.5M people their data was stolen",
    "translated": "google",
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "urząd skarbowy",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "92642746f4c04ccb",
   "first_seen": "2026-12-18T20:12:54+00:00"
@@ -728,7 +1010,13 @@
   "summary": "via Gram.pl",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Konami",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "72bd64377f8f05aa",
   "first_seen": "2026-12-18T21:19:22+00:00"
@@ -742,7 +1030,13 @@
   "summary": "Fałszywa rozmowa o pracę i jedno zadanie z kodowania. Tak zaczęło się włamanie do 1Password",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "1Password",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "cab50d2e9ddbf105",
   "first_seen": "2026-12-18T20:20:57+00:00"
@@ -756,7 +1050,13 @@
   "summary": "via Wiadomości Onet",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "e65664b34361b80a",
   "first_seen": "2026-12-18T20:42:02+00:00"
@@ -770,7 +1070,13 @@
   "summary": "via BitHub.pl",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Coinbase",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "68475becf90b76bd",
   "first_seen": "2026-12-18T20:42:02+00:00"
@@ -784,7 +1090,13 @@
   "summary": "Orlen przywrócił działanie wszystkich baz paliwowych – przekazał koncern w oficjalnym komunikacie. Stacje mają już obsługiwać płatności kartą.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "d1fcc4dff671a7d7",
   "first_seen": "2026-12-18T19:48:23+00:00"
@@ -798,7 +1110,13 @@
   "summary": "via TVP Opole",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "f177b30f1cb8f97f",
   "first_seen": "2026-12-18T20:42:02+00:00"
@@ -812,7 +1130,13 @@
   "summary": "via Business Insider Polska",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "3f11f8a396a50091",
   "first_seen": "2026-12-18T20:42:02+00:00"
@@ -828,7 +1152,13 @@
   "extra": {
    "orig_title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
    "translated": "google",
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "cd999295a3b50938",
   "first_seen": "2026-12-18T19:59:54+00:00"
@@ -842,7 +1172,13 @@
   "summary": "via TVN24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "841a226d0313cd7f",
   "first_seen": "2026-12-18T20:42:02+00:00"
@@ -856,7 +1192,13 @@
   "summary": "via Energetyka24",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "5ce10bbaca3411d6",
   "first_seen": "2026-12-21T09:05:32+00:00"
@@ -870,7 +1212,13 @@
   "summary": "Informacja o wycieku danych z firmy, z której usług korzystasz, może budzić niepokój. Wyjaśniamy, od czego zależy ryzyko, co oznacza ujawnienie adresu e-mail, hasła lub numeru PESEL i jak dobrać właściwą reakcję. Informacje o nieautoryzowanym dostępie do systemów firm i instytucji z różnych branż (od sektora medycznego, przez handel internetowy, aż po usługi czy energetykę) […] The post Wycieki d…",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "c4cc8e4ef6dbd30d",
   "first_seen": "2026-12-20T19:58:48+00:00"
@@ -884,7 +1232,13 @@
   "summary": "via Strefa Biznesu",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
   },
   "id": "012a2b486567e4be",
   "first_seen": "2026-12-18T20:44:18+00:00"
@@ -898,7 +1252,13 @@
   "summary": "Business Insider Polska, Strefa Biznesu oraz money.pl poinformowały o żądaniu okupu przez cyberprzestępców, którzy zaatakowali Tauron. Ministerstwo Aktywów Państwowych miało przekazać, że nie planuje go opłacać.",
   "kind": "news",
   "extra": {
-   "ai_try": 1
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "58c2e3a71e792056",
   "first_seen": "2026-12-18T19:48:23+00:00"
