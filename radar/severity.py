@@ -1,13 +1,19 @@
-"""Prosta, przewidywalna ocena wagi wpisu (1–5). Reguły w config.yaml → severity."""
+"""Prosta, przewidywalna ocena wagi wpisu (1–5). Reguły w config.yaml → severity.
+
+Słowa jak w sectors: początek wyrazu, a „słowo=” to całe słowo."""
 from __future__ import annotations
+
+import re
+from functools import lru_cache
 
 from .models import Item
 
 DEFAULT = {
     # podmioty, których incydent ma szerokie skutki (energetyka, państwo, zdrowie, finanse)
     "critical_entities": [
-        "orlen", "tauron", "pge", "energa", "enea", "pgnig", "gaz-system", "pse",
-        "pkp", "polregio", "lot", "zus", "nfz", "krus", "gov.pl", "ministerstw", "urząd",
+        "orlen", "tauron", "pge=", "energa", "enea", "pgnig", "gaz-system", "pse=", "polskie sieci elektro",
+        "polskich sieci elektro",
+        "pkp", "polregio", "lot=", "zus", "nfz", "krus", "gov.pl", "ministerstw", "urząd",
         "szpital", "pko", "pekao", "bank", "mobywatel", "epuap", "wojsk", "policj",
     ],
     # dane, których wyciek realnie boli
@@ -20,8 +26,16 @@ DEFAULT = {
 }
 
 
+@lru_cache(maxsize=32)
+def _rx(words: tuple[str, ...]) -> re.Pattern:
+    alts = [re.escape(w[:-1]) + r"(?!\w)" if w.endswith("=") else re.escape(w) for w in words]
+    return re.compile(r"(?<!\w)(?:" + "|".join(alts) + ")")
+
+
 def _has(text: str, words: list[str]) -> bool:
-    return any(w in text for w in words)
+    """Słowo z listy na początku wyrazu, jak w sektorach: „lot=” to nie „piloci”, „zus” to nie „oszustwo”."""
+    words = tuple(str(w).lower() for w in words if w)
+    return bool(words) and bool(_rx(words).search(text))
 
 
 def item_severity(i: Item, cfg: dict | None = None) -> int:
