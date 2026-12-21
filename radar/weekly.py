@@ -13,7 +13,7 @@ from email.utils import format_datetime
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from .group import assign_groups
+from .group import assign_groups, headline, members_of
 from .models import Item
 from .sector import assign_sectors, sector_names
 from .severity import item_severity
@@ -39,10 +39,7 @@ def summarize(items: list[Item], start: datetime, cfg: dict) -> dict:
     sectors = assign_sectors(its, cfg.get("sectors"), cfg.get("_firms"), groups)
     names = sector_names(cfg.get("sectors"))
     sev_cfg = cfg.get("severity") or {}
-    members: dict[str, list[Item]] = {}
-    for i in its:
-        if g := groups.get(i.id):
-            members.setdefault(g, []).append(i)
+    members = members_of(its, groups)
     threads = sorted(members.items(), key=lambda kv: (-len(kv[1]), kv[0].lower()))[:5]
     solo = [i for i in its if i.id not in groups]
     top = sorted(solo, key=lambda i: (-item_severity(i, sev_cfg), -i.published_dt.timestamp()))[:5]
@@ -53,7 +50,7 @@ def summarize(items: list[Item], start: datetime, cfg: dict) -> dict:
         "total": len(its),
         "rw": sum(1 for i in its if i.kind == "ransomware"),
         "reported": sum(1 for i in its if i.kind == "reported"),
-        "threads": [(g, len(m), len({x.source for x in m}), m[0]) for g, m in threads],
+        "threads": [(g, len(m), len({x.source for x in m}), headline(m, g)) for g, m in threads],
         "top": top,
         "sectors": [(names.get(s, s), n) for s, n in
                     Counter(s for v in sectors.values() for s in v).most_common(5)],

@@ -179,6 +179,9 @@ dt{color:var(--amb);white-space:nowrap}dd{margin:0;color:var(--mut)}
  h1 small{display:block;margin:0}
  #xa,#xc,#bhelp,.inp kbd{display:none}.inp{min-width:0;flex-basis:100%}select{flex:1}
 }
+.live.old{color:var(--amb)}.live.old:before{background:var(--amb);box-shadow:none;animation:none}
+.reg{font:11px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
+.dot.warn{background:var(--amb)}.quiet{color:var(--amb)}
 @media(prefers-reduced-motion:reduce){.cur,.live:before{animation:none}*{transition:none!important}}
 
 /* sektory */

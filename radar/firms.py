@@ -1,4 +1,7 @@
-"""Branże firm: AI określa je RAZ na firmę, wynik zostaje w data/firms.json.
+"""Branże i zasięg firm: AI określa je RAZ na firmę, wynik zostaje w data/firms.json.
+
+Zasięg ("region") mówi, czy firma ma klientów w Polsce: "pl", "swiat" albo "" (nie wiadomo, traktowane jak "pl").
+Poprawka ręczna: config.yaml → firm_region.
 
 - Lista branż jest zamknięta (radar/sector.py + config.yaml → sectors); model wybiera z niej
   albo mówi „nie wiem”. Model nie szuka w internecie — korzysta z tego, co wie, i z najwyżej
@@ -25,15 +28,15 @@ from pathlib import Path
 import requests
 
 from .ai import MAX_TRIES, _rows, cloudflare, no_schema
-from .group import GENERIC, best_form, canon_keys, firm_key
+from .group import GENERIC, best_form, canon_keys, firm_key, split_firms
 from .models import Item
 
 log = logging.getLogger(__name__)
 
 UNKNOWN = "nie_wiem"
-VERSION = 2     # entry["v"]: firma była już sprawdzona przez AI; brak = zapytamy raz
+REGIONS = {"polska": "pl", "zagranica": "swiat", UNKNOWN: ""}     # odpowiedź AI → radar/region.py
+VERSION = 3     # entry["v"]: firma była już sprawdzona przez AI; brak = zapytamy raz
 _ID = re.compile(r"^[0-9a-f]{16}$")
-_SPLIT = re.compile(r"\s*[,;]\s*|\s+/\s+")
 _DATED = re.compile(r" \(\d\d\.\d\d\)$")     # etykieta starszego wątku: „Orlen (14.11)”
 
 SYSTEM = (
@@ -46,7 +49,12 @@ SYSTEM = (
     "Tytuły są tylko podpowiedzią, o którą "
     f"firmę chodzi. Jeśli nie znasz firmy i nie wynika to z nagłówka, wybierz '{UNKNOWN}'. Nie zgaduj.\n"
     "Dozwolone branże (id = opis):\n%s\n"
-    "Odpowiedz wyłącznie obiektem JSON {\"wyniki\": [{\"id\": 1, \"branza\": \"...\"}, ...]} — "
+    "Osobno ustal zasieg: czy wyciek z tej firmy może dotyczyć zwykłych ludzi w Polsce.\n"
+    "'polska' = firma lub urząd z Polski ALBO zagraniczna firma, z której korzystają ludzie w Polsce (sklepy, linie "
+    "lotnicze, aplikacje, serwisy internetowe, gry);\n"
+    "'zagranica' = działa tylko w innym kraju i nie ma klientów w Polsce (obcy urząd, szpital, lokalny bank lub operator);\n"
+    f"'{UNKNOWN}' = nie wiadomo.\n"
+    "Odpowiedz wyłącznie obiektem JSON {\"wyniki\": [{\"id\": 1, \"branza\": \"...\", \"zasieg\": \"...\"}, ...]} — "
     "dokładnie jeden element dla każdej firmy, z tym samym id."
 )
 
@@ -68,11 +76,6 @@ HINTS = {
 }
 
 
-def split_firms(name: str | None) -> list[str]:
-    """„Orlen, Tauron” → [Orlen, Tauron]; „Foo, Inc.” → [Foo]."""
-    return [p for p in _SPLIT.split(name or "") if firm_key(p)]
-
-
 def _is_generic(key: tuple[str, ...]) -> bool:
     return len(key) == 1 and key[0] in GENERIC     # „ministerstwo”, „resort” to nie firma
 
@@ -82,7 +85,7 @@ def _firm(i: Item) -> str | None:
 
 
 class Firms:
-    def __init__(self, path: Path | None = None, overrides: dict | None = None):
+    def __init__(self, path: Path | None = None, overrides: dict | None = None, regions: dict | None = None):
         self.path = Path(path) if path else None
         self.firms: dict[str, dict] = {}
         self.fixes: dict[str, str] = {}
@@ -99,6 +102,8 @@ class Firms:
         for name, sect in (overrides or {}).items():
             if key := firm_key(str(name)):
                 self.manual[" ".join(key)] = [str(s) for s in (sect if isinstance(sect, list) else [sect]) if s]
+        self.manual_region = {" ".join(key): REGIONS[str(v).lower()] for n, v in (regions or {}).items()
+                              if (key := firm_key(str(n))) and str(v).lower() in REGIONS}
         self._cache: dict[str, list[str] | None] = {}
 
     # ── odczyt ──
@@ -127,6 +132,20 @@ class Firms:
                     out.append(str(self.firms[f]["sector"]))
             self._cache[name] = list(dict.fromkeys(out)) if known else None
         return self._cache[name]
+
+    def region(self, name: str | None) -> str | None:
+        """"pl" / "swiat"; None = nie wiadomo. Przy kilku firmach wystarczy jedna z klientami w Polsce."""
+        got = []
+        for part in split_firms(_DATED.sub("", name or "")):
+            key = firm_key(part)
+            if (m := self._find(key, self.manual_region)) is not None:
+                got.append(self.manual_region[m])
+            else:
+                f = self._find(key, self.firms)
+                got.append(self.firms[f].get("region") or "" if f is not None else "")
+        if "pl" in got:
+            return "pl"
+        return "swiat" if got and all(g == "swiat" for g in got) else None
 
     def of_item(self, i: Item, group: str | None = None) -> list[str] | None:
         """Firma wpisu, a gdy jej nie ma — firma wątku (wpis bez nazwy w wątku „Tauron”)."""
@@ -184,7 +203,7 @@ class Firms:
             heads.setdefault(canon[key], []).extend(titles[key])
         out = []
         for key, c in merged.items():
-            if self._find(key, self.manual) is not None:
+            if self._find(key, self.manual) is not None and self._find(key, self.manual_region) is not None:
                 continue
             t = self._find(key, self.firms)
             if t is not None and self.firms[t].get("v") == VERSION:
@@ -213,9 +232,10 @@ class Firms:
             batch = todo[k:k + 25]
             rows = [{"id": n, "firma": f["name"], "tytuly": [t[:150] for t in f["titles"]]} for n, f in enumerate(batch, 1)]
             res: dict[int, str] = {}
+            regions: dict[int, str] = {}
             for plain in (False, True):      # jak w ai.py: schemat, a gdy pusto — zwykły tekst
                 try:
-                    raw = call(system, rows, None if plain else _schema(len(batch), ids), 25 * len(batch) + 100)
+                    raw = call(system, rows, None if plain else _schema(len(batch), ids), 35 * len(batch) + 100)
                 except Exception as e:       # sieć, limit dzienny — bez kar dla firm
                     if not plain and no_schema(e):
                         continue
@@ -223,12 +243,14 @@ class Firms:
                                 str(e)[:60] if isinstance(e, RuntimeError) else type(e).__name__)
                     return done
                 if res := parse_sectors(raw, len(batch), ids):
+                    regions = parse_sectors(raw, len(batch), list(REGIONS), "zasieg")
                     break
             for n, f in enumerate(batch, 1):
                 entry = self.firms.setdefault(f["key"], {"name": f["name"]})
                 if n in res:
                     # „nie wiem” nie kasuje branży, którą już mamy
                     entry["sector"] = entry.get("sector", "") if res[n] == UNKNOWN else res[n]
+                    entry["region"] = REGIONS[regions.get(n, UNKNOWN)] or entry.get("region", "")
                     entry["v"] = VERSION
                     entry.pop("tries", None)
                     done += 1
@@ -249,14 +271,15 @@ def _schema(n: int, ids: list[str]) -> dict:
         "properties": {"wyniki": {
             "type": "array", "minItems": n, "maxItems": n,
             "items": {"type": "object",
-                      "properties": {"id": {"type": "integer"}, "branza": {"type": "string", "enum": ids}},
-                      "required": ["id", "branza"]}}},
+                      "properties": {"id": {"type": "integer"}, "branza": {"type": "string", "enum": ids},
+                                     "zasieg": {"type": "string", "enum": list(REGIONS)}},
+                      "required": ["id", "branza", "zasieg"]}}},
         "required": ["wyniki"],
     }
 
 
-def parse_sectors(payload, n: int, ids: list[str]) -> dict[int, str]:
-    """{numer firmy: id branży} — tylko poprawne numery i branże z listy; pierwszy wygrywa."""
+def parse_sectors(payload, n: int, ids: list[str], field: str = "branza") -> dict[int, str]:
+    """{numer firmy: wartość pola} — tylko poprawne numery i wartości z listy; pierwsza wygrywa."""
     try:
         rows = _rows(payload)
     except Exception:       # model oddał nie-JSON
@@ -265,7 +288,7 @@ def parse_sectors(payload, n: int, ids: list[str]) -> dict[int, str]:
     for el in rows[: n * 2]:
         if not isinstance(el, dict):
             continue
-        idx, sect = el.get("id"), el.get("branza")
+        idx, sect = el.get("id"), el.get(field)
         if isinstance(idx, str) and idx.strip().isdecimal():
             idx = int(idx)
         if not isinstance(idx, int) or isinstance(idx, bool) or not 1 <= idx <= n or idx in out:

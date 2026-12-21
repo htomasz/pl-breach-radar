@@ -23,5 +23,7 @@ To nie jest miejsce na zgłaszanie wycieków w firmach. Od tego jest [CONTRIBUTI
   limit czasu, rozmiaru i liczby wpisów (`tests/test_hostile.py`).
 - Kod, który czyta obce serwery i ma sekrety, nie ma prawa zapisu do repo. Dane zapisuje osobny job bez sekretów.
 - Wpis wyglądający na polecenie dla AI jest oceniany osobno, więc nie wpływa na ocenę innych.
+- Radar otwiera artykuły tylko z listy domen w `config.yaml`: https, sprawdzany każdy adres po przekierowaniu i jego IP,
+  bez ciasteczek i kluczy, z limitem rozmiaru i czasu. Tekst artykułu nie jest nigdzie zapisywany (`tests/test_article.py`).
 - Każdy job w Actions dostaje tylko potrzebne uprawnienia. Kod z PR nie ma dostępu do sekretów.
 - Automatyczne skany: CodeQL, Bandit, Ruff, pip-audit, Gitleaks, zizmor, OpenSSF Scorecard.

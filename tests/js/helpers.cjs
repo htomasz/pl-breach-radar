@@ -12,11 +12,12 @@ function renderSite() {
   return dir;
 }
 
-function open(dir, page, script, { hash = "", fetch, storage = {} } = {}) {
+function open(dir, page, script, { hash = "", fetch, storage = {}, body } = {}) {
   const dom = new JSDOM(fs.readFileSync(path.join(dir, page), "utf8"), {
     url: `https://radar.example/${page}${hash}`, runScripts: "outside-only", pretendToBeVisual: true,
   });
   const w = dom.window;
+  if (body) body(w.document.body);
   // tego jsdom nie ma
   w.matchMedia = () => ({ matches: true });
   w.Element.prototype.scrollIntoView = () => {};

@@ -87,6 +87,7 @@ keywords_news: &kw_news
 schedule:
   minutes: [5]          # minuty (UTC) z crontaba na serwerze
   delay_minutes: 20     # do tego czasu po slocie licznik pokazuje „w kolejce”
+  stale_hours: 4        # po tylu godzinach bez nowych danych strona ostrzega „brak nowych danych”
 
 # Wykluczenia (wszystkie źródła; dla pojedynczego: exclude_title / exclude_url w źródle).
 # Dopasowanie podciągu, bez wielkości liter.
@@ -138,6 +139,55 @@ firm_sectors:
   Konami: media         # gry
   KFC: uslugi
   Pizza Hut: uslugi
+
+# Zasięg firmy — wygrywa z AI. polska = sprawa może dotyczyć ludzi w Polsce (widać ją od razu),
+# zagranica = tylko po kliknięciu „pokaż wszystko”. Firmy nieznane są pokazywane. Przykłady:
+#  Rolex: polska
+#  Bank of Maharashtra: zagranica
+firm_region: {}
+
+# Jakie dane wyciekły: gdy tytuł i opis o tym nie mówią, radar otwiera artykuł, czyta jego początek i pyta AI
+# o rodzaje danych (docs/klasyfikacja-ai.md). Zapisuje tylko wynik, nigdy tekst artykułu. Wymaga włączonego AI.
+# Szanuje robots.txt. Otwiera WYŁĄCZNIE domeny z tej listy (i ich subdomeny), także po przekierowaniu.
+articles:
+  enabled: true
+  max_per_run: 12       # artykułów na przebieg; ok. 25–40 neuronów każdy, z rezerwą dla nowych wpisów (ai.reserve_new)
+  domains:
+    - zaufanatrzeciastrona.pl
+    - niebezpiecznik.pl
+    - sekurak.pl
+    - cyberdefence24.pl
+    - energetyka24.com
+    - kapitanhack.pl
+    - avlab.pl
+    - cert.pl
+    - cert.orange.pl
+    - spidersweb.pl
+    - antyweb.pl
+    - telepolis.pl
+    - android.com.pl
+    - geekweek.interia.pl
+    - komputerswiat.pl
+    - instalki.pl
+    - chip.pl
+    - itwiz.pl
+    - brandsit.pl
+    - telko.in
+    - bezprawnik.pl
+    - businessinsider.com.pl
+    - money.pl
+    - rp.pl
+    - gazetaprawna.pl
+    - wnp.pl
+    - tvn24.pl
+    - rmf24.pl
+    - polsatnews.pl
+    - notesfrompoland.com
+    - bleepingcomputer.com
+    - therecord.media
+    - helpnetsecurity.com
+    - securityaffairs.com
+    - darkreading.com
   DoorDash: uslugi      # dostawy jedzenia
   BreachForums: ""      # forum przestępców, nie firma
 
@@ -415,6 +465,7 @@ sources:
   - id: ransomware-live-attacks-pl
     name: ransomware.live (media)
     type: ransomware_live_attacks
+    lang: auto             # media z całego świata: tytuły po angielsku, ukraińsku, japońsku… → polski
     url: https://api.ransomware.live/v2/countrycyberattacks/PL
     min_interval_minutes: 120
     auth_env: RANSOMWARE_LIVE_API_KEY

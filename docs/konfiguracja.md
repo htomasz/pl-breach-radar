@@ -25,7 +25,7 @@ sources:
     filter_on: title            # title (domyślnie) | all = tytuł + opis
     require_any: [poland]       # wpis musi zawierać jedno z tych słów
     keywords: [breach, hacked]  # własne słowa zamiast globalnych
-    lang: en                    # tłumacz nagłówki na PL
+    lang: en                    # tłumacz nagłówki na PL (auto = różne języki)
     exclude_title: ["webinar"]
     max_age_days: 14            # krótsza retencja dla tego źródła
   # Bluesky / Mastodon: każdy profil ma RSS, np.
@@ -34,6 +34,13 @@ sources:
 severity:                       # puste = domyślne reguły z radar/severity.py
   critical_entities: [orlen, tauron, zus, nfz, szpital, bank, ...]
   sensitive_data: [pesel, dowod, paszport, medyczn, cvv, ...]
+
+firm_region: {Rolex: polska}    # polska = widać od razu, zagranica = pod „pokaż wszystko”
+
+articles:                       # rodzaje danych z początku artykułu (docs/klasyfikacja-ai.md)
+  enabled: true
+  max_per_run: 12
+  domains: [sekurak.pl, ...]    # tylko te serwisy radar otwiera
 ```
 
 Zmiana filtrów działa też wstecz: przy każdym przebiegu zapisane wpisy są filtrowane od nowa.

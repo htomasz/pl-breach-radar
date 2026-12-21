@@ -42,16 +42,28 @@ def safe_block(text: str, limit: int = 400) -> str:
     return "```text\n" + text + "\n```"
 
 
+EMPTY_RUNS = 24     # ok. dobę pusty kanał: serwis zwykle zmienił adres RSS
+
+
+def _empty(s: dict) -> bool:
+    return int(s.get("empty") or 0) >= EMPTY_RUNS
+
+
 def plan(status: dict, open_issues: dict[str, int], fails: int) -> tuple[list[str], list[str]]:
     """(do_otwarcia, do_zamknięcia) — czysta logika, testowalna bez sieci."""
     down = {sid for sid, s in status.items()
-            if _ID.match(sid) and not s.get("ok") and int(s.get("fails") or 0) >= fails}
+            if _ID.match(sid) and (_empty(s) if s.get("ok") else int(s.get("fails") or 0) >= fails)}
     to_open = sorted(down - set(open_issues))
     to_close = sorted(sid for sid in open_issues if sid not in down)
     return to_open, to_close
 
 
 def body_for(sid: str, s: dict, run_url: str) -> str:
+    if s.get("ok"):
+        return (f"Źródło **{sid}** odpowiada, ale jego kanał jest pusty od **{int(s.get('empty') or 0)}** przebiegów "
+                f"z rzędu (liczone przed filtrem).\n\n" + (f"- przebieg: {run_url}\n\n" if run_url else "")
+                + "Co zrobić: sprawdź w przeglądarce adres z `config.yaml`; serwis mógł zmienić adres RSS. "
+                  "To issue zamknie się samo, gdy w kanale znowu coś będzie.\n")
     return (f"Źródło **{sid}** nie odpowiada od **{int(s.get('fails') or 0)}** przebiegów z rzędu.\n\n"
             f"- typ: `{re.sub(r'[^a-z_]', '', str(s.get('type', '')))}`\n"
             f"- ostatnio OK: `{re.sub(r'[^0-9T:+-]', '', str(s.get('last_ok') or 'nigdy'))}`\n"

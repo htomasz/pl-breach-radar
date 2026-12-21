@@ -288,6 +288,49 @@ def firm_key(name: str) -> tuple[str, ...]:
     return tuple(stem(w) for w in words)
 
 
+_SPLIT = re.compile(r"\s*[,;]\s*|\s+/\s+")
+
+
+def split_firms(name: str | None) -> list[str]:
+    """„Orlen, Tauron” → [Orlen, Tauron]; „Foo, Inc.” → [Foo]."""
+    return [p for p in _SPLIT.split(name or "") if firm_key(p)]
+
+
+def headline(items: list[Item], name: str) -> Item:
+    """Wpis, którego tytuł najlepiej przedstawia sprawę: najnowszy tylko o tej firmie i z jej nazwą w tytule.
+    Tekst o kilku firmach naraz („Cyberataki na dwie spółki”) dopiero, gdy nie ma innego."""
+    own = [i for i in items if len(split_firms((i.extra.get("ai") or {}).get("firm"))) <= 1]
+    words = [w for w in re.findall(r"\w+", fold(re.sub(r" \(\d\d\.\d\d\)$", "", name))) if w not in _KEY_DROP]
+    for i in own:
+        title = re.findall(r"\w+", fold(i.title))
+        if (i.extra.get("ai") or {}).get("cat") != "inne" and words and all(any(same_word(w, t) for t in title) for w in words):
+            return i
+    return (own or items)[0]
+
+
+class Groups(dict):
+    """{id wpisu: główny wątek}. also: {id: pozostałe wątki} dla wpisu o kilku firmach (Orlen i Tauron)."""
+
+    def __init__(self, *a, also: dict[str, list[str]] | None = None):
+        super().__init__(*a)
+        self.also = also or {}
+
+
+def threads_of(i: Item, groups: dict[str, str]) -> list[str]:
+    """Wszystkie wątki wpisu, główny pierwszy."""
+    g = groups.get(i.id)
+    return [g, *getattr(groups, "also", {}).get(i.id, [])] if g else []
+
+
+def members_of(items: list[Item], groups: dict[str, str]) -> dict[str, list[Item]]:
+    """{wątek: jego wpisy} w kolejności items; wpis o kilku firmach jest w każdym ze swoich wątków."""
+    out: dict[str, list[Item]] = {}
+    for i in items:
+        for g in threads_of(i, groups):
+            out.setdefault(g, []).append(i)
+    return out
+
+
 def canon_keys(keys: set[tuple[str, ...]]) -> dict[tuple[str, ...], tuple[str, ...]]:
     """Jedna firma = jeden klucz: TAURON Sprzedaż → Tauron (krótszy klucz będący początkiem dłuższego),
     ale nie „Bank X” → „Bank”; krótkie nazwy na -a w odmianie: Ikei → Ikea."""
@@ -324,28 +367,45 @@ def split_by_gap(items: list[Item], window: timedelta) -> list[list[Item]]:
 
 
 def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
-    """Zwraca {item.id: nazwa_grupy} tylko dla wpisów, które trafiły do grupy."""
+    """Zwraca Groups {item.id: nazwa_grupy} tylko dla wpisów, które trafiły do grupy."""
     cfg = cfg or {}
     if not cfg.get("enabled", True):
-        return {}
+        return Groups()
     min_items = cfg.get("min_items", 2)
     window = timedelta(days=cfg.get("window_days", 7))
     aliases = {stem(fold(k)): v for k, v in (cfg.get("aliases") or {}).items()}
 
     news = [i for i in items if i.kind == "news"]
-    firm = {i.id: f for i in news if (f := (i.extra.get("ai") or {}).get("firm")) and firm_key(f)}
-    canon = canon_keys({firm_key(f) for f in firm.values()})
+    firm = {i.id: names for i in news if (names := split_firms((i.extra.get("ai") or {}).get("firm")))}
+    canon = canon_keys({firm_key(n) for names in firm.values() for n in names})
     by_key: dict[tuple, list[Item]] = defaultdict(list)
+    forms: dict[tuple, Counter] = defaultdict(Counter)
+    keys: dict[str, list[tuple]] = {}             # firmy wpisu, w kolejności z artykułu
     for i in news:
-        if i.id in firm:
-            by_key[canon[firm_key(firm[i.id])]].append(i)
+        if i.id not in firm:
+            continue
+        keys[i.id] = list(dict.fromkeys(canon[firm_key(n)] for n in firm[i.id]))
+        for n in firm[i.id]:
+            forms[canon[firm_key(n)]][n] += 1
+        for key in keys[i.id]:
+            by_key[key].append(i)
+
+    # Klaster bez ani jednego wpisu tylko o tej firmie powtarzałby cudzy wątek („Deichmann, JYSK, Douglas”).
+    # Zostaje tylko wtedy, gdy jego wpis nie ma innego, a wtedy przy firmie wymienionej jako pierwsza.
+    split = {key: split_by_gap(its, window) for key, its in by_key.items()}
+    solid = {(i.id, key) for key, cls_ in split.items() for cl in cls_ if any(len(keys[x.id]) == 1 for x in cl) for i in cl}
+
+    def keeps(i: Item, key: tuple) -> bool:
+        mine = [k for k in keys[i.id] if (i.id, k) in solid]
+        return key in mine if mine else key == keys[i.id][0]
 
     # klastry: ta sama firma, kolejne wpisy nie dalej niż `window` od poprzedniego
     clusters = []    # (klucz, etykieta, członkowie)
     used_labels: set[str] = set()
-    for key, its in by_key.items():
-        name = best_form(Counter(firm[i.id] for i in its), key)    # ta sama nazwa we wszystkich wątkach firmy
-        for n, cl in enumerate(reversed(split_by_gap(its, window))):   # najnowszy klaster bez daty w nazwie
+    for key, parts in split.items():
+        name = best_form(forms[key], key)                          # ta sama nazwa we wszystkich wątkach firmy
+        kept = [k for cl in parts if (k := [i for i in cl if keeps(i, key)])]
+        for n, cl in enumerate(reversed(kept)):                    # najnowszy klaster bez daty w nazwie
             label = aliases.get(key[0]) if len(key) == 1 and key[0] in aliases else None
             label = label or name
             if label.isupper() and len(label) > 4 and " " not in label:
@@ -355,7 +415,14 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
             used_labels.add(label)
             clusters.append((key, label, cl))
 
-    result = {i.id: label for _, label, cl in clusters for i in cl}
+    result: dict[str, str] = {}
+    also: dict[str, list[str]] = {}
+    for _, label, cl in sorted(clusters, key=lambda c: -len(c[2])):     # główny wątek wpisu = największy
+        for i in cl:
+            if i.id in result:
+                also.setdefault(i.id, []).append(label)
+            else:
+                result[i.id] = label
 
     def near(i: Item, cl: list[Item]) -> bool:
         return cl[0].published_dt - window <= i.published_dt <= cl[-1].published_dt + window
@@ -383,5 +450,7 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
         if hit:
             result[it.id] = max(hit, key=lambda c: len(c[2]))[1]
 
-    sizes = Counter(result.values())
-    return {k: v for k, v in result.items() if sizes[v] >= min_items}
+    sizes = Counter([*result.values(), *(g for more in also.values() for g in more)])
+    out = Groups({k: v for k, v in result.items() if sizes[v] >= min_items})
+    out.also = {k: big for k, more in also.items() if k in out and (big := [g for g in more if sizes[g] >= min_items])}
+    return out

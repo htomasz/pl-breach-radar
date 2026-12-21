@@ -6,7 +6,7 @@ import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .models import clean_chars, utcnow_iso
+from .models import clean_chars, parse_iso, utcnow_iso
 
 
 SECRETS = ("NTFY_URL", "NTFY_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "WEBHOOK_URL", "DEEPL_API_KEY",
@@ -35,12 +35,31 @@ def _save(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 
 
+QUIET_DAYS = 45
+
+
+def quiet(s: dict, now: datetime | None = None) -> str:
+    """Źródło odpowiada, ale milczy: opis problemu albo "". Sam brak wpisów po filtrze to nie problem."""
+    feed = s.get("feed") if s.get("ok") else None
+    if not isinstance(feed, dict):
+        return ""
+    if not feed.get("entries"):
+        return "kanał jest pusty"
+    try:
+        days = ((now or datetime.now(timezone.utc)) - parse_iso(feed["newest"])).days
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return ""
+    return f"nic nowego od {days} dni" if days >= QUIET_DAYS else ""
+
+
 class Status:
     def __init__(self, path: Path):
         self.path = Path(path)
         self.data: dict = _load(self.path)
 
-    def ok(self, src: dict, fetched: int, new: int, value: int | None = None) -> None:
+    def ok(self, src: dict, fetched: int, new: int, value: int | None = None,
+           feed: dict | None = None) -> None:
+        """feed: co przyszło PRZED filtrem ({"entries", "newest"}) — inaczej pusty kanał wygląda jak zdrowy."""
         now = utcnow_iso()
         prev = self.data.get(src["id"], {})
         self.data[src["id"]] = {
@@ -48,6 +67,7 @@ class Status:
             "fetched": fetched, "new": new, "error": None, "fails": 0,
             "total_new": prev.get("total_new", 0) + new,
             **({"value": value} if value is not None else {}),
+            **({"feed": feed, "empty": 0 if feed["entries"] else prev.get("empty", 0) + 1} if feed else {}),
         }
 
     def fail(self, src: dict, err: Exception) -> None:
@@ -67,7 +87,7 @@ class Status:
         rows = []
         for sid, s in sorted(self.data.items()):
             dot = "\033[32m●\033[0m" if s.get("ok") else "\033[31m●\033[0m"
-            extra = s.get("error") or f"pobrano {s.get('fetched', 0)}, nowych {s.get('new', 0)}"
+            extra = s.get("error") or quiet(s) or f"pobrano {s.get('fetched', 0)}, nowych {s.get('new', 0)}"
             rows.append(f"{dot} {sid:<22} {s.get('last_ok') or '—':<26} {extra}")
         return "\n".join(rows) or "(brak danych — uruchom radar)"
 

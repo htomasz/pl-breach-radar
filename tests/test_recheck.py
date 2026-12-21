@@ -92,7 +92,7 @@ def test_seeded_firms_are_verified_once_config_wins():
     def call(system, rows, js, mt):
         asked.extend(r["firma"] for r in rows)
         return {"wyniki": [{"id": r["id"], "branza": "energetyka" if r["firma"] == "Tauron" else "nie_wiem"} for r in rows]}
-    assert f.classify(items, {"enabled": True}, sector_names(), None, call) == 3
-    assert asked == ["Nowa", "Tauron", "ALAB"]
+    assert f.classify(items, {"enabled": True}, sector_names(), None, call) == 4
+    assert asked == ["Nowa", "Tauron", "ALAB", "Rolex"]       # Rolex: branża z config.yaml, ale zasięg jeszcze nieznany
     assert f.lookup("Tauron") == ["energetyka"] and f.lookup("ALAB") == ["zdrowie"]   # „nie wiem” nie kasuje
     assert f.lookup("Rolex") == ["handel"] and not f.pending(items)

@@ -19,8 +19,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .firms import split_firms
-from .group import GENERIC, NOT_VICTIMS, best_form, canon_keys, firm_key, fold, split_by_gap, stem
+from .group import GENERIC, NOT_VICTIMS, best_form, canon_keys, firm_key, fold, split_by_gap, split_firms, stem
 from .leak import KINDS, leaked, union
 from .models import Item
 from .severity import group_severity
@@ -187,13 +186,14 @@ class Companies:
             return None
         return next(c for c in self.list if c.slug == best) if n * 2 > len(items) else None
 
-    def top(self, now: datetime, sev_cfg: dict | None = None, days: int = 7, n: int = 5) -> list[tuple[Company, list[Item]]]:
+    def top(self, now: datetime, sev_cfg: dict | None = None, days: int = 7, n: int = 5,
+            regions: dict[str, str] | None = None) -> list[tuple[Company, list[Item]]]:
         """Najważniejsze sprawy ostatnich dni: liczba redakcji, waga i wrażliwość danych.
-        Same deklaracje przestępców tu nie trafiają."""
+        Same deklaracje przestępców tu nie trafiają, sprawy tylko zagraniczne (regions) też nie."""
         out = []
         for c in self.list:
             its = [i for i in c.items if now - i.published_dt <= timedelta(days=days) and i.kind != "ransomware"]
-            if not its:
+            if not its or (regions and all(regions.get(i.id, "pl") != "pl" for i in its)):
                 continue
             sensitive = {"pesel", "dowod", "zdrowie", "karta", "haslo"} & set(c.data(its))
             score = 2 * min(len({i.source_name for i in its}), 6) + group_severity(its, sev_cfg) + len(sensitive)

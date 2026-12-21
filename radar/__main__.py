@@ -14,6 +14,7 @@ import yaml
 from . import compare
 from .ai import Hide, classify_items, hidden, needs, recheck_items
 from .archive import Archive
+from .article import read_articles
 from .budget import Budget
 from .firms import Firms
 from .group import assign_groups
@@ -103,7 +104,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
             items = fetch_source(src, cfg, session)
             new = store.add(items)
             new_total += new
-            status.ok(src, len(items), len(new))
+            status.ok(src, len(items), len(new), feed=src.pop("_feed", None))
             log.info("%-20s pobrano %3d, nowych %3d", src["id"], len(items), len(new))
         except Exception as e:  # jedno padnięte źródło nie blokuje reszty
             errors += 1
@@ -150,8 +151,13 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     checked = recheck_items([i for i in store.sorted() if i.extra.get("ai")] + archived_news, ai_cfg, session)
     archive.add([i for i in checked if i.id not in store.items])
     hide = Hide.build(ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else [], store.sorted())
+    # jakie dane wyciekły: początek artykułu z dozwolonych serwisów; zostaje tylko lista rodzajów, nigdy tekst
+    try:
+        read_articles(store.sorted(), cfg.get("articles"), ai_cfg, session, hide)
+    except Exception as e:          # dodatek — nie może zatrzymać radaru
+        log.warning("rodzaje danych z artykułów: %s", type(e).__name__)
     # branża: AI pytane raz o każdą nową firmę, wynik w data/firms.json
-    firms = Firms(state.parent / "firms.json", cfg.get("firm_sectors"))
+    firms = Firms(state.parent / "firms.json", cfg.get("firm_sectors"), cfg.get("firm_region"))
     firms.apply_fixes(store.sorted())
     firms.classify([i for i in store.sorted() + archived_news if not hidden(i, hide)], ai_cfg,
                    sector_names(cfg.get("sectors")), session)

@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 
 from . import guide
 from .companies import Companies, Company
-from .group import fold
+from .group import fold, headline
 from .leak import KINDS
 from .models import Item
 from .page import base_url, breadcrumbs, compact, not_found, publisher, redirect, subpage
@@ -63,16 +63,18 @@ def _link(i: Item) -> str:
 
 # ───────────────────────────── strona główna ─────────────────────────────
 
-def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = None) -> str:
+def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = None,
+                  regions: dict[str, str] | None = None) -> str:
     """Pierwszy ekran: wyszukiwarka i sprawy z 7 dni. Do poradnika prowadzi przycisk na górnym pasku."""
     cards = []
-    for c, its in companies.top(now, sev_cfg):
+    for c, its in companies.top(now, sev_cfg, regions=regions):
         n = outlets(its)
         tags = data_tags(c.data(its), limit=3)
+        title = escape(headline(its, c.name).title)
         cards.append(
             f'<li><a class="cname" href="firma/{c.slug}.html">{escape(c.name)}</a>'
             f'<span class="cmeta">{n} {pl(n, "źródło", "źródła", "źródeł")} · {day(its[0].published_dt, False)}</span>'
-            f'<span class="ctitle" title="{escape(its[0].title)}">{escape(its[0].title)}</span>'
+            f'<span class="ctitle" title="{title}">{title}</span>'
             + (f'<span class="cdata">Mogły wyciec: {tags}</span>' if tags else "") + "</li>")
     week = (f'<h2 class="wk">Najważniejsze w ostatnich 7 dniach</h2><ol class="cards">{"".join(cards)}</ol>' if cards else "")
     return f"""<section class="start" id="start">

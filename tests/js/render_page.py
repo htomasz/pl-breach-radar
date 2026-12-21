@@ -24,6 +24,8 @@ items = [
     item(4, "rw", "Firma Testowa", kind="ransomware", extra={"domain": "firma-testowa.pl", "group": "akira"}),
     item(5, "zly", f"Wyciek w zla.pl {EVIL}", name=f"Zły {EVIL}", summary=EVIL, extra={"domain": f"zla.pl{EVIL}"}),
     item(6, "zly", "Wyciek z linkiem js", name=f"Zły {EVIL}", url="javascript:alert(1)"),
+    item(7, "kev", "CVE-2026-1 — Foo Bar", kind="kev"),
+    item(8, "sekurak", "Cyberatak na szpital w Szwajcarii", hours=3),
 ]
 sources = [{"id": s, "name": s, "type": "rss"} for s in ("sekurak", "zts", "rw", "zly")]
 render_all(items, Path(sys.argv[1]), groups=assign_groups(items, {}),

@@ -73,5 +73,40 @@ test("znacznik nowych: pierwsze wejście nic, stare wejście oznacza świeże wp
   w.close();
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
-  assert.equal(w.document.querySelectorAll(".is-new").length, 5);   // bez wpisu sprzed 200 h
+  assert.equal(w.document.querySelectorAll(".is-new").length, 7);   // bez wpisu sprzed 200 h
+  assert.match($("#seen").textContent, /5 nowych wpisów/);           // ukryte (zagranica, luki) się nie liczą
+});
+
+test("domyślnie tylko Polska; przycisk pokazuje resztę i strona to pamięta", () => {
+  page();
+  assert.equal(visible().length, 6);
+  assert.match($("#scope").textContent, /1 wpis z zagranicy i 1 luka/);
+  $("#world").click();
+  assert.equal(visible().length, 8);
+  assert.equal(w.location.hash, "#world=1");
+  assert.equal(w.localStorage.getItem("radar.world"), "true");
+  cmd("clear");
+  assert.equal(visible().length, 8);
+  $("#world").click();
+  assert.equal(visible().length, 6);
+});
+
+test("szukanie, źródło i adres z world=1 znajdują też ukryte wpisy", () => {
+  page({ hash: "#q=szwajcarii" });
+  assert.equal(visible().length, 1);
+  w.close(); page({ hash: "#src=kev" });
+  assert.equal(visible().length, 1);
+  w.close(); page({ hash: "#world=1" });
+  assert.equal(visible().length, 8);
+});
+
+test("stare dane: ostrzeżenie zamiast zielonej aktualizacji", () => {
+  page();
+  assert.match($("#live").textContent, /^aktualizacja:/);
+  assert.ok(!$("#live").classList.contains("old"));
+  w.close();
+  page({ body: (b) => { const r = JSON.parse(b.dataset.radar); r.generated -= 5 * 3600; b.dataset.radar = JSON.stringify(r); } });
+  assert.match($("#live").textContent, /brak nowych danych od 5 h/);
+  assert.ok($("#live").classList.contains("old"));
+  assert.equal($("#next").hidden, true);
 });

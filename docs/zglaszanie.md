@@ -26,5 +26,5 @@ severity:                           # 1–5, puste = automatycznie
 - Gdy media opiszą sprawę, artykuły trafią do **tego samego wątku** (dlatego tytuł od nazwy firmy).
 - Edycja pliku = aktualizacja wpisu, usunięcie pliku = usunięcie wpisu. Pliki z `_` na początku to wzory.
 - Z telefonu: GitHub → `reported/` → **Add file → Create new file**.
-- Błędny plik (np. zła data) nie blokuje reszty — widać go na czerwono w panelu **sources**.
+- Błędny plik (np. zła data) nie blokuje reszty — widać go na czerwono w panelu **źródła**.
 - Lokalnie sprawdzisz plik przed pushem: `python -m radar --validate`.

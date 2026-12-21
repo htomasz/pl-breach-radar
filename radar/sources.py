@@ -108,6 +108,8 @@ def parse_rss(content: bytes | str, src: dict, keywords: list[str]) -> list[Item
     feed = feedparser.parse(content)
     if feed.bozo and not feed.entries:
         raise ValueError(f"niepoprawny feed: {feed.bozo_exception}")
+    dates = [d for e in feed.entries if (d := _struct_to_iso(e.get("published_parsed") or e.get("updated_parsed")))]
+    src["_feed"] = {"entries": len(feed.entries), "newest": max(dates, default=None)}     # przed filtrem → status.json
     items: list[Item] = []
     for e in feed.entries:
         title = clean_text(e.get("title", ""), 300)

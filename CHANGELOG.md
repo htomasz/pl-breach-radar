@@ -4,6 +4,13 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Rodzaje danych, które wyciekły, także z początku artykułu (tylko zaufane serwisy, zapisywany jest sam wynik).
+- Strona główna pokazuje najpierw sprawy, które mogą dotyczyć ludzi w Polsce; zagranica i luki CISA KEV pod „pokaż wszystko”.
+- Ostrzeżenie „brak nowych danych”, gdy radar stoi, i godzina aktualizacji w czasie czytelnika zamiast „LIVE”.
+- Puste i od dawna milczące źródła widać w panelu, a po dobie pustego kanału powstaje issue.
+- Artykuł o kilku firmach (Orlen i Tauron) jest w wątku każdej z nich, a na górze strony każda ma własny tytuł.
+- Tytuły z ransomware.live (media) tłumaczone z dowolnego języka.
+- Zrozumiałe napisy zamiast `grep -i`, `--source=all`, `activity`.
 - Google i komunikatory: opis, adres kanoniczny i obrazek na każdej stronie, dane strukturalne schema.org, `404.html`, daty w `sitemap.xml`, miejsce na kody Search Console i Bing (`seo` w `config.yaml`).
 - Radar z banera jako ikona strony, także na ekranie głównym telefonu.
 - Czytelniejsze szare teksty (kontrast WCAG AA we wszystkich motywach), poprawny HTML, szybsze wczytywanie.

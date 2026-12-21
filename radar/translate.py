@@ -1,4 +1,4 @@
-"""Tłumaczenie tytułów (tylko nagłówków, opis zostaje w oryginale) wpisów ze źródeł obcojęzycznych (lang: en w config.yaml).
+"""Tłumaczenie tytułów (tylko nagłówków, opis zostaje w oryginale) wpisów ze źródeł obcojęzycznych (lang: en albo auto = różne języki, w config.yaml).
 
 Backend wybierany zmiennymi środowiskowymi (pierwszy dostępny):
   DEEPL_API_KEY      DeepL API (klucz z końcówką :fx = darmowy plan Free)
@@ -33,7 +33,8 @@ def _deepl(texts: list[str], src_lang: str, key: str, session: requests.Session)
     host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
     r = session.post(f"https://{host}/v2/translate",
                      headers={"Authorization": f"DeepL-Auth-Key {key}"},
-                     json={"text": texts, "source_lang": src_lang.upper(), "target_lang": "PL"},
+                     json={"text": texts, "target_lang": "PL",
+                           **({"source_lang": src_lang.upper()} if src_lang != "auto" else {})},
                      timeout=60)
     r.raise_for_status()
     return [t["text"] for t in r.json()["translations"]]
@@ -104,16 +105,22 @@ def translate_items(items: list[Item], langs: dict[str, str], session: requests.
     for i in todo:
         by_lang.setdefault(langs[i.source], []).append(i)
     for lang, group in by_lang.items():
-        texts = [i.title for i in group]
+        # „Ofiara: tytuł” (ransomware.live): nazwa ofiary zostaje, jak jest; tłumaczymy tylko tytuł
+        heads = [f"{v}: " if (v := i.extra.get("victim")) and i.title.startswith(f"{v}: ") else "" for i in group]
+        texts = [i.title[len(h):] for i, h in zip(group, heads)]
         try:
             out = fn(texts, lang, session)
         except Exception as e:  # tłumaczenie to dodatek — błąd nie blokuje zbierania
             log.warning("tłumaczenie (%s) nieudane: %s", name, safe_error(e))
             continue
-        for i, t in zip(group, out):
-            i.extra.update(orig_title=i.title, translated=name)
+        for i, head, t in zip(group, heads, out):
+            old = i.title
             # wynik tłumacza (też LLM) traktujemy jak tekst z internetu: bez tagów, z limitem długości
-            i.title = clean_text(str(t), 300) or i.title
+            new = clean_text(str(t), 300)
+            i.title = clean_text(head + new, 300) if new else old
+            i.extra["translated"] = name
+            if i.title != old:                       # lang: auto — tytuł mógł już być po polsku
+                i.extra["orig_title"] = old
             done += 1
     log.info("przetłumaczono %d wpisów (%s)", done, name)
     return done

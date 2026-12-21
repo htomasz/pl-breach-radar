@@ -71,17 +71,23 @@
     const b = document.createElement("span"); b.className = "gnew"; b.textContent = "+" + n;
     b.title = n + " od Twojego poprzedniego wejścia"; const gn = $(".gname", g); if (gn) gn.after(b);
   });
-  $$("#feed details.dayg").forEach((d) => d.classList.toggle("has-new", !!$("article.is-new", d)));
 
   /* ── stan filtrów (↔ URL hash) ───────────────────────── */
   const q = $("#q"), sel = $("#s");
   const st = { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh: false };
+  let world = LS.get("world", false) === true;      // zagranica i luki; wybór zostaje w przeglądarce
   const fmtSince = (s) => s % 604800 === 0 ? s / 604800 + "w" : s % 86400 === 0 ? s / 86400 + "d" : s / 3600 + "h";
   const parseSince = (a) => { const m = /^(\d+)\s*([hdw])$/i.exec(a || ""); return m ? +m[1] * { h: 3600, d: 86400, w: 604800 }[m[2].toLowerCase()] : null; };
   const isActive = () => !!(st.q || st.src || st.since || st.rw || st.sev || st.day || st.threads || st.sector || st.attack || st.fresh);
 
+  // Domyślnie tylko sprawy, które mogą dotyczyć ludzi w Polsce. Kto szuka, wybiera źródło albo dzień, widzi wszystko.
+  const inScope = (a) => world || !a.dataset.region || a.dataset.region === "pl" || !!(st.q || st.src || st.day);
+  const single = (list) => list.filter((a) => !a.hasAttribute("data-dup")).length;   // artykuł o dwóch firmach liczymy raz
+  const freshCount = () => single($$("#feed article.is-new").filter(inScope));
+
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get("world") === "1") world = true;
     st.q = h.get("q") || ""; st.src = h.get("src") || ""; st.since = parseSince(h.get("since")) || 0;
     st.rw = h.get("rw") === "1"; st.sev = +(h.get("sev") || 0); st.day = h.get("day") || ""; st.threads = h.get("threads") === "1";
     st.sector = Object.prototype.hasOwnProperty.call(SECT, h.get("sector") || "") ? h.get("sector") : "";
@@ -92,12 +98,13 @@
   function writeHash() {
     const h = new URLSearchParams();
     if (st.q) h.set("q", st.q); if (st.src) h.set("src", st.src); if (st.since) h.set("since", fmtSince(st.since));
-    if (st.rw) h.set("rw", "1"); if (st.sev) h.set("sev", st.sev); if (st.day) h.set("day", st.day); if (st.threads) h.set("threads", "1"); if (st.sector) h.set("sector", st.sector); if (st.attack) h.set("attack", st.attack); if (st.fresh) h.set("new", "1");
+    if (st.rw) h.set("rw", "1"); if (st.sev) h.set("sev", st.sev); if (st.day) h.set("day", st.day); if (st.threads) h.set("threads", "1"); if (st.sector) h.set("sector", st.sector); if (st.attack) h.set("attack", st.attack); if (st.fresh) h.set("new", "1"); if (world) h.set("world", "1");
     const s = h.toString();
     history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
   }
 
   function match(a) {
+    if (!inScope(a)) return false;
     if (st.q) {
       const g = a.closest("details.grp");
       const txt = (a.textContent + " " + (g ? g.dataset.name : "") + " " + (a.dataset.domain || "")).toLowerCase();
@@ -128,8 +135,9 @@
       if (act && vis && (st.q || st.day)) d.open = true;   // w trybie "tylko wątki" zostają zwinięte — lista spraw
     });
     $$("#feed details.dayg").forEach((d) => {
-      const vis = $$("article:not([hidden])", d).length;
+      const shown = $$("article:not([hidden])", d), vis = single(shown) || shown.length;
       d.hidden = !vis;
+      d.classList.toggle("has-new", shown.some((a) => a.classList.contains("is-new")));
       $(".dcnt", d).textContent = vis + " " + plural(vis);
       // bez filtrów: dni z nowymi od poprzedniego wejścia są rozwinięte, reszta zwinięta
       if (act) { if (vis) d.open = true; } else { d.open = d.classList.contains("has-new"); $$("details.grp", d).forEach((g) => (g.open = false)); }
@@ -141,21 +149,21 @@
     const on = { all: !act, "24h": st.since === 86400, threads: st.threads, rw: st.rw };
     $$(".tile[data-act]").forEach((t) => t.classList.toggle("on", !!on[t.dataset.act]));
     $("#nores").hidden = !!any || !$("#feed article");
-    chips(); seenLine(); writeHash(); fixCursor();
+    chips(); scopeLine(); seenLine(); writeHash(); fixCursor();
   }
 
   function chips() {
     const box = $("#chips"); const out = [];
     const add = (label, clear) => out.push([label, clear]);
-    if (st.q) add(`grep "${st.q}"`, () => { st.q = ""; q.value = ""; });
-    if (st.src) add(`src=${sel.options[sel.selectedIndex]?.text || st.src}`, () => { st.src = ""; sel.value = ""; });
-    if (st.since) add(`since=${fmtSince(st.since)}`, () => (st.since = 0));
+    if (st.q) add(`szukaj: ${st.q}`, () => { st.q = ""; q.value = ""; });
+    if (st.src) add(`źródło: ${sel.options[sel.selectedIndex]?.text || st.src}`, () => { st.src = ""; sel.value = ""; });
+    if (st.since) add(st.since === 86400 ? "ostatnia doba" : `ostatnie ${fmtSince(st.since)}`, () => (st.since = 0));
     if (st.rw) add("ransomware", () => (st.rw = false));
-    if (st.sev) add(`sev≥${st.sev}`, () => (st.sev = 0));
-    if (st.day) add(`day=${st.day}`, () => (st.day = ""));
-    if (st.threads) add("tylko wątki", () => (st.threads = false));
-    if (st.sector) add(`sector=${SECT[st.sector] || st.sector}`, () => (st.sector = ""));
-    if (st.attack) add(`attack=${ATK[st.attack] || st.attack}`, () => (st.attack = ""));
+    if (st.sev) add(`waga od ${st.sev}`, () => (st.sev = 0));
+    if (st.day) add(`dzień: ${st.day}`, () => (st.day = ""));
+    if (st.threads) add("tylko głośne sprawy", () => (st.threads = false));
+    if (st.sector) add(`branża: ${SECT[st.sector] || st.sector}`, () => (st.sector = ""));
+    if (st.attack) add(`rodzaj ataku: ${ATK[st.attack] || st.attack}`, () => (st.attack = ""));
     if (st.fresh) add("tylko nowe", () => (st.fresh = false));
     box.innerHTML = "";
     out.forEach(([label, clear]) => {
@@ -165,15 +173,30 @@
     });
   }
 
+  // linia pod paskiem: co jest schowane i przycisk, żeby to pokazać
+  function scopeLine() {
+    const p = $("#scope"), n = +R.world || 0, k = +R.kev || 0; if (!p) return;
+    p.textContent = ""; p.hidden = !(n + k) || (!world && !!(st.q || st.src || st.day));
+    if (p.hidden) return;
+    const what = [n && `${n} ${plural(n)} z zagranicy`, k && `${k} ${k === 1 ? "luka" : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? "luki" : "luk"} w programach`].filter(Boolean).join(" i ");
+    p.append(world ? `// widać wszystko, także ${what} · ` : `// sprawy ważne dla Polski; ukryte: ${what} · `);
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn"; btn.id = "world";
+    btn.textContent = world ? "tylko Polska" : "pokaż wszystko";
+    btn.onclick = () => { setWorld(!world); $("#world")?.focus(); };
+    p.append(btn);
+  }
+  function setWorld(on) { world = on; LS.set("world", on); apply(); }
+
   // linia pod paskiem: ile doszło od Twojej wizyty (tylko textContent — bez HTML z danych)
   function seenLine() {
     const p = $("#seen"); if (!p) return;
     p.textContent = ""; p.hidden = false;
     if (!seenBase) { p.textContent = "// nowe wpisy zaznaczymy przy Twoim następnym wejściu"; return; }
     const ago = rel(seenAt || seenBase);
-    if (!newTotal) { p.textContent = `// od poprzedniego wejścia (${ago}): nic nowego`; return; }
+    const n = freshCount();
+    if (!n) { p.textContent = `// od poprzedniego wejścia (${ago}): nic nowego`; return; }
     p.append(`// od poprzedniego wejścia (${ago}): `);
-    const b = document.createElement("b"); b.textContent = `${newTotal} ${nowe(newTotal)}`; p.append(b, " · ");
+    const b = document.createElement("b"); b.textContent = `${n} ${nowe(n)}`; p.append(b, " · ");
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn";
     btn.textContent = st.fresh ? "pokaż wszystko" : "pokaż tylko nowe";
     btn.onclick = () => { st.fresh = !st.fresh; apply(); };
@@ -326,7 +349,7 @@
     ["rw", "tylko ransomware"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")], ["attack <typ|all>", "typ ataku: " + Object.values(ATK).join(", ")],
     ["grep <tekst>", "szukaj"], ["theme green|amber|blue", "motyw"], ["check <domena>", "czy domena jest w danych"],
     ["open · close", "rozwiń / zwiń"], ["export csv|json", "pobierz dane"], ["status", "panel źródeł"],
-    ["threads", "tylko wątki"], ["new", "tylko nowe od poprzedniego wejścia"], ["forget", "zapomnij, co widziałeś (localStorage)"],
+    ["world", "pokaż / ukryj zagranicę i luki"], ["threads", "tylko sprawy z wielu artykułów"], ["new", "tylko nowe od poprzedniego wejścia"], ["forget", "zapomnij, co widziałeś (localStorage)"],
     ["clear", "wyczyść filtry"], ["boot", "intro jeszcze raz"],
   ];
   const CMDS = {
@@ -347,9 +370,10 @@
     },
     sev: (a) => { const n = +a; if (!a || !(n >= 0 && n <= 5)) return err("użycie: :sev 0-5"); st.sev = n; apply(); ok(n ? `sev ≥ ${n}` : "sev: off"); },
     rw: () => { st.rw = !st.rw; apply(); ok("ransomware only: " + (st.rw ? "on" : "off")); },
-    threads: () => { st.threads = !st.threads; apply(); ok("tylko wątki: " + (st.threads ? "on" : "off")); },
+    world: () => { setWorld(!world); ok(world ? "widać wszystko" : "tylko Polska"); },
+    threads: () => { st.threads = !st.threads; apply(); ok("tylko sprawy z wielu artykułów: " + (st.threads ? "on" : "off")); },
     new: () => {
-      if (!newTotal) return err(seenBase ? "nic nowego od poprzedniego wejścia" : "pierwsze wejście — nowe zaznaczymy następnym razem");
+      if (!freshCount()) return err(seenBase ? "nic nowego od poprzedniego wejścia" : "pierwsze wejście — nowe zaznaczymy następnym razem");
       st.fresh = !st.fresh; apply(); ok("tylko nowe: " + (st.fresh ? "on" : "off"));
     },
     forget: () => { forgetSeen(); ok("zapomniano — następne wejście jak pierwsze"); },
@@ -510,6 +534,21 @@
   const mins = (sched.minutes && sched.minutes.length ? sched.minutes : [17, 47]).slice().sort((a, b) => a - b);
   const grace = (sched.delay_minutes ?? 20) * 60;
   let fresh = false;
+  /* Data aktualizacji w czasie czytelnika. Po STALE godzinach bez nowych danych strona mówi o tym wprost,
+     zamiast udawać, że jest na bieżąco (np. gdy stanie serwer z cronem). */
+  const liveEl = $("#live"), STALE = (sched.stale_hours > 0 ? +sched.stale_hours : 4) * 3600;
+  const stamp = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  let old = false;
+  function checkAge() {
+    if (!liveEl || !R.generated) return;
+    const age = Date.now() / 1000 - R.generated;
+    old = !fresh && age > STALE;
+    liveEl.classList.toggle("old", old);
+    const h = Math.floor(age / 3600), since = h < 48 ? `${h} h` : `${Math.floor(h / 24)} dni`;
+    const text = old ? `⚠ brak nowych danych od ${since} (ostatnie: ${stamp.format(R.generated * 1000)})` : `aktualizacja: ${stamp.format(R.generated * 1000)}`;
+    if (liveEl.textContent !== text) liveEl.textContent = text;
+    if (old && nextEl) nextEl.hidden = true;
+  }
   // najbliższy slot crona (UTC) po czasie wygenerowania strony
   function slotAfter(ts) {
     const d = new Date(ts * 1000); d.setUTCSeconds(0, 0);
@@ -524,18 +563,19 @@
   const mmss = (s) => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + ":" + String(s % 60).padStart(2, "0"); };
   const hhmm = (ts) => new Date(ts * 1000).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
   function tick() {
-    if (!nextEl || !R.generated || fresh) return;
+    checkAge();
+    if (!nextEl || !R.generated || fresh || old) return;
     const now = Date.now() / 1000;
     let slot = slotAfter(R.generated);
     // jeśli strona długo otwarta, a GitHub nic nie wypuścił, licz od kolejnych slotów
     while (now > slot + grace) slot = slotAfter(slot);
     nextEl.hidden = false;
     if (now < slot) {
-      nextEl.className = "next"; nextEl.title = "Planowany przebieg radaru (cron GitHub Actions)";
-      nextEl.innerHTML = `next run <b>${esc(mmss(slot - now))}</b> · ${esc(hhmm(slot))}`;
+      nextEl.className = "next"; nextEl.title = "Kiedy radar znowu sprawdzi źródła";
+      nextEl.innerHTML = `następna <b>${esc(mmss(slot - now))}</b> · ${esc(hhmm(slot))}`;
     } else {
-      nextEl.className = "next q"; nextEl.title = "GitHub Actions często opóźnia crony o kilka–kilkanaście minut";
-      nextEl.innerHTML = `run <b>w kolejce</b> +${esc(mmss(now - slot))}`;
+      nextEl.className = "next q"; nextEl.title = "Aktualizacja bywa opóźniona o kilka–kilkanaście minut";
+      nextEl.innerHTML = `aktualizacja <b>w kolejce</b> +${esc(mmss(now - slot))}`;
     }
   }
   // co 60 s sprawdzamy malutki meta.json — gdy są nowsze dane, proponujemy odświeżenie
@@ -547,7 +587,7 @@
       const r = await fetch("meta.json?t=" + Math.floor(now), { cache: "no-store" });
       const m = await r.json();
       if (m.generated > R.generated) {
-        fresh = true;
+        fresh = true; checkAge();
         nextEl.hidden = false; nextEl.className = "next";
         const diff = m.count - (R.items || 0);
         nextEl.innerHTML = `<b>nowe dane</b>${diff > 0 ? " · +" + diff : ""}<button type="button" id="reload">odśwież ⟳</button>`;
@@ -561,10 +601,6 @@
 
   /* ── start ───────────────────────────────────────────── */
   readHash();
-  if (isActive()) apply();
-  else {
-    chips(); seenLine(); $$('.tile[data-act="all"]').forEach((t) => t.classList.add("on"));
-    $$("#feed details.dayg.has-new").forEach((d) => (d.open = true));   // dni z nowymi od poprzedniego wejścia
-  }
+  apply();       // też bez filtrów: chowa zagranicę i luki, rozwija dni z nowymi
   boot(false);
 })();

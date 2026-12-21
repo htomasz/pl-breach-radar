@@ -40,6 +40,17 @@ występować w tytule/opisie wpisu, a z odpowiedzi nie są brane żadne linki an
 usunięcie jej z pliku oznacza pytanie od nowa. Model nie szuka w internecie, więc przy małych firmach
 może się mylić. Wyłączenie: `ai.sectors: false`.
 
+Tym samym pytaniem AI ustala **zasięg**: czy firma ma klientów w Polsce. Sprawy firm działających tylko za granicą
+są domyślnie schowane pod „pokaż wszystko” (`radar/region.py`). Firma nieznana jest pokazywana. Poprawka: `firm_region` w `config.yaml`.
+
+**Jakie dane wyciekły.** Gdy tytuł i opis incydentu o tym nie mówią, radar raz otwiera artykuł, czyta jego początek
+(do 2500 znaków) i pyta model o rodzaje danych (`radar/article.py`, `articles` w `config.yaml`). Zasady:
+- tylko https i tylko serwisy z listy `articles.domains`, sprawdzane też po każdym przekierowaniu,
+- `robots.txt` i zastrzeżenia „bez AI” (`Content-Signal: ai-input=no`, `noai`, `tdm-reservation`) są respektowane,
+- zapisywany jest wyłącznie wynik (`extra.lead.data`, np. `["pesel", "adres"]`), nigdy tekst artykułu,
+- liczą się tylko rodzaje z zamkniętej listy, wymienione w tekście; zdania „nie objęło haseł” i „zmień hasło” się nie liczą,
+- linków z Google News radar nie otwiera (prowadzą przez nieudokumentowane API); taki wpis dostaje wynik artykułu o tym samym tytule.
+
 **Zaległe wpisy.** Po zmianie wersji oceny (`VERSION` w `radar/ai.py`) wszystkie newsy ze strony i z archiwum
 przechodzą przez model raz, po `ai.recheck_per_run` na przebieg, żeby nie wyczerpać dziennego limitu.
 Do tego czasu obowiązuje poprzednia ocena. Postęp jest w logu: `AI: zaległe wpisy — zostało N z M`.
@@ -71,6 +82,7 @@ Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie uk
 Co trafia do AI, a co nie:
 - **trafia**: tylko publiczne nagłówki, data i początek opisu (do 300 znaków) newsów z feedów — te same,
   które są na stronie; prompt i format: [`radar/ai.py`](../radar/ai.py) (`SYSTEM`),
+- **trafia** też początek publicznego artykułu z serwisu z listy `articles.domains`, gdy nie wiadomo, jakie dane wyciekły,
 - **nie trafia**: wpisy z leak site'ów ransomware, CISA KEV i Twoje zgłoszenia z `reported/`,
   żadne sekrety ani dane z repo,
 - strona mówi o tym wprost: gdy AI cokolwiek oceniło, w nagłówku jest informacja z linkiem do panelu
