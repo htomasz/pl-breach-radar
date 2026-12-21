@@ -38,5 +38,45 @@
   },
   "id": "d1d673ea5d822774",
   "first_seen": "2026-12-18T20:42:02+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Logo-UODO.png",
+  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Dam8zaEU4RkJkN1ZDX0FaSXBWNnRIMFRQbGx5VTh1MlpYTkxxaHNSalEtXzV0bDRVRjFlQ1l1Z1p4QTZTTERQWl93RlIyX1JtdVhsNjA2RGkzRnQwUnBIYQ?oc=5",
+  "published": "2026-12-11T11:47:59+00:00",
+  "summary": "via Sieć Obywatelska Watchdog",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "4f371b142bd1a6da",
+  "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Logo-UODO.png",
+  "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZGJFUnJOdXJkeDM3UFZCT3ZzUzFKbUd2MmRXTWplc1RKRUtUaWtjVWdsVlctVjh5Z3AxdmFjYkRQaWJLazd5d3oxSnR5bFhHR0cyR3ptSEF1aUdFMUswS0c1Rkx3ekpGZVoyX0pNNlJPXzEtVGl6NWNSUHV0R2FuVldB?oc=5",
+  "published": "2026-12-11T11:47:59+00:00",
+  "summary": "via Sieć Obywatelska Watchdog",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "726d9ebc5b620121",
+  "first_seen": "2026-12-20T08:05:23+00:00"
  }
 ]

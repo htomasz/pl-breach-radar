@@ -9,11 +9,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -30,7 +30,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -51,9 +51,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "Ikei",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek",
     "data": []
@@ -72,11 +72,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ikea",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -93,11 +93,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -114,7 +114,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -135,11 +135,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -156,11 +156,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -177,7 +177,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -198,11 +198,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ikei",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -219,11 +219,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ikea",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -240,9 +240,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "IKEA",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek",
     "data": []
@@ -261,7 +261,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -282,7 +282,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -303,7 +303,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -324,11 +324,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
-    "firm": "Orlen",
-    "date": "2026-12-17",
-    "attack": "wlamanie",
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
     "data": []
    }
   },
@@ -345,7 +345,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
@@ -366,9 +366,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "AU10TIX",
+    "firm": "Coinbase, Saxo, Payoneer",
     "date": null,
     "attack": "wyciek",
     "data": []
@@ -387,7 +387,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -399,6 +399,48 @@
   "first_seen": "2026-12-21T18:00:26+00:00"
  },
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "CyberFolks informuje o kolejnym ataku z użyciem AI. Zagrożone dane klientów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberfolks-informuje-o-kolejnym-ataku-z-uzyciem-ai-zagrozone-dane-klientow",
+  "published": "2026-12-21T16:13:32+00:00",
+  "summary": "Cyber Folks poinformowało o kolejnym cyberataku. Tym razem celem miało być masowe „przejęcie kontroli nad tysiącami polskich stron internetowych”. Potencjalnie mogło dojść do kradzieży danych osobowych klientów firmy. Jest to kolejny incydent u hostingodawcy w ostatnim czasie.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "CyberFolks",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
+  "id": "8942c01ccd852635",
+  "first_seen": "2026-12-21T22:19:27+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Trivago Deals potwierdza kradzież danych użytkowników",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/trivago-deals-potwierdza-kradziez-danych-uzytkownikow",
+  "published": "2026-12-21T15:58:16+00:00",
+  "summary": "Zhakowano jeden z systemów Trivago. Doszło do kradzieży danych użytkowników platformy rezerwacji Trivago Deals. Klienci otrzymują już wiadomości phishingowe, bazujące na prawdziwych informacjach o zabukowanych noclegach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Trivago",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
+  "id": "b5518fc2e5a77e66",
+  "first_seen": "2026-12-21T22:19:27+00:00"
+ },
+ {
   "source": "money",
   "source_name": "money.pl",
   "title": "Lawinowy przyrost cyberataków. KNF: klientów banków czeka duża zmiana",
@@ -408,7 +450,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -429,14 +471,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": [
-     "zdrowie"
-    ]
+    "data": []
    }
   },
   "id": "ab7d098d4de1d27f",
@@ -452,14 +492,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": [
-     "zdrowie"
-    ]
+    "data": []
    }
   },
   "id": "a945e015999bcd4c",
@@ -475,10 +513,10 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Rolex",
-    "date": "2024-12-01",
+    "date": null,
     "attack": "wyciek",
     "data": []
    }
@@ -496,7 +534,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "inne",
     "firm": null,
     "date": null,
@@ -517,7 +555,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
@@ -538,7 +576,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
@@ -559,7 +597,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Caixa Geral de Depositos",
     "date": null,
@@ -580,7 +618,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -601,15 +639,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": [
-     "adres",
-     "urodzenie"
-    ]
+    "data": []
    }
   },
   "id": "8786c341c57b5c2c",
@@ -625,7 +660,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -648,9 +683,9 @@
    "orig_title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
    "translated": "google",
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "Orlen,Tauron",
+    "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
     "data": []
@@ -669,7 +704,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "AT&T",
     "date": null,
@@ -690,7 +725,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -711,9 +746,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "poradnik",
-    "firm": "Orlen, Tauron",
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
     "date": null,
     "attack": "inne",
     "data": []
@@ -732,8 +767,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "inne",
@@ -753,11 +788,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -774,9 +809,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
     "attack": "inne",
     "data": []
@@ -795,8 +830,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
@@ -805,6 +840,27 @@
   },
   "id": "ee9be64cbb7d963e",
   "first_seen": "2026-12-21T13:05:38+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cybernapad na bank. 1113 przelewów i ponad 41 mln zł w cztery dni",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cybernapad-na-bank-1113-przelewow-i-ponad-41-mln-zl-w-cztery-dni",
+  "published": "2026-12-21T10:59:55+00:00",
+  "summary": "W ciągu czterech dni cyberprzestępcy przeprowadzili 1113 nieautoryzowanych transakcji, wyprowadzając z indyjskiego Bank of Maharashtra równowartość ponad 41 mln zł. Według ustaleń śledczych sprawcy przejęli kontrolę nad mechanizmem zatwierdzania płatności. Większość skradzionych pieniędzy była przeznaczona na rozwój infrastruktury drogowej.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Bank of Maharashtra",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
+  },
+  "id": "b9ad214a260fccea",
+  "first_seen": "2026-12-21T22:19:27+00:00"
  },
  {
   "source": "googlenews-uodo",
@@ -816,9 +872,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
     "attack": "inne",
     "data": []
@@ -837,11 +893,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "inne",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "inne",
     "data": []
    }
   },
@@ -6389,46 +6445,6 @@
   },
   "id": "ab03d204a6796e66",
   "first_seen": "2026-12-19T05:53:45+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "Logo-UODO.png",
-  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Dam8zaEU4RkJkN1ZDX0FaSXBWNnRIMFRQbGx5VTh1MlpYTkxxaHNSalEtXzV0bDRVRjFlQ1l1Z1p4QTZTTERQWl93RlIyX1JtdVhsNjA2RGkzRnQwUnBIYQ?oc=5",
-  "published": "2026-12-11T11:47:59+00:00",
-  "summary": "via Sieć Obywatelska Watchdog",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 1,
-    "cat": "inne",
-    "firm": null,
-    "date": null,
-    "attack": "inne"
-   }
-  },
-  "id": "4f371b142bd1a6da",
-  "first_seen": "2026-12-18T21:38:53+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "Logo-UODO.png",
-  "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZGJFUnJOdXJkeDM3UFZCT3ZzUzFKbUd2MmRXTWplc1RKRUtUaWtjVWdsVlctVjh5Z3AxdmFjYkRQaWJLazd5d3oxSnR5bFhHR0cyR3ptSEF1aUdFMUswS0c1Rkx3ekpGZVoyX0pNNlJPXzEtVGl6NWNSUHV0R2FuVldB?oc=5",
-  "published": "2026-12-11T11:47:59+00:00",
-  "summary": "via Sieć Obywatelska Watchdog",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 1,
-    "cat": "inne",
-    "firm": null,
-    "date": null,
-    "attack": "inne"
-   }
-  },
-  "id": "726d9ebc5b620121",
-  "first_seen": "2026-12-20T08:05:23+00:00"
  },
  {
   "source": "googlenews",
