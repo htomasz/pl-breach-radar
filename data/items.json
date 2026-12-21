@@ -1,5 +1,145 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Ikei obejmuje także Polskę. Firma uspokaja klientów",
+  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVGpnQ1l0WThZaHpZcUFiSXBPOVY4V25URWpTRG5wVWM3TE9oQ1BwN2NFN3RVanRUeU5vTUJGYXVnUnRsa1V6cGdnUVlJMGxFamt6Y3VrbUxBbXRZNGNoSWxaNGRxT0U0dXBrWF92OGJFR0M1ZExnbGFrWl9Qc1dMb19KWG1ITjB4MHIwN0JaeVRkenp6WkNNS1g0bzZxMmQtalhGS3JSbmF0RklETmFjOFRJS3FIdmtnbVc1cUV4eGRpS1gtQ0VReXY0WQ?oc=5",
+  "published": "2026-12-21T20:27:09+00:00",
+  "summary": "via Business Insider Polska",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ikei",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "daade96e03cb6b5e",
+  "first_seen": "2026-12-21T20:30:30+00:00"
+ },
+ {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Ikea zhakowana. Sieć zwraca się do polskich klientów",
+  "url": "https://businessinsider.com.pl/technologie/nowe-technologie/ikea-potwierdza-globalny-wyciek-danych-polscy-klienci-zagrozeni/vdmew6z",
+  "published": "2026-12-21T20:27:09+00:00",
+  "summary": "Dane klientów Ikei trafiły w ręce cyberprzestępców. Atak hakerski miał globalny zasięg i objął również Polskę, co potwierdziło biuro prasowe sieci. Wyciek dotyczy części uczestników programu lojalnościowego IKEA Family. Firma uspokaja, że nie ujawniono haseł ani danych płatniczych, i zapowiada bezpośredni kontakt z osobami, których informacje mogły zostać skradzione.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ikei",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "64e614ebb15e4e16",
+  "first_seen": "2026-12-21T20:30:45+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Hakerzy zaatakowali dostawcę sieci IKEA. Dane polskich klientów wyciekły",
+  "url": "https://www.rp.pl/handel/art45671421-hakerzy-zaatakowali-dostawce-sieci-ikea-dane-polskich-klientow-wyciekly",
+  "published": "2026-12-21T20:11:00+00:00",
+  "summary": "IKEA potwierdziła, że w wyniku cyberataku na dostawcę sieci skradziono dane uczestników programu lojalnościowego IKEA Family. Incydent objął również część klientów w Polsce.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "ebb9cbe4ed59dd2a",
+  "first_seen": "2026-12-21T20:30:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na dostawcę IKEA. Wyciekły dane polskich klientów",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZ2VUT1IxTEU2dldjR3Y1dmNaQ3VHQzRoREJPRkhJSG9VanU0dG1HNG9Nc0RISC1waWZEVlpyMVZfTXZjbl9qdVdtRnlIMW5TZmVCMXFqUmVEQURhTTJXN2VxdS0wX1VQTFhPR2s5alFlSkFIUnRJQTh5Z1RaUjJpN044U29oanNac2ZKYlZmcUVuUlBUOUo3WnZBQXlCVFNXZTlPX1hHaXNqSHlHU3RuMXg0Yw?oc=5",
+  "published": "2026-12-21T20:10:00+00:00",
+  "summary": "via Radio ESKA",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "aac72ffda75dee6f",
+  "first_seen": "2026-12-21T20:30:30+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na dostawcę sieci IKEA! Wyciekły dane polskich klientów",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORGhpNUd3cl9rRzRnR1RleU9fWkFKcGNpRHBzenJDZ2lkYnFSNkdzQU9zTDFUNU56ak9sbllVZklUbUcxT2hKU1dwUU9kV2REM0lrXzgyNjZWTC1OTnl2UzFaWkxQd1l6OFAzZGRhWjllX1ZrbXBRUWN4TzN1bE55eWFRQXVCZEI1UGE3MmZUN0pYSURxaHd5bm1rSFFZY24weEpjZV9MU2VUOGM4d0xhMmNSeWpjLWZiM0d6MEt3?oc=5",
+  "published": "2026-12-21T20:06:00+00:00",
+  "summary": "via Super Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "852934b01eb694f4",
+  "first_seen": "2026-12-21T20:30:30+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hakerzy wykradli dane klientów IKEA. Sieć ma komunikat dla Polaków",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRERmNlpkREdJZUlKalloQXlHNUhKV3BTajVwVGtCV2JoSHNFc2xMMllKNWtHeXVNNmdvdU5TTkNVNUZyY2tXdEZtYXFtNmFUbEJJTi03Ulh0ckt2M2Z0T3otTzRmcE1mY3d6RVdQZVkzR2Vzb0ZhcHpiQzdMaFZCUzFOdUhJRnRlMXFnVThNdFVITTdreVcxNVp2ZTF1RGM?oc=5",
+  "published": "2026-12-21T20:02:27+00:00",
+  "summary": "via Polskie Radio 24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "97bd556edf027b35",
+  "first_seen": "2026-12-21T20:30:30+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Ikei. Hakerzy zaatakowali dostawcę sieci",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNMV9ncGRYd3RqVGdteWVVWEJ6aXNybmpZVklXcmd3ZHF6azF6VmJDUkFjb0NoeTNMN204aVplbm1lWldid2VibmxjMWt5UVNFWFd1V0xjX19uY3Mzck15SlJDSEFRTl9qUHh4Y3VFdEFOamtQR19tN21wTEo3TEotbU1Jczh4R0pxMUVRbEFmSE05UQ?oc=5",
+  "published": "2026-12-21T20:02:00+00:00",
+  "summary": "via Puls Biznesu",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ikei",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "d577226f0faa1ac3",
+  "first_seen": "2026-12-21T20:30:30+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Atak hakerów. Skradziono dane uczestników programu Ikea Family",
