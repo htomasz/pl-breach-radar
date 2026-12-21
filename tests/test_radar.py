@@ -39,6 +39,18 @@ def test_rss_no_filter_keeps_all():
     assert len(items) == 3
 
 
+def test_rss_date_without_timezone_is_warsaw_time():
+    # WNP podaje pubDate bez strefy; wcześniej wpis dostawał datę pobrania
+    xml = (b'<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>'
+           b'<item><title>Wyciek danych</title><link>https://ex.pl/a</link>'
+           b'<pubDate>Mon, 21 Dec 2026 10:58:00</pubDate></item>'
+           b'<item><title>Wyciek bez daty</title><link>https://ex.pl/b</link>'
+           b'<pubDate>zepsuta data</pubDate></item></channel></rss>')
+    items = parse_rss(xml, SRC, KW)
+    assert items[0].published.startswith("2026-12-21T09:58")   # CET = UTC+1
+    assert items[1].published                                   # fallback: data pobrania
+
+
 def test_ransomware_live_parsing():
     data = [
         {"victim": "Firma SA", "group": "akira", "discovered": "2026-12-15 08:12:00.123",

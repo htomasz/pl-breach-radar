@@ -41,6 +41,28 @@ def _struct_to_iso(st) -> str | None:
     return datetime(*st[:6], tzinfo=timezone.utc).isoformat()
 
 
+def _naive_date_iso(raw: str | None, src: dict) -> str | None:
+    """Data bez strefy (np. WNP: „Mon, 21 Dec 2026 10:58:00”) — feedparser jej nie czyta.
+
+    Bez tego wpis dostawał datę pobrania, więc stare artykuły wyglądały jak nowe.
+    Brak strefy = czas lokalny źródła (src.tz, domyślnie Europe/Warsaw).
+    """
+    if not raw or not isinstance(raw, str):
+        return None
+    from email.utils import parsedate_to_datetime
+    try:
+        dt = parsedate_to_datetime(raw.strip())
+    except (TypeError, ValueError, IndexError):
+        return None
+    if dt.tzinfo is None:
+        try:
+            from zoneinfo import ZoneInfo
+            dt = dt.replace(tzinfo=ZoneInfo(src.get("tz", "Europe/Warsaw")))
+        except Exception:  # brak bazy stref / zła nazwa — przyjmij UTC
+            dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+
+
 _EXCLUDE: dict = {}  # ustawiane z config.yaml przez set_excludes()
 
 
@@ -91,6 +113,7 @@ def parse_rss(content: bytes | str, src: dict, keywords: list[str]) -> list[Item
         published = (
             _struct_to_iso(e.get("published_parsed"))
             or _struct_to_iso(e.get("updated_parsed"))
+            or _naive_date_iso(e.get("published") or e.get("updated"), src)
             or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         )
         items.append(

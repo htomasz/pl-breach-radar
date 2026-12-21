@@ -34,7 +34,7 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 
 ```console
 radar@pl-breach:~$ ./radar --whoami
-[+] 32 źródła          : polskie serwisy security, portale tech, Google News, zagraniczne media,
+[+] 55 źródeł           : polskie serwisy security, portale tech, Google News, zagraniczne media,
                          ransomware.live, HIBP, CISA KEV, CERT Polska
 [+] deduplikacja       : po znormalizowanym URL (bez utm_*, fbclid, końcowych /)
 [+] filtr              : słowa kluczowe w tytule + wykluczenia poradników i promocji
@@ -98,6 +98,8 @@ radar@pl-breach:~$ ./radar --whoami
 | 🇵🇱 | Telepolis · Spider's Web · Antyweb · CHIP · ITwiz | RSS | słowa w tytule + wykluczenia |
 | 🛡 | CERT Orange Polska | RSS | słowa w tytule |
 | 🇵🇱 | Android.com.pl · Instalki.pl · Komputer Świat | RSS | wąskie słowa (`keywords_news`) |
+| ⚡ | Energetyka24 · WNP.pl · Telko.in | RSS | wąskie słowa (`keywords_news`) — energetyka, przemysł, telekomy |
+| 🇵🇱 | Brandsit · Geekweek (Interia) | RSS | słowa w tytule |
 | 📰 | Business Insider · money.pl · Rzeczpospolita · Gazeta Prawna · TVN24 · RMF24 · Polsat News | RSS | wąskie słowa (`keywords_news`) |
 | 🇬🇧 | Notes from Poland | RSS | słowa EN (cyberattack, data breach…) → tłumaczone |
 | 🌍 | Infosecurity Magazine · The Cyber Express · Hackread · CyberScoop · Graham Cluley · Cybersecurity Dive · Computer Weekly | RSS | tylko o Polsce → tłumaczone |

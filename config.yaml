@@ -549,3 +549,47 @@ sources:
     lang: en             # tłumaczone na polski
     require_any: [poland, polish, polska, warsaw]
     enabled: true
+
+  # ── Dodane 2026-12-21 ──────────────────────────────────────────────
+  # Energetyka24 (grupa CyberDefence24) — ataki na energetykę, paliwa, ciepłownie
+  - id: energetyka24
+    name: Energetyka24
+    type: rss
+    url: https://energetyka24.com/_rss
+    filter: true
+    keywords: *kw_news     # wąsko, bo „wyciek” to tu często wyciek gazu lub ropy
+    enabled: true
+
+  # WNP.pl — przemysł, energetyka, spółki Skarbu Państwa (pubDate bez strefy = czas PL)
+  - id: wnp
+    name: WNP.pl
+    type: rss
+    url: https://www.wnp.pl/rss/serwis_rss.xml
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  # Brandsit — biznes IT, kary UODO, incydenty w firmach
+  - id: brandsit
+    name: Brandsit
+    type: rss
+    url: https://brandsit.pl/feed/
+    filter: true
+    enabled: true
+
+  # Geekweek (Interia) — technologie, wycieki u polskich firm
+  - id: geekweek
+    name: Geekweek (Interia)
+    type: rss
+    url: https://geekweek.interia.pl/feed
+    filter: true
+    enabled: true
+
+  # Telko.in — telekomunikacja (ataki na operatorów, wycieki klientów)
+  - id: telko
+    name: Telko.in
+    type: rss
+    url: https://www.telko.in/rss
+    filter: true
+    keywords: *kw_news
+    enabled: true
