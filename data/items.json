@@ -1,5 +1,125 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Wyciek danych z Eurostara. Oszuści mogą znać numer twojej rezerwacji",
+  "url": "https://spidersweb.pl/2026/12/eurostar-wyciek-danych-klientow-pociagi-informacje.html",
+  "published": "2026-12-21T13:47:00+00:00",
+  "summary": "Wyciek danych z Eurostara. Oszuści mogą znać numer twojej rezerwacji",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Eurostar",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "09805df0aef5e5f9",
+  "first_seen": "2026-12-21T14:05:23+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z Eurostara. Oszuści mogą znać numer twojej rezerwacji",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNmdueFhoZFFkM3VfU19KZDc4bnY3QTBYZHhGU0NZbU9WQ1lTVm8zNUV1MFVqWVVaR3lqVEdidThNdU5jQ2V6QTRFR0FvaUY3VmZPU056ekxtcEZab1F5T1lDRzZ0OUlRVjRYcjJ2UVZycXFGbkk3NXBJZ3RyVlNPSlhQSlk2d2g4bkY2ODBB?oc=5",
+  "published": "2026-12-21T13:47:00+00:00",
+  "summary": "via Spider's Web",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Eurostar",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "4ee7e3b311737bae",
+  "first_seen": "2026-12-21T14:05:31+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Cyberatak na największy bank w kraju",
+  "url": "https://tvn24.pl/biznes/ze-swiata/cyberatak-na-najwiekszy-bank-w-kraju-st9399580",
+  "published": "2026-12-21T13:39:35+00:00",
+  "summary": "W poniedziałek tysiące mieszkańców Portugalii zostało pozbawionych możliwości przeprowadzania transakcji. Był to wynik ataku hakerskiego na największy bank w kraju - Caixa Geral de Depositos (CGD), który należy w całości do państwa.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Caixa Geral de Depositos (CGD)",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "c369a588cde621d8",
+  "first_seen": "2026-12-21T14:05:45+00:00"
+ },
+ {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Banki zawieszą usługi w przypadku cyberataku",
+  "url": "https://www.wnp.pl/rynki/banki-zawiesza-uslugi-w-przypadku-cyberataku-klienci-beda-musieli-zaakceptowac,1132017.html",
+  "published": "2026-12-21T13:26:00+00:00",
+  "summary": "Sektor bankowy staje przed ważnym wyborem między zapewnieniem ciągłości niektórych usług a szybkim reagowaniem na cyberataki, kosztem czasowego ograniczenia dostępu do niektórych usług. - Rozwój cyberzagrożeń wymaga dziś zmiany paradygmatu - powiedział Jacek Jastrzębski, przewodniczący Komisji Nadzoru Finansowego.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "7c2169d2312f5028",
+  "first_seen": "2026-12-21T14:05:53+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Hakerzy wiedzą, gdzie mieszkają policjanci i sędziowie. Poważny wyciek danych",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/hakerzy-wiedza-gdzie-mieszkaja-policjanci-i-sedziowie-powazny-wyciek-danych",
+  "published": "2026-12-21T13:08:01+00:00",
+  "summary": "Dane tysięcy pracowników sektora publicznego w Szwajcarii, w tym policjantów, sędziów i nauczycieli, mogły trafić w ręce cyberprzestępców. Wśród wykradzionych informacji znalazły się adresy zamieszkania, daty urodzenia, a także informacje o zajmowanych stanowiskach i miejscach pracy. Wszystko zaczęło się od cyberataku na zewnętrznego dostawcę usług informatycznych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "8786c341c57b5c2c",
+  "first_seen": "2026-12-21T14:05:21+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hakerzy wiedzą, gdzie mieszkają policjanci i sędziowie. Poważny wyciek danych w Szwajcarii",
+  "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOb1QtWDJHT2VYYm9fTnd3UzhzZjNEUmFyMUNUeEFCYVg5QmU4X1RpcnN5TEZkQ0gwTmNqbnBISDA1SnQxRTl4TXhUVklsY3RkM3NXWmE5R3p2NS1hejlCclQ5cFItdmRXY1BJQVBXUk1uQ3ZTQm1jQWFlWmtXdy1DbkhScXUyS0E3TjVCRVlhZkpfWkJtZDZEWFZDUWFrMjUxZmx4MC1vcjcwaFE0RzhJRHFQR2lyS1hGT0Q4bkg0ODlnWkt1b0VvOVZKV2w2YnFrc1E?oc=5",
+  "published": "2026-12-21T13:08:01+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "7bda1340791b1159",
+  "first_seen": "2026-12-21T14:05:31+00:00"
+ },
+ {
   "source": "helpnetsecurity",
   "source_name": "Help Net Security",
   "title": "Cyberataki uderzyły w dwie polskie firmy energetyczne, powodując zakłócenia usług i możliwą kradzież danych",
