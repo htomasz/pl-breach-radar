@@ -38,6 +38,18 @@
   }
  },
  {
+  "source": "niebezpiecznik",
+  "source_name": "Niebezpiecznik",
+  "title": "[AKTUALIZACJA] Autopay zhackowany. Wykradziono dane kart płatniczych Polaków",
+  "url": "https://niebezpiecznik.pl/post/autopay-zhackowany-wykradziono-dane-kart-platniczych-polakow/",
+  "published": "2026-11-19T06:00:34+00:00",
+  "summary": "Autopay, firma pośrednicząca w płatnościach, została zhackowana. Informowaliśmy o tym incydencie na naszym Twitterze już tydzień temu (na marginesie, warto nas tam śledzić, bo tam piszemy najszybciej i najcześciej). Wczoraj spółka odpowiedziała na nasze pytania i z odpowiedzi maluje się dojść przerażający obraz, który potwierdzają nieoficjalnie pracownicy banków. Autopay zhackowane przez AI? Spół…",
+  "kind": "news",
+  "extra": {},
+  "id": "4e972c50f856dd5b",
+  "first_seen": "2026-12-21T21:24:30+00:00"
+ },
+ {
   "id": "23974085ea7f8fb1",
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",

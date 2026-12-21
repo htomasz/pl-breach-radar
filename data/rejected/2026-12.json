@@ -1,0 +1,42 @@
+[
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Poranny briefing: wyciek danych Ikea Family sprzed 31.08.2024, zamknięta E134, nocą bez Ring 3",
+  "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNU1JwZUJkVEtBVnVlTUNTZzlSa0hpeXF2V1BMemp6YnBGRHFYNUpkdy1MRGM4YmJUUDF6enZFaW1weWxpZlowVWNOczJjcHNPNVdBZ3VDbVJXMVlORGZzZ2ZEZnZhSS1MUGlSTmlZbmRnM3Q2N3FlVWpJa3c1cktfbnRXb2NMMGV3V2FiSFY5X05sZ25pajZrZVNNdGwyWkJtZzhaRUlDdVlXRURScUpteWF3S0loWlZVZGlQZXJHa2hWa3dnREZGX1JSZjVJVlVrRDlRNEpuZw?oc=5",
+  "published": "2026-12-21T06:06:55+00:00",
+  "summary": "via Moja Norwegia",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ikea",
+    "date": "2024-08-31",
+    "attack": "wyciek"
+   }
+  },
+  "id": "ad48fa07fe288455",
+  "first_seen": "2026-12-21T07:05:40+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Co zrobić w przypadku wycieku danych? \"Musimy uzbroić się w taką nieufność\"",
+  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZzM0ekxzVEhlczd5MVBLZEhrWDZEQlF1YS1kWmNDclhialNBWklSRjNTMHZFZUUxZWtKVmhwZzFtNF9FbUxsTU1pNHc2UXdUckhoR1NQaUs1SjRUVXpYNGxWWlNRemtSUXhlbVZFZ1IxSEhkaGhwTklid0tpUkR0ZHVPNFFQZGR3Z3BrMkVBSUJRVzZZUTFiYmJwQVdYaGlBeS1scGtMbkdLQ1RHc0lhUHJTZlFsb0VpeEFyWk9DNHBydWV4YkZMOTZIZw?oc=5",
+  "published": "2026-12-18T12:39:15+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "d1d673ea5d822774",
+  "first_seen": "2026-12-18T20:42:02+00:00"
+ }
+]

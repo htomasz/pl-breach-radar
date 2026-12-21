@@ -9,7 +9,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Ikei",
     "date": null,
@@ -29,11 +29,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "Ikei",
+    "firm": "Ikea",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek"
    }
   },
   "id": "64e614ebb15e4e16",
@@ -49,9 +49,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "IKEA",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek"
    }
@@ -69,9 +69,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "IKEA",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek"
    }
@@ -89,9 +89,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "IKEA",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek"
    }
@@ -109,9 +109,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "IKEA",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek"
    }
@@ -129,7 +129,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Ikei",
     "date": null,
@@ -149,7 +149,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Ikea",
     "date": null,
@@ -169,9 +169,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "IKEA",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek"
    }
@@ -189,9 +189,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "IKEA",
+    "firm": "Ikea",
     "date": null,
     "attack": "wyciek"
    }
@@ -209,7 +209,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -229,11 +229,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne"
    }
   },
   "id": "68fa6555da242ce6",
@@ -249,10 +249,10 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Orlen",
-    "date": null,
+    "date": "2026-12-17",
     "attack": "wlamanie"
    }
   },
@@ -269,7 +269,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
@@ -289,7 +289,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "AU10TIX",
     "date": null,
@@ -309,7 +309,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -329,7 +329,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -349,7 +349,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
@@ -369,7 +369,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
@@ -389,9 +389,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "Rolexa",
+    "firm": "Rolex",
     "date": null,
     "attack": "wyciek"
    }
@@ -409,7 +409,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "inne",
     "firm": null,
     "date": null,
@@ -429,7 +429,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
@@ -449,7 +449,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
@@ -469,9 +469,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "Caixa Geral de Depositos (CGD)",
+    "firm": "Caixa Geral de Depositos",
     "date": null,
     "attack": "wlamanie"
    }
@@ -489,7 +489,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -509,7 +509,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -529,7 +529,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -551,7 +551,7 @@
    "orig_title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
    "translated": "google",
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
@@ -571,7 +571,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "AT&T",
     "date": null,
@@ -591,7 +591,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -611,11 +611,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
-    "firm": "Orlen, Tauron",
+    "v": 2,
+    "cat": "poradnik",
+    "firm": null,
     "date": null,
-    "attack": "wlamanie"
+    "attack": "inne"
    }
   },
   "id": "bd234ea09f4dc56e",
@@ -631,11 +631,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
-    "firm": "Orlen, Tauron",
+    "v": 2,
+    "cat": "poradnik",
+    "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "inne"
    }
   },
   "id": "da227130d1a59563",
@@ -651,7 +651,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
@@ -671,7 +671,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
@@ -691,7 +691,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -711,7 +711,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
@@ -731,9 +731,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "Orlen, Tauron",
+    "firm": "Orlen",
     "date": null,
     "attack": "wlamanie"
    }
@@ -751,7 +751,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
@@ -771,7 +771,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
@@ -791,7 +791,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
@@ -860,6 +860,26 @@
   },
   "id": "7ad0eb5c64d1d548",
   "first_seen": "2026-12-21T09:30:26+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wykradziono dane tysięcy pracowników elektrownii jądrowych",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-tysiecy-pracownikow-elektrownii-jadrowych",
+  "published": "2026-12-21T09:12:16+00:00",
+  "summary": "Południowokoreański operator elektrowni jądrowych Korea Hydro & Nuclear Power (KHNP) padł ofiarą cyberataku. W ręce cyberprzestępcy trafiły dane 16 993 osób (obecnych i byłych pracowników). Według zapewnień, incydent nie miał wpływu na funkcjonowanie i bezpieczeństwo obiektów jądrowych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 2,
+    "cat": "incydent",
+    "firm": "Korea Hydro & Nuclear Power",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "3ff151b0641b84a3",
+  "first_seen": "2026-12-21T21:24:31+00:00"
  },
  {
   "source": "googlenews",
@@ -940,26 +960,6 @@
   },
   "id": "be0ea72319c98b9d",
   "first_seen": "2026-12-21T10:07:45+00:00"
- },
- {
-  "source": "googlenews",
-  "source_name": "Google News",
-  "title": "Poranny briefing: wyciek danych Ikea Family sprzed 31.08.2024, zamknięta E134, nocą bez Ring 3",
-  "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNU1JwZUJkVEtBVnVlTUNTZzlSa0hpeXF2V1BMemp6YnBGRHFYNUpkdy1MRGM4YmJUUDF6enZFaW1weWxpZlowVWNOczJjcHNPNVdBZ3VDbVJXMVlORGZzZ2ZEZnZhSS1MUGlSTmlZbmRnM3Q2N3FlVWpJa3c1cktfbnRXb2NMMGV3V2FiSFY5X05sZ25pajZrZVNNdGwyWkJtZzhaRUlDdVlXRURScUpteWF3S0loWlZVZGlQZXJHa2hWa3dnREZGX1JSZjVJVlVrRDlRNEpuZw?oc=5",
-  "published": "2026-12-21T06:06:55+00:00",
-  "summary": "via Moja Norwegia",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 1,
-    "cat": "incydent",
-    "firm": "Ikea",
-    "date": "2024-08-31",
-    "attack": "wyciek"
-   }
-  },
-  "id": "ad48fa07fe288455",
-  "first_seen": "2026-12-21T07:05:40+00:00"
  },
  {
   "source": "googlenews",
@@ -2345,26 +2345,6 @@
    }
   },
   "id": "d8df423bcedf9c17",
-  "first_seen": "2026-12-18T20:42:02+00:00"
- },
- {
-  "source": "googlenews",
-  "source_name": "Google News",
-  "title": "Co zrobić w przypadku wycieku danych? \"Musimy uzbroić się w taką nieufność\"",
-  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZzM0ekxzVEhlczd5MVBLZEhrWDZEQlF1YS1kWmNDclhialNBWklSRjNTMHZFZUUxZWtKVmhwZzFtNF9FbUxsTU1pNHc2UXdUckhoR1NQaUs1SjRUVXpYNGxWWlNRemtSUXhlbVZFZ1IxSEhkaGhwTklid0tpUkR0ZHVPNFFQZGR3Z3BrMkVBSUJRVzZZUTFiYmJwQVdYaGlBeS1scGtMbkdLQ1RHc0lhUHJTZlFsb0VpeEFyWk9DNHBydWV4YkZMOTZIZw?oc=5",
-  "published": "2026-12-18T12:39:15+00:00",
-  "summary": "via TVN24",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 1,
-    "cat": "poradnik",
-    "firm": null,
-    "date": null,
-    "attack": "inne"
-   }
-  },
-  "id": "d1d673ea5d822774",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
  {
@@ -7812,6 +7792,26 @@
   },
   "id": "ad6981c3e0e1265b",
   "first_seen": "2026-12-19T05:53:46+00:00"
+ },
+ {
+  "source": "zts",
+  "source_name": "Zaufana Trzecia Strona",
+  "title": "Killnet od środka - pieniądze, ambicje i konflikty pod szyldem haktywizmu",
+  "url": "https://zaufanatrzeciastrona.pl/post/killnet-od-srodka-pieniadze-ambicje-i-konflikty-pod-szyldem-haktywizmu/",
+  "published": "2026-12-01T10:42:43+00:00",
+  "summary": "Prorosyjscy haktywiści chętnie powołują się na wspólną sprawę, nie oznacza to jednak, że zawsze jest im ze sobą po drodze. W historii Killnetu patriotyczne hasła przeplatają się ze sporami o pieniądze, osobistymi porachunkami i ambicjami jego założyciela Killmilka.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 2,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "a9f5cd99bc768cb0",
+  "first_seen": "2026-12-21T21:24:29+00:00"
  },
  {
   "source": "googlenews",

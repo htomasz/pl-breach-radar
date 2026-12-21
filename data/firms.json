@@ -2,7 +2,8 @@
  "firms": {
   "1password": {
    "name": "1Password",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "alab": {
    "name": "ALAB",
@@ -18,27 +19,33 @@
   },
   "at t": {
    "name": "AT&T",
-   "sector": "telekom"
+   "sector": "telekom",
+   "v": 1
   },
   "au10tix": {
    "name": "AU10TIX",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "autopa": {
    "name": "Autopay",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "axpo": {
    "name": "Axpo",
-   "sector": "energetyka"
+   "sector": "energetyka",
+   "v": 1
   },
   "biznes": {
    "name": "biznes.gov.pl",
-   "sector": "administracja"
+   "sector": "administracja",
+   "v": 1
   },
   "booking": {
    "name": "Booking.com",
-   "sector": "uslugi"
+   "sector": "uslugi",
+   "v": 1
   },
   "breachforums": {
    "name": "BreachForums",
@@ -50,31 +57,38 @@
   },
   "caix geral de depositos cgd": {
    "name": "Caixa Geral de Depositos (CGD)",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "carlsberg polsk": {
    "name": "Carlsberg Polska",
-   "sector": "produkcja"
+   "sector": "produkcja",
+   "v": 1
   },
   "cisco": {
    "name": "Cisco",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "coinbase": {
    "name": "Coinbase",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "comarch": {
    "name": "Comarch",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "credit agricole": {
    "name": "Crédit Agricole",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "cyberfolks": {
    "name": "CyberFolks",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "decathlon": {
    "name": "Decathlon",
@@ -82,15 +96,18 @@
   },
   "deichmann": {
    "name": "Deichmann",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "deloitte": {
    "name": "Deloitte",
-   "sector": "uslugi"
+   "sector": "uslugi",
+   "v": 1
   },
   "departament sprawiedliwosci usa": {
    "name": "Departament Sprawiedliwości USA",
-   "sector": "administracja"
+   "sector": "administracja",
+   "v": 1
   },
   "doordash": {
    "name": "DoorDash",
@@ -98,23 +115,28 @@
   },
   "douglas": {
    "name": "Douglas",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "edenred": {
    "name": "Edenred",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "etoro": {
    "name": "eToro",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "eurostar": {
    "name": "Eurostar",
-   "sector": "transport"
+   "sector": "transport",
+   "v": 1
   },
   "faktur": {
    "name": "Faktura.pl",
-   "sector": "it"
+   "sector": "uslugi",
+   "v": 1
   },
   "fnatic": {
    "name": "Fnatic",
@@ -122,23 +144,28 @@
   },
   "govee": {
    "name": "Govee",
-   "sector": "produkcja"
+   "sector": "produkcja",
+   "v": 1
   },
   "hashicorp": {
    "name": "HashiCorp",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "ikea": {
    "name": "IKEA",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "impel": {
    "name": "Grupa Impel",
-   "sector": "uslugi"
+   "sector": "uslugi",
+   "v": 1
   },
   "jysk": {
    "name": "JYSK",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "kfc": {
    "name": "KFC",
@@ -150,7 +177,13 @@
   },
   "konami": {
    "name": "Konami",
-   "sector": "media"
+   "sector": "it",
+   "v": 1
+  },
+  "kore hydro nuclear power": {
+   "name": "Korea Hydro & Nuclear Power",
+   "sector": "energetyka",
+   "v": 1
   },
   "lifestance": {
    "name": "LifeStance",
@@ -158,7 +191,8 @@
   },
   "liverpool fc": {
    "name": "Liverpool FC",
-   "sector": "media"
+   "sector": "uslugi",
+   "v": 1
   },
   "lot": {
    "name": "LOT",
@@ -166,15 +200,18 @@
   },
   "nestle": {
    "name": "Nestlé",
-   "sector": "produkcja"
+   "sector": "produkcja",
+   "v": 1
   },
   "olx": {
    "name": "OLX",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "omeg": {
    "name": "OMEGA",
-   "sector": "produkcja"
+   "sector": "handel",
+   "v": 1
   },
   "omzrik": {
    "name": "OMZRiK",
@@ -182,11 +219,13 @@
   },
   "orlen": {
    "name": "Orlen",
-   "sector": "energetyka"
+   "sector": "energetyka",
+   "v": 1
   },
   "pepper": {
    "name": "Pepper.pl",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "pizz hut": {
    "name": "Pizza Hut",
@@ -194,15 +233,18 @@
   },
   "polregio": {
    "name": "POLREGIO",
-   "sector": "transport"
+   "sector": "transport",
+   "v": 1
   },
   "polsk sieci elektroenergetyczne": {
    "name": "Polskie Sieci Elektroenergetyczne",
-   "sector": "energetyka"
+   "sector": "energetyka",
+   "v": 1
   },
   "polsk spolki energetyczne": {
    "name": "polskie spółki energetyczne",
-   "sector": "energetyka"
+   "sector": "energetyka",
+   "v": 1
   },
   "pzh": {
    "name": "PZH",
@@ -210,19 +252,23 @@
   },
   "redis": {
    "name": "Redis",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "redsys": {
    "name": "Redsys",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "rolex": {
    "name": "Rolex",
-   "sector": "produkcja"
+   "sector": "handel",
+   "v": 1
   },
   "ryanair": {
    "name": "Ryanair",
-   "sector": "transport"
+   "sector": "transport",
+   "v": 1
   },
   "smartspot": {
    "name": "Smartspot",
@@ -230,27 +276,33 @@
   },
   "szpital na brochow": {
    "name": "szpital na Brochowie",
-   "sector": "zdrowie"
+   "sector": "zdrowie",
+   "v": 1
   },
   "tauron": {
    "name": "Tauron",
-   "sector": "energetyka"
+   "sector": "energetyka",
+   "v": 1
   },
   "thermomix": {
    "name": "Thermomix",
-   "sector": "produkcja"
+   "sector": "produkcja",
+   "v": 1
   },
   "trend micro": {
    "name": "Trend Micro",
-   "sector": "it"
+   "sector": "it",
+   "v": 1
   },
   "uodo": {
    "name": "UODO",
-   "sector": "administracja"
+   "sector": "administracja",
+   "v": 1
   },
   "urzad skarbow": {
    "name": "urząd skarbowy",
-   "sector": "administracja"
+   "sector": "administracja",
+   "v": 1
   },
   "utk": {
    "name": "UTK",
@@ -258,11 +310,13 @@
   },
   "vienn life": {
    "name": "Vienna Life",
-   "sector": "finanse"
+   "sector": "finanse",
+   "v": 1
   },
   "wizz air": {
    "name": "Wizz Air",
-   "sector": "transport"
+   "sector": "transport",
+   "v": 1
   }
  }
 }
