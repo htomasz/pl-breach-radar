@@ -105,7 +105,7 @@ def test_separate_cases_on_company_page(tmp_path):
 def test_criminals_claims_are_marked_and_not_indexed(tmp_path):
     read = _render(tmp_path, [_i("Firma X — Akira", kind="ransomware"), _i("Wyciek", "Tauron")])
     page = read("firma/firma-x.html")
-    assert "Nikt jej nie potwierdził" in page and 'content="noindex"' in page
+    assert "Radar nie znalazł jej potwierdzenia" in page and 'content="noindex"' in page
     assert 'content="noindex"' not in read("firma/tauron.html")
     assert "firma/tauron.html" in read("sitemap.xml") and "firma-x" not in read("sitemap.xml")
     start = read("index.html").split('id="start"')[1].split("</section>")[0]
@@ -142,7 +142,7 @@ def test_guide_covers_every_kind_and_links_https_only():
     assert set(guide.BY_KIND) == set(leak.KINDS)
     ids = re.findall(r' id="([^"]+)"', body)
     assert len(ids) == len(set(ids)) and set(leak.KINDS) <= set(ids)
-    assert all(u.startswith(("https://", "#")) for u in re.findall(r'href="([^"]+)"', body))
+    assert all(u.startswith(("https://", "#", "co-zrobic.html#")) for u in re.findall(r'href="([^"]+)"', body))
 
 
 def test_internal_links_exist(tmp_path):
@@ -207,3 +207,21 @@ def test_reported_facts_win_over_ai_in_the_whole_case(tmp_path):
     rows = {r["title"]: r["data"] for r in json.loads(read("items.json"))["items"]}
     assert rows["Pepper.pl: wyciekły hasła i telefony"] == ["hash"]
     assert "co-zrobic.html#telefon" not in read("index.html")
+
+
+def test_advice_says_who_wrote_it_and_where_to_get_help(tmp_path):
+    read = _render(tmp_path, [_i("Wyciek PESEL", "Tauron", data=["pesel"]), _i("Firma X — Akira", kind="ransomware")])
+    for p in ("co-zrobic.html", "firma/tauron.html", "firma/firma-x.html"):
+        assert "Nie jestem prawnikiem" in read(p) and f"stan na {guide.CHECKED}" in read(p), p
+    assert 'href="../co-zrobic.html#pomoc"' in read("firma/tauron.html")
+    page = guide.body()
+    for phone in ("422 535 460", "606 950 000", "22 333 73 25", "828 828 828", "116 123", "800 190 590"):
+        assert phone in page, phone
+    ids = set(re.findall(r' id="([^"]+)"', page))
+    assert set(re.findall(r'href="(?:co-zrobic\.html)?#([^"]+)"', page)) <= ids
+    assert len(guide.DESC) <= 158
+
+
+def test_company_tips_have_no_guide_only_links():
+    # pierwsze zdanie porady trafia na strony firm, gdzie kotwice poradnika nie istnieją
+    assert all("<" not in first for first, _ in guide.BY_KIND.values())

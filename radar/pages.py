@@ -24,7 +24,7 @@ from .weekly import PL
 _VIA = re.compile(r"^via\s+(.{2,60})$")
 SHOWN = 5       # tyle wpisów najnowszej sprawy widać na stronie firmy bez rozwijania
 CLAIM = ("Jedyna informacja o tej sprawie pochodzi od przestępców, którzy wpisali firmę na swoją stronę. "
-         "Nikt jej nie potwierdził i może być nieprawdziwa.")
+         "Radar nie znalazł jej potwierdzenia i może być nieprawdziwa.")
 
 
 def pl(n: int, one: str, few: str, many: str) -> str:
@@ -139,11 +139,11 @@ def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], att
     body = f"""<div class="prose">{intro}
 <p class="share"><button type="button" class="btn alt" id="share" hidden>Wyślij komuś tę stronę</button> <span id="shared" role="status"></span></p>
 {latest}
-<section class="week todo"><h2>{'Na wszelki wypadek' if c.claims_only else 'Jesteś klientem? Zrób to teraz'}</h2>{guide.short_tips(data, "../")}</section>
+<section class="week todo"><h2>{'Na wszelki wypadek' if c.claims_only else 'Jesteś klientem? Co możesz zrobić'}</h2>{guide.short_tips(data, "../")}</section>
 {guide.rules("../")}
 {history}
 <p class="note">Lista powstaje automatycznie: firmę i rodzaj danych rozpoznaje AI na podstawie nagłówków i początku artykułów, więc może się pomylić.
-Obecność na niej nie znaczy, że firma zawiniła. Szczegóły sprawdź w źródle i w komunikacie firmy.
+To przegląd doniesień, a nie ustalenia radaru. Obecność na liście nie znaczy, że firma zawiniła ani że wyciekły akurat Twoje dane. Szczegóły sprawdź w źródle i w komunikacie firmy.
 <a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś błąd</a> · <a href="../firmy.html">Wszystkie firmy</a></p></div>"""
     loc = f"firma/{c.slug}.html"
     subpage(path, f"{c.name}: wycieki danych i ataki", body, heading=c.name, crumb=f"firma/{c.slug}", desc=desc,

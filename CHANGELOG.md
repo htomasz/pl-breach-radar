@@ -9,6 +9,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 - Czytelniejsze szare teksty (kontrast WCAG AA we wszystkich motywach), poprawny HTML, szybsze wczytywanie.
 - Początek strony dla każdego: wyszukiwarka firm i najważniejsze sprawy z ostatnich 7 dni.
 - Poradnik „Co zrobić, gdy wyciekły moje dane” (`co-zrobic.html`).
+- Porady sprawdzone z polskimi przepisami i oficjalnymi źródłami, z notką „nie jestem prawnikiem” i listą bezpłatnej pomocy.
 - Trzy zasady bez wyjątków (2FA, każde hasło inne, menedżer haseł) na starcie, stronach firm i w poradniku.
 - Znaczniki rodzajów danych (PESEL, hasło, karta…) przy wpisach, wątkach i firmach, także w `items.json` i `items.csv`.
 - Stały adres dla każdej firmy (`firma/<nazwa>.html`), spis firm i `sitemap.xml`.
