@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:              # radar.yml: publikacja dopiero po zielonych testach
+    inputs:
+      gate:
+        description: Pomiń kontrolę reported/ (błędny plik zgłoszenia nie może zatrzymać całej strony)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,8 +38,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install --require-hashes -r requirements.lock -r .github/requirements/tests.txt
       - name: Testy z pokryciem (próg w pyproject.toml)
-        run: python -m pytest -q --cov --cov-report=term-missing
+        env:
+          POMIN: ${{ inputs.gate && '--deselect=tests/test_radar.py::test_reported_example_files_valid' || '' }}
+        run: python -m pytest -q --cov --cov-report=term-missing ${POMIN:+"$POMIN"}
       - name: Pliki w reported/ (format i dane osobowe)
+        if: ${{ !inputs.gate }}
         run: python -m radar --validate
 
   page:

@@ -2,13 +2,13 @@ name: radar
 
 on:
   schedule:
-    # Główny zegar to Twój serwer: co godzinę o :05 wywołuje workflow_dispatch (README → „Własny cron”).
+    # Główny zegar to Twój serwer: co godzinę o :05 wywołuje workflow_dispatch (docs/wdrozenie.md → „Własny cron”).
     # Ten cron GitHuba to tylko zapas co 3 h, gdyby serwer nie działał (GitHub i tak opóźnia/pomija crony).
     - cron: "35 */3 * * *"
   workflow_dispatch:          # wywoływane z serwera (curl) albo ręcznie: Actions → radar → Run workflow
   push:
     branches: [main]
-    paths: ["radar/**", "config.yaml", "reported/**", ".github/workflows/radar.yml"]
+    paths: ["radar/**", "config.yaml", "requirements.lock", "reported/**", ".github/workflows/radar.yml"]
 
 permissions: {}   # domyślnie nic — każdy job dostaje tylko to, czego potrzebuje
 
@@ -17,8 +17,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Bramka: bez zielonych testów nie ma zbierania ani publikacji — strona zostaje w ostatniej dobrej wersji.
+  tests:
+    uses: ./.github/workflows/tests.yml # zizmor: ignore[self-repository] -- cały workflow z tego samego commita, nie z dysku
+    permissions:
+      contents: read
+    with:
+      gate: true
+
   run:
+    needs: tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20   # zwykle 1–3 min; zapas na niedziałające źródła (do 90 s każde) i zaległości AI
     permissions:
       contents: write   # commit data/
     steps:
@@ -34,6 +44,16 @@ jobs:
           cache-dependency-path: requirements.lock
 
       - run: pip install --require-hashes -r requirements.lock   # każda paczka sprawdzana hashem
+
+      # Testy sprawdziły commit GITHUB_SHA, a checkout wziął najnowszy main (świeże data/).
+      # Jeśli w międzyczasie doszedł nowy kod, ten przebieg się zatrzymuje: push z kodem ma własny.
+      - name: Czy to jest przetestowany kod?
+        run: |
+          git fetch --quiet --depth=1 origin "$GITHUB_SHA"
+          if ! git diff --quiet "$GITHUB_SHA" HEAD -- radar config.yaml requirements.lock; then
+            echo "::error::Kod na main zmienił się po testach. Opublikuje go przebieg wywołany nowym pushem."
+            exit 1
+          fi
 
       - name: Zbierz źródła
         env:
@@ -78,8 +98,9 @@ jobs:
   # czyta wyłącznie data/status.json z repo (zapisany przez job run).
   alert:
     needs: run
-    if: always() && needs.run.result != 'cancelled'
+    if: always() && needs.run.result != 'cancelled' && needs.run.result != 'skipped'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
       issues: write
@@ -96,6 +117,7 @@ jobs:
   deploy:
     needs: run
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
