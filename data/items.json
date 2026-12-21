@@ -23,6 +23,27 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych klientów sieci IKEA",
+  "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZ0psX2lBdWI5QzdfTzVCOVNYTjBYR05yTkVUVlQwUDZ6LUp6clNZaEppdG9uTThXTVpraURqcmNfNkEzMHBrSThsQkdnSU9zTm8tcWZhZWIyR2pJSHllMm1LTGZDNFQ3OGpTX0JZOEpPM2NoTEdTdWE0R2pWLVlHMXRVTm5ndw?oc=5",
+  "published": "2026-12-21T22:20:00+00:00",
+  "summary": "via Trojmiasto.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
+  "id": "0147a4873680cd6f",
+  "first_seen": "2026-12-21T22:33:18+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "IKEA potwierdza cyberatak. Polscy klienci mają czekać na wiadomość",
   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcHlXb0ZrdThtUGRJVm9tTWhJdlVHZWU4QUlNUWZyNGdJN2Z3QWlxSThPQzM3TVFZUTdzMWgzUHRNTFFVY0FVMWRyd25tQzRTLUdSWDQ5THpoSWVTTENPZzA3Z1BsWGJFLUppWE9YdUNlb3FleGFrc1FTc1FNMjdQRVZacDFHMUZUS0ZoU24tRTNjYTZCWmk3RjlDeUd1aHF0clJqX2xJc2ZadnE0d2hHQnNKS1ViU3ZoRGtNdGRES1BieW5O?oc=5",
   "published": "2026-12-21T21:50:00+00:00",
@@ -2698,7 +2719,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
@@ -2719,11 +2740,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Grupa Impel",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "e4b3dd1a5798bfb3",
@@ -2739,11 +2761,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "MRiT",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "89af229602535ef6",
@@ -2759,11 +2782,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "286a77bca52f295d",
@@ -2779,11 +2805,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "cf12c06add56a237",
@@ -2799,11 +2828,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "b1ee869b4c587692",
@@ -2819,11 +2849,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "da33b38cee928c92",
@@ -2839,11 +2870,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "a76dcc98058fa160",
@@ -2859,11 +2891,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f015befb9563e9fd",
@@ -2879,11 +2912,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Deloitte",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "040d7dbaa8094b3f",
@@ -2899,11 +2933,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "44d5e4f8d9b13204",
@@ -2919,11 +2956,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
-    "firm": "biznes.gov.pl",
+    "firm": "Biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "cfa4c5a463ff4485",
@@ -2939,11 +2979,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "fcbec581fecb64d5",
@@ -2959,11 +3000,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
-    "cat": "incydent",
-    "firm": "Orlen",
+    "v": 4,
+    "cat": "poradnik",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "20c4db52ac5eeecb",
@@ -2979,11 +3021,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Edenred",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "c3f4c36b8146ff2a",
@@ -2999,11 +3042,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "6aff271d32a5803d",
@@ -3021,11 +3067,12 @@
    "orig_title": "Polish state energy firms Orlen and Tauron hit by cyberattacks",
    "translated": "google",
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
-    "firm": "Orlen",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "b1dfdda6881f8286",
@@ -3041,11 +3088,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "37a9cdf76fd01fd4",
@@ -3061,11 +3109,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "02914f7789355d31",
@@ -3081,11 +3130,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "127d43223a58895c",
@@ -3101,11 +3151,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "phishing",
+    "data": []
    }
   },
   "id": "e9770161072411d5",
@@ -3121,11 +3172,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "ransomware"
+    "attack": "ransomware",
+    "data": []
    }
   },
   "id": "d5148fd21b8f1bc8",
@@ -3141,11 +3193,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Govee",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "f79838c87af18780",
@@ -3161,11 +3214,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
-    "firm": "TAURON",
+    "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "0d25319b9b586980",
@@ -3181,11 +3237,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "493bc6901edf31d3",
@@ -3201,11 +3258,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "90688690fef7157c",
@@ -3221,11 +3279,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ORLEN",
+    "firm": "Orlen",
     "date": null,
-    "attack": "inne"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "653a1b5fbeb16f69",
@@ -3241,11 +3300,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
-    "firm": "TAURON",
+    "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f8c5b0c9de8b887c",
@@ -3261,11 +3321,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "ac7da6c4101d6eb6",
@@ -3281,11 +3342,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "45f8a7eee5dbb104",
@@ -3461,11 +3523,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
-    "cat": "incydent",
-    "firm": "Orlen, Tauron, Comarch",
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "7078018a716a4b4e",
@@ -3481,11 +3544,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Booking",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
    }
   },
   "id": "753a1835fa44cb0c",
@@ -3501,11 +3567,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Booking",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
    }
   },
   "id": "21f024ada1ea2f94",
@@ -3521,11 +3590,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
-    "cat": "inne",
+    "v": 4,
+    "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "831589408959373a",
@@ -3541,11 +3611,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "f8036978c93bddd3",
@@ -3561,11 +3632,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
-    "firm": "Booking.com",
+    "firm": "Booking",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "940893a76ddf8d05",
@@ -3581,11 +3653,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": "2026-12-13",
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "ba66d6b70376f878",
@@ -3601,11 +3674,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
     "firm": "CyberFolks",
-    "date": null,
-    "attack": "wlamanie"
+    "date": "2026-12-13",
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "81e8140e5964f8c9",
@@ -3621,11 +3695,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "9bd545fa6213c412",
@@ -3641,11 +3716,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 4,
     "cat": "incydent",
-    "firm": "Booking.com",
+    "firm": "Booking",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
    }
   },
   "id": "dc2ac5fbdf54df1f",
