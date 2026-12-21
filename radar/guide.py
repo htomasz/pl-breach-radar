@@ -158,7 +158,7 @@ BY_KIND: dict[str, tuple[str, str]] = {
 }
 
 
-# zasady na zawsze, nie tylko po wycieku: strona główna, strony firm i początek poradnika
+# zasady na zawsze, nie tylko po wycieku: strony firm i początek poradnika
 RULES = [
     ("Włącz 2FA. Wszędzie.", "Samo wykradzione hasło nie wystarczy wtedy, żeby wejść na Twoje konto."),
     ("Nigdy nie używaj tego samego hasła dwa razy. Nigdzie.", "Inaczej jeden wyciek otwiera wszystkie Twoje konta."),

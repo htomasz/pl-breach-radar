@@ -216,7 +216,6 @@ article.is-new{border-left-color:var(--new);background:rgba(199,146,234,.045)}
 .start .btn,.prose .btn{display:inline-block;font:600 15px/1.3 var(--sans);color:var(--bg);background:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:10px 16px;text-decoration:none;cursor:pointer}
 .start .btn.alt,.prose .btn.alt{color:var(--fg);background:none;border-color:var(--line)}
 .start .btn:hover,.prose .btn:hover{filter:brightness(1.12)}.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
 .cards,.fhits,.firms,.hist,.dlist{list-style:none;margin:0;padding:0}
 .cards li,.fhits li{padding:11px 0;border-top:1px solid var(--line)}.cards li:last-child{border-bottom:1px solid var(--line)}
 .cname,.fhits a{font-weight:600;font-size:17px;color:var(--fg);margin-right:10px}.cname:hover,.fhits a:hover{color:var(--acc)}
@@ -249,7 +248,7 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 .note{font-size:14px;color:var(--mut)}
 .firms li{padding:7px 0;border-top:1px solid var(--line)}
 .rules{border:2px solid var(--acc);border-radius:10px;background:rgba(var(--acc-rgb),.07);padding:14px 18px;margin:18px 0}
-.start .rules h2,.prose .rules h2{font:700 19px/1.35 var(--sans);color:var(--acc);margin:0 0 8px}
+.prose .rules h2{font:700 19px/1.35 var(--sans);color:var(--acc);margin:0 0 8px}
 .rules ol{margin:0;padding-left:24px}.rules li{margin:8px 0}.rules li::marker{color:var(--acc);font-weight:700}
 .rules b{display:block;font-size:18px;line-height:1.35;color:var(--fg)}.rules span{color:var(--mut);font-size:15px}.rules p{margin:8px 0 0}
 /* dwa przyciski na pasku okna; na telefonie osobny rząd na całą szerokość */

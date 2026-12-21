@@ -64,7 +64,7 @@ def _link(i: Item) -> str:
 # ───────────────────────────── strona główna ─────────────────────────────
 
 def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = None) -> str:
-    """Pierwszy ekran: najpierw co wyciekło (wyszukiwarka, sprawy z 7 dni), potem co z tym zrobić."""
+    """Pierwszy ekran: wyszukiwarka i sprawy z 7 dni. Do poradnika prowadzi przycisk na górnym pasku."""
     cards = []
     for c, its in companies.top(now, sev_cfg):
         n = outlets(its)
@@ -81,9 +81,6 @@ def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = No
 <div id="fres" role="status"></div>
 <p class="fnote" id="fnote">Wpisz nazwę firmy, a nie swoje dane. Szukanie działa w Twojej przeglądarce i niczego nie wysyła.</p>
 {week}
-<h2>Co z tym zrobić</h2>
-<p class="cta"><a class="btn" href="co-zrobic.html">Moje dane wyciekły. Co robić?</a></p>
-{guide.rules()}
 </section>"""
 
 

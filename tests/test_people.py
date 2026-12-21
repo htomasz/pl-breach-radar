@@ -163,9 +163,9 @@ def test_site_url_and_redirect_reject_bad_input(tmp_path):
     assert not (tmp_path / "sitemap.xml").exists()
 
 
-def test_three_rules_are_on_home_company_and_guide(tmp_path):
+def test_three_rules_are_on_company_and_guide(tmp_path):
     read = _render(tmp_path, [_i("Wyciek", "Tauron")])
-    for p in ("index.html", "firma/tauron.html", "co-zrobic.html"):
+    for p in ("firma/tauron.html", "co-zrobic.html"):
         assert all(title in read(p) for title, _ in guide.RULES), p
     assert 'href="../co-zrobic.html#krok-haslo"' in read("firma/tauron.html") and 'id="krok-haslo"' in read("co-zrobic.html")
 
@@ -180,7 +180,8 @@ def test_leaks_come_before_advice(tmp_path):
     home, firm = read("index.html"), read("firma/tauron.html")
     bar = home.split('class="tbar"')[1].split("</div>")[0]
     assert 'href="co-zrobic.html"' in bar and 'href="firmy.html"' in bar
-    assert home.index('id="fq"') < home.index('class="cards"') < home.index('class="btn"') < home.index('class="rules"')
+    assert home.index('id="fq"') < home.index('class="cards"') < home.index('class="bar"')
+    assert 'class="rules"' not in home and "Co z tym zrobić" not in home      # porady: tylko przycisk na pasku
     assert firm.index("Jakie dane mogły wyciec") < firm.index("Jesteś klientem") < firm.index('class="rules"')
     assert "Pokaż pozostałe wpisy (3)" in firm and "Wcześniejsze sprawy" not in firm
 
