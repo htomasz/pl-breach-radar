@@ -146,9 +146,9 @@ def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], att
 To przegląd doniesień, a nie ustalenia radaru. Obecność na liście nie znaczy, że firma zawiniła ani że wyciekły akurat Twoje dane. Szczegóły sprawdź w źródle i w komunikacie firmy.
 <a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś błąd</a> · <a href="../firmy.html">Wszystkie firmy</a></p></div>"""
     loc = f"firma/{c.slug}.html"
-    subpage(path, f"{c.name}: wycieki danych i ataki", body, heading=c.name, crumb=f"firma/{c.slug}", desc=desc,
+    subpage(path, f"{c.name}: doniesienia o wyciekach i atakach", body, heading=c.name, crumb=f"firma/{c.slug}", desc=desc,
             site=site, loc=loc, root="../", noindex=c.claims_only, schema=[
-                {"@type": "WebPage", "name": f"{c.name}: wycieki danych i ataki", "url": site + loc, "inLanguage": "pl",
+                {"@type": "WebPage", "name": f"{c.name}: doniesienia o wyciekach i atakach", "url": site + loc, "inLanguage": "pl",
                  "dateModified": c.items[0].published_dt.isoformat(), "publisher": publisher(site)},
                 breadcrumbs(site, ("Wszystkie firmy", "firmy.html"), (c.name, loc))])
 
