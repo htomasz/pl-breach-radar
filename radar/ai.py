@@ -320,9 +320,13 @@ def cloudflare(cfg: dict, session: requests.Session):
     return lambda system, rows, js, max_tokens: _post(session, *creds, model, system, rows, js, max_tokens)
 
 
+def _suspicious(i: Item) -> bool:
+    return bool(_INJECTION.search(" ".join([i.title, i.extra.get("orig_title") or "", _clip(i.summary)])))
+
+
 def batches(items: list[Item], size: int) -> list[list[Item]]:
     """Paczki do modelu; wpisy wyglądające na prompt injection osobno, po jednym."""
-    odd = [i for i in items if _INJECTION.search(" ".join([i.title, i.extra.get("orig_title") or "", _clip(i.summary)]))]
+    odd = [i for i in items if _suspicious(i)]
     bad = {i.id for i in odd}
     rest = [i for i in items if i.id not in bad]
     return [rest[k:k + size] for k in range(0, len(rest), size)] + [[i] for i in odd]
@@ -344,7 +348,10 @@ def _keep_firm(new: dict, old: dict | None) -> dict:
 
 def _twin_key(i: Item) -> str | None:
     """Ten sam artykuł z dwóch źródeł (serwis i Google News) ma identyczny tytuł. Krótkie, ogólne tytuły
-    („Naruszenie ochrony danych”) nie wystarczą, żeby uznać wpisy za ten sam artykuł."""
+    („Naruszenie ochrony danych”) nie wystarczą, żeby uznać wpisy za ten sam artykuł. Wpis wyglądający na
+    prompt injection nie ma bliźniaków: jego ocena nie może przejść na cudzy wpis o tym samym tytule."""
+    if _suspicious(i):
+        return None
     words = _WORDS.findall(fold(i.title))
     return " ".join(words) if len(words) >= 5 else None
 
