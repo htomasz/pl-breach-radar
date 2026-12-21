@@ -22,6 +22,7 @@ Heurystyka:
 """
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -250,6 +251,35 @@ GENERIC = {stem(fold(w)) for w in (
     "bank", "urząd", "ministerstwo", "resort", "szpital", "klinika", "gmina", "miasto", "uniwersytet",
     "sąd", "policja", "państwo", "rząd", "firma", "sklep", "portal", "serwis", "producent", "ubezpieczyciel",
     "polskie", "polska", "narodowy", "krajowy")}
+
+
+# końcówki odmiany po fold(); para (końcówka w nazwie, końcówka w tekście)
+_ENDINGS = {"", "a", "e", "i", "o", "u", "y", "ie", "ia", "ii", "iu", "em", "om", "iem", "owi", "ow", "ach", "ami", "ym",
+            "ymi", "im", "imi", "ych", "ich", "ej", "iej", "ego", "iego", "emu", "iemu", "ze", "s", "es"}
+_SWAPS = {("ka", "ce"), ("ga", "dze"), ("ta", "cie"), ("da", "dzie"), ("ra", "rze"), ("la", "li"), ("sta", "scie")}
+
+
+def same_word(name: str, word: str) -> bool:
+    """Czy słowo z tekstu to słowo nazwy w innej odmianie (oba po fold): kraków/krakowa, żabka/żabce,
+    thermomix/thermomiksa. Całe słowa: „lot” to nie „piloci” ani „lotnisko”."""
+    if name == word:
+        return True
+    name, word = (re.sub(r"ks(?=[a-z]{0,3}$)", "x", w) for w in (name, word))
+    if len(name) <= 3:                       # skrótowce i krótkie nazwy: tylko LOT-u/LOTu, Wizz Aira
+        return word in {name + e for e in ("", "u", "a", "em", "owi", "ie")}
+    if any(name.endswith(x) and word.endswith(y) and name[:-len(x)] == word[:-len(y)] for x, y in _SWAPS):
+        return True
+    n = len(os.path.commonprefix([name, word]))
+    return any(name[k:] in _ENDINGS and word[k:] in _ENDINGS for k in range(max(3, len(name) - 2), n + 1))
+
+
+# organy, miejsca i sprawcy, które AI podaje czasem jako „firmę”, choć to nie one straciły dane
+NOT_VICTIMS = ("UODO", "UOKiK", "CERT Polska", "CBZC", "NASK", "Prokuratura", "FBI", "FSB", "Europol", "BreachForums",
+               "Have I Been Pwned", "CISA")
+
+
+def not_victim(name: str) -> bool:
+    return firm_key(name) in {firm_key(n) for n in NOT_VICTIMS}
 
 
 def firm_key(name: str) -> tuple[str, ...]:

@@ -138,7 +138,9 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     translate_items(store.sorted(), langs, session)
     # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
     ai_cfg = cfg.get("ai") or {}
-    classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session)
+    # rated= tylko gdy bliźniak (ten sam tytuł z innego źródła) jest już oceniony w stanie
+    classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
+                   rated=[i for i in store.sorted() if i.extra.get("ai")])
     # jednorazowo: wpisy ze starszą oceną, potem archiwum; po przejściu całości nic już tu nie trafia
     archived_news = [i for i in archive.items() if i.kind == "news"]
     archived_news.sort(key=lambda i: i.published_dt, reverse=True)

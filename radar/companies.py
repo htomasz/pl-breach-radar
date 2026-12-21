@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from .firms import split_firms
-from .group import GENERIC, best_form, canon_keys, firm_key, fold, split_by_gap, stem
+from .group import GENERIC, NOT_VICTIMS, best_form, canon_keys, firm_key, fold, split_by_gap, stem
 from .leak import KINDS, leaked, union
 from .models import Item
 from .severity import group_severity
@@ -29,9 +29,6 @@ log = logging.getLogger(__name__)
 
 CASE_GAP = timedelta(days=45)      # dłuższa cisza = osobna sprawa na stronie firmy
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-# organy i miejsca, które AI podaje czasem jako „firmę”, choć to nie one straciły dane
-NOT_VICTIMS = ("UODO", "UOKiK", "CERT Polska", "CBZC", "NASK", "Prokuratura", "FBI", "FSB", "Europol", "BreachForums",
-               "Have I Been Pwned", "CISA")
 
 
 def slug(s: str) -> str:
