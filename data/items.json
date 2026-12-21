@@ -2176,6 +2176,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "c1a72dda61d25027",
@@ -2217,6 +2221,10 @@
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -2307,6 +2315,10 @@
     "firm": null,
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -2415,6 +2427,12 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel"
+    ]
    }
   },
   "id": "afe857d90ebd04a0",
@@ -2459,6 +2477,12 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "nazwisko"
+    ]
    }
   },
   "id": "92642746f4c04ccb",
@@ -2501,6 +2525,12 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo"
+    ]
    }
   },
   "id": "cab50d2e9ddbf105",
@@ -2563,6 +2593,10 @@
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -2671,6 +2705,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "cd999295a3b50938",
@@ -2733,6 +2771,10 @@
     "firm": "Orlen, Tauron",
     "date": "2026-12-17",
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -2797,6 +2839,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "06b5add9e3b77f55",
@@ -2817,6 +2863,10 @@
     "firm": "Tauron",
     "date": null,
     "attack": "ransomware",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -2922,6 +2972,10 @@
     "firm": "Grupa Impel",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -6040,11 +6094,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "80e03755b2e6cfa2",
@@ -6060,11 +6115,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "haslo"
+    ]
    }
   },
   "id": "e70e83840d563bf4",
@@ -6080,11 +6138,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "nazwisko"
+    ]
    }
   },
   "id": "007c5008b0b9a7f9",
@@ -6100,11 +6161,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "dea9b5be5b005d82",
@@ -6120,11 +6182,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "d00a5515eaf62ca3",
@@ -6140,11 +6203,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "6fb453fe123db002",
@@ -6160,11 +6224,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "6f7657f8101e6910",
@@ -6180,11 +6245,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "91d35c79a1969ff9",
@@ -6200,11 +6266,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "0292b29ec51b4bad",
@@ -6220,11 +6287,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "567928686c826eac",
@@ -6240,11 +6308,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "reklama",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "ab481e10445c135f",
@@ -6260,11 +6329,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "305b4b8abc4a7225",
@@ -6312,11 +6382,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
-    "firm": "Wizz Air, Ryanair",
+    "v": 4,
+    "cat": "poradnik",
+    "firm": "Wizz Air,Ryanair",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "5f5ca6b01e933aaf",
@@ -6332,11 +6403,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "0e55e70df87d46a7",
@@ -6352,11 +6424,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "d33f23ff85a965dd",
@@ -6372,11 +6445,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
-    "firm": "Cisco",
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
     "date": null,
-    "attack": "wlamanie"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "8ef8b878b09b3b28",
@@ -6392,11 +6466,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "12352671b02e22bb",
@@ -6412,11 +6487,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "142563a80d4ef2da",
@@ -6432,11 +6508,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "haslo"
+    ]
    }
   },
   "id": "67523938b12cf51f",
@@ -6452,11 +6531,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "d68030124b6498f3",
@@ -6472,11 +6552,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "LOT",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "13c0b80f3faa4c2c",
@@ -6492,11 +6573,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "38238cb506b6ff55",
@@ -6512,11 +6594,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "7df8af1349b3afba",
@@ -6532,11 +6615,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "688120fdec210f9a",
@@ -6552,11 +6636,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f8e8c70a1530081a",
@@ -6572,11 +6657,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "reklama",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "99ed24d1f269cc6a",
@@ -6594,11 +6680,16 @@
    "domain": "fnatic.com",
    "pwn_count": 269727,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Fnatic",
-    "date": "2026-12-11",
-    "attack": "wyciek"
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "haslo",
+     "email",
+     "urodzenie"
+    ]
    }
   },
   "id": "2cad4c152a5e76fd",
@@ -6614,11 +6705,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "b229afc88dd79fd6",
@@ -6634,11 +6726,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Smartspot",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "492277eac06b2372",
@@ -6654,11 +6747,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Wizz Air",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": [
+     "haslo"
+    ]
    }
   },
   "id": "7ca1e9a1609919d6",
@@ -6674,11 +6770,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ryanair, Wizz Air",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "92f4725f4ebec79a",
@@ -6694,11 +6791,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Smartspot",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "b3cba7d68301677e",
@@ -6714,11 +6812,15 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Wizz Air",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "haslo",
+     "email"
+    ]
    }
   },
   "id": "efef8c847dd9dd9e",
@@ -6734,11 +6836,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "aa3b89df1c13c941",
@@ -6754,11 +6857,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "1009735ff1257281",
@@ -6774,11 +6878,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "c4cec36073245615",
@@ -6794,11 +6899,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "e716013be1d5d7af",
@@ -6814,11 +6920,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "119a02a96643a667",
@@ -6834,11 +6941,16 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email"
+    ]
    }
   },
   "id": "ab03d204a6796e66",
@@ -6854,11 +6966,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "KFC / Pizza Hut",
+    "firm": "KFC, Pizza Hut",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "52ba93b3edfcca1b",
