@@ -50,6 +50,7 @@ Po każdym pushu i w każdym PR testy i skany uruchamia GitHub Actions, a wynik 
 | `zizmor.yml` | bezpieczeństwo GitHub Actions |
 | `docker.yml` | Hadolint, build obrazu i start z ograniczeniami z `docker-compose.yml` |
 | `scorecard.yml` | ocena repo według OpenSSF |
+| `ocena-ai.yml` | ręczny pomiar trafności AI na `tests/ocena/wpisy.json` |
 
 Badge „źródła” i „wpisy” czytają `badges/*.json`, które radar publikuje przy każdym przebiegu.
 Lukę bezpieczeństwa zgłoś prywatnie: [SECURITY.md](../SECURITY.md).

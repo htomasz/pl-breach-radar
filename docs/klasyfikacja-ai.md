@@ -4,7 +4,7 @@
 
 Każdy nowy news trafia raz do małego modelu na Cloudflare Workers AI (darmowe 10 000 neuronów
 dziennie, Cloudflare nie trenuje na tych danych). Model ocenia, czy to **incydent**, **poradnik**,
-**reklama** czy **inne**, i podaje poszkodowaną firmę. Poradniki i reklamy znikają z listy, RSS
+**reklama** czy **inne**, i podaje poszkodowaną firmę. Poradniki, reklamy i „inne” (premiery gier, polityka) znikają z listy, RSS
 i powiadomień (do podejrzenia w panelu „odfiltrowane” pod listą), a wpisy o tej samej firmie
 łączą się w jeden wątek, jeśli dzieli je najwyżej `grouping.window_days` dni.
 
@@ -36,7 +36,7 @@ a niesklasyfikowane wpisy czekają na kolejny przebieg. Wynik modelu jest ściś
 występować w tytule/opisie wpisu, a z odpowiedzi nie są brane żadne linki ani HTML.
 
 **Branże firm.** Po klasyfikacji radar pyta AI o branżę firm, których jeszcze nie ma w `data/firms.json`
-(nazwa + jeden przykładowy tytuł). Każda firma jest sprawdzana raz, także gdy odpowiedź brzmi „nie wiem”;
+(nazwa + do trzech tytułów). Każda firma jest sprawdzana raz, także gdy odpowiedź brzmi „nie wiem”;
 usunięcie jej z pliku oznacza pytanie od nowa. Model nie szuka w internecie, więc przy małych firmach
 może się mylić. Wyłączenie: `ai.sectors: false`.
 
@@ -44,10 +44,19 @@ może się mylić. Wyłączenie: `ai.sectors: false`.
 przechodzą przez model raz, po `ai.recheck_per_run` na przebieg, żeby nie wyczerpać dziennego limitu.
 Do tego czasu obowiązuje poprzednia ocena. Postęp jest w logu: `AI: zaległe wpisy — zostało N z M`.
 
+**Ten sam artykuł z dwóch źródeł** (serwis i Google News, identyczny tytuł, do 3 dni różnicy) jest oceniany raz,
+na podstawie wersji z dłuższym opisem, a drugi wpis dostaje tę samą ocenę.
+
+**Pomiar trafności.** `tests/ocena/wpisy.json` to prawdziwe wpisy z ręcznie ustaloną poprawną odpowiedzią.
+Po zmianie promptu albo modelu uruchom **Actions → ocena AI → Run workflow** (można podać inny model)
+albo lokalnie `python -m radar.evaluate`. Wynik: ile kategorii, firm i typów ataku się zgadza oraz lista pomyłek.
+Jeden pomiar zużywa ok. 1000 neuronów (szacunek), niczego nie zapisuje i nie zmienia strony. Gdy radar pomyli się na stronie,
+dopisz ten wpis do wzorca.
+
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 
 Co trafia do AI, a co nie:
-- **trafia**: tylko publiczne nagłówki i początek opisu (do 300 znaków) newsów z feedów — te same,
+- **trafia**: tylko publiczne nagłówki, data i początek opisu (do 300 znaków) newsów z feedów — te same,
   które są na stronie; prompt i format: [`radar/ai.py`](../radar/ai.py) (`SYSTEM`),
 - **nie trafia**: wpisy z leak site'ów ransomware, CISA KEV i Twoje zgłoszenia z `reported/`,
   żadne sekrety ani dane z repo,

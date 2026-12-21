@@ -12,6 +12,12 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 - Bezpieczeństwo: jeden złośliwy lub zepsuty wpis nie zatrzyma już radaru, klucz API nie idzie za przekierowaniem
   na inny serwer, sekrety są wycinane z komunikatów błędów, a job czytający internet nie ma prawa zapisu do repo.
 
+- AI myli się rzadziej: jaśniejszy prompt z przykładami, UODO i inne urzędy nie są brane za ofiarę, data tylko gdy jest we wpisie,
+  nazwy firm rozpoznawane w odmianie (Żabce, Thermomiksa), jedna ocena dla tego samego artykułu z dwóch źródeł.
+- Wpisy nie na temat (premiery gier i telefonów, polityka) trafiają do panelu „odfiltrowane”.
+- Poprawione branże (ALAB to zdrowie, nie IT) i waga („piloci” to nie LOT, „oszustwo” to nie ZUS).
+- Pomiar trafności AI na ręcznie ocenionych wpisach (`python -m radar.evaluate`, Actions → ocena AI).
+
 ## [1.0.0] – 2026-12-21
 
 Pierwsze oznaczone wydanie.

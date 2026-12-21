@@ -1,0 +1,140 @@
+"""Trafność AI i dopasowań: odmiana nazw, urzędy, daty, bliźniaki, waga, wzorzec do pomiaru."""
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from radar import ai, evaluate
+from radar.firms import HINTS, Firms
+from radar.group import fold, same_word
+from radar.models import Item
+from radar.sector import sector_names
+from radar.severity import item_severity
+
+NOW = datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc)
+
+
+def _i(title, summary="", src="s", days=0, **ai_fields):
+    it = Item(src, src.upper(), title, f"https://{src}.pl/{abs(hash(title))}", (NOW - timedelta(days=days)).isoformat(),
+              summary=summary)
+    if ai_fields:
+        it.extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": None, "date": None, "attack": "wyciek", "data": [],
+                          **ai_fields}
+    return it
+
+
+@pytest.mark.parametrize("name,title", [
+    ("Polskie Sieci Elektroenergetyczne", "Cyberatak na stronę Polskich Sieci Elektroenergetycznych"),
+    ("Thermomix", "Atak hakerów na producenta Thermomiksa"),
+    ("Żabka", "Wyciek danych w Żabce"), ("Biedronka", "Dane klientów Biedronki"),
+    ("Poczta Polska", "Atak na Pocztę Polską"), ("Ministerstwo Cyfryzacji", "Atak na serwery Ministerstwa Cyfryzacji"),
+    ("Urząd Miasta Kraków", "Cyberatak na Urząd Miasta Krakowa"), ("Medicover", "Wyciek w Medicoverze"),
+    ("LOT", "Wyciek danych pasażerów LOT-u"), ("Wizz Air", "Wyciek danych z Wizz Aira"), ("AT&T", "AT&T zapłaci karę"),
+])
+def test_firm_found_in_polish_inflection(name, title):
+    assert ai.valid_firm(name, _i(title)) == name
+
+
+@pytest.mark.parametrize("name,title", [
+    ("LOT", "Piloci zgłosili incydent, samolot zawrócił"), ("Enea", "Wyciek danych w Pireneach"),
+    ("Orlen", "Wyciek danych w Orange"), ("UODO", "UODO ukarał lekarza"), ("CERT Polska", "CERT Polska ostrzega"),
+    ("urząd skarbowy", "Brytyjski urząd skarbowy zhakowany"),
+    ("2 polskie spółki energetyczne", "Hakerzy uderzyli w 2 polskie spółki energetyczne"),
+])
+def test_not_a_victim(name, title):
+    assert ai.valid_firm(name, _i(title)) is None
+
+
+def test_same_word_does_not_join_different_names():
+    for a, b in (("bank", "banan"), ("tauron", "taurus"), ("orlen", "orle"), ("omega", "omen"), ("play", "playstation")):
+        assert not same_word(fold(a), fold(b)), (a, b)
+
+
+def test_date_only_when_day_is_in_text():
+    vague = _i("Wyciek danych Rolexa", "Do incydentu doszło na początku grudnia.")
+    assert ai.valid_date("2026-12-01", vague) is None
+    for text in ("W nocy z 12 na 13 grudnia 2026 r.", "Atak z 13.12.2026", "On December 13, hackers", "Wyciek z: 2026-12-13"):
+        assert ai.valid_date("2026-12-13", _i("Wyciek", text)) == "2026-12-13", text
+    assert ai.valid_date("2026-12-12", _i("Wyciek", "W nocy z 12 na 13 grudnia")) == "2026-12-12"
+    assert ai.valid_date("2026-12-03", _i("Wyciek", "13 grudnia")) is None
+
+
+def test_wrong_old_firm_is_not_carried_over():
+    new = {"cat": "incydent", "firm": None}
+    assert ai._keep_firm(dict(new), {"firm": "UODO"})["firm"] is None
+    assert ai._keep_firm(dict(new), {"firm": "ALAB"})["firm"] == "ALAB"      # wpisana ręcznie zostaje
+    assert ai._keep_firm({"cat": "poradnik", "firm": None}, {"firm": "ALAB"})["firm"] is None
+
+
+# ── ten sam artykuł z dwóch źródeł ─────────────────────────
+
+def _model(asked):
+    def call(batch, plain=False):
+        asked.extend(batch)
+        return {"wyniki": [{"id": n, "cat": "incydent", "firm": "Hydro" if i.summary else "", "date": "",
+                            "attack": "wyciek", "data": ""} for n, i in enumerate(batch, 1)]}
+    return call
+
+
+def test_twins_are_asked_once_using_the_longer_summary():
+    t = "Wykradziono dane tysięcy pracowników elektrowni jądrowych"
+    g, orig = _i(t, "via Gazeta", "google"), _i(t, "Operator Hydro padł ofiarą cyberataku", "cd24")
+    old, short1, short2 = _i(t, "", "stary", days=9), _i("Naruszenie ochrony danych"), _i("Naruszenie ochrony danych", src="b")
+    asked = []
+    ai.classify_items([g, orig, old, short1, short2], {"enabled": True}, None, _model(asked))
+    assert asked == [orig, old, short1, short2]               # stary i ogólne tytuły to nie bliźniaki
+    assert g.extra["ai"]["firm"] == "Hydro" and old.extra["ai"]["firm"] is None
+    late = _i(t, "via Inna", "inny")                             # bliźniak ocenionego wpisu: bez pytania
+    ai.classify_items([late], {"enabled": True}, None, _model(asked), rated=[orig])
+    assert late.extra["ai"]["firm"] == "Hydro" and len(asked) == 4
+    assert late.extra["ai"] is not orig.extra["ai"]
+
+
+def test_twins_do_nothing_when_ai_is_disabled():
+    late = _i("Wyciek danych klientów dużej sieci sklepów")
+    ai.classify_items([late], {"enabled": False}, None, rated=[_i(late.title, src="b", firm="X")])
+    assert "ai" not in late.extra
+
+
+# ── branże i waga ───────────────────────────────────
+
+def test_sector_question_has_hints_and_several_titles():
+    seen = {}
+
+    def call(system, rows, js, mt):
+        seen.update(system=system, rows=rows)
+        return {"wyniki": [{"id": 1, "branza": "zdrowie"}]}
+    f = Firms()
+    f.classify([_i(f"ALAB tytuł {n}", firm="ALAB") for n in range(5)], {"enabled": True}, sector_names(), None, call)
+    assert "laboratoria diagnostyczne" in seen["system"] and len(seen["rows"][0]["tytuly"]) == 3
+    assert set(HINTS) == set(sector_names())
+
+
+def test_severity_matches_word_starts():
+    assert item_severity(_i("Piloci zgłosili nietypowy incydent")) == 1
+    assert item_severity(_i("Oszustwa po wycieku")) == 1
+    assert item_severity(_i("Wyciek danych pasażerów LOT-u")) == 2
+    assert item_severity(_i("Cyberatak na szpitale")) == 2
+    assert item_severity(_i("Wyciek w Xyz"), {"critical_entities": ["xyz"]}) == 2
+
+
+# ── wzorzec ────────────────────────────────────────
+
+def test_gold_set_is_consistent_and_scored():
+    rows = evaluate.load()
+    assert len(rows) >= 60
+    for it, g in rows:
+        assert set(g["cat"]) <= set(ai.CATS) and set(g["attack"]) <= set(ai.ATTACKS), it.title
+        it.extra["ai"] = {"cat": g["cat"][0], "firm": g["firm"][0] or None, "attack": g["attack"][0]}
+        for name in g["firm"][0].split(","):          # kontrola w kodzie nie może odrzucać dobrych odpowiedzi
+            assert not name or ai.valid_firm(name.strip(), it), (name, it.title)
+    total, wrong = evaluate.score(rows)
+    assert not wrong and total["kategoria"] == (len(rows), len(rows))
+    rows[0][0].extra["ai"]["firm"] = "Orlen"
+    assert len(evaluate.score(rows)[1]) == 1
+
+
+def test_evaluate_without_secrets(monkeypatch, capsys):
+    monkeypatch.delenv("CF_ACCOUNT_ID", raising=False)
+    monkeypatch.delenv("CF_AI_TOKEN", raising=False)
+    monkeypatch.setattr("sys.argv", ["evaluate"])
+    assert evaluate.main() == 2

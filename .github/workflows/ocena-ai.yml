@@ -1,0 +1,38 @@
+name: ocena AI
+
+# Ręczny pomiar trafności promptu i modelu na tests/ocena/wpisy.json. Niczego nie zapisuje ani nie publikuje.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model Workers AI do porównania (puste = model z config.yaml)
+        type: string
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: ocena-ai
+  cancel-in-progress: false
+
+jobs:
+  ocena:
+    if: github.ref == 'refs/heads/main'   # sekrety tylko dla kodu z main
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --require-hashes -r requirements.lock
+      - name: Pomiar
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          MODEL: ${{ inputs.model }}   # przez zmienną, nie wklejone w polecenie; nazwę sprawdza radar/ai.py
+        run: python -m radar.evaluate --model "$MODEL"
