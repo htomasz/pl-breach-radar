@@ -54,7 +54,8 @@ Jeden pomiar zużywa zwykle ok. 1000–1500 neuronów (szacunek, poza dziennym b
 dopisz ten wpis do wzorca.
 
 **W razie wątpliwości wpis zostaje na liście.** „Inne”, które mówi wprost o ataku albo kradzieży danych
-(np. narada rządu po cyberataku), i „poradnik”, przy którym model sam podał rodzaj ataku, nie są ukrywane.
+(np. narada rządu po cyberataku), nie jest ukrywane. „Poradnik” też nie, gdy jego tytuł mówi o ataku i wymienia znaną już ofiarę, pisze o czymś,
+co się stało („wyciekły dane…”), albo gdy model sam podał przy nim rodzaj ataku.
 
 **Dzienny bezpiecznik.** Radar liczy zużyte neurony (`data/ai-usage.json`, dni w UTC) i przerywa pytania po
 `ai.daily_neurons` (8000 z darmowych 10 000). Zaległe oceny i porównanie modeli zostawiają z tego jeszcze

@@ -534,25 +534,50 @@ def recheck_items(items: list[Item], cfg: dict, session: requests.Session, call=
     return batch
 
 
-def hidden(i: Item, hide: list[str] | tuple[str, ...]) -> bool:
+class Hide(tuple):
+    """Ukrywane kategorie (config.yaml → ai.hide) razem z nazwami firm, o których incydentach już wiemy."""
+    victims: tuple[tuple[str, ...], ...] = ()
+
+    @classmethod
+    def build(cls, cats, items: list[Item]) -> "Hide":
+        out = cls(cats or ())
+        names = {p for i in items if i.kind == "news" and (a := i.extra.get("ai") or {}).get("cat") == "incydent"
+                 for p in re.split(r"\s*,\s*", a.get("firm") or "") if _is_name(p)}
+        words = {tuple(fold(w) for w in _WORDS.findall(n) if len(w) >= 3) for n in names}
+        out.victims = tuple(sorted(w for w in words if w))
+        return out
+
+
+def hidden(i: Item, hide: Hide | list[str] | tuple[str, ...]) -> bool:
     """Wpis, który AI uznało za poradnik, reklamę albo rzecz nie na temat (kategorie z config.yaml → ai.hide).
     W razie wątpliwości pokazujemy: zbędny wpis przeszkadza mniej niż przegapiona sprawa."""
     a = i.extra.get("ai") or {}
-    return i.kind == "news" and a.get("cat") in set(hide or ()) and not _doubtful(i, a)
+    return (i.kind == "news" and a.get("cat") in set(hide or ())
+            and not _doubtful(i, a, getattr(hide, "victims", ())))
 
 
 # atak lub kradzież danych nazwane wprost; samo „wyciekł”, „incydent” i „zhakował” za często dotyczą gier i telefonów
 _ATTACK = re.compile(r"cyberatak|cybernapad|ransomware|\batak\w* hakersk|\bhakerz|\bhakerów|zhakowan|zhackowan"
                      r"|wyciek\w* danych|wyciekły dane|kradzież\w* danych|kradzieży danych|wykrad\w+ dan", re.I)
+# coś się stało, a nie „co by było, gdyby”: „wyciekły dane z…”, „kolejny cyberatak”, „cyberataki na koncerny”
+_HAPPENED = re.compile(r"wyciekły dane|wykradziono|skradziono|zhakowano|\bkolejn\w+ (cyberatak|wyciek|atak)"
+                       r"|\bcyberatak\w* na \w", re.I)
 
 
-def _doubtful(i: Item, a: dict) -> bool:
-    """„Inne” o ataku (narada po cyberataku na Orlen) to zwykle dalszy ciąg sprawy. „Poradnik”, przy którym
-    model sam podał rodzaj ataku, to sprzeczna odpowiedź. Działa od razu, także na wpisy ocenione wcześniej."""
-    if a.get("cat") == "inne":
+def _doubtful(i: Item, a: dict, victims: tuple = ()) -> bool:
+    """„Inne” o ataku (narada po cyberataku na Orlen) to zwykle dalszy ciąg sprawy. „Poradnik” zostaje na liście,
+    gdy tytuł mówi o ataku i: model sam podał rodzaj ataku (sprzeczna odpowiedź), coś się już stało albo pada
+    nazwa znanej ofiary. Działa od razu, także na wpisy ocenione wcześniej."""
+    cat = a.get("cat")
+    if cat == "inne":
         text = f"{i.title} {_clip(i.summary)}" if a.get("firm") else i.title
         return bool(_ATTACK.search(text))
-    return a.get("cat") == "poradnik" and a.get("attack") not in (None, "inne") and bool(_ATTACK.search(i.title))
+    if cat != "poradnik" or not _ATTACK.search(i.title):
+        return False
+    if a.get("attack") not in (None, "inne") or _HAPPENED.search(i.title):
+        return True
+    caps = {fold(w) for w in _WORDS.findall(i.title) if w[0].isupper() or w[0].isdigit()}
+    return any(all(any(same_word(w, t) for t in caps) for w in v) for v in victims)
 
 
 if __name__ == "__main__":

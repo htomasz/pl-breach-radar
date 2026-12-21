@@ -365,6 +365,8 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
     by_id = {i.id: i for i in rest}
     for iid, lbl in _rule_groups(rest, cfg).items():
         it = by_id[iid]
+        if ".gov." in lbl and ".gov." not in it.title.lower():
+            continue
         k = firm_key(lbl)
         k = canon.get(k, k)
         hit = [c for c in clusters if c[0] == k and near(it, c[2])]
@@ -375,7 +377,9 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
             continue
         caps = {stem(fold(w)) for w, _, cap, _d in _tokens(it.title) if cap}
         caps |= {k[0] for c in caps if (k := canon.get((c,))) and len(k) == 1}      # Ikei → ikea
-        hit = [c for c in clusters if c[0] and set(c[0]) <= caps and near(it, c[2])]
+        # „PAP Biznes: …” to nie biznes.gov.pl — serwis rządowy musi być w tytule jako adres
+        hit = [c for c in clusters if c[0] and set(c[0]) <= caps and near(it, c[2])
+               and (".gov." not in c[1] or ".gov." in it.title.lower())]
         if hit:
             result[it.id] = max(hit, key=lambda c: len(c[2]))[1]
 

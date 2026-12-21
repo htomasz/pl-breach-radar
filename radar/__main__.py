@@ -12,7 +12,7 @@ import requests
 import yaml
 
 from . import compare
-from .ai import classify_items, hidden, needs, recheck_items
+from .ai import Hide, classify_items, hidden, needs, recheck_items
 from .archive import Archive
 from .budget import Budget
 from .firms import Firms
@@ -149,7 +149,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     archived_news.sort(key=lambda i: i.published_dt, reverse=True)
     checked = recheck_items([i for i in store.sorted() if i.extra.get("ai")] + archived_news, ai_cfg, session)
     archive.add([i for i in checked if i.id not in store.items])
-    hide = ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else []
+    hide = Hide.build(ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else [], store.sorted())
     # branża: AI pytane raz o każdą nową firmę, wynik w data/firms.json
     firms = Firms(state.parent / "firms.json", cfg.get("firm_sectors"))
     firms.apply_fixes(store.sorted())

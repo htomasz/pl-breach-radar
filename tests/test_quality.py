@@ -151,8 +151,32 @@ HIDE = ("poradnik", "reklama", "inne")
     ("Kolejne cyberataki w Polsce. Wicemarszałek wskazuje na ministra Tuska", None),
 ])
 @pytest.mark.parametrize("version", [2, ai.VERSION])
-def test_follow_up_of_an_attack_stays_visible(title, firm, version):
-    assert not ai.hidden(_i(title, v=version, cat="inne", firm=firm, attack="inne"), HIDE)
+@pytest.mark.parametrize("cat", ["inne", "poradnik"])
+def test_follow_up_of_an_attack_stays_visible(title, firm, version, cat):
+    hide = ai.Hide.build(HIDE, [_i("Atak na Orlen", firm="Orlen")])
+    assert not ai.hidden(_i(title, v=version, cat=cat, firm=firm, attack="inne"), hide)
+
+
+def test_guide_about_a_known_victim_or_a_fact_stays_visible():
+    hide = ai.Hide.build(HIDE, [_i("a", firm="Orlen, Tauron"), _i("b", firm="Polskie Sieci Elektroenergetyczne"),
+                                _i("c", firm="Microsoft", cat="poradnik")])
+
+    def gone(title):
+        return ai.hidden(_i(title, cat="poradnik", attack="inne"), hide)
+    for title in ("Rząd reaguje na cyberatak w Tauronie", "Cyberataki: Orlen, Tauron, Comarch i wycieki danych",
+                  "Kolejne cyberataki. Wyciekły dane z popularnych serwisów", "Cyberataki na koncerny paliwowe"):
+        assert not gone(title), title
+    for title in ("Szef Microsoftu ostrzega: AI ułatwia cyberataki", "Najpoważniejsze cyberataki w Polsce w 2026 r.",
+                  "Banki zawieszą usługi w przypadku cyberataku", "Orlen otwiera stacje", "Jak chronić się przed cyberatakami?"):
+        assert gone(title), title
+
+
+def test_gov_site_thread_needs_its_address_in_title():
+    from radar.group import assign_groups
+    items = [_i("Atak na biznes.gov.pl", firm="biznes.gov.pl"), _i("Wyciek z biznes.gov.pl", firm="biznes.gov.pl"),
+             _i("PAP Biznes: MAP planuje spotkanie w sprawie cyberataków"), _i("Dane.biznes.gov.pl zaatakowane")]
+    g = assign_groups(items, {})
+    assert [g.get(i.id) for i in items] == ["biznes.gov.pl", "biznes.gov.pl", None, "biznes.gov.pl"]
 
 
 def test_noise_and_guides_stay_hidden():
