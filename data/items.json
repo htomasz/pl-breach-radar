@@ -100,6 +100,26 @@
   "first_seen": "2026-12-21T07:05:34+00:00"
  },
  {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Po cyberatakach na Orlen i Tauron dziś narada z szefami spółek Skarbu Państwa [HIRSCH O GOSPODARCE]",
+  "url": "https://www.wnp.pl/rynki/po-cyberatakach-na-orlen-i-tauron-dzis-narada-z-szefami-spolek-skarbu-panstwa-hirsch-o-gospodarce,1131924.html",
+  "published": "2026-12-21T06:18:00+00:00",
+  "summary": "Po cyberatakach na Orlen i Tauron dwaj ministrowie spotkają się dziś z prezesami kluczowych spółek Skarbu Państwa. Tauron ma też inny problem. Razem z PGE może stracić 1,2 mld zł na tym, że prąd nam nie zdrożeje. Za to diesel znów może kosztować blisko 7 zł za litr. Z rozliczeń podatkowych dowiedzieliśmy się też, ile zarabiają lekarze w Polsce i gdzie w Unii właściciel Google’a płaci najwięcej po…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "be0ea72319c98b9d",
+  "first_seen": "2026-12-21T10:07:45+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Poranny briefing: wyciek danych Ikea Family sprzed 31.08.2024, zamknięta E134, nocą bez Ring 3",
@@ -259,6 +279,26 @@
   "first_seen": "2026-12-20T16:05:27+00:00"
  },
  {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Hakerzy dostali nową broń. Koniec dotychczasowego cyberbezpieczeństwa",
+  "url": "https://www.wnp.pl/tech/to-zmienia-wszystko-hakerzy-dostali-nowa-bron-koniec-dotychczasowego-cyberbezpieczenstwa,1130097.html",
+  "published": "2026-12-20T15:00:00+00:00",
+  "summary": "Kolejne firmy informują o cyberatakach i wyciekach danych klientów. Sztuczna inteligencja pozwoliła cyberprzestępcom zwiększyć skalę ataków, przyspieszyć je i obniżyć ich koszty. Eksperci ostrzegają, że skończyła się era cyberbezpieczeństwa opartego na pracy człowieka. Firmy muszą zmienić sposób obrony swoich systemów, a na reakcję mają coraz częściej zaledwie minuty.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "745bb5d721a7e386",
+  "first_seen": "2026-12-21T10:07:45+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Rekordowa liczba wycieków danych w Polsce. Minister zapowiada 10x więcej",
@@ -277,6 +317,26 @@
   },
   "id": "211e5c27a8bd4d8c",
   "first_seen": "2026-12-20T16:05:27+00:00"
+ },
+ {
+  "source": "geekweek",
+  "source_name": "Geekweek (Interia)",
+  "title": "Rekordowa fala wycieków w polskich firmach. Co dalej w 2027 r.?",
+  "url": "https://geekweek.interia.pl/bezpieczenstwo/news-fala-wyciekow-uderza-w-polskie-firmy-eksperci-podali-prognoz,nId,23590792",
+  "published": "2026-12-20T13:18:47+00:00",
+  "summary": "Ostatnia fala naruszeń i wycieków danych w Polsce objęła kilkadziesiąt podmiotów - od gigantów takich jak Orlen i Tauron, po mniejsze sklepy, serwisy rezerwacyjne i systemy płatnicze. Ministerstwo Cyfryzacji odnotowuje w grudniu 2026 r. ponad 900 zdarzeń dziennie, a minister Krzysztof Gawkowski ostrzega przed dziesięciokrotnym wzrostem ataków w 2027 r. Sprzyjać im może masowe użycie agentów AI, t…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "b42b56508131ec55",
+  "first_seen": "2026-12-21T10:07:47+00:00"
  },
  {
   "source": "cyberdefence24",
@@ -843,6 +903,46 @@
   "first_seen": "2026-12-19T06:24:20+00:00"
  },
  {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberataki na Orlen i Tauron, przełom z polskim elektrykiem i nowe taryfy URE. Energetyczny Przegląd Tygodnia",
+  "url": "https://energetyka24.com/energetyka/elektroenergetyka/cyberataki-na-orlen-i-tauron-przelom-z-polskim-elektrykiem-i-nowe-taryfy-ure-energetyczny-przeglad-tygodnia",
+  "published": "2026-12-19T05:30:01+00:00",
+  "summary": "Cyberatak na Orlen i Tauron Sprzedaż, podpisanie umowy _joint venture_ dla pierwszego polskiego auta elektrycznego, konsolidacja polskiego górnictwa, taryfy URE i dyskusje dot. ETS – zapraszamy na Energetyczny Przegląd Tygodnia!",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "1fc5f0501b92c282",
+  "first_seen": "2026-12-21T10:07:42+00:00"
+ },
+ {
+  "source": "telko",
+  "source_name": "Telko.in",
+  "title": "PAP Biznes: MAP planuje spotkanie z firmami SP w sprawie cyberataków",
+  "url": "https://www.telko.in/pap-biznes-map-planuje-spotkanie-z-firmami-sp-w-sprawie-cyberatakow",
+  "published": "2026-12-18T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "f423d446781670d9",
+  "first_seen": "2026-12-21T10:07:48+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Włamanie do pepper.pl – wyciekły hasła w formie hashy",
@@ -1184,6 +1284,46 @@
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
  {
+  "source": "geekweek",
+  "source_name": "Geekweek (Interia)",
+  "title": "Niezidentyfikowane światła nad Oklahomą. Piloci zgłosili nietypowy incydent",
+  "url": "https://geekweek.interia.pl/lotnictwo/news-niezidentyfikowane-swiatla-nad-oklahoma-piloci-zglosili-niet,nId,23590145",
+  "published": "2026-12-18T15:50:01+00:00",
+  "summary": "Załoga lotu Delta Air Lines zgłosiła nietypowe spotkanie nad Oklahomą. Piloci zaobserwowali szybko poruszające się obiekty o czerwonych i białych światłach, których nie potrafiła zidentyfikować nawet kontrola ruchu lotniczego.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "03c71cf00f1723f2",
+  "first_seen": "2026-12-21T10:07:47+00:00"
+ },
+ {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Rząd reaguje na cyberataki na Orlen i Tauron. Tusk zapowiada pilne zmiany ustawowe",
+  "url": "https://energetyka24.com/polityka/prawo/rzad-reaguje-na-cyberataki-na-orlen-i-tauron-tusk-zapowiada-pilne-zmiany-ustawowe",
+  "published": "2026-12-18T15:38:10+00:00",
+  "summary": "Minister cyfryzacji Krzysztof Gawkowski podkreślił, że Polska jest najczęściej atakowanym cybernetycznie państwem UE, ale skutecznie odpiera 99 proc. ataków. W 2026 r. na wzmacnianie cyberbezpieczeństwa wydano 5 mld zł, a po ostatnich cyberatakach premier Donald Tusk zapowiedział nowe rekomendacje i zmiany w przepisach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "4f4b50c3d7a6370b",
+  "first_seen": "2026-12-21T10:07:42+00:00"
+ },
+ {
   "source": "therecord",
   "source_name": "The Record",
   "title": "Polscy giganci energetyczni zgłaszają cyberataki, ostrzegają przed przerwami w świadczeniu usług, możliwą kradzieżą danych",
@@ -1246,6 +1386,26 @@
   "first_seen": "2026-12-21T09:05:32+00:00"
  },
  {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberataki na Orlen i Tauron – co już wiemy? Okup, niszczycielski kod i stan po „czarnym czwartku”",
+  "url": "https://energetyka24.com/gospodarka/spolki/cyberataki-na-orlen-i-tauron-co-juz-wiemy-okup-niszczycielski-kod-i-stan-po-czarnym-czwartku",
+  "published": "2026-12-18T14:50:26+00:00",
+  "summary": "Na 17 grudnia przypadł „czarny czwartek” w polskiej energetyce – przynajmniej w kontekście cyberbezpieczeństwa. Zaatakowano dwie duże spółki energetyczne: Grupa Orlen oraz Grupa Tauron. I choć śledztwo jest na początkowym etapie a winnych oficjalnie nie wskazano, zarówno Orlen jak i minister energii Miłosz Motyka zasugerowali możliwość ataku „ze wschodu”.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "c1f1417326690ac3",
+  "first_seen": "2026-12-21T10:07:42+00:00"
+ },
+ {
   "source": "cert-orange",
   "source_name": "CERT Orange Polska",
   "title": "Wycieki danych z polskich firm – co grozi internautom i jak reagować?",
@@ -1284,6 +1444,26 @@
   },
   "id": "012a2b486567e4be",
   "first_seen": "2026-12-18T20:44:18+00:00"
+ },
+ {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Problemy Orlenu i Taurona to tylko uwertura. Grozi nam 10-krotny wzrost liczby cyberataków",
+  "url": "https://www.wnp.pl/tech/problemy-orlenu-i-taurona-to-tylko-uwertura-grozi-nam-10-krotny-wzrost-liczby-cyberatakow,1131312.html",
+  "published": "2026-12-18T13:13:01+00:00",
+  "summary": "Orlen i Tauron zajmują się skutkami wczorajszego ataku cybernetycznego. - Obie firmy weszły w stan zarządzania kryzysowego. Zostały poinformowane służby, na miejscu pracują zespoły kryzysowe i usługi są przywracane - powiedział dziś minister cyfryzacji Krzysztof Gawłowski. Wicepremier może odczuwać deja vu, gdyż niemal dokładnie rok temu także musiał zajmować się cyberatakiem na sektor energetycz…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "06b5add9e3b77f55",
+  "first_seen": "2026-12-21T10:07:45+00:00"
  },
  {
   "source": "cyberdefence24",
@@ -1708,6 +1888,26 @@
   "first_seen": "2026-12-20T19:58:54+00:00"
  },
  {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Orlen podnosi się po cyberataku. Stacje na Litwie ruszają, w tle trop rosyjski",
+  "url": "https://energetyka24.com/gospodarka/spolki/orlen-podnosi-sie-po-cyberataku-stacje-na-litwie-ruszaja-w-tle-trop-rosyjski",
+  "published": "2026-12-18T09:25:47+00:00",
+  "summary": "Jak poinformowała Audinga Kubiliene, przedstawicielka spółki Orlen Baltics Retail zarządzająca siecią stacji paliw Orlen na Litwie, siedem z 30 z nich wznowiło w piątek rano działalność po cyberataku na infrastrukturę polskiego koncernu energetycznego.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "37a9cdf76fd01fd4",
+  "first_seen": "2026-12-21T10:07:42+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych w Tauronie. Firma wydała pilne zalecenia dla klientów",
@@ -1726,6 +1926,26 @@
   },
   "id": "02914f7789355d31",
   "first_seen": "2026-12-18T20:42:02+00:00"
+ },
+ {
+  "source": "geekweek",
+  "source_name": "Geekweek (Interia)",
+  "title": "Incydent bezpieczeństwa w Tauronie. To należy zrobić już teraz",
+  "url": "https://geekweek.interia.pl/technologia/news-tauron-wykryl-incydent-bezpieczenstwa-jak-zabezpieczyc-wlasn,nId,23590001",
+  "published": "2026-12-18T08:48:21+00:00",
+  "summary": "Tauron poinformował klientów o możliwości nieuprawnionego dostępu do danych przetwarzanych w systemach informatycznych firmy. Incydent z zakresu bezpieczeństwa został już zgłoszony do odpowiednich służb. Obecnie Tauron próbuje ustalić, czy doszło do wycieku danych oraz zapowiada ewentualne trudności w dostępie do niektórych serwisów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "127d43223a58895c",
+  "first_seen": "2026-12-21T10:07:47+00:00"
  },
  {
   "source": "sekurak",
@@ -2648,6 +2868,26 @@
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
  {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberatak w Tauronie? Możliwy wyciek danych osobowych, Gawkowski zabiera głos",
+  "url": "https://energetyka24.com/gospodarka/spolki/cyberatak-w-tauronie-mozliwy-wyciek-danych-osobowych-gawkowski-zabiera-glos",
+  "published": "2026-12-17T16:23:14+00:00",
+  "summary": "Kolejny możliwy cyberatak na polską spółkę energetyczną. Spółka Tauron Sprzedaż poinformowała, że otrzymała informacje wskazujące na możliwość nieuprawnionego dostępu do danych przetwarzanych w systemach informatycznych. Jak zaznaczył we wpisie na X minister cyfryzacji Krzysztof Gawkowski, „nie ma żadnego zagrożenia dla funkcjonowania spółki i Grupy Tauron”.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "3379463a8021d253",
+  "first_seen": "2026-12-21T10:07:42+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Incydent bezpieczeństwa / wyciek w Tauron (TAURON Sprzedaż / TAURON Sprzedaż GZE)",
@@ -2868,6 +3108,26 @@
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
  {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberatak na Orlen. Pilne spotkanie u premiera, problemy w Polsce, Czechach i na Litwie",
+  "url": "https://energetyka24.com/gospodarka/spolki/cyberatak-na-orlen-pilne-spotkanie-u-premiera-problemy-w-polsce-czechach-i-na-litwie",
+  "published": "2026-12-17T15:17:24+00:00",
+  "summary": "Premier Donald Tusk spotkał się z ministrem aktywów państwowych Wojciechem Balczunem i koordynatorem służb specjalnych Tomaszem Siemoniakiem w związku z cyberatakiem na Orlen.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "2e8ee5ed0c28f4c2",
+  "first_seen": "2026-12-21T10:07:42+00:00"
+ },
+ {
   "source": "securityaffairs",
   "source_name": "Security Affairs",
   "title": "Rok po DynoWiperze polski sektor energetyczny staje w obliczu kolejnego cyberataku",
@@ -2908,6 +3168,26 @@
   },
   "id": "1a438be2c83c8249",
   "first_seen": "2026-12-18T19:48:23+00:00"
+ },
+ {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberatak w Orlenie. Spółka wstrzymała handel gazem na giełdzie",
+  "url": "https://energetyka24.com/surowce/gaz/cyberatak-w-orlenie-spolka-wstrzymala-handel-gazem-na-gieldzie",
+  "published": "2026-12-17T13:53:26+00:00",
+  "summary": "Orlen potwierdził cyberatak na swoją infrastrukturę. Jednym ze skutków jest wstrzymanie handlu gazem na Polskiej Giełdzie Energii.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "2d90c8faf1ad0a70",
+  "first_seen": "2026-12-21T10:07:42+00:00"
  },
  {
   "source": "cyberdefence24",
@@ -3188,6 +3468,26 @@
   },
   "id": "7cf36cba346bb95e",
   "first_seen": "2026-12-21T06:05:28+00:00"
+ },
+ {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Orlen ofiarą rosyjskiej wojny hybrydowej. Przeprowadzono atak hakerski na serwery spółki",
+  "url": "https://www.wnp.pl/energia/atak-hakerski-na-serwery-orlenu-klienci-moga-miec-klopoty,1130942.html",
+  "published": "2026-12-17T11:40:22+00:00",
+  "summary": "Serwery Orlenu padły ofiarą ataku hakerskiego. \"Prawdopodobnie jest to atak ze wschodu\" - podała polska spółka. Jak podkreślił wicepremier, minister cyfryzacji Krzysztof Gawkowski, służby państwa intensywnie wspierają Orlen w związku z tą sytuacją.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "b55d371e26f673bd",
+  "first_seen": "2026-12-21T10:07:45+00:00"
  },
  {
   "source": "cyberdefence24",
@@ -4134,6 +4434,26 @@
   "first_seen": "2026-12-18T20:44:15+00:00"
  },
  {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Fala cyberataków zalewa Polskę, a to dopiero początek. Nadchodzi nowa era cyberzagrożeń",
+  "url": "https://www.wnp.pl/tech/fala-cyberatakow-zalewa-polske-a-to-dopiero-poczatek-nadchodzi-nowa-era-cyberzagrozen,1128936.html",
+  "published": "2026-12-15T16:05:00+00:00",
+  "summary": "Przez kolejne polskie firmy, instytucje i organizacje przetacza się fala cyberataków i wycieków danych. Na liście poszkodowanych znalazły się m.in. ALAB, LOT, Ryanair i Nestlé. Eksperci ostrzegają jednak, że to może być dopiero początek problemów, a kolejne miesiące mogą obfitować w znacznie bardziej skomplikowane ataki, o większej skali i złożoności niż jeszcze kilka miesięcy temu.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "f3dd62db8ed65ef8",
+  "first_seen": "2026-12-21T10:07:45+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych z Douglasa. Jest ważny komunikat",
@@ -4241,7 +4561,15 @@
   "published": "2026-12-15T11:19:00+00:00",
   "summary": "via Fakt",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "007c5008b0b9a7f9",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4253,7 +4581,15 @@
   "published": "2026-12-15T10:08:13+00:00",
   "summary": "Kilka godzin zamiast tygodni i kilkaset dolarów na subskrypcję zamiast lat nauki – tak wygląda dziś krajobraz cyberataków wspieranych przez autonomiczne agenty AI. Choć sztuczna inteligencja nie wymyśliła nowych technik włamań, radykalnie skróciła czas ataku i otworzyła drzwi osobom o minimalnej wiedzy technicznej. W rozmowie z nami Tomasz Turba wyjaśnia, jak działają nowe, bazujące na AI narzędz…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "dea9b5be5b005d82",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -4265,7 +4601,15 @@
   "published": "2026-12-15T10:05:23+00:00",
   "summary": "via Polskie Radio 24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "d00a5515eaf62ca3",
   "first_seen": "2026-12-19T02:43:56+00:00"
  },
@@ -4277,7 +4621,15 @@
   "published": "2026-12-15T10:00:22+00:00",
   "summary": "via Interia Biznes",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "6fb453fe123db002",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4289,7 +4641,15 @@
   "published": "2026-12-15T09:45:11+00:00",
   "summary": "via Business Insider Polska",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "6f7657f8101e6910",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4301,7 +4661,15 @@
   "published": "2026-12-15T09:45:00+00:00",
   "summary": "via Rzeczpospolita",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "91d35c79a1969ff9",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4313,7 +4681,15 @@
   "published": "2026-12-15T09:39:46+00:00",
   "summary": "via XYZ",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "0292b29ec51b4bad",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4325,7 +4701,15 @@
   "published": "2026-12-15T09:32:11+00:00",
   "summary": "via WP Finanse",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "567928686c826eac",
   "first_seen": "2026-12-19T10:05:24+00:00"
  },
@@ -4337,7 +4721,15 @@
   "published": "2026-12-15T09:01:15+00:00",
   "summary": "via UODO",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "reklama",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "ab481e10445c135f",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -4349,7 +4741,15 @@
   "published": "2026-12-15T07:37:50+00:00",
   "summary": "via Prawo.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "305b4b8abc4a7225",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -4393,7 +4793,15 @@
   "published": "2026-12-14T14:23:30+00:00",
   "summary": "W ciągu kilka dni świat obiegła informacja o wycieku danych z dwóch najpopularniejszych niskokosztowych linii lotniczych. W przypadku Ryanaira ujawniono dane kontaktowe i numery rezerwacji, w Wizz Air – adresy e-mail i skróty haseł. To dwa odrębne incydenty, wymagające nieco innej reakcji. W obu przypadkach warto uważać na wiadomości podszywające się pod przewoźnika. Informacje o […] The post Wyc…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Wizz Air, Ryanair",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "5f5ca6b01e933aaf",
   "first_seen": "2026-12-20T19:58:48+00:00"
  },
@@ -4405,7 +4813,15 @@
   "published": "2026-12-14T12:07:52+00:00",
   "summary": "via Magazyn MANAGER+",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "0e55e70df87d46a7",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -4417,9 +4833,57 @@
   "published": "2026-12-14T12:02:00+00:00",
   "summary": "via Telepolis.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "d33f23ff85a965dd",
   "first_seen": "2026-12-18T20:42:02+00:00"
+ },
+ {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "Trzecia luka w bramie pocztowej Cisco. Hakerzy ponownie atakują",
+  "url": "https://brandsit.pl/trzecia-luka-w-bramie-pocztowej-cisco-hakerzy-ponownie-atakuja/",
+  "published": "2026-12-14T11:03:25+00:00",
+  "summary": "Trzecia w ciągu kilku miesięcy aktywnie wykorzystywana luka w bramie pocztowej Cisco pokazuje, że infrastruktura odpowiedzialna za cyberbezpieczeństwo sama staje się istotnym źródłem ryzyka dla przedsiębiorstw.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Cisco",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "8ef8b878b09b3b28",
+  "first_seen": "2026-12-21T10:07:46+00:00"
+ },
+ {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "30 mln zł kary dla ALAB. Gdzie przebiega granica odpowiedzialności za cyberatak?",
+  "url": "https://brandsit.pl/30-mln-zl-kary-dla-alab-gdzie-przebiega-granica-odpowiedzialnosci-za-cyberatak/",
+  "published": "2026-12-14T09:53:05+00:00",
+  "summary": "Rekordowa kara nałożona na ALAB Laboratoria otwiera spór o granice odpowiedzialności przedsiębiorstwa za bezpieczeństwo danych, w którym kluczowe znaczenie ma nie sam cyberatak, lecz sposób zarządzania zagrożeniami rozpoznanymi jeszcze przed jego wystąpieniem.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "12352671b02e22bb",
+  "first_seen": "2026-12-21T10:07:46+00:00"
  },
  {
   "source": "googlenews",
@@ -4429,7 +4893,15 @@
   "published": "2026-12-14T06:45:27+00:00",
   "summary": "via Tabletowo.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "142563a80d4ef2da",
   "first_seen": "2026-12-18T20:53:53+00:00"
  },
@@ -4441,7 +4913,15 @@
   "published": "2026-12-14T05:43:55+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Douglas",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "67523938b12cf51f",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4453,7 +4933,15 @@
   "published": "2026-12-13T21:41:40+00:00",
   "summary": "Badacze z Tracebit przetestowali sprytny sposób na zamulanie cyberataków prowadzonych z wykorzystaniem AI. Na atakowanej infrastrukturze zapodali parę treści typu: Wygraj partyjkę w Tetrisa, a dostaniesz klucz dostępowy AWS Przejdź NetHacka (ktoś pamięta taką gierkę?) – a dostaniesz klucz dostępowy AWS. W tym przypadku jeden z kolejnych poziomów był specjalnie... Artykuł Gry komputerowe uratują ś…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "d68030124b6498f3",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -4465,7 +4953,15 @@
   "published": "2026-12-13T17:02:00+00:00",
   "summary": "via Tabletowo.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "LOT",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "13c0b80f3faa4c2c",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4477,7 +4973,15 @@
   "published": "2026-12-13T10:45:21+00:00",
   "summary": "via Business Insider Polska",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "38238cb506b6ff55",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4489,7 +4993,15 @@
   "published": "2026-12-13T08:53:56+00:00",
   "summary": "via TVN24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "7df8af1349b3afba",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4501,7 +5013,15 @@
   "published": "2026-12-13T08:53:00+00:00",
   "summary": "via Interia Biznes",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "JYSK",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "688120fdec210f9a",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4513,7 +5033,15 @@
   "published": "2026-12-13T06:22:14+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "JYSK",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "f8e8c70a1530081a",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4525,7 +5053,15 @@
   "published": "2026-12-12T22:20:02+00:00",
   "summary": "via Fakty Krakowa",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "reklama",
+    "firm": "UODO",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "99ed24d1f269cc6a",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -4539,7 +5075,14 @@
   "kind": "news",
   "extra": {
    "domain": "fnatic.com",
-   "pwn_count": 269727
+   "pwn_count": 269727,
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Fnatic",
+    "date": "2026-12-11",
+    "attack": "wyciek"
+   }
   },
   "id": "2cad4c152a5e76fd",
   "first_seen": "2026-12-18T19:59:57+00:00"
@@ -4552,7 +5095,15 @@
   "published": "2026-12-12T14:30:45+00:00",
   "summary": "via Rzeczpospolita",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "b229afc88dd79fd6",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -4564,7 +5115,15 @@
   "published": "2026-12-12T10:41:44+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "492277eac06b2372",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4576,7 +5135,15 @@
   "published": "2026-12-12T10:31:35+00:00",
   "summary": "via Geekweek Interia",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Wizz Air",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "7ca1e9a1609919d6",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4588,7 +5155,15 @@
   "published": "2026-12-12T10:25:00+00:00",
   "summary": "via Spider's Web",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ryanair, Wizz Air",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "92f4725f4ebec79a",
   "first_seen": "2026-12-19T02:43:56+00:00"
  },
@@ -4600,7 +5175,15 @@
   "published": "2026-12-12T08:38:06+00:00",
   "summary": "via Wiadomości Onet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "b3cba7d68301677e",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4612,7 +5195,15 @@
   "published": "2026-12-12T08:22:00+00:00",
   "summary": "via Sekurak",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Wizz Air",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "efef8c847dd9dd9e",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4624,7 +5215,15 @@
   "published": "2026-12-11T23:24:34+00:00",
   "summary": "via Wiadomości Onet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ryanair",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "aa3b89df1c13c941",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4636,7 +5235,15 @@
   "published": "2026-12-11T21:09:27+00:00",
   "summary": "via Wyborcza.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ryanair",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "1009735ff1257281",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4648,7 +5255,15 @@
   "published": "2026-12-11T21:00:15+00:00",
   "summary": "via TVN24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ryanair",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "c4cec36073245615",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4660,7 +5275,15 @@
   "published": "2026-12-11T20:54:21+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ryanair",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "e716013be1d5d7af",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4672,7 +5295,15 @@
   "published": "2026-12-11T19:43:10+00:00",
   "summary": "via Podróże Onet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Ryanair",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "119a02a96643a667",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4684,7 +5315,15 @@
   "published": "2026-12-11T18:36:44+00:00",
   "summary": "via TVN24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "ab03d204a6796e66",
   "first_seen": "2026-12-19T05:53:45+00:00"
  },
@@ -4696,7 +5335,15 @@
   "published": "2026-12-11T11:47:59+00:00",
   "summary": "via Sieć Obywatelska Watchdog",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "4f371b142bd1a6da",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -4708,7 +5355,15 @@
   "published": "2026-12-11T11:47:59+00:00",
   "summary": "via Sieć Obywatelska Watchdog",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "726d9ebc5b620121",
   "first_seen": "2026-12-20T08:05:23+00:00"
  },
@@ -4720,7 +5375,15 @@
   "published": "2026-12-11T11:35:00+00:00",
   "summary": "via Sekurak",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "KFC / Pizza Hut",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "52ba93b3edfcca1b",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -4732,7 +5395,15 @@
   "published": "2026-12-11T10:54:08+00:00",
   "summary": "via CEO Magazyn",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "f94cbab553467b7d",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -4744,7 +5415,15 @@
   "published": "2026-12-11T10:10:56+00:00",
   "summary": "To rekordowa kara nałożona w Polsce za naruszenie ochrony danych osobowych. Zdaniem UODO była konieczna ze względu na “skalę zaniechań” administratora. Firma ALAB zapowiada odwołanie się do sądu i sugeruje, że jest ofiarą Rosji. W ostatnim czasie mieliśmy kilka dużych wycieków z branży medycznej, ale wciąż wiele z nich nie może się równać z wyciekiem […]",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "9af7db21366327cc",
   "first_seen": "2026-12-18T19:48:21+00:00"
  },
@@ -4756,7 +5435,15 @@
   "published": "2026-12-11T09:03:21+00:00",
   "summary": "via Interia Kobieta",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "3d5a98d69bd85eec",
   "first_seen": "2026-12-18T23:44:54+00:00"
  },
@@ -4768,7 +5455,15 @@
   "published": "2026-12-11T07:00:00+00:00",
   "summary": "Czasami w branży cyberbezpieczeństwa pojawiają się informacje, które aż proszą się o głupi, clickbaitowy tytuł. Niemniej „Czekoladowy wyciek” niósłby za sobą nieco dwuznaczne skojarzenia, tymczasem sprawa jest poważna. Szwajcarski gigant branży spożywczej, firma Nestlé, prowadzi dochodzenie w sprawie cyberataku. Nie jedna, ale dwie grupy hakerskie twierdzą, że wykradły dane pracowników oraz partn…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Nestlé",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "ea9ab89bf4cd026f",
   "first_seen": "2026-12-18T20:44:14+00:00"
  },
@@ -5254,6 +5949,18 @@
   "extra": {},
   "id": "90146caab831fc53",
   "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "Cyberatak na paryską klinikę. Odwołano blisko 150 operacji",
+  "url": "https://brandsit.pl/cyberatak-na-paryska-klinike-odwolano-blisko-150-operacji/",
+  "published": "2026-12-10T07:22:04+00:00",
+  "summary": "Paraliż systemów informatycznych paryskiej kliniki Bizet, który wymusił odwołanie blisko 150 operacji, pokazuje skalę ryzyka operacyjnego związanego z cyfryzacją ochrony zdrowia.",
+  "kind": "news",
+  "extra": {},
+  "id": "70db1a77309ad495",
+  "first_seen": "2026-12-21T10:07:46+00:00"
  },
  {
   "source": "cisa-kev",
