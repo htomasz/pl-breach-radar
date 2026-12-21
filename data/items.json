@@ -1,5 +1,45 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych może być teraz wszędzie. Tak ograniczysz ryzyko przy zakupach",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hNGswRXZfTXlDWjhIYWFpWndYMTNubVRDbHdIRWNWb2xaQ3JTUndvemhhc1d6YXJiNFRPajNXaEo5cng5aHVMSE1zdWg4S2dhYlBJSnVna0EwZENDVTY5SlROMGFZSkJYVlVXVjZYajhtVWRmbHNPYUxEVQ?oc=5",
+  "published": "2026-12-21T18:49:00+00:00",
+  "summary": "via ANDROID.COM.PL",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "d7bf73e439b56ba7",
+  "first_seen": "2026-12-21T19:00:28+00:00"
+ },
+ {
+  "source": "android-com-pl",
+  "source_name": "Android.com.pl",
+  "title": "Wyciek danych może być teraz wszędzie. Tak ograniczysz ryzyko przy zakupach",
+  "url": "https://android.com.pl/tech/1118534-wyciek-danych-ryzyko-przy-zakupach/",
+  "published": "2026-12-21T18:49:00+00:00",
+  "summary": "Według raportu Gemiusa z 2025 r. na temat e-commerce w Polsce każdy z nas wydaje średnio 575 złotych miesięcznie na zakupy w internecie. To sporo okazji, by nasze dane znalazły się w różnych miejscach. A jak widzimy pod koniec 2026 r., hakerzy wspomagani przez AI coraz częściej doprowadzają do wycieków danych. Podpowiadamy jak ograniczyć ryzyko […] Artykuł Wyciek danych może być teraz wszędzie. T…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "68fa6555da242ce6",
+  "first_seen": "2026-12-21T19:00:38+00:00"
+ },
+ {
   "source": "energetyka24",
   "source_name": "Energetyka24",
   "title": "Cyberatak, rosyjski ślad i lekcja dla Orlenu. Ekspertka ocenia reakcję spółki",
