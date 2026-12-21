@@ -1802,7 +1802,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": null,
@@ -1823,7 +1823,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": null,
@@ -1844,12 +1844,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Pepper.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [
+     "haslo"
+    ]
    }
   },
   "id": "188f5456b1eab31d",
@@ -1865,7 +1867,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "szpital na Brochowie",
     "date": null,
@@ -1886,7 +1888,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -1907,7 +1909,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -1928,7 +1930,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Pepper.pl",
     "date": null,
@@ -1949,7 +1951,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Pepper.pl",
     "date": null,
@@ -1970,7 +1972,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -1991,7 +1993,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
@@ -2012,7 +2014,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
@@ -2033,8 +2035,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
@@ -2054,12 +2056,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "pepper.pl",
     "date": "2026-12-04",
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [
+     "hash"
+    ]
    }
   },
   "id": "5b478e39de8bd508",
@@ -2075,12 +2079,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "pepper.pl",
-    "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "date": "2026-12-04",
+    "attack": "wyciek",
+    "data": [
+     "hash"
+    ]
    }
   },
   "id": "6ddb65dea02c4bca",
@@ -2098,9 +2104,9 @@
    "orig_title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
    "translated": "google",
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "2 polskie spółki energetyczne",
+    "firm": null,
     "date": null,
     "attack": "wlamanie",
     "data": []
@@ -2144,7 +2150,7 @@
    "orig_title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
    "translated": "google",
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Redis",
     "date": null,
@@ -2182,8 +2188,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "poradnik",
     "firm": null,
     "date": null,
     "attack": "inne",
@@ -2205,7 +2211,7 @@
    "orig_title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
    "translated": "google",
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
@@ -2226,7 +2232,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
@@ -2249,11 +2255,11 @@
    "orig_title": "British tax agency was hacked and never told 8.5M people their data was stolen",
    "translated": "google",
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
-    "firm": "urząd skarbowy",
+    "firm": null,
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -2270,11 +2276,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Konami",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -2291,11 +2297,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
-    "attack": "phishing",
+    "attack": "wlamanie",
     "data": []
    }
   },
@@ -2312,7 +2318,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
@@ -2333,11 +2339,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Coinbase",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -2354,7 +2360,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
@@ -2375,11 +2381,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -2396,7 +2402,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -2417,7 +2423,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "inne",
     "firm": null,
     "date": null,
@@ -2438,11 +2444,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
-    "firm": "Orlen, Tauron",
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
     "date": null,
-    "attack": "wlamanie",
+    "attack": "inne",
     "data": []
    }
   },
@@ -2461,11 +2467,11 @@
    "orig_title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
    "translated": "google",
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": []
    }
   },
@@ -2482,7 +2488,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
@@ -2503,10 +2509,10 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
-    "date": null,
+    "date": "2026-12-17",
     "attack": "wlamanie",
     "data": []
    }
@@ -2524,10 +2530,10 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
-    "date": null,
+    "date": "2026-12-17",
     "attack": "wlamanie",
     "data": []
    }
@@ -2545,7 +2551,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -2566,8 +2572,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "poradnik",
     "firm": null,
     "date": null,
     "attack": "inne",
@@ -2587,7 +2593,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
@@ -2608,7 +2614,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
@@ -2629,7 +2635,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
@@ -2650,7 +2656,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -2671,7 +2677,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 3,
+    "v": 4,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
