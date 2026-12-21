@@ -182,6 +182,26 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Klienci IKEA na celowniku cyberprzestępców. Wyciekły dane uczestników programu lojalnościowego",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUzZxdVdYek0yUnBCb0JFWGZvS3lRYkdoNmREd0FJNHNiX3N5YlhWTVY5ZUpaU21kUnJ4bmtubl9ydWgtaHFnYzkwWFpRRy1nNFgzSU1FNk42MEZqMFJydzV6ZF8yTUJEdFRhOXd4Z1ZHUUlyUlpTLUx0dm1TZlJDQkRnLUlxS25kS29GaWE4MDFUTGw5LTRKZnFZbjRIczFMVl9DenUzbkZpY1UwVjU5Z2VSSlNGUQ?oc=5",
+  "published": "2026-12-21T19:07:38+00:00",
+  "summary": "via Interia Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "f8c1fb36cec33ff4",
+  "first_seen": "2026-12-21T20:51:32+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych może być teraz wszędzie. Tak ograniczysz ryzyko przy zakupach",
   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hNGswRXZfTXlDWjhIYWFpWndYMTNubVRDbHdIRWNWb2xaQ3JTUndvemhhc1d6YXJiNFRPajNXaEo5cng5aHVMSE1zdWg4S2dhYlBJSnVna0EwZENDVTY5SlROMGFZSkJYVlVXVjZYajhtVWRmbHNPYUxEVQ?oc=5",
   "published": "2026-12-21T18:49:00+00:00",
