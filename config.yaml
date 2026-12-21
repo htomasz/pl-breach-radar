@@ -141,10 +141,12 @@ firm_sectors:
   Pizza Hut: uslugi
 
 # Zasięg firmy — wygrywa z AI. polska = sprawa może dotyczyć ludzi w Polsce (widać ją od razu),
-# zagranica = tylko po kliknięciu „pokaż wszystko”. Firmy nieznane są pokazywane. Przykłady:
-#  Rolex: polska
-#  Bank of Maharashtra: zagranica
-firm_region: {}
+# zagranica = tylko po kliknięciu „pokaż wszystko”. Firmy nieznane są pokazywane.
+firm_region:
+  1Password: polska               # z menedżera haseł korzystają też ludzie w Polsce
+  Bank of Maharashtra: zagranica
+  Caixa Geral de Depositos (CGD): zagranica
+  Redsys: zagranica
 
 # Jakie dane wyciekły: gdy tytuł i opis o tym nie mówią, radar otwiera artykuł, czyta jego początek i pyta AI
 # o rodzaje danych (docs/klasyfikacja-ai.md). Zapisuje tylko wynik, nigdy tekst artykułu. Wymaga włączonego AI.

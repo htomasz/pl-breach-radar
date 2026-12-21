@@ -129,3 +129,12 @@ def test_translation_from_any_language_keeps_victim(monkeypatch):
     assert b.title == "TAURON: Informacja" and "orig_title" not in b.extra
     assert [p["sl"] for p in asked] == ["auto", "auto"] and asked[0]["q"] == "Польща розслідує"
     assert translate_items([a, b], {"s": "auto"}, S()) == 0
+
+
+def test_ai_does_not_hide_consumer_brands():
+    f = Firms(None, None, {"Bank of Maharashtra": "zagranica"})
+    f.firms = {k: {"name": k, "region": "swiat", "sector": s} for k, s in
+               {"etoro": "finanse", "nestle": "produkcja", "lifestance": "zdrowie", "bank of maharashtra": "finanse"}.items()}
+    assert [f.region(n) for n in ("eToro", "Nestle", "LifeStance", "Bank of Maharashtra")] == [None, None, "swiat", "swiat"]
+    assert region_of(news(1, "Okup za dane kont eToro", "eToro"), f) == "pl"
+    assert region_of(news(2, "Cyberatak na hiszpańskiego operatora", "eToro"), f) == "swiat"

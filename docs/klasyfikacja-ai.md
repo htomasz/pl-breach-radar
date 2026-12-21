@@ -41,7 +41,7 @@ usunięcie jej z pliku oznacza pytanie od nowa. Model nie szuka w internecie, wi
 może się mylić. Wyłączenie: `ai.sectors: false`.
 
 Tym samym pytaniem AI ustala **zasięg**: czy firma ma klientów w Polsce. Sprawy firm działających tylko za granicą
-są domyślnie schowane pod „pokaż wszystko” (`radar/region.py`). Firma nieznana jest pokazywana. Poprawka: `firm_region` w `config.yaml`.
+są domyślnie schowane pod „pokaż wszystko” (`radar/region.py`). Firma nieznana jest pokazywana. Finanse, handel i producentów odpowiedź AI nie chowa, bo często mają klientów w Polsce. Poprawka: `firm_region` w `config.yaml`.
 
 **Jakie dane wyciekły.** Gdy tytuł i opis incydentu o tym nie mówią, radar raz otwiera artykuł, czyta jego początek
 (do 2500 znaków) i pyta model o rodzaje danych (`radar/article.py`, `articles` w `config.yaml`). Zasady:

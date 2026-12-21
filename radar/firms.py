@@ -84,6 +84,10 @@ def _firm(i: Item) -> str | None:
     return (i.extra.get("ai") or {}).get("firm")
 
 
+# branże, w których zagraniczna firma zwykle ma klientów w Polsce (giełdy, sklepy, marki)
+_CONSUMER = {"finanse", "handel", "produkcja"}
+
+
 class Firms:
     def __init__(self, path: Path | None = None, overrides: dict | None = None, regions: dict | None = None):
         self.path = Path(path) if path else None
@@ -142,7 +146,10 @@ class Firms:
                 got.append(self.manual_region[m])
             else:
                 f = self._find(key, self.firms)
-                got.append(self.firms[f].get("region") or "" if f is not None else "")
+                e = self.firms[f] if f is not None else {}
+                # „zagranica” przy branżach konsumenckich to za mało: AI dało ją eToro, Nestlé i Roleksowi
+                doubt = e.get("region") == "swiat" and e.get("sector") in _CONSUMER
+                got.append("" if doubt else e.get("region") or "")
         if "pl" in got:
             return "pl"
         return "swiat" if got and all(g == "swiat" for g in got) else None

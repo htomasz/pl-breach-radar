@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Zagraniczne marki z klientami w Polsce (eToro, Nestlé, Rolex, 1Password) nie są chowane pod „pokaż wszystko”.
 - Rodzaje danych, które wyciekły, także z początku artykułu (tylko zaufane serwisy, zapisywany jest sam wynik).
 - Strona główna pokazuje najpierw sprawy, które mogą dotyczyć ludzi w Polsce; zagranica i luki CISA KEV pod „pokaż wszystko”.
 - Ostrzeżenie „brak nowych danych”, gdy radar stoi, i godzina aktualizacji w czasie czytelnika zamiast „LIVE”.
