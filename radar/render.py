@@ -523,7 +523,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div id="boot" hidden><pre id="bootlog"></pre></div>
 <main>
 <section class="term">
-<div class="tbar"><i></i><i></i><i></i><span class="prompt"><b>radar@pl-breach</b>:<em>~</em>$ tail -f /var/log/incidents.pl<span class="cur"></span></span><nav class="tnav" aria-label="Na skróty"><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło</a><a href="firmy.html">Wszystkie firmy</a></nav><span class="kb">skróty: <kbd>?</kbd></span></div>
+<div class="tbar"><i></i><i></i><i></i><span class="prompt"><b>radar@pl-breach</b>:<em>~</em>$ tail -f /var/log/incidents.pl<span class="cur"></span></span><nav class="tnav" aria-label="Na skróty"><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav><span class="kb">skróty: <kbd>?</kbd></span></div>
 <div class="thead">
 <div class="hl"><h1>PL<span>_</span>BREACH<span>_</span>RADAR <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
 <p class="sub">{DESC}. Wpisy <span class="rwtxt">ransomware</span> to deklaracje przestępców z leak site'ów, nie potwierdzone incydenty.{ai_note}</p>
@@ -556,7 +556,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 {_filtered_panel(ctx.get("filtered") or [], sev_cfg)}
 <p class="nores" id="nores" hidden>// nic nie znaleziono: <a href="#" id="clr">wyczyść filtry</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a></p>
 
-<footer><span>aktualizacja: {generated}</span><a href="co-zrobic.html">co zrobić, jak żyć, gdy wyciekło</a><a href="firmy.html">firmy</a><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>
+<footer><span>aktualizacja: {generated}</span><a href="co-zrobic.html">co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">firmy</a><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>
 <a href="https://github.com/htomasz/pl-breach-radar">kod źródłowy</a><span>dane: ZTS · Niebezpiecznik · Sekurak · CyberDefence24 · ransomware.live · HIBP · CISA KEV · CERT Polska i inne</span></footer>
 </main>
 

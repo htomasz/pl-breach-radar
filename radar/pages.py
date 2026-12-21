@@ -51,7 +51,7 @@ def outlets(items: list[Item]) -> int:
 def data_tags(kinds, root: str = "", limit: int = 12) -> str:
     """Znaczniki „jakie dane wyciekły”; każdy prowadzi do porady dla tego rodzaju danych."""
     kinds = [k for k in kinds if k in KINDS]
-    out = "".join(f'<a class="dt" href="{root}co-zrobic.html#{k}" title="Co zrobić, jak żyć, gdy wyciekło: {escape(KINDS[k])}">'
+    out = "".join(f'<a class="dt" href="{root}co-zrobic.html#{k}" title="Co zrobić, jak żyć, gdy wyciekło? {escape(KINDS[k])}">'
                   f'{escape(KINDS[k])}</a>' for k in kinds[:limit])
     return out + (f'<span class="dt more">+{len(kinds) - limit}</span>' if len(kinds) > limit else "")
 

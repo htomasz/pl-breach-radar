@@ -231,7 +231,7 @@ def test_company_tips_have_no_guide_only_links():
 
 def test_guide_has_one_name_everywhere(tmp_path):
     read = _render(tmp_path, [_i("Wyciek PESEL", "Tauron", data=["pesel"])])
-    assert guide.TITLE == "Co zrobić, jak żyć, gdy wyciekło"
+    assert guide.TITLE == "Co zrobić, jak żyć, gdy wyciekło?"
     assert f'<a href="co-zrobic.html">{guide.TITLE}</a>' in read("index.html") and f"<h1>{guide.TITLE}</h1>" in read("co-zrobic.html")
     for p in ("index.html", "404.html", "firma/tauron.html", "co-zrobic.html"):
         assert guide.TITLE in read(p) and "Co zrobić, gdy" not in read(p), p

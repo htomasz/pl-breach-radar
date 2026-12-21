@@ -1,4 +1,4 @@
-"""Poradnik „Co zrobić, jak żyć, gdy wyciekło” i krótkie wskazówki na stronach firm.
+"""Poradnik „Co zrobić, jak żyć, gdy wyciekło?” i krótkie wskazówki na stronach firm.
 
 Treść jest stała i pisana ręcznie (nic z feedów, nic od AI). Każdą zmianę faktów sprawdź w źródłach
 z listy SOURCES i popraw datę CHECKED. Pisz „możesz”, a nie „musisz”, gdy prawo niczego nie nakazuje,
@@ -15,7 +15,7 @@ MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
 
 CHECKED = "21 grudnia 2026"
 PUBLISHED = "2026-12-21"
-TITLE = "Co zrobić, jak żyć, gdy wyciekło"
+TITLE = "Co zrobić, jak żyć, gdy wyciekło?"
 DESC = ("Wyciekły Twoje dane? Krok po kroku: sprawdź się w rządowym serwisie, zastrzeż PESEL, zmień hasła, włącz 2FA. "
         "Także gdzie zadzwonić po pomoc.")
 
