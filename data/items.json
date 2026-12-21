@@ -2,6 +2,46 @@
  {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
+  "title": "Lekarz nie odpowiadał na wezwania UODO. Dostał ponad 20 tys. zł kary",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQLW91VEFDalVXVUtweEJpTVdoMHc3S25kYzc3Slh4SkdfYlE1OG5GdWxpUzFGUjlRdTV4bnZZeko4YVpGT2FpY2F4by11TDlhOGNsdTVELTlLa0xRaXQ2SC1xMlJVcFB3dFhtcVNFUDhsWmxRM21BZFJUblJ0eDlDb3FKeTNUWEtYSlRSZzNjWTVOOTNQX05j?oc=5",
+  "published": "2026-12-21T10:23:32+00:00",
+  "summary": "via Alert Medyczny",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "cd8ab0bb6a494b00",
+  "first_seen": "2026-12-21T11:05:24+00:00"
+ },
+ {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberataki na Orlen i Tauron. Rząd wezwał prezesów spółek",
+  "url": "https://energetyka24.com/energetyka/elektroenergetyka/cyberataki-na-orlen-i-tauron-rzad-wezwal-prezesow-spolek",
+  "published": "2026-12-21T10:22:20+00:00",
+  "summary": "W Ministerstwie Aktywów Państwowych rozpoczęło się spotkanie z udziałem ministrów Wojciecha Balczuna i Tomasza Siemoniaka oraz prezesów kluczowych spółek Skarbu Państwa. Rozmowy dotyczą cyberzagrożeń i wzmocnienia ochrony infrastruktury krytycznej. Minister koordynator służb specjalnych zapowiedział, że spółki otrzymają twarde zalecenia dotyczące cyberbezpieczeństwa.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "f309373488da13b6",
+  "first_seen": "2026-12-21T11:05:37+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
   "title": "UODO ukarał lekarza. Ponad 20 tys. zł za brak współpracy",
   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9fN1VXdmNUZ1hobFdzVHY0bzhhRHQ4TFNVRjFBS3MzOEJtbWlOTEpnc0dtNXp0TkxvclRGVm42cFUwdVE3YmtEdXlUemNLWTNHcGFLTlNUSU4xSHk5d1FjZjJLTjVPMHRfd0E?oc=5",
   "published": "2026-12-21T10:16:51+00:00",
@@ -58,6 +98,26 @@
   },
   "id": "2bd51abf55379678",
   "first_seen": "2026-12-21T10:20:39+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Kara pieniężna dla lekarza odmawiającego udzielenia wyjaśnień Prezesowi UODO",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5xWnVhVC1Bem9zUjBfdjZxY3VwdmpFTzBENXRnd01DeWQwaHR1MWFvSndab3dabkdtTTlsNEFzN1FaTWZZMXc?oc=5",
+  "published": "2026-12-21T10:00:25+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "862fc2c91b920f9b",
+  "first_seen": "2026-12-21T11:05:24+00:00"
  },
  {
   "source": "rp",
