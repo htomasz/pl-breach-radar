@@ -2635,7 +2635,15 @@
   "published": "2026-12-17T16:23:14+00:00",
   "summary": "via Energetyka24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "360ff9631486aba7",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2647,7 +2655,15 @@
   "published": "2026-12-17T16:21:59+00:00",
   "summary": "Na stronach Tauron pokazała się właśnie taka informacja: Otrzymaliśmy informacje wskazujące na możliwość nieuprawnionego dostępu do danych przetwarzanych w systemach informatycznych wykorzystywanych przez TAURON Sprzedaż sp. z o.o. i TAURON Sprzedaż GZE Sp. z o.o. Spółki prowadzą intensywne działania związane z wykrytym incydentem cyberbezpieczeństwa, który może dotyczyć danych, w tym... Artykuł…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "af5c79026b6ef35b",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -2659,7 +2675,15 @@
   "published": "2026-12-17T16:21:00+00:00",
   "summary": "via Sekurak",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "b684559844df2d12",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2671,7 +2695,15 @@
   "published": "2026-12-17T16:14:36+00:00",
   "summary": "via Rzeczpospolita",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "96c57085085ea734",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2683,7 +2715,15 @@
   "published": "2026-12-17T16:12:23+00:00",
   "summary": "TAURON informuje o incydencie cyberbezpieczeństwa. Właściwe służby państwa wspierają już działania spółki. „Wyjaśnimy wszystkie okoliczności zdarzenia, aby ograniczyć ryzyko i zapewnić bezpieczeństwo klientów” – przekazał wicepremier i minister cyfryzacji Krzysztof Gawkowski.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "7e0a214209c848c5",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2695,7 +2735,15 @@
   "published": "2026-12-17T16:12:23+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "df472a2016ad7fa4",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2707,7 +2755,15 @@
   "published": "2026-12-17T16:10:46+00:00",
   "summary": "via Radio Zet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "677aae312e64f535",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2719,7 +2775,15 @@
   "published": "2026-12-17T16:05:00+00:00",
   "summary": "via wnp.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "270403fc83991285",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2731,7 +2795,15 @@
   "published": "2026-12-17T16:05:00+00:00",
   "summary": "via Bankier.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "26ceaca8ba2e40ff",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2743,7 +2815,15 @@
   "published": "2026-12-17T16:03:19+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "5defbdf37e777e20",
   "first_seen": "2026-12-19T22:13:19+00:00"
  },
@@ -2755,7 +2835,15 @@
   "published": "2026-12-17T15:44:20+00:00",
   "summary": "Booking.com potwierdził incydent bezpieczeństwa u zewnętrznej firmy zajmującej się weryfikacją tożsamości użytkowników. Nieuprawnione osoby mogły uzyskać dostęp do informacji zawartych w paszportach i dowodach osobistych, a także zdjęć przesyłanych podczas weryfikacji. Platforma zapewnia, że jej własne systemy nie zostały naruszone. Nie wiadomo jednak, ilu użytkowników dotyczy zdarzenie ani czy s…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Booking.com",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "18e8bfb766c03314",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2767,7 +2855,15 @@
   "published": "2026-12-17T15:44:20+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Booking.com",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "b8c157aa60698394",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2781,7 +2877,14 @@
   "kind": "news",
   "extra": {
    "orig_title": "Poland’s Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
-   "translated": "google"
+   "translated": "google",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "1ed2567a2790f0b7",
   "first_seen": "2026-12-18T20:44:18+00:00"
@@ -2794,7 +2897,15 @@
   "published": "2026-12-17T14:03:18+00:00",
   "summary": "Cyberprzestępcy zaatakowali izraelską firmę powiązaną z sektorem obronnym, wykorzystując nowe złośliwe oprogramowanie RandReaper. Narzędzie miało niszczyć dane na dyskach komputerów jeszcze przed uruchomieniem systemu operacyjnego. Badacze ESET podejrzewają, że za operacją stoi grupa powiązana z Iranem. Analiza ujawniła jednak poważne błędy w kodzie, które mogły ograniczyć skuteczność ataku.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "1a438be2c83c8249",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2806,7 +2917,15 @@
   "published": "2026-12-17T13:30:50+00:00",
   "summary": "Angielski klub piłkarski Liverpool FC poinformował o wycieku danych osobowych kibiców i klientów swojego oficjalnego sklepu internetowego. Wśród ujawnionych informacji mogą znajdować się nazwiska, adresy, numery telefonów i szczegóły wcześniejszych zakupów. Incydent nie był jednak wynikiem bezpośredniego włamania do systemów klubu. Doszło do niego u zewnętrznego dostawcy.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Liverpool FC",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "0c7b88150455299b",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2818,7 +2937,15 @@
   "published": "2026-12-17T13:30:50+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Liverpool FC",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "131d936912db094a",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2830,7 +2957,15 @@
   "published": "2026-12-17T13:20:15+00:00",
   "summary": "Firma Redis, oferująca popularne rozwiązania z zakresu baz danych, potwierdziła cyberatak na swoją infrastrukturę informatyczną. Sprawca uzyskał dostęp do danych uwierzytelniających oraz kopii zapasowych baz danych klientów.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Redis",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "5c9c7ae3833e6d09",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2842,7 +2977,15 @@
   "published": "2026-12-17T13:20:15+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "5ee88e0fc525fc70",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2854,7 +2997,15 @@
   "published": "2026-12-17T13:08:42+00:00",
   "summary": "Grupa Orlen oficjalnie potwierdziła, że przed południem jej infrastruktura padła ofiarą poważnego cyberataku.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "a764a0c9311eac03",
   "first_seen": "2026-12-18T20:20:59+00:00"
  },
@@ -2866,7 +3017,15 @@
   "published": "2026-12-17T12:55:00+00:00",
   "summary": "Cyberatak na Orlen. Rafineria pracuje w trybie wyspowym",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "7dde7a1ef2dac486",
   "first_seen": "2026-12-18T20:20:57+00:00"
  },
@@ -2878,7 +3037,15 @@
   "published": "2026-12-17T12:27:00+00:00",
   "summary": "Doszło do ataku hakerskiego na Orlen. Prawdopodobnie odpowiadają za niego Rosjanie. Może być problem z płatnościami na stacjach. Cyberatak na Orlen Orlen poinformował, że dzisiaj przed południem doszło do poważnego cyberataku na infrastrukturę firmy. Koncern ostrzega, że może być problem z płatnościami kartą na stacjach paliw. Dzisiaj przed południem doszło do poważnego cyberataku na infrastruktu…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "946049e81ad071f4",
   "first_seen": "2026-12-18T19:59:53+00:00"
  },
@@ -2890,7 +3057,15 @@
   "published": "2026-12-17T12:22:21+00:00",
   "summary": "Wielu czytelników zgłaszało nam dzisiaj problemy z działaniem systemów IT Orlen (w szczególności problemy z płatnościami kartami na stacjach Orlen). Zapytaliśmy Biuro Prasowe Orlen o komentarz do sprawy. W krótkim czasie otrzymaliśmy taką odpowiedź: Dzisiaj przed południem doszło do poważnego cyberataku na infrastrukturę ORLEN. Nasze rafinerie i zakłady energetyczne działają... Artykuł Poważny cy…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "bd78e089c45ecaf4",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -2902,7 +3077,15 @@
   "published": "2026-12-17T12:12:30+00:00",
   "summary": "„Dzisiaj przed południem doszło do poważnego cyberataku na infrastrukturę ORLEN” – przekazała spółka w oficjalnym komunikacie. Na stacjach występują problemy z bezgotówkowymi płatnościami za paliwo.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ORLEN",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "b7d56d9f4de27326",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2914,7 +3097,15 @@
   "published": "2026-12-17T12:12:30+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ORLEN",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "61d907207e6f4d6c",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2926,7 +3117,15 @@
   "published": "2026-12-17T11:48:00+00:00",
   "summary": "Poważny wyciek danych u polskiego ubezpieczyciela. Wykradziono PESEL-e byłych klientów",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "4a35452ac77317a9",
   "first_seen": "2026-12-18T20:20:57+00:00"
  },
@@ -2938,7 +3137,15 @@
   "published": "2026-12-17T11:48:00+00:00",
   "summary": "via Spider's Web",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "5dc4e64ed9ac2c3c",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2950,7 +3157,15 @@
   "published": "2026-12-17T11:46:14+00:00",
   "summary": "Business Insider Polska przekazał, że Orlen miał paść ofiarą cyberataku, który doprowadził m.in. do „czasowego zamrożenia części systemów informatycznych koncernu”. Możliwe są m.in. problemy z płatnościami.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "37a693dfcf325fd8",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2962,7 +3177,15 @@
   "published": "2026-12-17T11:46:14+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "7cf36cba346bb95e",
   "first_seen": "2026-12-21T06:05:28+00:00"
  },
@@ -2974,7 +3197,15 @@
   "published": "2026-12-17T10:37:32+00:00",
   "summary": "Rządowy portal „Bezpieczne Dane” został zasilony o e-maile użytkowników serwisu _bilety.polregio.pl_, skąd w listopadzie br. wyciekły dane tysięcy użytkowników. Zainteresowani mogą za darmo sprawdzić, czy ich dane zostały skradzione.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "POLREGIO",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "0ead0eaa35383cd2",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -2986,7 +3217,15 @@
   "published": "2026-12-17T10:37:32+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "POLREGIO",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "1f2cc308430463b9",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -2998,7 +3237,15 @@
   "published": "2026-12-17T07:44:30+00:00",
   "summary": "Wyciekły dane ze sklepu internetowego OMEGA. Producent zegarków wskazuje, że incydent dotyczy zamówień złożonych w latach 2017-2021. Firma ostrzega klientów przed konsekwencjami incydentami.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "OMEGA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "d72ce41834777f40",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -3010,7 +3257,15 @@
   "published": "2026-12-17T07:44:30+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "OMEGA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "3cc28418eadb3bc5",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3022,7 +3277,15 @@
   "published": "2026-12-17T07:44:30+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "OMEGA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "b04e252e689dd520",
   "first_seen": "2026-12-19T11:05:27+00:00"
  },
@@ -3034,7 +3297,15 @@
   "published": "2026-12-17T05:58:12+00:00",
   "summary": "Hakerzy zaatakowali federalny system komunikacji kryzysowej w Stanach Zjednoczonych. Uzyskali dostęp do baz danych z informacjami na temat pracowników Departamentu Sprawiedliwości USA, w tym organów ścigania – podaje Forbes. Sprawcy mieli sięgnąć po znane narzędzie sztucznej inteligencji i wykorzystać głośną w ostatnim czasie podatność w oprogramowaniu Microsoftu.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Departament Sprawiedliwości USA",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "0f6199e955aee379",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -3048,7 +3319,14 @@
   "kind": "news",
   "extra": {
    "domain": "tauron.pl",
-   "victim": "TAURON Sprzedaż"
+   "victim": "TAURON Sprzedaż",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "TAURON",
+    "date": null,
+    "attack": "wyciek"
+   }
   },
   "id": "66737f7c230bb258",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -3063,7 +3341,14 @@
   "kind": "news",
   "extra": {
    "domain": "orlen.pl",
-   "victim": "Orlen"
+   "victim": "Orlen",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie"
+   }
   },
   "id": "b8f47f2ba13de9d5",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -3124,7 +3409,15 @@
   "published": "2026-12-16T13:40:02+00:00",
   "summary": "CyberFolks poinformowało o uzyskaniu dostępu przez osobę nieuprawnioną do jednego z serwerów, który był wykorzystywany do świadczenia usług hostingowych. Wykorzystano podatność w oprogramowaniu open-source. Atak miał być wsparty przez sztuczną inteligencję. Mowa o frameworku „artex”.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "CyberFolks",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "3be89f371cb5321b",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -3136,7 +3429,15 @@
   "published": "2026-12-16T13:00:38+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "1700cbae1a7d33cd",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3148,7 +3449,15 @@
   "published": "2026-12-16T13:00:00+00:00",
   "summary": "Japoński producent rozwiązań z zakresu cyberbezpieczeństwa Trend Micro poinformował o wycieku danych części swoich klientów. Sprawcy wykorzystali krytyczną podatność w oprogramowaniu Microsoftu, która w ostatnich dniach była wykorzystywana w cyberatakach na całym świecie.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Trend Micro",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "ab63d44cf62fb45e",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -3160,7 +3469,15 @@
   "published": "2026-12-16T13:00:00+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Trend Micro",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "cc22a72bb9f41425",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3172,7 +3489,15 @@
   "published": "2026-12-16T11:00:00+00:00",
   "summary": "Narzędzia do obsługi incydentów muszą chronić zarówno poufność zgłoszeń, jak i integralność informacji o zagrożeniach. Podczas analizy bezpieczeństwa pięciu projektów wykryliśmy podatności, którym przypisano łącznie 44 identyfikatory CVE. Niektóre z tych błędów pozwalały osobom nieuprawnionym czytać prywatne wiadomości lub modyfikować współdzielone dane o zagrożeniach. W badaniach wykorzystaliśmy…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "97f5794f9d044d04",
   "first_seen": "2026-12-18T21:38:57+00:00"
  },
@@ -3184,7 +3509,15 @@
   "published": "2026-12-16T10:38:00+00:00",
   "summary": "via RMF24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "0c85c9e965860158",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3196,7 +3529,15 @@
   "published": "2026-12-16T10:35:59+00:00",
   "summary": "Vienna Life, jeden z większych polskich ubezpieczycieli, padł ofiarą cyberataku skutkującego wyciekiem danych. Zdarzenie objęło „wyłącznie spółki w Polsce”. Rzeczniczka prasowa firmy przekazała Polskiej Agencji Prasowej, że dotychczasowe analizy nie wykazały, aby naruszenie obejmowało dane wrażliwe (m.in. o zdrowiu).",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "3121cae46b3320bc",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -3208,7 +3549,15 @@
   "published": "2026-12-16T10:35:59+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "47f700a320b0864c",
   "first_seen": "2026-12-19T18:53:28+00:00"
  },
@@ -3220,7 +3569,15 @@
   "published": "2026-12-16T10:07:53+00:00",
   "summary": "Czechy były o krok od paraliżu państwowych systemów informatycznych. Jak poinformował premier Andrej Babiš, dzięki szybkiej reakcji pracowników Ministerstwa Spraw Wewnętrznych udało się uniknąć poważniejszych konsekwencji cyberataku, które mogły dotknąć również sektora bankowego.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "86f229ca6ca5b745",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -3232,7 +3589,15 @@
   "published": "2026-12-16T09:45:00+00:00",
   "summary": "via Telepolis.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "74db53671eb5ce12",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3244,7 +3609,15 @@
   "published": "2026-12-16T09:18:24+00:00",
   "summary": "Vienna Life informuje: W wyniku cyberataku na jeden z naszych systemów dane osobowe części naszych klientów trafiły do osób nieuprawnionych. Podejrzaną aktywność wykryliśmy 5 grudnia, a 8 grudnia potwierdziliśmy, że doszło do cyberataku. W piśmie wysłanym do klientów istnieje jeszcze dopisek: 8 grudnia potwierdziliśmy, że doszło do cyberataku, w wyniku... Artykuł Wyciek z Vienna Life (w szczególn…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "cefd421a70010852",
   "first_seen": "2026-12-18T19:48:22+00:00"
  },
@@ -3256,7 +3629,15 @@
   "published": "2026-12-16T09:18:00+00:00",
   "summary": "via Sekurak",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "eb9d0f5e6ec333dd",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3268,7 +3649,15 @@
   "published": "2026-12-16T08:06:02+00:00",
   "summary": "via Next Gazeta.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "35117da120b62cb5",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3280,7 +3669,15 @@
   "published": "2026-12-16T07:00:00+00:00",
   "summary": "Nawet firmy stojące na straży cyberbezpieczeństwa nie są odporne na skutki krytycznych podatności. Trend Micro potwierdziło naruszenie bezpieczeństwa, w wyniku którego nieuprawnione osoby uzyskały dostęp do danych użytkowników portalu partnerskiego. Atak wykorzystał lukę NemesIIS w środowisku Microsoft ASP.NET, umożliwiającą zdalne wykonanie kodu bez uwierzytelnienia. Incydent pokazuje, jak niebe…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Trend Micro",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "ea03374c90157a38",
   "first_seen": "2026-12-18T20:44:14+00:00"
  },
@@ -3292,7 +3689,15 @@
   "published": "2026-12-16T05:04:35+00:00",
   "summary": "via Zero.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "89189b195494f600",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3656,7 +4061,15 @@
   "published": "2026-12-15T17:12:30+00:00",
   "summary": "via Rzeczpospolita",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "233316e95afd9b8e",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3668,7 +4081,15 @@
   "published": "2026-12-15T16:50:39+00:00",
   "summary": "via XYZ",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "99c5ef79f480be92",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3680,7 +4101,15 @@
   "published": "2026-12-15T16:22:49+00:00",
   "summary": "Hiszpański operator płatności Redsys poinformował o cyberataku, do którego doszło podczas Cyber Monday. Według szacunków firmy, zagrożonie dotyczy około 500 tys. kart płatniczych, w tym kart zagranicznych.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Redsys",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "9d01c7dbae89ac40",
   "first_seen": "2026-12-18T19:48:23+00:00"
  },
@@ -3692,7 +4121,15 @@
   "published": "2026-12-15T16:18:33+00:00",
   "summary": "HashiCorp, firma znana w branży IT z uwagi na swoje produkty stosowane w rozwiązaniach chmurowych, w ubiegłym tygodniu padła ofiarą sprytnego, ale jednocześnie trywialnego ataku. W projekcie Vault, który służy do bezpiecznego przechowywania dostępów używanych przede wszystkim w trakcie wdrożeń, na GitHub został utworzony nowy branch ze zmianami w GitHub Actions. Autorem zmiany był oficjalny […]",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "HashiCorp",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "50c395c36158b259",
   "first_seen": "2026-12-18T20:44:15+00:00"
  },
@@ -3704,7 +4141,15 @@
   "published": "2026-12-15T15:38:00+00:00",
   "summary": "via DlaHandlu.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Douglasa",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "d5b27da2a95104e4",
   "first_seen": "2026-12-19T11:05:27+00:00"
  },
@@ -3716,7 +4161,15 @@
   "published": "2026-12-15T15:11:14+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "0cab2657bc0e29ed",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3728,7 +4181,15 @@
   "published": "2026-12-15T13:37:42+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "7bde6380f0a2be5d",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
@@ -3740,7 +4201,15 @@
   "published": "2026-12-15T12:50:02+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "80e03755b2e6cfa2",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -3752,7 +4221,15 @@
   "published": "2026-12-15T11:59:15+00:00",
   "summary": "via Gazeta Prawna",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "e70e83840d563bf4",
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
