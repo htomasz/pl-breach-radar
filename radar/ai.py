@@ -72,10 +72,11 @@ SYSTEM = (
     "- cat, pierwsza pasująca kategoria:\n"
     "  'reklama' = promocja produktu, usługi, szkolenia, webinaru, konferencji, konsultacji lub konkursu;\n"
     "  'incydent' = konkretne zdarzenie u konkretnej ofiary, także nienazwanej (np. 'znana drogeria'): wyciek, "
-    "włamanie, atak, okup, awaria po ataku, kara za naruszenie ochrony danych albo dalszy ciąg takiej sprawy;\n"
+    "włamanie, atak, okup, awaria po ataku, kara za naruszenie ochrony danych albo dalszy ciąg takiej sprawy "
+    "(komunikaty, śledztwo, ocena ekspertów, reakcja rządu), jeśli wpis wymienia zaatakowanego;\n"
     "  'poradnik' = porady, jak się chronić, analizy, statystyki, prognozy, wywiady i zestawienia bez jednego "
     "głównego zdarzenia;\n"
-    "  'inne' = cała reszta: polityka, przepisy i narady po atakach, stanowiska urzędów, premiery sprzętu i gier, "
+    "  'inne' = cała reszta: polityka i przepisy bez wskazania ofiary, stanowiska urzędów, premiery sprzętu i gier, "
     "przecieki o produktach, zdarzenia niezwiązane z cyberbezpieczeństwem.\n"
     "- firm: kto STRACIŁ dane albo został zaatakowany lub ukarany, w mianowniku ('Tauron', 'IKEA', "
     "'Poczta Polska', a nie 'Ikei', 'Poczty Polskiej'). Nazwa musi być wprost w t, o lub s; nie zgaduj na "
@@ -99,7 +100,8 @@ SYSTEM = (
     "'UODO ukarał Medorę za zgubiony pendrive' → incydent, firm 'Medora', attack 'wyciek'\n"
     "'Lekarz nie odpowiadał UODO. Jest kara' → incydent, firm '', attack 'inne'\n"
     "'Znana sieć sklepów ostrzega klientów przed wyciekiem' → incydent, firm '', attack 'wyciek'\n"
-    "'Po ataku na Zefirię minister zapowiada nową ustawę' → inne, firm '', attack 'inne'\n"
+    "'Atak na Zefirię. Rząd wzywa prezesa spółki' → incydent, firm 'Zefiria', attack 'wlamanie'\n"
+    "'Minister zapowiada ustawę o cyberbezpieczeństwie' → inne, firm '', attack 'inne'\n"
     "'Rekordowa liczba wycieków. Co nas czeka za rok?' → poradnik, firm '', attack 'inne'\n"
     "'Nowy telefon Zefirii wyciekł przed premierą' → inne, firm '', attack 'inne'\n"
     "Odpowiedz wyłącznie obiektem JSON {\"wyniki\": [{\"id\": 1, \"cat\": \"...\", \"firm\": \"...\", "
@@ -533,8 +535,24 @@ def recheck_items(items: list[Item], cfg: dict, session: requests.Session, call=
 
 
 def hidden(i: Item, hide: list[str] | tuple[str, ...]) -> bool:
-    """Wpis, który AI uznało za poradnik, reklamę albo rzecz nie na temat (kategorie z config.yaml → ai.hide)."""
-    return i.kind == "news" and (i.extra.get("ai") or {}).get("cat") in set(hide or ())
+    """Wpis, który AI uznało za poradnik, reklamę albo rzecz nie na temat (kategorie z config.yaml → ai.hide).
+    W razie wątpliwości pokazujemy: zbędny wpis przeszkadza mniej niż przegapiona sprawa."""
+    a = i.extra.get("ai") or {}
+    return i.kind == "news" and a.get("cat") in set(hide or ()) and not _doubtful(i, a)
+
+
+# atak lub kradzież danych nazwane wprost; samo „wyciekł”, „incydent” i „zhakował” za często dotyczą gier i telefonów
+_ATTACK = re.compile(r"cyberatak|cybernapad|ransomware|\batak\w* hakersk|\bhakerz|\bhakerów|zhakowan|zhackowan"
+                     r"|wyciek\w* danych|wyciekły dane|kradzież\w* danych|kradzieży danych|wykrad\w+ dan", re.I)
+
+
+def _doubtful(i: Item, a: dict) -> bool:
+    """„Inne” o ataku (narada po cyberataku na Orlen) to zwykle dalszy ciąg sprawy. „Poradnik”, przy którym
+    model sam podał rodzaj ataku, to sprzeczna odpowiedź. Działa od razu, także na wpisy ocenione wcześniej."""
+    if a.get("cat") == "inne":
+        text = f"{i.title} {_clip(i.summary)}" if a.get("firm") else i.title
+        return bool(_ATTACK.search(text))
+    return a.get("cat") == "poradnik" and a.get("attack") not in (None, "inne") and bool(_ATTACK.search(i.title))
 
 
 if __name__ == "__main__":

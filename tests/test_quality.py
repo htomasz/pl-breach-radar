@@ -140,6 +140,34 @@ def test_severity_matches_word_starts():
     assert item_severity(_i("Wyciek w Xyz"), {"critical_entities": ["xyz"]}) == 2
 
 
+# ── w razie wątpliwości pokazuj ─────────────────────────
+
+HIDE = ("poradnik", "reklama", "inne")
+
+
+@pytest.mark.parametrize("title,firm", [
+    ("Cyberataki na Orlen i Tauron. Rząd wezwał prezesów spółek", "Orlen, Tauron"),
+    ("Cyberatak, rosyjski ślad i lekcja dla Orlenu. Ekspertka ocenia reakcję spółki", None),
+    ("Kolejne cyberataki w Polsce. Wicemarszałek wskazuje na ministra Tuska", None),
+])
+@pytest.mark.parametrize("version", [2, ai.VERSION])
+def test_follow_up_of_an_attack_stays_visible(title, firm, version):
+    assert not ai.hidden(_i(title, v=version, cat="inne", firm=firm, attack="inne"), HIDE)
+
+
+def test_noise_and_guides_stay_hidden():
+    for title in ("GTA 6 Online wycieka. Ujawniam wszystko, co wiemy", "Google Pixel 11a wyciekł kilka miesięcy przed premierą",
+                  "Niezidentyfikowane światła nad Oklahomą. Piloci zgłosili nietypowy incydent",
+                  'Żabka bierze polską ligę. "Nikt nie zhakował tego konta"', "Przedstawiciele UODO z wizytą w Szczecinie"):
+        assert ai.hidden(_i(title, cat="inne", attack="inne"), HIDE), title
+    guide = "Wyciek danych może być wszędzie. Tak ograniczysz ryzyko"
+    assert ai.hidden(_i(guide, cat="poradnik", attack="inne"), HIDE)
+    assert not ai.hidden(_i(guide, cat="poradnik", attack="wyciek"), HIDE)       # sprzeczna odpowiedź modelu
+    assert ai.hidden(_i("Cyberatak? Kup nasz antywirus", cat="reklama", attack="wyciek"), HIDE)
+    assert not ai.hidden(_i("Narada w ministerstwie", "Po cyberataku na Orlen", cat="inne", firm="Orlen"), HIDE)
+    assert ai.hidden(_i("Nowy telefon Google", "Specyfikacja wyciekła", cat="inne", firm="Google"), HIDE)
+
+
 # ── wzorzec ────────────────────────────────────────
 
 def test_gold_set_is_consistent_and_scored():

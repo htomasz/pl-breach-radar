@@ -53,6 +53,9 @@ albo lokalnie `python -m radar.evaluate`. Wynik: ile kategorii, firm i typów at
 Jeden pomiar zużywa zwykle ok. 1000–1500 neuronów (szacunek, poza dziennym bezpiecznikiem radaru), niczego nie zapisuje i nie zmienia strony. Gdy radar pomyli się na stronie,
 dopisz ten wpis do wzorca.
 
+**W razie wątpliwości wpis zostaje na liście.** „Inne”, które mówi wprost o ataku albo kradzieży danych
+(np. narada rządu po cyberataku), i „poradnik”, przy którym model sam podał rodzaj ataku, nie są ukrywane.
+
 **Dzienny bezpiecznik.** Radar liczy zużyte neurony (`data/ai-usage.json`, dni w UTC) i przerywa pytania po
 `ai.daily_neurons` (8000 z darmowych 10 000). Zaległe oceny i porównanie modeli zostawiają z tego jeszcze
 `ai.reserve_new` dla nowych wpisów. Po dojściu do limitu wpisy grupują reguły, a AI wraca następnego dnia.

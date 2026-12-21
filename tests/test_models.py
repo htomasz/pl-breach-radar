@@ -126,7 +126,7 @@ def test_compare_one_model_per_run_once_and_only_without_backlog(tmp_path):
     data = json.loads(p.read_text())["modele"]
     n = len(evaluate.load())
     assert set(data) == {LLAMA, OSS, GEMMA} and data[OSS]["wpisy"] == n and data[OSS]["bez_odpowiedzi"] == 0
-    assert set(data[OSS]["wynik"]) == {"kategoria", "firma", "atak", "dane"} and data[OSS]["pomylki"]
+    assert set(data[OSS]["wynik"]) == {"kategoria", "widoczne", "firma", "atak", "dane"} and data[OSS]["pomylki"]
     assert data[OSS]["tokeny"][0] == 1000 * -(-n // 15) and not data[OSS]["tokeny_szacowane"]
     assert b.used > 0 and "sekret-token" not in p.read_text()
 

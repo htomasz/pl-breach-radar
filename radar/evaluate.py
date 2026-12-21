@@ -44,6 +44,9 @@ def check(answer: dict | None, gold: dict) -> dict[str, bool]:
     a = answer or {}
     out = {"kategoria": a.get("cat") in gold["cat"]}
     if gold["cat"] == ["incydent"]:
+        it = Item("ocena", "Ocena", gold["t"], "", f"{gold['d']}T12:00:00+00:00", summary=gold.get("s", ""))
+        it.extra["ai"] = a
+        out["widoczne"] = not ai.hidden(it, ("poradnik", "reklama", "inne"))    # ukryta sprawa to najgorszy błąd
         out["firma"] = any(_firms(a.get("firm")) == _firms(f) for f in gold["firm"])
         out["atak"] = a.get("attack") in gold["attack"]
         if "data" in gold:          # tylko wpisy, w których pada nazwa jakichś danych
