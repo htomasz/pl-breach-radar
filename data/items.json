@@ -1,5 +1,105 @@
 [
  {
+  "source": "money",
+  "source_name": "money.pl",
+  "title": "Lawinowy przyrost cyberataków. KNF: klientów banków czeka duża zmiana",
+  "url": "https://www.money.pl/gielda/lawinowy-przyrost-cyberatakow-knf-klientow-bankow-czeka-duza-zmiana-7364034967525856a.html",
+  "published": "2026-12-21T15:34:26+00:00",
+  "summary": "Komisja Nadzoru Finansowego przyznaje, że liczba cyberataków na sektor finansowy rośnie lawinowo. Jednocześnie uspokaja, że pieniądze w bankach są bezpieczne. W razie ataku klienci muszą jednak być gotowi na zawieszenie dostępu do niektórych usług. – Przyzwyczailiśmy się do wygodnych płatności, ale to nie jest dane raz na zawsze – mówi szef KNF, Jacek Jastrzębski.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "8bf6a0bdeff5ca5b",
+  "first_seen": "2026-12-21T16:05:44+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Recepty na silne leki i cudze dane. Lekarz ukarany przez UODO",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/prywatnosc/recepty-na-silne-leki-i-cudze-dane-lekarz-ukarany-przez-uodo",
+  "published": "2026-12-21T15:23:19+00:00",
+  "summary": "Lekarz z Mazowsza miał przez ponad rok wystawiać recepty na dane osobowe mężczyzny, który się u niego nie leczył. Prezes Urzędu Ochrony Danych Osobowych nałożył karę w wysokości 20 tys. złotych na lekarza prowadzącego prywatną praktykę z racji na wielokrotne odmawianie złożenia wyjaśnień w sprawie. _„Kara ma być skuteczna i odstraszająca – ma wymóc zmianę postawy lekarza wobec sprawy z zakresu pr…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "UODO",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "ab7d098d4de1d27f",
+  "first_seen": "2026-12-21T16:05:19+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Recepty na silne leki i cudze dane. Lekarz ukarany przez UODO",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcFFFRUxSdl9QYS1pTVhSNUE3NUlpdmlBTk1RZjJyQjBaRHlYdG9SX2RjS3MydDF4UkJIY1pJSHRPdGJPdjVzWkw0Nmg0NDFFTGNHMlN0cXJydWY3UnM5NHdEMG5Ed053ZDdMalVEMktZQ3J4YzNZRUJBYWIxczFhVHJUZkt4VnlaRXlsbndYRkJzLVE3YTljOVN3enJocGREMUl5aUJOS21EYVFDMGFIOEdYWWN1SU9E?oc=5",
+  "published": "2026-12-21T15:23:19+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "UODO",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "a945e015999bcd4c",
+  "first_seen": "2026-12-21T16:05:28+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Jak to dobrze, że mnie nie stać. Wyciekły dane klientów Rolexa",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/rolex-wyciek-danych-wyciek-danych-klientow-bezpieczenstwo-cyberatak",
+  "published": "2026-12-21T15:23:00+00:00",
+  "summary": "Do tej pory myślałem, że brak takiego zegarka oznacza, że nie jestem bogaty. Od dziś wiem, że to dowód na to, że dbam o swoje bezpieczeństwo. Rolex właśnie potwierdził, że padł ofiarą cyberataku, na skutek którego wyciekły dane klientów. Do incydentu doszło na początku grudnia. Dość niepokojące jest więc to, że informacja o wycieku została opublikowana dopiero w minioną sobotę, czyli 19 grudnia.…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Rolexa",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "f7510a37d18b9087",
+  "first_seen": "2026-12-21T16:05:20+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "GTA 6 Online wycieka. Ujawniam wszystko, co wiemy",
+  "url": "https://spidersweb.pl/2026/12/gta-6-online-wycieka-ujawniam-wszystko-co-wiemy.html",
+  "published": "2026-12-21T15:17:00+00:00",
+  "summary": "GTA 6 Online wycieka. Ujawniam wszystko, co wiemy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "1fbec99328b27dd2",
+  "first_seen": "2026-12-21T16:05:21+00:00"
+ },
+ {
   "source": "spidersweb",
   "source_name": "Spider's Web",
   "title": "Wyciek danych z Eurostara. Oszuści mogą znać numer twojej rezerwacji",
