@@ -9,11 +9,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "a92f3b72e3d146de",
@@ -29,11 +30,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Ikei",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "daade96e03cb6b5e",
@@ -49,11 +51,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Ikea",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "64e614ebb15e4e16",
@@ -69,11 +72,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "ebb9cbe4ed59dd2a",
@@ -89,11 +93,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "479edfdd792c70fe",
@@ -109,11 +114,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "aac72ffda75dee6f",
@@ -129,11 +135,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "852934b01eb694f4",
@@ -149,11 +156,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "97bd556edf027b35",
@@ -169,11 +177,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Ikei",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "d577226f0faa1ac3",
@@ -189,11 +198,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Ikea",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "036e16cc28ebb611",
@@ -209,11 +219,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "33121de6f7cb9362",
@@ -229,11 +240,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f8c1fb36cec33ff4",
@@ -249,11 +261,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "d7bf73e439b56ba7",
@@ -269,11 +282,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "68fa6555da242ce6",
@@ -289,11 +303,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Orlen",
     "date": "2026-12-17",
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "ac035d4674eb87c0",
@@ -309,11 +324,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "a40d87953e84ddc2",
@@ -329,11 +345,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "AU10TIX",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "42aeb9cc4210b0b2",
@@ -349,11 +366,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "5ed3ace3112d6163",
@@ -369,11 +387,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "8bf6a0bdeff5ca5b",
@@ -389,11 +408,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
    }
   },
   "id": "ab7d098d4de1d27f",
@@ -409,11 +431,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
    }
   },
   "id": "a945e015999bcd4c",
@@ -429,11 +454,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Rolex",
-    "date": null,
-    "attack": "wyciek"
+    "date": "2024-12-01",
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f7510a37d18b9087",
@@ -449,11 +475,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "1fbec99328b27dd2",
@@ -469,11 +496,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "09805df0aef5e5f9",
@@ -489,11 +517,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "4ee7e3b311737bae",
@@ -509,11 +538,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Caixa Geral de Depositos",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "c369a588cde621d8",
@@ -529,11 +559,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "7c2169d2312f5028",
@@ -549,11 +580,15 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "urodzenie"
+    ]
    }
   },
   "id": "8786c341c57b5c2c",
@@ -569,11 +604,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "7bda1340791b1159",
@@ -591,11 +627,12 @@
    "orig_title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
    "translated": "google",
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Orlen, Tauron",
+    "firm": "Orlen,Tauron",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "13b3914300d0595b",
@@ -611,11 +648,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "AT&T",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "f8423362af24e945",
@@ -631,11 +669,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "76eb90ce4e1e4bd7",
@@ -651,11 +690,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
-    "firm": null,
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "bd234ea09f4dc56e",
@@ -671,11 +711,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
-    "firm": "Orlen",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "da227130d1a59563",
@@ -691,11 +732,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "fba37a7d06ad8a7f",
@@ -711,11 +753,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "584ca0c6f4381890",
@@ -731,11 +774,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "ee9be64cbb7d963e",
@@ -751,11 +795,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "cd8ab0bb6a494b00",
@@ -771,11 +816,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
-    "firm": "Orlen",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "f309373488da13b6",
@@ -791,11 +837,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
+    "v": 3,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "ed6acd713de06cdb",
@@ -1917,7 +1964,14 @@
   "extra": {
    "domain": "pepper.pl",
    "severity_override": null,
-   "file": "2026-12-18-pepper-pl.yaml"
+   "file": "2026-12-18-pepper-pl.yaml",
+   "data_leaked": [
+    "nazwa użytkownika",
+    "email",
+    "ID użytkownika",
+    "hash hasła",
+    "data rejestracji"
+   ]
   },
   "id": "rep-2026-12-18-pepper-pl",
   "first_seen": "2026-12-18T21:19:11+00:00"
