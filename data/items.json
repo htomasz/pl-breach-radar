@@ -1,5 +1,47 @@
 [
  {
+  "source": "helpnetsecurity",
+  "source_name": "Help Net Security",
+  "title": "Cyberataki uderzyły w dwie polskie firmy energetyczne, powodując zakłócenia usług i możliwą kradzież danych",
+  "url": "https://www.helpnetsecurity.com/2026/12/21/poland-energy-companies-cyberattacks-orlen-tauron/",
+  "published": "2026-12-21T12:59:31+00:00",
+  "summary": "Two Polish energy companies, Orlen and Tauron, experienced cyber incidents that disrupted operations and may have exposed customer data. Orlen fuel deliveries and card payments disrupted Orlen, an oil and fuel company with refineries in Poland, Lithuania and Czechia and some 3,500 fuel stations in seven countries, wrote on X that its infrastructure had been hit by “a serious cyberattack”. Its ref…",
+  "kind": "news",
+  "extra": {
+   "orig_title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
+   "translated": "google",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "13b3914300d0595b",
+  "first_seen": "2026-12-21T13:05:30+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "AT&T zapłaci 59 mln dolarów po wycieku danych klientów. Do Illinois trafi 3,7 mln dolarów",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNMXExcTliSkNwLWJ0YkVDS1NZSVJPMzYyNXpjcm1iazBXYzdZUzFtWnVuQW5wbko5VDZva0x2RzFxa2wxWTFHcTBZak5ZakdsXzg3eWpxTE5QbWZ6VlVuMVAtZFp2MC1ZRVMyXzF4bzltNGc2R0NTMFBWbWx6cGV4NkRfcENFNnJ0S3FGMmlIQVdrbjNjblpKSEFYSmVEYmUwSG5EYlU0UXJyZjVzQXFaT2cwd3NMVms1?oc=5",
+  "published": "2026-12-21T12:15:50+00:00",
+  "summary": "via Deon24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "AT&T",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "f8423362af24e945",
+  "first_seen": "2026-12-21T13:05:26+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "„Drastyczny wzrost cyberataków”. Są nowe rekomendacje dla spółek Skarbu Państwa",
@@ -60,6 +102,26 @@
   "first_seen": "2026-12-21T12:05:19+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hakerzy zaatakowali browar. Możliwy wyciek danych z Carlsberg Polska",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNER4MGNnYmVJNFBFa2FHMnN5dUswMjhQN3NEYnl5Z1QyM2ZseHFORXhCSmNwSUVuV1BPYWlITk5aNHdlbWFpTXhyb1hPVHlHTk94X1IyZWk1c052bXptYkdXTG81Uk5wNXFRS0d6dGVCbjJjVkJDQ0FzaHJjTkJoUzRValNfeS1TV01Xd1NtdzItNWwyODhPdHhCdGx2RGZkM3RzSWZyMERtMXgxRzBmSlQzeUQ3R1RHSDN4b3RVR0pkc1U?oc=5",
+  "published": "2026-12-21T11:25:00+00:00",
+  "summary": "via Newsmax Polska",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Carlsberg Polska",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "fba37a7d06ad8a7f",
+  "first_seen": "2026-12-21T13:05:26+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Lekarz wystawiał recepty na dane mężczyzny, którego nie leczył. UODO nałożył ponad 20 tys. zł kary",
@@ -78,6 +140,26 @@
   },
   "id": "584ca0c6f4381890",
   "first_seen": "2026-12-21T12:05:26+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Rekomendacje dla spółek Skarbu Państwa po cyberatakach. \"System się zmienia, musimy reagować\"",
+  "url": "https://tvn24.pl/biznes/z-kraju/ataki-na-orlen-i-traun-wojciech-balczun-i-tomasz-siemoniak-spotkali-sie-z-prezesami-spolek-skarbu-panstwa-wykaz-dla-spolek-gotowy-st9398735",
+  "published": "2026-12-21T11:03:09+00:00",
+  "summary": "Spółki Skarbu Państwa dostaną rekomendacje dotyczące odporności cyfrowej - poinformował w trakcie poniedziałkowej konferencji minister aktywów państwowych Wojciech Balczun. W poniedziałek szef MAP i minister koordynator służb specjalnych Tomasz Siemoniak spotkali się z prezesami spółek Skarbu Państwa w związku z cyberatakami na Orlen i Tauron w ubiegłym tygodniu. - To, co się wydarzyło w Orlenie,…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "ee9be64cbb7d963e",
+  "first_seen": "2026-12-21T13:05:38+00:00"
  },
  {
   "source": "googlenews-uodo",
@@ -1984,6 +2066,26 @@
   },
   "id": "44d5e4f8d9b13204",
   "first_seen": "2026-12-18T19:48:23+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na dane.biznes.gov.pl. Mogły wyciec dane 5 tys. osób",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORVBFeHRKejZhUkZUWnFKRlp4RlZPSjh0UFRhTnF0aGNGZ25zQzVZcmdpRERySmctd2JBYnQ4TVVYQ1RIdFpsY1pDaS1mQjZXbmdqaGhfbjdJalhnTU9mNTV3X0hKNUxUNDRJVVVtcW1XS0U1VnhWQ1YtbHlKX29GdjE3ZUFYOWI1LVRsdWtWWkM1aXJBazFQMXRObkQweVJOcElhYjRUUmVjZ0RFVlBHd1lvb2Q?oc=5",
+  "published": "2026-12-18T11:11:43+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "biznes.gov.pl",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "cfa4c5a463ff4485",
+  "first_seen": "2026-12-21T13:05:26+00:00"
  },
  {
   "source": "googlenews",
@@ -5646,6 +5748,26 @@
   },
   "id": "3d5a98d69bd85eec",
   "first_seen": "2026-12-18T23:44:54+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z firmy kurierskiej. Przestępcy mogli zdobyć adresy i numery telefonów klientów",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUEd0aXY1Qnl6VjNOUTdqNDJXOGRvM2F1RGRkaGtka1NFeUxiUFdCWlJRa0hRU0JyNWJWUEk5TjBDX1FoakthTHlaLXMxUEV1QWROaVdRYnhMTEMzMEEteGoxak11YXFULUNZY0pfNHQ4akVLSnBIQTUyRk1mdi1qOWR4NHpwRHhlQkViVEUzdEQ2czNoenVic1hOS2J5R3VONmc2X01oVzJGZw?oc=5",
+  "published": "2026-12-11T08:00:00+00:00",
+  "summary": "via Fakt",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "f3cb956df3b503a8",
+  "first_seen": "2026-12-21T13:05:26+00:00"
  },
  {
   "source": "kapitanhack",
