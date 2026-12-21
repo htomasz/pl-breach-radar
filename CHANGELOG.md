@@ -4,6 +4,9 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Google i komunikatory: opis, adres kanoniczny i obrazek na każdej stronie, dane strukturalne schema.org, `404.html`, daty w `sitemap.xml`, miejsce na kody Search Console i Bing (`seo` w `config.yaml`).
+- Radar z banera jako ikona strony, także na ekranie głównym telefonu.
+- Czytelniejsze szare teksty (kontrast WCAG AA we wszystkich motywach), poprawny HTML, szybsze wczytywanie.
 - Początek strony dla każdego: wyszukiwarka firm i najważniejsze sprawy z ostatnich 7 dni.
 - Poradnik „Co zrobić, gdy wyciekły moje dane” (`co-zrobic.html`).
 - Trzy zasady bez wyjątków (2FA, każde hasło inne, menedżer haseł) na starcie, stronach firm i w poradniku.

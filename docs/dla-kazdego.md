@@ -25,5 +25,17 @@ Strona ma odpowiadać na dwa pytania: „czy to dotyczy mnie?” i „co mam zro
 
 ## Google
 
-`sitemap.xml` powstaje, gdy ustawione jest `SITE_URL` (w Actions zawsze). Zgłoś go w
-[Google Search Console](https://search.google.com/search-console), inaczej strony firm mogą długo czekać na zindeksowanie.
+Każda strona ma własny tytuł, opis, adres kanoniczny, obrazek do udostępniania i dane strukturalne (`radar/page.py`).
+`sitemap.xml` i adresy kanoniczne powstają, gdy ustawione jest `SITE_URL` (w Actions zawsze).
+
+Żeby Google szybciej znalazło strony firm:
+
+1. W [Google Search Console](https://search.google.com/search-console) dodaj usługę typu „Prefiks adresu URL” z adresem radaru.
+2. Wybierz metodę „tag HTML” i wklej samą wartość `content` do `seo.google` w `config.yaml`. Ten kod jest publiczny.
+3. Po następnym przebiegu kliknij „Zweryfikuj”, a potem w „Mapy witryn” zgłoś `sitemap.xml`.
+
+**Nie zmieniaj:** strony firm znanych tylko z deklaracji przestępców mają `noindex`, nie mają danych strukturalnych
+i nie ma ich w `sitemap.xml`. Narzędzia SEO mogą to wytknąć, ale to celowe.
+
+**Ograniczenia adresu `github.io/pl-breach-radar/`:** `robots.txt` działa tylko w katalogu głównym domeny (repo `htomasz.github.io`),
+a Google pokazuje [jedną ikonę na całą domenę](https://developers.google.com/search/docs/appearance/favicon-in-search), czyli tę ze strony głównej `htomasz.github.io`.
