@@ -17,12 +17,14 @@
   "url": "https://www.ransomware.live/group/Deadlock",
   "published": "2026-07-25T17:55:18.884181+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: Deadlock · Sektor: Healthcare · Domena: www.bioresearch.pl · BioResearch Group to Warsaw clinical research center specializing in early phases (I, FIH, SAD, MAD) and bioequivalence studiesThe company offers comprehensive services for the pharmaceutical and CRO sectors, with its own clinic and",
+  "summary": "Grupa: Deadlock · Sektor: Healthcare · Domena: www.bioresearch.pl · BioResearch Group to Warsaw clinical research center specializing in early phases (I, FIH, SAD, MAD) and bioequivalence studiesThe company offers comprehensive services for the pharmaceutical and CRO sectors, with its own clinic and laboratory.",
   "extra": {
    "domain": "www.bioresearch.pl",
    "group": "Deadlock",
-   "sector": "Healthcare"
-  }
+   "sector": "Healthcare",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "a8424db14e469846",
@@ -69,8 +71,10 @@
   "extra": {
    "domain": "www.livisto.pl",
    "group": "Deadlock",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "499976be74970691",

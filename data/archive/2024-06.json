@@ -10,8 +10,11 @@
   "summary": "Grupa: cloak · Sektor: Professional Services · Country: Poland",
   "extra": {
    "group": "cloak",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "domain": "",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "00b51c1198f80792",
@@ -34,11 +37,13 @@
   "url": "https://www.ransomware.live/group/blackbasta",
   "published": "2024-06-17T16:11:44.964015+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: blackbasta · Sektor: Manufacturing · Domena: wielton.com.pl · Wielton S.A. is one of the top three manufacturers of semi-trailers, trailers and car bodies in Europe and is among the top ten manufacturers in the industry. The Wielton Group’s mission is to create and deliver the best transport ",
+  "summary": "Grupa: blackbasta · Sektor: Manufacturing · Domena: wielton.com.pl · Wielton S.A. is one of the top three manufacturers of semi-trailers, trailers and car bodies in Europe and is among the top ten manufacturers in the industry. The Wielton Group’s mission is to create and deliver the best transport solutions for business. We dwell on four core values in our operatio…",
   "extra": {
    "domain": "wielton.com.pl",
    "group": "blackbasta",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

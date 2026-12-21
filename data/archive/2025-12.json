@@ -11,8 +11,10 @@
   "extra": {
    "domain": "mostykatowice.pl",
    "group": "lockbit5",
-   "sector": "Other"
-  }
+   "sector": "Other",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "d67ddb1f1a46967b",
@@ -26,8 +28,10 @@
   "extra": {
    "domain": "polhun.pl",
    "group": "safepay",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "ebeb7059e332cfe7",
@@ -41,7 +45,9 @@
   "extra": {
    "domain": "duhabex.pl",
    "group": "anubis",
-   "sector": "Transportation"
-  }
+   "sector": "Transportation",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

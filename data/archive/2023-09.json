@@ -7,11 +7,13 @@
   "url": "https://www.ransomware.live/group/cryptbb",
   "published": "2023-09-15T22:32:48.132235+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: cryptbb · Sektor: Professional Services · Domena: polanglo.pl · Polanglo SP. z O.o. is a network of bookstores and wholesalers operating since 1991 with an educational and language profile. Thanks to the dynamic development, we have been appreciated by the largest university publishing house ",
+  "summary": "Grupa: cryptbb · Sektor: Professional Services · Domena: polanglo.pl · Polanglo SP. z O.o. is a network of bookstores and wholesalers operating since 1991 with an educational and language profile. Thanks to the dynamic development, we have been appreciated by the largest university publishing house in the world – Oxford University Press. The Oxford University Press au…",
   "extra": {
    "domain": "polanglo.pl",
    "group": "cryptbb",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

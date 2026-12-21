@@ -11,8 +11,10 @@
   "extra": {
    "domain": "vtklegal.com",
    "group": "killsec",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "f373e4036dbceff4",
@@ -26,7 +28,9 @@
   "extra": {
    "domain": "gazomet.pl",
    "group": "alphalocker",
-   "sector": "Energy & Utilities"
-  }
+   "sector": "Energy & Utilities",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

@@ -11,8 +11,10 @@
   "extra": {
    "domain": "raich.net",
    "group": "AiLock",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "af28313760985f3e",
@@ -22,12 +24,14 @@
   "url": "https://www.ransomware.live/group/interlock",
   "published": "2026-04-15T19:15:18.072523+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: interlock · Sektor: Education · Domena: uw.edu.pl · The Faculty of Management at the University of Warsaw is a leading institution in the field of business education, offering a wide range of undergraduate and graduate programs that combine theory with practical experience. However, it is not",
+  "summary": "Grupa: interlock · Sektor: Education · Domena: uw.edu.pl · The Faculty of Management at the University of Warsaw is a leading institution in the field of business education, offering a wide range of undergraduate and graduate programs that combine theory with practical experience. However, it is not known for its high level of security and data storage rel…",
   "extra": {
    "domain": "uw.edu.pl",
    "group": "interlock",
-   "sector": "Education"
-  }
+   "sector": "Education",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "352141f405e0e355",
@@ -41,8 +45,10 @@
   "extra": {
    "domain": "glsteel.pl",
    "group": "coinbasecartel",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "161b89598879863d",
@@ -52,11 +58,13 @@
   "url": "https://www.ransomware.live/group/ALP-001",
   "published": "2026-04-03T10:35:08.283527+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: ALP-001 · Sektor: Technology · Domena: asseco-ce.com · Country: Slovakia , Revenue: $4.4 billion Storage: 230GB Description: Asseco Central Europe (Asseco CE) is one of the strongest software houses in Central and Eastern Europe. It is active in Slovakia, the Czech Republic, Hungary, Germany,",
+  "summary": "Grupa: ALP-001 · Sektor: Technology · Domena: asseco-ce.com · Country: Slovakia , Revenue: $4.4 billion Storage: 230GB Description: Asseco Central Europe (Asseco CE) is one of the strongest software houses in Central and Eastern Europe. It is active in Slovakia, the Czech Republic, Hungary, Germany, Austria and Switzerland. ** WE UPLOADED 24GB As Samples ** *…",
   "extra": {
    "domain": "asseco-ce.com",
    "group": "ALP-001",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

@@ -20,11 +20,13 @@
   "url": "https://www.ransomware.live/group/ransomhub",
   "published": "2025-01-15T03:34:08.943268+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: ransomhub · Sektor: Professional Services · Domena: eurocert.pl · [AI generated] Eurocert.pl is a Polish company specializing in the auditing and certification of management systems. They provide a wide range of services including ISO certification for quality management, environmental manage",
+  "summary": "Grupa: ransomhub · Sektor: Professional Services · Domena: eurocert.pl · [AI generated] Eurocert.pl is a Polish company specializing in the auditing and certification of management systems. They provide a wide range of services including ISO certification for quality management, environmental management, and food safety management systems. Eurocert.pl is recognized for…",
   "extra": {
    "domain": "eurocert.pl",
    "group": "ransomhub",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

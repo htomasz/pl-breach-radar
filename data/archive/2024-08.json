@@ -11,7 +11,9 @@
   "extra": {
    "domain": "briju.pl",
    "group": "helldown",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

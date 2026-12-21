@@ -29,12 +29,14 @@
   "url": "https://www.ransomware.live/group/m3rx",
   "published": "2026-09-29T20:30:19.592696+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: m3rx · Sektor: Technology · Domena: intense.pl · +48 124200150 , NTENSE Group is a Polish software development and IT consulting company founded in 2006. The company specializes in delivering highly customizable digital transformation enterprise software designed to optimize operational effic",
+  "summary": "Grupa: m3rx · Sektor: Technology · Domena: intense.pl · +48 124200150 , NTENSE Group is a Polish software development and IT consulting company founded in 2006. The company specializes in delivering highly customizable digital transformation enterprise software designed to optimize operational efficiency, automate workflows, and reduce corporate expendi…",
   "extra": {
    "domain": "intense.pl",
    "group": "m3rx",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "6663a862d8c71f37",

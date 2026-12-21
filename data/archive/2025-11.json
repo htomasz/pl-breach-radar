@@ -11,8 +11,10 @@
   "extra": {
    "domain": "marlexhc.pl",
    "group": "rhysida",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "b43af83f055ec319",
@@ -26,8 +28,10 @@
   "extra": {
    "domain": "www.mtoilet.pl",
    "group": "chaos",
-   "sector": "Retail & E-Commerce"
-  }
+   "sector": "Retail & E-Commerce",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "244bc096be1bbd41",
@@ -37,12 +41,14 @@
   "url": "https://www.ransomware.live/group/clop",
   "published": "2025-11-21T12:51:22.405445+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: clop · Sektor: Professional Services · Domena: FRONTROL.COM · [AI generated] \"FRONTROL.COM\" is an e-commerce platform that specializes in selling high-quality roller shutters for windows and doors. The company aims to produce and sell a wide range of security solutions. With their expertise i",
+  "summary": "Grupa: clop · Sektor: Professional Services · Domena: FRONTROL.COM · [AI generated] \"FRONTROL.COM\" is an e-commerce platform that specializes in selling high-quality roller shutters for windows and doors. The company aims to produce and sell a wide range of security solutions. With their expertise in the field, they provide customers with Robust, durable and aesthet…",
   "extra": {
    "domain": "FRONTROL.COM",
    "group": "clop",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "f56118b8ed16e14f",
@@ -56,7 +62,9 @@
   "extra": {
    "domain": "goldenline.com",
    "group": "warlock",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

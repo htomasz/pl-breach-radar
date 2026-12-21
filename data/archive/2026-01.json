@@ -7,12 +7,14 @@
   "url": "https://www.ransomware.live/group/payoutsking",
   "published": "2026-01-14T21:38:25.283934+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: payoutsking · Sektor: Agriculture and Food Production · Domena: chemirol.com · [AI generated] Chemirol is a Polish company acknowledged in the agricultural market for offering a wide variety of services including purchase of agricultural produce, supply of fertilizers, and fuel. It also engag",
+  "summary": "Grupa: payoutsking · Sektor: Agriculture and Food Production · Domena: chemirol.com · [AI generated] Chemirol is a Polish company acknowledged in the agricultural market for offering a wide variety of services including purchase of agricultural produce, supply of fertilizers, and fuel. It also engages in grain trading, milling, oil industry and provides financial consulting to farme…",
   "extra": {
    "domain": "chemirol.com",
    "group": "payoutsking",
-   "sector": "Agriculture and Food Production"
-  }
+   "sector": "Agriculture and Food Production",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "dc71564833c72818",
@@ -22,11 +24,13 @@
   "url": "https://www.ransomware.live/group/sinobi",
   "published": "2026-01-05T06:27:15.278219+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: sinobi · Sektor: Retail & E-Commerce · Domena: www.delko.com · Delko is a car repair network that helps people keep their vehicles running smoothly. With friendly local garages across France, they offer complete car maintenance, free estimates, and easy online booking. Their team focuses on f",
+  "summary": "Grupa: sinobi · Sektor: Retail & E-Commerce · Domena: www.delko.com · Delko is a car repair network that helps people keep their vehicles running smoothly. With friendly local garages across France, they offer complete car maintenance, free estimates, and easy online booking. Their team focuses on fair prices and great customer service, making car repairs less stress…",
   "extra": {
    "domain": "www.delko.com",
    "group": "sinobi",
-   "sector": "Retail & E-Commerce"
-  }
+   "sector": "Retail & E-Commerce",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

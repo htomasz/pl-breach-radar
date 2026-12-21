@@ -11,8 +11,10 @@
   "extra": {
    "domain": "sedziszow-mlp.pl",
    "group": "lockbit3",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "3a582989a2bc88bf",
@@ -26,7 +28,9 @@
   "extra": {
    "domain": "samorzad.gov.pl",
    "group": "play",
-   "sector": "Government & Defense"
-  }
+   "sector": "Government & Defense",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

@@ -7,11 +7,13 @@
   "url": "https://www.ransomware.live/group/alphv",
   "published": "2023-11-14T14:29:33.312341+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: alphv · Sektor: Energy & Utilities · Domena: naftor.pl · WARNING! COOPERATION WITH NAFTOR AND GRUPA PERN MAY RESULT IN THE LEAKAGE OF YOUR DATA. THESE COMPANIES DO NOT COMPLY WITH THE LAWS OF THE EUROPEAN UNION AND IN PARTICULAR THE GDPR. YOU MAY INCUR LEGAL AND FINANCIAL RISKS BY WORKING WIT",
+  "summary": "Grupa: alphv · Sektor: Energy & Utilities · Domena: naftor.pl · WARNING! COOPERATION WITH NAFTOR AND GRUPA PERN MAY RESULT IN THE LEAKAGE OF YOUR DATA. THESE COMPANIES DO NOT COMPLY WITH THE LAWS OF THE EUROPEAN UNION AND IN PARTICULAR THE GDPR. YOU MAY INCUR LEGAL AND FINANCIAL RISKS BY WORKING WITH THEM! WE RECOMMEND ALL CLIENTS AND PARTNERS OF GRUPA PERN TO…",
   "extra": {
    "domain": "naftor.pl",
    "group": "alphv",
-   "sector": "Energy & Utilities"
-  }
+   "sector": "Energy & Utilities",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

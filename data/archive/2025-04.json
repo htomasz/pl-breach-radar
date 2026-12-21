@@ -11,8 +11,10 @@
   "extra": {
    "domain": "zory.praca.gov.pl",
    "group": "nightspire",
-   "sector": "Government & Defense"
-  }
+   "sector": "Government & Defense",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "3efbcf049d28a7ab",
@@ -26,7 +28,9 @@
   "extra": {
    "domain": "asseco.com",
    "group": "hellcat",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

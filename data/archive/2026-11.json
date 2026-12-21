@@ -132,11 +132,14 @@
   "url": "https://www.ransomware.live/group/Panzer",
   "published": "2026-11-09T00:55:15.649045+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: Panzer · Sektor: Other · Grupa ABS is a company that operates in the Environmental Services industry. It employs 6-10 people and has $1M-$5M of revenue. The company is headquartered in Czestochowa, Silesian Voivodeship, Poland. Results : 895002 Files Encrypted with 30GBs of Data Taken, (abspo",
+  "summary": "Grupa: Panzer · Sektor: Other · Grupa ABS is a company that operates in the Environmental Services industry. It employs 6-10 people and has $1M-$5M of revenue. The company is headquartered in Czestochowa, Silesian Voivodeship, Poland. Results : 895002 Files Encrypted with 30GBs of Data Taken, (abspos-shop.grupa-abs.pl dev-kamper.…",
   "extra": {
    "group": "Panzer",
-   "sector": "Other"
-  }
+   "sector": "Other",
+   "domain": "",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "b2713b78c3327e9f",

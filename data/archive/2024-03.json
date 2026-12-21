@@ -11,8 +11,10 @@
   "extra": {
    "domain": "alab.pl",
    "group": "raworld",
-   "sector": "Healthcare"
-  }
+   "sector": "Healthcare",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "c9175e37811e4a0c",
@@ -22,11 +24,13 @@
   "url": "https://www.ransomware.live/group/cactus",
   "published": "2024-03-18T14:56:10.931496+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: cactus · Sektor: Technology · Domena: grupatopex.com · Download link #1: https://***************.onion/ALFA/PROOF/Mirror: https://cactus5dqnqkppa5ayckiyk6dttpqwczdqphv5mxh4dkk5ct544q5aad.onion/ALFA/PROOF/DATA DESCRIPTIONS: Database exports, executive managers personal data, corporate data, fi",
+  "summary": "Grupa: cactus · Sektor: Technology · Domena: grupatopex.com · Download link #1: https://***************.onion/ALFA/PROOF/Mirror: https://cactus5dqnqkppa5ayckiyk6dttpqwczdqphv5mxh4dkk5ct544q5aad.onion/ALFA/PROOF/DATA DESCRIPTIONS: Database exports, executive managers personal data, corporate data, financial documents, personal identification information, clien…",
   "extra": {
    "domain": "grupatopex.com",
    "group": "cactus",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

@@ -7,11 +7,13 @@
   "url": "https://www.ransomware.live/group/d4rk4rmy",
   "published": "2025-07-07T23:05:16.235125+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: d4rk4rmy · Sektor: Technology · Domena: elzab.com.pl · https://www.elzab.com.pl From the first Polish minicomputer to electric car charging stations and responsive web applications. Silesian reliability, European design, recognizable brand among fiscal devices. ELZAB from ELZAB Street. 50 yea",
+  "summary": "Grupa: d4rk4rmy · Sektor: Technology · Domena: elzab.com.pl · https://www.elzab.com.pl From the first Polish minicomputer to electric car charging stations and responsive web applications. Silesian reliability, European design, recognizable brand among fiscal devices. ELZAB from ELZAB Street. 50 years of tradition of innovative constructions that have changed…",
   "extra": {
    "domain": "elzab.com.pl",
    "group": "d4rk4rmy",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

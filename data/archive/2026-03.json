@@ -7,12 +7,14 @@
   "url": "https://www.ransomware.live/group/lynx",
   "published": "2026-03-13T07:05:31.359684+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: lynx · Sektor: Manufacturing · Domena: www.kellerpolska.pl · Keller Polska, operating for over 20 years, is a leader in the geotechnical market in Poland and this part of Europe. We carry out both small local projects and the largest and most important for the economy. As one of the Keller Gr",
+  "summary": "Grupa: lynx · Sektor: Manufacturing · Domena: www.kellerpolska.pl · Keller Polska, operating for over 20 years, is a leader in the geotechnical market in Poland and this part of Europe. We carry out both small local projects and the largest and most important for the economy. As one of the Keller Group companies, we also have the financial capabilities, know-how, s…",
   "extra": {
    "domain": "www.kellerpolska.pl",
    "group": "lynx",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "d262cad74079f0a4",

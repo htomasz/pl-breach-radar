@@ -20,12 +20,14 @@
   "url": "https://www.ransomware.live/group/blackbyte",
   "published": "2023-06-14T21:51:11.523010+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: blackbyte · Sektor: Transportation · Domena: global.fiege.com/nl/country/poland/ · Fiege Sp. z o.o. is a company based in Poland, with its head office in Warsaw. The enterprise operates in the Other Support Activities for Transportation industry. The company was established on January 10, 200",
+  "summary": "Grupa: blackbyte · Sektor: Transportation · Domena: global.fiege.com/nl/country/poland/ · Fiege Sp. z o.o. is a company based in Poland, with its head office in Warsaw. The enterprise operates in the Other Support Activities for Transportation industry. The company was established on January 10, 2002. It currently has a total number of 798 (2017) employees.",
   "extra": {
    "domain": "global.fiege.com/nl/country/poland/",
    "group": "blackbyte",
-   "sector": "Transportation"
-  }
+   "sector": "Transportation",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "4e46f8bb77f25243",
@@ -35,11 +37,13 @@
   "url": "https://www.ransomware.live/group/darkrace",
   "published": "2023-06-05T05:50:30.937145+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: darkrace · Sektor: Professional Services · Domena: rzepeckimroczkowski.pl · Rzepecki Mroczkowski Sp. Z o.o. - z grupą Volkswagen związani jesteśmy od 1991, jako autoryzowany dealer marki Volkswagen oraz Volkswagen Samochody Dostawcze. Siedziba Spółki zlokalizowana jest w Poznaniu przy ulicy W",
+  "summary": "Grupa: darkrace · Sektor: Professional Services · Domena: rzepeckimroczkowski.pl · Rzepecki Mroczkowski Sp. Z o.o. - z grupą Volkswagen związani jesteśmy od 1991, jako autoryzowany dealer marki Volkswagen oraz Volkswagen Samochody Dostawcze. Siedziba Spółki zlokalizowana jest w Poznaniu przy ulicy Wiatracznej 5. W tej samej lokalizacji prowadzimy również autoryzowany serwis i spr…",
   "extra": {
    "domain": "rzepeckimroczkowski.pl",
    "group": "darkrace",
-   "sector": "Professional Services"
-  }
+   "sector": "Professional Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

@@ -21,8 +21,10 @@
   "extra": {
    "domain": "tvnmedia.com",
    "group": "apt73",
-   "sector": "Technology"
-  }
+   "sector": "Technology",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "d7758b3a5fab0139",
@@ -32,11 +34,13 @@
   "url": "https://www.ransomware.live/group/nova",
   "published": "2026-05-19T18:33:59.896113+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: nova · Sektor: Education · Domena: wsb-nlu.edu.pl · Wyższa Szkoła Biznesu (WSB-NLU) in Nowy Sącz offers a variety of educational programs including bachelor's, engineering, and master's degrees, as well as postgraduate studies available in RealTime Online format. The institution emphasizes pr",
+  "summary": "Grupa: nova · Sektor: Education · Domena: wsb-nlu.edu.pl · Wyższa Szkoła Biznesu (WSB-NLU) in Nowy Sącz offers a variety of educational programs including bachelor's, engineering, and master's degrees, as well as postgraduate studies available in RealTime Online format. The institution emphasizes practical education through methods such as workshops and ca…",
   "extra": {
    "domain": "wsb-nlu.edu.pl",
    "group": "nova",
-   "sector": "Education"
-  }
+   "sector": "Education",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  }
 ]

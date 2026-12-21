@@ -31,12 +31,14 @@
   "url": "https://www.ransomware.live/group/dragonforce",
   "published": "2026-08-13T14:23:49.642302+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: dragonforce · Sektor: Financial Services · Domena: gbgroup.com · GB Group is one of Haiti’s largest private industrial and trading conglomerates. Headquartered in Port-au-Prince, it operates across nine core industries including construction materials, consumer goods, and energy. Recently, th",
+  "summary": "Grupa: dragonforce · Sektor: Financial Services · Domena: gbgroup.com · GB Group is one of Haiti’s largest private industrial and trading conglomerates. Headquartered in Port-au-Prince, it operates across nine core industries including construction materials, consumer goods, and energy. Recently, the organization transitioned its corporate identity to B|G|O (Builders o…",
   "extra": {
    "domain": "gbgroup.com",
    "group": "dragonforce",
-   "sector": "Financial Services"
-  }
+   "sector": "Financial Services",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "93895acf404b31e6",
@@ -62,8 +64,10 @@
   "extra": {
    "domain": "eticod.pl",
    "group": "Majinahanashi",
-   "sector": "Not Found"
-  }
+   "sector": "Not Found",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "be82dde80ba6ead5",
@@ -112,8 +116,10 @@
   "extra": {
    "domain": "www.merametal.pl",
    "group": "qilin",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "045d9eef65220fe9",

@@ -7,12 +7,14 @@
   "url": "https://www.ransomware.live/group/everest",
   "published": "2026-02-24T19:34:03.696979+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: everest · Sektor: Manufacturing · Domena: boltech.pl · [AI generated] Boltech is a company that provides services for industrial automation and electrical installations. In addition, Boltech offers a range of electrical and energy solutions to various sectors including aviation, automotive, a",
+  "summary": "Grupa: everest · Sektor: Manufacturing · Domena: boltech.pl · [AI generated] Boltech is a company that provides services for industrial automation and electrical installations. In addition, Boltech offers a range of electrical and energy solutions to various sectors including aviation, automotive, and logistics. The company prides itself on providing innovati…",
   "extra": {
    "domain": "boltech.pl",
    "group": "everest",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "dc4087e51fff521f",
@@ -22,12 +24,14 @@
   "url": "https://www.ransomware.live/group/akira",
   "published": "2026-02-16T14:36:52.560101+00:00",
   "kind": "ransomware",
-  "summary": "Grupa: akira · Sektor: Manufacturing · Domena: ismacontrolli.com · iSMA CONTROLLI S.p.A. specializes in providing a wide range of pr oducts including valves, actuators, sensors, controllers, and sof tware solutions for building management systems. We will upload corporate data soon. Clients' files, ",
+  "summary": "Grupa: akira · Sektor: Manufacturing · Domena: ismacontrolli.com · iSMA CONTROLLI S.p.A. specializes in providing a wide range of pr oducts including valves, actuators, sensors, controllers, and sof tware solutions for building management systems. We will upload corporate data soon. Clients' files, projects and specifications and other data.",
   "extra": {
    "domain": "ismacontrolli.com",
    "group": "akira",
-   "sector": "Manufacturing"
-  }
+   "sector": "Manufacturing",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "cbd3bf66072e9b0a",

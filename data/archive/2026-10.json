@@ -119,8 +119,10 @@
   "extra": {
    "domain": "nowaszkola.com",
    "group": "incransom",
-   "sector": "Education"
-  }
+   "sector": "Education",
+   "attackdate": ""
+  },
+  "first_seen": "2026-12-21T22:00:49+00:00"
  },
  {
   "id": "9e42a6d5d2bb1cd7",
