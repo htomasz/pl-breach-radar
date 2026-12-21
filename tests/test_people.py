@@ -150,7 +150,9 @@ def test_internal_links_exist(tmp_path):
     for p in tmp_path.rglob("*.html"):
         for u in re.findall(r'\s(?:href|src)="([^"#?]+)[^"]*"', p.read_text(encoding="utf-8")):
             if not re.match(r"[a-z]+:", u):
-                assert (p.parent / u).exists(), f"{p.name}: {u}"
+                # 404.html ma adresy od korzenia domeny, bo pokazuje się na każdej głębokości
+                target = tmp_path / u.removeprefix("/r/") if u.startswith("/r/") else p.parent / u
+                assert target.exists(), f"{p.name}: {u}"
 
 
 def test_site_url_and_redirect_reject_bad_input(tmp_path):

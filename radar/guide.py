@@ -9,7 +9,11 @@ from html import escape
 
 from .leak import KINDS
 
+MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
+          "października", "listopada", "grudnia")
+
 CHECKED = "21 grudnia 2026"
+PUBLISHED = "2026-12-21"
 TITLE = "Co zrobić, gdy wyciekły moje dane"
 DESC = ("Krok po kroku: sprawdź się na bezpiecznedane.gov.pl, zastrzeż PESEL, zmień hasła, włącz 2FA, "
         "zgłoś fałszywy SMS na 8080. Bez rejestracji i bez podawania danych.")
@@ -38,6 +42,12 @@ SOURCES = [
     ("NBP: bezpieczne płatności (PDF)",
      "https://nbp.pl/wp-content/uploads/2025/03/Bezpieczne-platnosci-broszura-wersja_MJ-Inter.pdf"),
 ]
+
+
+def checked_iso() -> str:
+    """CHECKED jako RRRR-MM-DD: data zmiany poradnika dla Google i sitemap.xml."""
+    day, month, year = CHECKED.split()
+    return f"{year}-{MONTHS.index(month) + 1:02d}-{int(day):02d}"
 
 
 def _a(url: str, text: str) -> str:

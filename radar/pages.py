@@ -18,11 +18,9 @@ from .companies import Companies, Company
 from .group import fold
 from .leak import KINDS
 from .models import Item
-from .page import base_url, compact, redirect, subpage
+from .page import base_url, breadcrumbs, compact, not_found, publisher, redirect, subpage
 from .weekly import PL
 
-_MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
-           "października", "listopada", "grudnia")
 _VIA = re.compile(r"^via\s+(.{2,60})$")
 SHOWN = 5       # tyle wpisów najnowszej sprawy widać na stronie firmy bez rozwijania
 CLAIM = ("Jedyna informacja o tej sprawie pochodzi od przestępców, którzy wpisali firmę na swoją stronę. "
@@ -37,7 +35,7 @@ def pl(n: int, one: str, few: str, many: str) -> str:
 
 def day(dt: datetime, year: bool = True) -> str:
     d = dt.astimezone(PL)
-    return f"{d.day} {_MONTHS[d.month - 1]}" + (f" {d.year}" if year else "")
+    return f"{d.day} {guide.MONTHS[d.month - 1]}" + (f" {d.year}" if year else "")
 
 
 def outlet(i: Item) -> str:
@@ -147,8 +145,12 @@ def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], att
 <p class="note">Lista powstaje automatycznie: firmę i rodzaj danych rozpoznaje AI na podstawie nagłówków i początku artykułów, więc może się pomylić.
 Obecność na niej nie znaczy, że firma zawiniła. Szczegóły sprawdź w źródle i w komunikacie firmy.
 <a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś błąd</a> · <a href="../firmy.html">Wszystkie firmy</a></p></div>"""
+    loc = f"firma/{c.slug}.html"
     subpage(path, f"{c.name}: wycieki danych i ataki", body, heading=c.name, crumb=f"firma/{c.slug}", desc=desc,
-            url=f"{site}firma/{c.slug}.html" if site else "", root="../", noindex=c.claims_only)
+            site=site, loc=loc, root="../", noindex=c.claims_only, schema=[
+                {"@type": "WebPage", "name": f"{c.name}: wycieki danych i ataki", "url": site + loc, "inLanguage": "pl",
+                 "dateModified": c.items[0].published_dt.isoformat(), "publisher": publisher(site)},
+                breadcrumbs(site, ("Wszystkie firmy", "firmy.html"), (c.name, loc))])
 
 
 # ───────────────────────────── całość ─────────────────────────────
@@ -162,7 +164,7 @@ def write_pages(companies: Companies, out: Path, site_url: str, attacks: dict[st
     for c in companies.list:
         company_page(c, d / f"{c.slug}.html", site, attacks, attack_of)
     for old, new in companies.redirects.items():
-        redirect(d / f"{old}.html", new)
+        redirect(d / f"{old}.html", new, site)
 
     # indeks wyszukiwarki na stronie głównej (app.js): nazwa, adres, zapisy nazwy, liczba wpisów, ostatni dzień
     (out / "firmy.json").write_text(compact([{
@@ -180,10 +182,18 @@ def write_pages(companies: Companies, out: Path, site_url: str, attacks: dict[st
             f'<ul class="firms">{rows or "<li>Jeszcze żadnej.</li>"}</ul>'
             f'<p class="dim">Nie ma Twojej firmy? To nie znaczy, że nic nie wyciekło. '
             f'Sprawdź się na <a href="{guide.CHECK_URL}" target="_blank" rel="noopener noreferrer">bezpiecznedane.gov.pl</a>.</p></div>',
-            heading="Wszystkie firmy", crumb="firmy", desc="Lista firm i instytucji, o których wyciekach i atakach pisały media.",
-            url=site + "firmy.html" if site else "")
+            heading="Wszystkie firmy", crumb="firmy",
+            desc="Lista firm, sklepów i urzędów, o których wyciekach danych i cyberatakach pisały media. "
+                 "Sprawdź, co mogło wyciec i co zrobić.",
+            site=site, loc="firmy.html", schema=[breadcrumbs(site, ("Wszystkie firmy", "firmy.html"))])
     subpage(out / "co-zrobic.html", guide.TITLE, guide.body(), crumb="co-zrobic", desc=guide.DESC,
-            url=site + "co-zrobic.html" if site else "")
+            site=site, loc="co-zrobic.html", kind="article", schema=[
+                {"@type": "Article", "headline": guide.TITLE, "description": guide.DESC, "inLanguage": "pl",
+                 "mainEntityOfPage": site + "co-zrobic.html", "image": site + "og.png",
+                 "datePublished": guide.PUBLISHED, "dateModified": guide.checked_iso(),
+                 "author": publisher(site), "publisher": publisher(site)},
+                breadcrumbs(site, (guide.TITLE, "co-zrobic.html"))])
+    not_found(out / "404.html", site)
     if site:
         write_sitemap(companies, out / "sitemap.xml", site)
 
@@ -197,8 +207,10 @@ def write_sitemap(companies: Companies, path: Path, site: str) -> None:
         ET.SubElement(u, "loc").text = site + loc
         if mod:
             ET.SubElement(u, "lastmod").text = mod
-    for p in ("", "co-zrobic.html", "firmy.html", "weekly.html", "archive.html"):
-        add(p)
+    today = datetime.now(PL).strftime("%Y-%m-%d")
+    for p in ("", "firmy.html", "weekly.html", "archive.html"):     # zmieniają się przy każdym przebiegu
+        add(p, today)
+    add("co-zrobic.html", guide.checked_iso())
     for c in companies.list:
         if not c.claims_only:
             add(f"firma/{c.slug}.html", c.items[0].published_dt.strftime("%Y-%m-%d"))
@@ -215,7 +227,7 @@ def item_line(i: Item, companies: Companies, in_group: bool) -> str:
             out += '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
         if c := companies.of_item(i):
             out += f'<a class="firm" href="firma/{c.slug}.html">{escape(c.name)}: wszystko o sprawie</a>'
-    return f'<div class="dl">{out}</div>' if out else ""
+    return f'<span class="dl">{out}</span>' if out else ""
 
 
 def group_line(grp: list[Item], companies: Companies, attack: str) -> str:
@@ -227,4 +239,4 @@ def group_line(grp: list[Item], companies: Companies, attack: str) -> str:
         out += '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
     if c:
         out += f'<a class="firm" href="firma/{c.slug}.html">strona firmy</a>'
-    return f'<div class="dl">{out}</div>' if out else ""
+    return f'<span class="dl">{out}</span>' if out else ""

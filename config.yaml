@@ -12,6 +12,11 @@ timeout: 20
 companies:
   exclude: []           # np. [Ministerstwo Cyfryzacji]; UODO, CERT Polska i podobne są pomijane zawsze
 
+# Kody z Google Search Console i Bing Webmaster Tools (metoda „tag HTML”, sama wartość content). Są publiczne.
+seo:
+  google: ""
+  bing: ""
+
 # Słowa kluczowe (lowercase, dopasowanie podciągu w tytule + opisie).
 # Stosowane tylko do źródeł z filter: true.
 # Domyślnie dopasowanie tylko w tytule; filter_on: all w źródle = tytuł + opis.

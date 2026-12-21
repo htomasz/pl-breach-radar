@@ -29,9 +29,10 @@
     if (d < 86400) return Math.floor(d / 3600) + "h temu";
     return Math.floor(d / 86400) + "d temu";
   };
+  const fullDate = new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "medium" });   // jeden na stronę: tworzenie jest drogie
   $$(".t[data-ts]").forEach((el) => {
     const ts = +el.dataset.ts;
-    el.title = new Date(ts * 1000).toLocaleString("pl-PL");
+    el.title = fullDate.format(ts * 1000);
     if (NOW - ts < 7 * 86400 && !el.closest("table")) {
       const r = document.createElement("span"); r.className = "rel"; r.textContent = rel(ts); el.appendChild(r);
     }

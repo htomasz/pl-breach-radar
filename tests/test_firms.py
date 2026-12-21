@@ -152,7 +152,7 @@ def test_thread_header_shows_sector_and_attack_once(tmp_path):
              _i("Zły typ", attack='"><script>')]
     render_all(items, tmp_path, groups=assign_groups(items, {}), ctx={"firms": f})
     html = (tmp_path / "index.html").read_text()
-    head, inner = html.split('<div class="gh">')[1].split('<div class="inner">')
+    head, inner = html.split('<span class="gh">')[1].split('<div class="inner">')
     inner = inner.split("</details>")[0]
     assert ">włamanie</button>" in head and ">#energetyka</button>" in head
     assert "#energetyka" not in inner and ">włamanie<" not in inner and ">wyciek</button>" in inner
