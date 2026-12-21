@@ -1,5 +1,5 @@
 name: Błąd
-description: Coś na stronie albo w radarze nie działa
+description: Coś nie działa, informacja o firmie jest nieprawdziwa albo wymaga sprostowania
 labels: [bug]
 body:
   - type: markdown

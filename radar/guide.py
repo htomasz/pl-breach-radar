@@ -1,4 +1,4 @@
-"""Poradnik „Co zrobić, gdy wyciekły moje dane” i krótkie wskazówki na stronach firm.
+"""Poradnik „Co zrobić, jak żyć, gdy wyciekło” i krótkie wskazówki na stronach firm.
 
 Treść jest stała i pisana ręcznie (nic z feedów, nic od AI). Każdą zmianę faktów sprawdź w źródłach
 z listy SOURCES i popraw datę CHECKED. Pisz „możesz”, a nie „musisz”, gdy prawo niczego nie nakazuje,
@@ -15,9 +15,9 @@ MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
 
 CHECKED = "21 grudnia 2026"
 PUBLISHED = "2026-12-21"
-TITLE = "Co zrobić, gdy wyciekły moje dane"
-DESC = ("Krok po kroku: sprawdź się na bezpiecznedane.gov.pl, zastrzeż PESEL, zmień hasła, włącz 2FA, "
-        "zgłoś fałszywy SMS na 8080. Także gdzie dzwonić i dokąd pójść.")
+TITLE = "Co zrobić, jak żyć, gdy wyciekło"
+DESC = ("Wyciekły Twoje dane? Krok po kroku: sprawdź się w rządowym serwisie, zastrzeż PESEL, zmień hasła, włącz 2FA. "
+        "Także gdzie zadzwonić po pomoc.")
 
 CHECK_URL = "https://bezpiecznedane.gov.pl/"
 PESEL_URL = "https://www.gov.pl/web/gov/zastrzez-swoj-numer-pesel-lub-cofnij-zastrzezenie"
@@ -30,6 +30,7 @@ CERT_GUIDE_URL = "https://cert.pl/posts/2022/01/kompleksowo-o-haslach/"
 
 PASSPORT_URL = "https://eli.gov.pl/api/acts/DU/2022/350/text.html"
 LOAN_URL = "https://arslege.pl/weryfikacja-numeru-pesel-konsumenta-w-rejestrze-zastrzezen-numerow-pesel/k592/a147232/"
+BANK_PESEL_URL = "https://eli.gov.pl/api/acts/DU/2023/1394/text.html"
 BANK_URL = "https://arslege.pl/ustawa-o-uslugach-platniczych/k751/a56363/"
 RF_URL = "https://rf.gov.pl/"
 NPP_URL = "https://www.gov.pl/web/nieodplatna-pomoc/npp"
@@ -37,8 +38,7 @@ NPP_URL = "https://www.gov.pl/web/nieodplatna-pomoc/npp"
 SOURCES = [
     ("Gov.pl: zastrzeż swój numer PESEL", PESEL_URL),
     ("Ustawa o kredycie konsumenckim, art. 9b: pożyczka mimo zastrzeżonego numeru PESEL", LOAN_URL),
-    ("Omówienie art. 105d Prawa bankowego (kancelaria radcy prawnego)",
-     "https://www.mm-kancelaria.com/zastrzezenie-numeru-pesel-w-praktyce-bankowej/"),
+    ("Ustawa z 7 lipca 2023 r. (Dz.U. poz. 1394): art. 105d Prawa bankowego, banki i SKOK-i", BANK_PESEL_URL),
     ("Gov.pl: kradzież tożsamości, unieważnij dowód", ID_URL),
     ("Ustawa o dokumentach paszportowych, art. 68", PASSPORT_URL),
     ("Ustawa o usługach płatniczych, art. 46: zwrot za cudze transakcje", BANK_URL),
@@ -47,6 +47,10 @@ SOURCES = [
     ("NBP: bezpieczne płatności (PDF)",
      "https://nbp.pl/wp-content/uploads/2025/03/Bezpieczne-platnosci-broszura-wersja_MJ-Inter.pdf"),
     ("Kodeks karny, art. 190a: podszywanie się pod inną osobę", "https://arslege.pl/kodeks-karny/k1/a39333/"),
+    ("Kodeks postępowania karnego, art. 304b: potwierdzenie zawiadomienia",
+     "https://arslege.pl/kodeks-postepowania-karnego/k13/a90637/"),
+    ("Komendant Główny Policji: wytyczne nr 3, przyjmowanie zawiadomień (PDF)",
+     "https://policja.pl/download/1/451317/WYTYCZNENR3KOMENDANTAGLOWNEGOPOLICJIWSPRAWIEWYKONYWANIANIEKTORYCHCZYNNOSCIDOCHOD.pdf"),
     ("Policja: co zrobić w przypadku kradzieży tożsamości",
      "https://mazowiecka.policja.gov.pl/wwy/aktualnosci/50393,Co-zrobic-w-przypadku-kradziezy-tozsamosci.html"),
     ("UODO: prawo do skargi", UODO_URL),
@@ -91,7 +95,7 @@ STEPS = [
      "Jest bezpłatne i działa od razu. Do urzędu weź dowód, wniosek wydrukuje urzędnik. "
      "Pomoc telefoniczna: <b>422 535 460</b>.</p>"
      "<p>Od 1 czerwca 2024 r. banki, SKOK-i i firmy pożyczkowe muszą sprawdzić zastrzeżenie, zanim podpiszą umowę kredytu "
-     "lub pożyczki. Jeśli podpiszą ją mimo zastrzeżenia, co do zasady nie mogą żądać od Ciebie spłaty. "
+     "lub pożyczki. Jeśli podpiszą ją mimo zastrzeżenia, co do zasady nie mogą żądać od Ciebie spłaty ani sprzedać tego długu. "
      "Są wyjątki, np. awaria rejestru i niektóre płatności odroczone. Ochrona nie działa wstecz "
      "i nie obejmuje wszystkiego, np. zakupów w sklepie internetowym.</p>"
      "<p>Z zastrzeżonym numerem nadal pójdziesz do lekarza, zrealizujesz receptę, zrobisz przelew i wypłacisz "
@@ -174,7 +178,8 @@ def rules(root: str = "", more: bool = True) -> str:
 
 def lawyer_note(root: str = "") -> str:
     return (f'<p class="note law">Nie jestem prawnikiem. Tyle wiem na podstawie przepisów i oficjalnych źródeł, stan na {CHECKED}. '
-            'W poważnej sprawie zapytaj prawnika albo skorzystaj z '
+            'To ogólne informacje, a nie porada prawna w Twojej sprawie, której nie znam. '
+            'Przed ważną decyzją zapytaj prawnika, bank lub urząd albo skorzystaj z '
             f'<a href="{root}co-zrobic.html#pomoc">nieodpłatnej pomocy prawnej</a>.</p>')
 
 
@@ -214,8 +219,9 @@ albo gdy ma uzasadnione podejrzenie oszustwa ze strony klienta i zawiadomi o tym
 Ci umyślność lub rażące niedbalstwo. Jeśli przelew wyszedł od Ciebie, bo ktoś Cię oszukał, zwrot nie jest pewny, ale też zgłoś to od razu. Gdy bank odmówi, bezpłatnie doradzi Ci {_a(RF_URL, "Rzecznik Finansowy")}: <b>22 333 73 25</b>.</li>
 <li><b>Ktoś wziął kredyt lub podpisał umowę na Twoje dane.</b> Napisz do tej firmy, że to nie Ty, i zgłoś sprawę na policję.
 Jeśli PESEL był już wtedy zastrzeżony, napisz o tym.</li>
-<li><b>Na policji.</b> Zgłoszenie musi przyjąć każda jednostka. Podszywanie się pod kogoś, żeby mu zaszkodzić, jest ścigane na wniosek
-pokrzywdzonego, więc powiedz, że składasz też wniosek o ściganie. Poproś o potwierdzenie zgłoszenia.</li>
+<li><b>Na policji.</b> Zgłoszenie powinna przyjąć każda jednostka, nie tylko najbliższa. Podszywanie się pod kogoś, żeby mu zaszkodzić, jest ścigane na wniosek
+pokrzywdzonego, więc powiedz, że składasz też wniosek o ściganie. Na Twoją prośbę policja ma obowiązek wydać
+potwierdzenie zgłoszenia. Jest bezpłatne.</li>
 <li><b>Dowód osobisty.</b> Możesz zgłosić {_a(ID_URL, "nieuprawnione wykorzystanie danych")}. Urząd od razu unieważni dowód, a jeśli
 masz co najmniej 18 lat, zastrzeże też PESEL.</li>
 <li><b>Przyszło pismo z sądu lub od komornika.</b> Nie odkładaj go, nawet jeśli to nie Twój dług. Czas na odpowiedź jest krótki
@@ -242,6 +248,7 @@ bez zaświadczeń o dochodach. Zapisy telefonicznie lub w starostwie. Możliwa j
 <li><b>Telefon wsparcia dla dorosłych, 116 123:</b> bezpłatnie, całą dobę, gdy sytuacja Cię przytłacza.</li></ul>
 <p>Koszt połączenia z numerem bez dopisku „bezpłatnie” zależy od Twojego operatora.</p>
 <h2 id="zrodla">Źródła</h2>
-<p>Sprawdzone {CHECKED}. To informacje ogólne, a nie porada prawna. Widzisz błąd? <a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś go</a>.</p><ul>{src}</ul>
-<p class="dim">Ta strona o nic nie pyta i niczego o Tobie nie zapisuje.</p>
+<p>Sprawdzone {CHECKED}. Przepisy mogą się zmienić, więc przed ważnym krokiem zajrzyj do źródła. Widzisz błąd? <a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś go</a>.</p><ul>{src}</ul>
+<p class="dim">Ta strona o nic nie pyta, nie ma reklam ani statystyk odwiedzin. Działa na serwerach GitHub, a GitHub zapisuje adresy IP
+odwiedzających ze względów bezpieczeństwa.</p>
 </div>"""

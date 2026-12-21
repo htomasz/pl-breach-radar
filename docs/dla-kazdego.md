@@ -12,7 +12,7 @@ Strona ma odpowiadać na dwa pytania: „czy to dotyczy mnie?” i „co mam zro
 
 ## Zasady
 
-- **Prywatność.** Strona nie zbiera niczego o odwiedzających. Szukanie działa w przeglądarce, a pole odrzuca PESEL, telefon i e-mail.
+- **Prywatność.** Strona nie zbiera niczego o odwiedzających (adresy IP zapisuje tylko hosting, czyli GitHub Pages). Szukanie działa w przeglądarce, a pole odrzuca PESEL, telefon i e-mail.
 - **Rodzaje danych.** AI wskazuje je z zamkniętej listy, a znacznik powstaje tylko wtedy, gdy ten rodzaj jest wymieniony w tytule lub opisie. Artykuł o kilku firmach nie przypisuje danych żadnej z nich.
 - **Deklaracje przestępców.** Firma znana tylko z leak site'u ma ostrzeżenie, nie trafia do „najważniejszych”, a jej strona ma `noindex` i nie ma jej w `sitemap.xml`.
 - **Stałe adresy.** Adres firmy powstaje raz i zostaje w `data/companies.json`. Gdy dwie nazwy okażą się jedną firmą, stary adres przekierowuje.

@@ -51,7 +51,7 @@ def outlets(items: list[Item]) -> int:
 def data_tags(kinds, root: str = "", limit: int = 12) -> str:
     """Znaczniki „jakie dane wyciekły”; każdy prowadzi do porady dla tego rodzaju danych."""
     kinds = [k for k in kinds if k in KINDS]
-    out = "".join(f'<a class="dt" href="{root}co-zrobic.html#{k}" title="Co zrobić, gdy wyciekło: {escape(KINDS[k])}">'
+    out = "".join(f'<a class="dt" href="{root}co-zrobic.html#{k}" title="Co zrobić, jak żyć, gdy wyciekło: {escape(KINDS[k])}">'
                   f'{escape(KINDS[k])}</a>' for k in kinds[:limit])
     return out + (f'<span class="dt more">+{len(kinds) - limit}</span>' if len(kinds) > limit else "")
 
@@ -143,7 +143,7 @@ def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], att
 {history}
 <p class="note">Lista powstaje automatycznie: firmę i rodzaj danych rozpoznaje AI na podstawie nagłówków i początku artykułów, więc może się pomylić.
 To przegląd doniesień, a nie ustalenia radaru. Obecność na liście nie znaczy, że firma zawiniła ani że wyciekły akurat Twoje dane. Szczegóły sprawdź w źródle i w komunikacie firmy.
-<a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś błąd</a> · <a href="../firmy.html">Wszystkie firmy</a></p></div>"""
+<a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś błąd lub sprostowanie</a> · <a href="../firmy.html">Wszystkie firmy</a></p></div>"""
     loc = f"firma/{c.slug}.html"
     subpage(path, f"{c.name}: doniesienia o wyciekach i atakach", body, heading=c.name, crumb=f"firma/{c.slug}", desc=desc,
             site=site, loc=loc, root="../", noindex=c.claims_only, schema=[

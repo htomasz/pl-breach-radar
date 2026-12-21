@@ -213,6 +213,7 @@ def test_reported_facts_win_over_ai_in_the_whole_case(tmp_path):
 def test_advice_says_who_wrote_it_and_where_to_get_help(tmp_path):
     read = _render(tmp_path, [_i("Wyciek PESEL", "Tauron", data=["pesel"]), _i("Firma X — Akira", kind="ransomware")])
     for p in ("co-zrobic.html", "firma/tauron.html", "firma/firma-x.html"):
+        assert "nie porada prawna w Twojej sprawie" in read(p), p
         assert "Nie jestem prawnikiem" in read(p) and f"stan na {guide.CHECKED}" in read(p), p
     assert 'href="../co-zrobic.html#pomoc"' in read("firma/tauron.html")
     page = guide.body()
@@ -226,3 +227,16 @@ def test_advice_says_who_wrote_it_and_where_to_get_help(tmp_path):
 def test_company_tips_have_no_guide_only_links():
     # pierwsze zdanie porady trafia na strony firm, gdzie kotwice poradnika nie istnieją
     assert all("<" not in first for first, _ in guide.BY_KIND.values())
+
+
+def test_guide_has_one_name_everywhere(tmp_path):
+    read = _render(tmp_path, [_i("Wyciek PESEL", "Tauron", data=["pesel"])])
+    assert guide.TITLE == "Co zrobić, jak żyć, gdy wyciekło"
+    assert f'<a href="co-zrobic.html">{guide.TITLE}</a>' in read("index.html") and f"<h1>{guide.TITLE}</h1>" in read("co-zrobic.html")
+    for p in ("index.html", "404.html", "firma/tauron.html", "co-zrobic.html"):
+        assert guide.TITLE in read(p) and "Co zrobić, gdy" not in read(p), p
+
+
+def test_privacy_note_mentions_hosting_logs():
+    # GitHub Pages zapisuje adresy IP, więc „niczego nie zapisuje” byłoby nieprawdą
+    assert "GitHub zapisuje adresy IP" in guide.body()

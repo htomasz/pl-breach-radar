@@ -267,4 +267,4 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 .tnav a:first-child{color:var(--bg);background:var(--acc)}
 .tnav a:hover{filter:brightness(1.15)}.tnav a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 @media(max-width:760px){.tbar:has(.tnav){flex-wrap:wrap}.tbar .prompt{flex:1}
- .tnav{flex:1 0 100%;margin:4px 0 2px}.tnav a{flex:1 1 auto;padding:11px 8px}}
+ .tnav{flex:1 0 100%;margin:4px 0 2px}.tnav a{flex:1 1 auto;padding:11px 8px;display:grid;place-items:center}}

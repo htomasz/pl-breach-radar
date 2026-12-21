@@ -110,7 +110,7 @@ def not_found(path: Path, site: str) -> None:
     root = escape(urlsplit(site).path or "/")
     subpage(path, "Nie ma takiej strony", f"""<div class="prose"><p class="lead">Adres jest błędny albo strona zniknęła.</p>
 <p><a class="btn" href="{root}">Sprawdź firmę, sklep lub urząd</a></p>
-<ul><li><a href="{root}firmy.html">Wszystkie firmy</a></li><li><a href="{root}co-zrobic.html">Co zrobić, gdy wyciekły moje dane</a></li></ul></div>""",
+<ul><li><a href="{root}firmy.html">Wszystkie firmy</a></li><li><a href="{root}co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło</a></li></ul></div>""",
             crumb="404", root=root, noindex=True)
 
 
