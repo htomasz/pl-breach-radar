@@ -429,7 +429,7 @@ def test_cron_minutes(tmp_path):
         assert cron_minutes(w) == want, cron
     assert cron_minutes(tmp_path / "brak.yml") is None
     real = Path(__file__).parent.parent / ".github/workflows/radar.yml"
-    assert cron_minutes(real) == [17, 47]
+    assert cron_minutes(real) is None   # zapasowy cron co 3 h → licznik bierze minuty z config.yaml
 
 
 def test_ha_json(tmp_path):

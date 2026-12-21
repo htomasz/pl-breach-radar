@@ -52,12 +52,12 @@ keywords_news: &kw_news
   - danych osobowych
   - uodo
 
-# Licznik „następna aktualizacja” na stronie. Minuty czytane są automatycznie z cron
-# w .github/workflows/radar.yml — zmieniasz tylko tam. Poniższe minuty to zapas, gdyby
-# workflow nie było (np. Docker bez repo).
+# Licznik „następna aktualizacja” na stronie. Gdy cron w .github/workflows/radar.yml ma
+# godzinę "*", minuty są czytane stamtąd. Teraz główny zegar to serwer (crontab co godzinę
+# o :05, README → „Własny cron”), więc licznik bierze minuty stąd.
 schedule:
-  minutes: [17, 47]     # zapasowe minuty (UTC)
-  delay_minutes: 20     # GitHub potrafi spóźnić cron — do tego czasu licznik pokazuje „w kolejce”
+  minutes: [5]          # minuty (UTC) z crontaba na serwerze
+  delay_minutes: 20     # do tego czasu po slocie licznik pokazuje „w kolejce”
 
 # Wykluczenia (wszystkie źródła; dla pojedynczego: exclude_title / exclude_url w źródle).
 # Dopasowanie podciągu, bez wielkości liter.

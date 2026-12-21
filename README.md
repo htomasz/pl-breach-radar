@@ -24,7 +24,7 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 [![live](https://img.shields.io/badge/live-htomasz.github.io-3ddc84?style=flat&logo=githubpages&logoColor=white)](https://htomasz.github.io/pl-breach-radar/)
 [![rss](https://img.shields.io/badge/feed-RSS-ffb020?style=flat&logo=rss&logoColor=white)](https://htomasz.github.io/pl-breach-radar/feed.xml)
 [![python](https://img.shields.io/badge/python-3.12-2bb7da?style=flat&logo=python&logoColor=white)](#)
-[![refresh](https://img.shields.io/badge/refresh-%2F30min-ff4d5e?style=flat)](#)
+[![refresh](https://img.shields.io/badge/refresh-%2F1h-ff4d5e?style=flat)](#)
 
 ### [`[ ./open --live ]`](https://htomasz.github.io/pl-breach-radar/)
 
@@ -61,8 +61,8 @@ radar@pl-breach:~$ ./radar --whoami
 ## `0x01` // jak to działa
 
 ```
- ┌──────────────┐   co 30 min    ┌──────────────────────────────────────────────┐
- │ GitHub cron  │ ─────────────▶ │  python -m radar                             │
+ ┌──────────────┐   co 1 h       ┌──────────────────────────────────────────────┐
+ │ cron serwera │ ─────────────▶ │  python -m radar                             │
  └──────────────┘                │                                              │
                                  │  fetch ──▶ filter ──▶ dedupe ──▶ translate   │
   RSS × 14 ─────────────────────▶│              │          │           │        │
@@ -199,7 +199,23 @@ Pełna konfiguracja do skopiowania (sensor + karta) i opis atrybutów: **[docs/h
 # 2. Settings → Actions → General → Workflow permissions: Read and write
 # 3. Actions → radar → Run workflow
 ```
-Strona: `https://<login>.github.io/pl-breach-radar/`. Workflow odpala się co 30 minut i po każdym pushu.
+Strona: `https://<login>.github.io/pl-breach-radar/`. Workflow odpala się co godzinę (crontab na Twoim serwerze → `workflow_dispatch`), po każdym pushu i awaryjnie co 3 h z crona GitHuba.
+
+### Własny cron (serwer → GitHub Actions)
+
+Cron GitHuba bywa opóźniony o kilkadziesiąt minut albo pomijany, więc przebieg wyzwala serwer:
+
+1. **Token:** GitHub → Settings → Developer settings → *Fine-grained tokens* → dostęp tylko do `pl-breach-radar`, uprawnienie **Actions: Read and write** (nic więcej), z datą wygaśnięcia.
+2. **Na serwerze** (token w pliku, nie w crontabie — inaczej widać go w `ps`):
+   ```bash
+   mkdir -p ~/.config/radar && chmod 700 ~/.config/radar
+   printf 'Authorization: Bearer %s\n' 'github_pat_TWÓJ_TOKEN' > ~/.config/radar/auth && chmod 600 ~/.config/radar/auth
+   ```
+3. **`crontab -e`:**
+   ```cron
+   5 * * * * curl -fsS -m 30 -X POST -H @"$HOME/.config/radar/auth" -H "Accept: application/vnd.github+json" https://api.github.com/repos/htomasz/pl-breach-radar/actions/workflows/radar.yml/dispatches -d '{"ref":"main"}' >> "$HOME/.config/radar/cron.log" 2>&1
+   ```
+   Sukces = brak wpisu w `cron.log` (API odpowiada 204). Błąd 401/403 = zły albo wygasły token.
 </details>
 
 <details>

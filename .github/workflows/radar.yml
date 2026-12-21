@@ -2,8 +2,10 @@ name: radar
 
 on:
   schedule:
-    - cron: "17,47 * * * *"   # co 30 min (GitHub bywa opóźniony o kilka–kilkanaście minut)
-  workflow_dispatch:
+    # Główny zegar to Twój serwer: co godzinę o :05 wywołuje workflow_dispatch (README → „Własny cron”).
+    # Ten cron GitHuba to tylko zapas co 3 h, gdyby serwer nie działał (GitHub i tak opóźnia/pomija crony).
+    - cron: "35 */3 * * *"
+  workflow_dispatch:          # wywoływane z serwera (curl) albo ręcznie: Actions → radar → Run workflow
   push:
     branches: [main]
     paths: ["radar/**", "config.yaml", "reported/**", ".github/workflows/radar.yml"]
