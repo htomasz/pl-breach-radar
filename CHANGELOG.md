@@ -1,0 +1,27 @@
+# Lista zmian
+
+Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commity `data: …` nie są tu wymieniane.
+
+## [1.0.0] – 2026-12-21
+
+Pierwsze oznaczone wydanie.
+
+### Radar
+- Ponad 50 źródeł: polskie serwisy security i media, Google News, ransomware.live, Have I Been Pwned, CISA KEV, CERT Polska.
+- Filtr słów kluczowych w tytule i wykluczenia poradników oraz promocji.
+- Wpisy o tej samej firmie w jednym rozwijanym wątku, z uwzględnieniem polskiej odmiany.
+- Opcjonalna klasyfikacja AI (Cloudflare Workers AI): incydent, poradnik, reklama, firma, branża i typ ataku.
+- Tłumaczenie zagranicznych nagłówków, waga S1–S5, powiadomienia przez ntfy, Telegram i webhook.
+
+### Strona
+- Obsługa z klawiatury, paleta komend, filtry w adresie, oznaczenie nowych wpisów od poprzedniego wejścia.
+- Pełne 30 dni na stronie głównej i trwałe archiwum rok → miesiąc → dzień.
+- Podsumowania tygodnia, RSS (także dla wątku i źródła), JSON, CSV i dane dla Home Assistanta.
+
+### Bezpieczeństwo i jakość
+- Publikacja dopiero po zielonych testach.
+- Akcje GitHub przypięte do SHA, paczki Pythona do hashy, obrazy Dockera do skrótów.
+- Testy z wrogimi danymi (XSS, SSRF, `.onion`) oraz skany CodeQL, Bandit, pip-audit, Gitleaks, zizmor i OpenSSF Scorecard.
+- Licencja GPL-3.0-or-later.
+
+[1.0.0]: https://github.com/htomasz/pl-breach-radar/releases/tag/v1.0.0

@@ -1,0 +1,55 @@
+# Kod i testy
+
+[← README](../README.md)
+
+## Struktura
+
+```
+.
+├── radar/
+│   ├── __main__.py     # pętla: fetch → filter → translate → ai → group → render → notify
+│   ├── sources.py      # parsery RSS / ransomware.live / HIBP, filtry, wykluczenia
+│   ├── group.py        # wątki: po firmie od AI (okno czasowe) albo po nazwach własnych
+│   ├── ai.py           # klasyfikacja AI: incydent/poradnik/reklama + firma (Cloudflare)
+│   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)
+│   ├── sector.py       # lista branż; słowa kluczowe, gdy firma nieznana
+│   ├── archive.py      # trwałe pliki miesięczne: data/archive/, data/rejected/
+│   ├── weekly.py       # tydzień w wyciekach (weekly.html / weekly.xml)
+│   ├── alerts.py       # issue o padniętym źródle (tylko stdlib, osobny job)
+│   ├── translate.py    # Google / DeepL / Anthropic
+│   ├── render.py       # HTML, RSS 2.0 (+ per wątek/źródło), JSON, CSV
+│   ├── severity.py     # S1–S5
+│   ├── meta.py         # status źródeł + statystyki dzienne
+│   ├── badges.py       # liczby do żywych badge w README
+│   ├── store.py        # stan w JSON, deduplikacja, retencja
+│   ├── notify.py       # ntfy / Telegram / webhook
+│   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy)
+├── reported/           # Twoje zgłoszenia (*.yaml), wzór: _WZOR.yaml
+├── config.yaml
+├── data/               # items.json · status.json · stats.json · firms.json · archive/ · rejected/ — commitowane przez bota
+└── .github/workflows/radar.yml
+```
+
+## Testy
+
+```bash
+pip install --require-hashes -r requirements.lock -r .github/requirements/tests.txt
+python -m pytest -q --cov                             # radar; pokrycie poniżej 85% = błąd
+npm ci --ignore-scripts --prefix tests/js             # raz, potrzebny Node 22+
+npm test --prefix tests/js                            # strona w jsdom: XSS, filtry, archiwum
+```
+
+Po każdym pushu i w każdym PR testy i skany uruchamia GitHub Actions, a wynik widać w badge na górze:
+
+| Workflow | Co sprawdza |
+|---|---|
+| `tests.yml` | testy Pythona (3.12 i 3.13), testy strony, pliki w `reported/` |
+| `codeql.yml` | CodeQL: Python, JavaScript i same workflowy |
+| `python-security.yml` | Ruff, Bandit i pip-audit (znane CVE w `requirements.lock`), także co tydzień |
+| `gitleaks.yml` | sekrety w nowych commitach, co tydzień w całej historii gita |
+| `zizmor.yml` | bezpieczeństwo GitHub Actions |
+| `docker.yml` | Hadolint, build obrazu i start z ograniczeniami z `docker-compose.yml` |
+| `scorecard.yml` | ocena repo według OpenSSF |
+
+Badge „źródła” i „wpisy” czytają `badges/*.json`, które radar publikuje przy każdym przebiegu.
+Lukę bezpieczeństwa zgłoś prywatnie: [SECURITY.md](../SECURITY.md).
