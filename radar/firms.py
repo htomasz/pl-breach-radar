@@ -24,7 +24,7 @@ from pathlib import Path
 
 import requests
 
-from .ai import MAX_TRIES, _rows, cloudflare
+from .ai import MAX_TRIES, _rows, cloudflare, no_schema
 from .group import GENERIC, best_form, canon_keys, firm_key
 from .models import Item
 
@@ -217,6 +217,8 @@ class Firms:
                 try:
                     raw = call(system, rows, None if plain else _schema(len(batch), ids), 25 * len(batch) + 100)
                 except Exception as e:       # sieć, limit dzienny — bez kar dla firm
+                    if not plain and no_schema(e):
+                        continue
                     log.warning("AI: branże — zapytanie nieudane (%s), reszta w następnym przebiegu",
                                 str(e)[:60] if isinstance(e, RuntimeError) else type(e).__name__)
                     return done

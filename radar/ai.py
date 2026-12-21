@@ -27,11 +27,13 @@ import json
 import logging
 import os
 import re
+import time
 from collections import Counter
 from datetime import date, timedelta
 
 import requests
 
+from .budget import LimitReached, neurons, tokens
 from .group import fold, not_victim, same_word
 from .leak import KINDS, validate
 from .models import Item
@@ -274,28 +276,60 @@ def _payload(batch: list[Item]) -> list[dict]:
     return rows
 
 
+class ApiError(RuntimeError):
+    def __init__(self, status: int):
+        super().__init__(f"HTTP {status}")
+        self.status = status
+
+
+# Modele z rozumowaniem: prosimy o krótkie i zostawiamy na nie miejsce (tokeny rozumowania liczą się do limitu
+# odpowiedzi). Dokumentacja Cloudflare nie opisuje tych pól dokładnie, więc zwykłe zapytanie (bez schematu)
+# idzie bez nich: gdy model je odrzuci, i tak odpowie.
+OPTIONS: dict[str, dict] = {
+    "@cf/openai/gpt-oss-120b": {"extra_tokens": 3000, "body": {"reasoning_effort": "low"}},
+    "@cf/openai/gpt-oss-20b": {"extra_tokens": 3000, "body": {"reasoning_effort": "low"}},
+    "@cf/google/gemma-4-26b-a4b-it": {"extra_tokens": 3000, "body": {"chat_template_kwargs": {"enable_thinking": False}}},
+}
+
+
 def _post(session: requests.Session, account: str, token: str, model: str,
-          system: str, rows: list[dict], json_schema: dict | None, max_tokens: int):
-    """Jedno zapytanie. json_schema=None: zwykła odpowiedź tekstowa (zapas dla JSON Mode)."""
+          system: str, rows: list[dict], json_schema: dict | None, max_tokens: int, timeout: float = 120):
+    """Jedno zapytanie → (odpowiedź, tokeny wejścia, tokeny wyjścia); tokeny None, gdy API ich nie podało.
+    json_schema=None: zwykła odpowiedź tekstowa (zapas dla JSON Mode)."""
+    opts = OPTIONS.get(model, {})
     body = {"messages": [{"role": "system", "content": system},
                          {"role": "user", "content": json.dumps(rows, ensure_ascii=False)}],
-            "max_tokens": max_tokens, "temperature": 0}
+            "max_tokens": max_tokens + opts.get("extra_tokens", 0), "temperature": 0}
     if json_schema:
         body["response_format"] = {"type": "json_schema", "json_schema": json_schema}
+        body.update(opts.get("body", {}))
     r = session.post(
         f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}",
         headers={"Authorization": f"Bearer {token}"}, json=body,
-        timeout=120, allow_redirects=False)
+        timeout=timeout, allow_redirects=False)
     if r.status_code != 200:
         # bez treści odpowiedzi w logu — mogłaby zawierać echo zapytania
-        raise RuntimeError(f"HTTP {r.status_code}")
+        raise ApiError(r.status_code)
     body = r.json()
     if not body.get("success", False):
         raise RuntimeError("success=false")
-    result = body.get("result") or {}
-    if result.get("response") is None and result.get("choices"):    # nowsze modele: format zgodny z OpenAI
-        return ((result["choices"][0] or {}).get("message") or {}).get("content")
-    return result.get("response")
+    return _read_result(body.get("result"))
+
+
+def _read_result(result) -> tuple[object, int | None, int | None]:
+    """Trzy kształty odpowiedzi: {response}, {choices: [{message}]} i {output: [{content: [{text}]}]}."""
+    result = result if isinstance(result, dict) else {}
+    out = result.get("response")
+    if out is None and isinstance(result.get("choices"), list) and result["choices"]:
+        out = ((result["choices"][0] or {}).get("message") or {}).get("content")
+    if out is None and isinstance(result.get("output"), list):
+        out = "".join(c.get("text") or "" for o in result["output"] if isinstance(o, dict) and o.get("type") == "message"
+                      for c in o.get("content") or [] if isinstance(c, dict))
+    u = result.get("usage") if isinstance(result.get("usage"), dict) else {}
+
+    def count(*names: str) -> int | None:
+        return next((int(u[n]) for n in names if isinstance(u.get(n), (int, float)) and u[n] > 0), None)
+    return out, count("prompt_tokens", "input_tokens"), count("completion_tokens", "output_tokens")
 
 
 def credentials() -> tuple[str, str] | None:
@@ -317,11 +351,42 @@ def cloudflare(cfg: dict, session: requests.Session):
     if not _MODEL.match(model) or ".." in model:
         log.warning("AI: niepoprawna nazwa modelu w config.yaml — pomijam klasyfikację")
         return None
-    return lambda system, rows, js, max_tokens: _post(session, *creds, model, system, rows, js, max_tokens)
+    budget, usage = cfg.get("_budget"), cfg.get("_usage")
+
+    def ask(system: str, rows: list[dict], js: dict | None, max_tokens: int):
+        tok_in = tokens(system) + tokens(json.dumps(rows, ensure_ascii=False))
+        if budget and not budget.allows(neurons(model, tok_in, max_tokens // 2), backlog=bool(cfg.get("_backlog"))):
+            raise LimitReached("dzienny bezpiecznik neuronów")
+        left = cfg["_deadline"] - time.monotonic() if cfg.get("_deadline") else 120
+        if left <= 0:
+            raise RuntimeError("za wolno")
+        start, out, real_in, real_out = time.monotonic(), None, None, None
+        try:
+            out, real_in, real_out = _post(session, *creds, model, system, rows, js, max_tokens, min(120, max(5, left)))
+        except (ApiError, requests.ConnectionError):
+            tok_in, real_out = 0, 0              # odrzucone zapytanie nic nie kosztuje
+            raise
+        finally:
+            text = out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)
+            a = tok_in if real_in is None else real_in
+            b = real_out if real_out is not None else (tokens(text) if out is not None else max_tokens // 2)
+            cost = neurons(model, a, b)
+            if budget:
+                budget.add(cost)
+            if usage is not None:
+                usage.update({"in": a, "out": b, "neurons": cost, "ms": int(1000 * (time.monotonic() - start)),
+                              "estimated": int(real_in is None and a > 0)})
+        return out
+    return ask
 
 
 def _suspicious(i: Item) -> bool:
     return bool(_INJECTION.search(" ".join([i.title, i.extra.get("orig_title") or "", _clip(i.summary)])))
+
+
+def no_schema(e: Exception) -> bool:
+    """Model nie zna JSON Mode albo nie umiał spełnić schematu — pytamy jeszcze raz zwykłym tekstem."""
+    return isinstance(e, ApiError) and e.status in (400, 422, 424)
 
 
 def batches(items: list[Item], size: int) -> list[list[Item]]:
@@ -378,7 +443,7 @@ def copy_from_twins(items: list[Item], rated: list[Item]) -> int:
 
 
 def classify_items(items: list[Item], cfg: dict, session: requests.Session, call=None,
-                   rated: list[Item] | None = None) -> int:
+                   rated: list[Item] | None = None, stats: Counter | None = None) -> int:
     """Klasyfikuje najnowsze niesklasyfikowane newsy. Zwraca liczbę sklasyfikowanych.
     rated: wpisy, z których można przepisać ocenę bliźniaka (ten sam tytuł z innego źródła)."""
     known = [*items, *(rated or [])]
@@ -413,7 +478,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
         def call(b, plain=False):
             return ask(SYSTEM, _payload(b), None if plain else schema(len(b)), 140 * len(b) + 200)
     size = max(1, min(int(cfg.get("batch", 15)), 25))
-    done, stats = 0, Counter()
+    done, stats = 0, Counter() if stats is None else stats
     for batch in batches(todo, size):
         res: dict[str, dict] = {}
         # najpierw JSON Mode ze schematem, a gdy nic z niego nie przejdzie — zwykła odpowiedź tekstowa
@@ -421,6 +486,10 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
             try:
                 raw = call(batch, plain=plain)
             except Exception as e:  # sieć, limit dzienny (429), zły token — bez kar dla wpisów
+                if not plain and no_schema(e):
+                    stats["schemat_odrzucony"] += 1
+                    continue
+                stats["przerwane"] += 1
                 log.warning("AI: zapytanie nieudane (%s) — reszta poczeka do następnego przebiegu",
                             type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:60])
                 log.info("AI: sklasyfikowano %d z %d wpisów", done, len(todo))
@@ -458,7 +527,7 @@ def recheck_items(items: list[Item], cfg: dict, session: requests.Session, call=
     if not todo:
         return []
     batch = todo[:limit]
-    classify_items(batch, {**cfg, "max_per_run": limit}, session, call, rated=items)
+    classify_items(batch, {**cfg, "max_per_run": limit, "_backlog": True}, session, call, rated=items)
     log.info("AI: zaległe wpisy — zostało %d z %d", sum(needs(i) for i in todo), len(todo))
     return batch
 
