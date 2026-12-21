@@ -2557,7 +2557,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
@@ -2577,7 +2577,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Biznes.gov.pl",
     "date": null,
@@ -2597,7 +2597,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
@@ -2617,7 +2617,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
@@ -2637,7 +2637,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Deloitte",
     "date": null,
@@ -2657,11 +2657,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "biznes.gov.pl",
+    "firm": "Biznes.gov.pl",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek"
    }
   },
   "id": "44d5e4f8d9b13204",
@@ -2677,7 +2677,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
@@ -2697,11 +2697,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 2,
+    "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek"
    }
   },
   "id": "fcbec581fecb64d5",
@@ -2717,11 +2717,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
-    "firm": "Orlen, Tauron",
+    "v": 2,
+    "cat": "incydent",
+    "firm": "Orlen",
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek"
    }
   },
   "id": "20c4db52ac5eeecb",
@@ -2737,7 +2737,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Edenred",
     "date": null,
@@ -2757,7 +2757,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
@@ -2779,11 +2779,11 @@
    "orig_title": "Polish state energy firms Orlen and Tauron hit by cyberattacks",
    "translated": "google",
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "Orlen, Tauron",
+    "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek"
    }
   },
   "id": "b1dfdda6881f8286",
@@ -2799,11 +2799,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek"
    }
   },
   "id": "37a9cdf76fd01fd4",
@@ -2819,7 +2819,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
@@ -2839,11 +2839,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek"
    }
   },
   "id": "127d43223a58895c",
@@ -2859,11 +2859,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
-    "attack": "phishing"
+    "attack": "wlamanie"
    }
   },
   "id": "e9770161072411d5",
@@ -2879,7 +2879,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
@@ -2899,7 +2899,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Govee",
     "date": null,
@@ -2919,7 +2919,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "TAURON",
     "date": null,
@@ -2939,7 +2939,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "inne",
     "firm": null,
     "date": null,
@@ -2959,7 +2959,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
@@ -2979,11 +2979,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "ORLEN",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "inne"
    }
   },
   "id": "653a1b5fbeb16f69",
@@ -2999,7 +2999,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "TAURON",
     "date": null,
@@ -3019,7 +3019,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
@@ -3039,11 +3039,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek"
    }
   },
   "id": "45f8a7eee5dbb104",
@@ -3219,7 +3219,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Orlen, Tauron, Comarch",
     "date": null,
@@ -3239,7 +3239,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Booking",
     "date": null,
@@ -3259,7 +3259,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Booking",
     "date": null,
@@ -3279,8 +3279,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
+    "v": 2,
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne"
@@ -3299,7 +3299,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
@@ -3319,7 +3319,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Booking.com",
     "date": null,
@@ -3339,7 +3339,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": "2026-12-13",
@@ -3359,7 +3359,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": null,
@@ -3379,11 +3379,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek"
    }
   },
   "id": "9bd545fa6213c412",
@@ -3399,7 +3399,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Booking.com",
     "date": null,
@@ -3419,7 +3419,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Comarch",
     "date": null,
@@ -3439,7 +3439,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Comarch",
     "date": null,
@@ -3459,7 +3459,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
@@ -3479,7 +3479,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
@@ -3499,7 +3499,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Comarch",
     "date": "2026-12-07",
