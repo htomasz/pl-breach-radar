@@ -26,6 +26,7 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 [![Docker](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/docker.yml?branch=main&label=Docker&style=flat&logo=docker&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/docker.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/htomasz/pl-breach-radar/badge)](https://scorecard.dev/viewer/?uri=github.com/htomasz/pl-breach-radar)
 
+[![licencja](https://img.shields.io/github/license/htomasz/pl-breach-radar?label=licencja&style=flat)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.12-2bb7da?style=flat&logo=python&logoColor=white)](requirements.txt)
 [![refresh](https://img.shields.io/badge/refresh-%2F1h-ff4d5e?style=flat)](.github/workflows/radar.yml)
 [![Postaw kawę](https://img.shields.io/badge/Postaw_kaw%C4%99-cuplink.to-FFDD00?style=flat&logo=buymeacoffee&logoColor=white)](https://cuplink.to/htomasz)
@@ -464,6 +465,14 @@ Po każdym pushu i w każdym PR testy i skany uruchamia GitHub Actions, a wynik 
 
 Badge „źródła” i „wpisy” czytają `badges/*.json`, które radar publikuje przy każdym przebiegu.
 Lukę bezpieczeństwa zgłoś prywatnie: [SECURITY.md](SECURITY.md).
+
+## `0x0B` // licencja
+
+Kod: [GPL-3.0-or-later](LICENSE). Możesz go używać, zmieniać i rozpowszechniać, ale zmienione wersje,
+które udostępniasz innym, też muszą być na GPL i z kodem źródłowym.
+
+Licencja nie obejmuje cudzych rzeczy: fonty Inter i JetBrains Mono mają własną licencję OFL
+(`radar/static/fonts/OFL-*.txt`), a nagłówki i opisy artykułów w `data/` należą do ich wydawców.
 
 ---
 
