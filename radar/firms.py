@@ -3,7 +3,7 @@
 - Lista branż jest zamknięta (radar/sector.py + config.yaml → sectors); model wybiera z niej
   albo mówi „nie wiem”. Model nie szuka w internecie — korzysta z tego, co wie, i z jednego
   przykładowego tytułu, więc przy małych firmach może się mylić.
-- Pytamy tylko o firmy, których jeszcze nie ma w pliku. Znane (też z odpowiedzią „nie wiem”,
+- Pytamy tylko o firmy bez "v" w pliku (nowe albo wpisane ręcznie). Sprawdzone (też z odpowiedzią „nie wiem”,
   sector = "") nie są wysyłane drugi raz. Usunięcie firmy z pliku = pytanie od nowa.
 - Kolejność: config.yaml → firm_sectors (ręczna poprawka) > AI > słowa kluczowe.
 - „items” w pliku to jednorazowe poprawki {id wpisu: firma} dla starych wpisów bez nazwy
@@ -31,6 +31,7 @@ from .models import Item
 log = logging.getLogger(__name__)
 
 UNKNOWN = "nie_wiem"
+VERSION = 1     # entry["v"]: firma była już sprawdzona przez AI; brak = zapytamy raz
 _ID = re.compile(r"^[0-9a-f]{16}$")
 _SPLIT = re.compile(r"\s*[,;]\s*|\s+/\s+")
 _DATED = re.compile(r" \(\d\d\.\d\d\)$")     # etykieta starszego wątku: „Orlen (14.11)”
@@ -165,9 +166,10 @@ class Firms:
             if self._find(key, self.manual) is not None:
                 continue
             t = self._find(key, self.firms)
-            if t is not None and "sector" in self.firms[t]:
+            if t is not None and self.firms[t].get("v") == VERSION:
                 continue
             out.append({"key": t or " ".join(key), "name": best_form(c, key), "title": title.get(key, "")})
+        out.sort(key=lambda f: "sector" in self.firms.get(f["key"], {}))      # najpierw zupełnie nowe
         return out
 
     def classify(self, items: list[Item], cfg: dict, names: dict[str, str],
@@ -201,14 +203,17 @@ class Firms:
             for n, f in enumerate(batch, 1):
                 entry = self.firms.setdefault(f["key"], {"name": f["name"]})
                 if n in res:
-                    entry["sector"] = "" if res[n] == UNKNOWN else res[n]
+                    # „nie wiem” nie kasuje branży, którą już mamy
+                    entry["sector"] = entry.get("sector", "") if res[n] == UNKNOWN else res[n]
+                    entry["v"] = VERSION
                     entry.pop("tries", None)
                     done += 1
                 else:
                     entry["tries"] = entry.get("tries", 0) + 1
                     if entry["tries"] >= MAX_TRIES:
                         entry.pop("tries")
-                        entry["sector"] = ""
+                        entry.setdefault("sector", "")
+                        entry["v"] = VERSION
         self._cache.clear()
         log.info("AI: branże %d z %d nowych firm", done, len(todo))
         return done

@@ -343,6 +343,10 @@ występować w tytule/opisie wpisu, a z odpowiedzi nie są brane żadne linki an
 usunięcie jej z pliku oznacza pytanie od nowa. Model nie szuka w internecie, więc przy małych firmach
 może się mylić. Wyłączenie: `ai.sectors: false`.
 
+**Zaległe wpisy.** Po zmianie wersji oceny (`VERSION` w `radar/ai.py`) wszystkie newsy ze strony i z archiwum
+przechodzą przez model raz, po `ai.recheck_per_run` na przebieg, żeby nie wyczerpać dziennego limitu.
+Do tego czasu obowiązuje poprzednia ocena. Postęp jest w logu: `AI: zaległe wpisy — zostało N z M`.
+
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 
 Co trafia do AI, a co nie:

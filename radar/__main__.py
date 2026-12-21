@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from .ai import classify_items, hidden
+from .ai import classify_items, hidden, recheck_items
 from .archive import Archive
 from .firms import Firms
 from .group import assign_groups
@@ -138,12 +138,17 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     translate_items(store.sorted(), langs, session)
     # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
     ai_cfg = cfg.get("ai") or {}
-    classify_items(store.sorted(), ai_cfg, session)
+    classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session)
+    # jednorazowo: wpisy ze starszą oceną, potem archiwum; po przejściu całości nic już tu nie trafia
+    archived_news = [i for i in archive.items() if i.kind == "news"]
+    archived_news.sort(key=lambda i: i.published_dt, reverse=True)
+    checked = recheck_items([i for i in store.sorted() if i.extra.get("ai")] + archived_news, ai_cfg, session)
+    archive.add([i for i in checked if i.id not in store.items])
     hide = ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else []
     # branża: AI pytane raz o każdą nową firmę, wynik w data/firms.json
     firms = Firms(state.parent / "firms.json", cfg.get("firm_sectors"))
     firms.apply_fixes(store.sorted())
-    firms.classify([i for i in store.sorted() if not hidden(i, hide)], ai_cfg,
+    firms.classify([i for i in store.sorted() + archived_news if not hidden(i, hide)], ai_cfg,
                    sector_names(cfg.get("sectors")), session)
     firms.save()
     cfg["_firms"] = firms

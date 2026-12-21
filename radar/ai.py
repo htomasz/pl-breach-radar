@@ -7,6 +7,8 @@ Dla każdego NOWEGO newsa model zwraca:
   attack  wyciek | ransomware | ddos | wlamanie | phishing | inne
 
 Wynik trafia do item.extra["ai"] i zostaje w stanie — ten sam wpis nie jest wysyłany drugi raz.
+Wpisy z oceną starszej wersji (VERSION) i archiwalne bez oceny przechodzą przez model raz, porcjami
+(recheck_items); do tego czasu obowiązuje poprzednia ocena.
 Bez sekretów CF_ACCOUNT_ID i CF_AI_TOKEN moduł nic nie robi i działa samo grupowanie regułami.
 
 Bezpieczeństwo (treść feedów jest niezaufana):
@@ -33,7 +35,7 @@ from .models import Item
 
 log = logging.getLogger(__name__)
 
-VERSION = 1
+VERSION = 2             # podniesienie = jednorazowa ponowna ocena wszystkich wpisów (recheck_items)
 CATS = ("incydent", "poradnik", "reklama", "inne")
 ATTACKS = ("wyciek", "ransomware", "ddos", "wlamanie", "phishing", "inne")
 DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
@@ -298,6 +300,9 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
                 break
         for i in batch:
             if i.id in res:
+                old = i.extra.get("ai") or {}
+                if old.get("firm") and not res[i.id]["firm"] and res[i.id]["cat"] == "incydent":
+                    res[i.id]["firm"] = old["firm"]      # ustalonej wcześniej firmy nie gubimy
                 i.extra["ai"] = res[i.id]
                 i.extra.pop("ai_fail", None)
                 done += 1
@@ -307,6 +312,22 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     log.info("AI: diagnostyka %s", ", ".join(f"{k}={v}" for k, v in sorted(stats.items())) or "-")
     log.info("AI: sklasyfikowano %d z %d wpisów", done, len(todo))
     return done
+
+
+def recheck_items(items: list[Item], cfg: dict, session: requests.Session, call=None) -> list[Item]:
+    """Zaległe: wpisy z oceną starej wersji albo archiwalne bez oceny — recheck_per_run na przebieg,
+    od najnowszych. Nowe wpisy idą przed nimi, osobnym limitem. Zwraca wpisy, które się zmieniły."""
+    cfg = cfg or {}
+    limit = int(cfg.get("recheck_per_run", 40))
+    if not cfg.get("enabled", False) or limit <= 0:
+        return []
+    todo = [i for i in items if needs(i)]
+    if not todo:
+        return []
+    batch = todo[:limit]
+    classify_items(batch, {**cfg, "max_per_run": limit}, session, call)
+    log.info("AI: zaległe wpisy — zostało %d z %d", sum(needs(i) for i in todo), len(todo))
+    return batch
 
 
 def hidden(i: Item, hide: list[str] | tuple[str, ...]) -> bool:
