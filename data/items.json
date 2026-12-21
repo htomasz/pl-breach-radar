@@ -2,6 +2,26 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Polacy mają problem. Chodzi o wyciek danych klientów IKEA Family",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPOW5pODlDQUVuVWdJdTRNVndrX1VycllDQnFTalBjTDQyTWo2Rm9QQnpIbnF0THBlOTN4N0NYREtlM2JFQkZpMVI5UnpRczZmMFJ1NEktZE1nQjgtYWplaFlxbFJYcUhpLU5OLTREVUZaOFVZTERCRTlEUzZGc2J3TmZJX2U4ZERrQVZsNlVsMFJtRDdzUV9qRFZGLXliYk5Gb3B6Mmg3VjdkWlFtaTNvS05WOE9oRm8?oc=5",
+  "published": "2026-12-21T20:45:00+00:00",
+  "summary": "via Next Gazeta.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 2,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "a92f3b72e3d146de",
+  "first_seen": "2026-12-21T21:30:28+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych klientów Ikei obejmuje także Polskę. Firma uspokaja klientów",
   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVGpnQ1l0WThZaHpZcUFiSXBPOVY4V25URWpTRG5wVWM3TE9oQ1BwN2NFN3RVanRUeU5vTUJGYXVnUnRsa1V6cGdnUVlJMGxFamt6Y3VrbUxBbXRZNGNoSWxaNGRxT0U0dXBrWF92OGJFR0M1ZExnbGFrWl9Qc1dMb19KWG1ITjB4MHIwN0JaeVRkenp6WkNNS1g0bzZxMmQtalhGS3JSbmF0RklETmFjOFRJS3FIdmtnbVc1cUV4eGRpS1gtQ0VReXY0WQ?oc=5",
   "published": "2026-12-21T20:27:09+00:00",
@@ -58,6 +78,26 @@
   },
   "id": "ebb9cbe4ed59dd2a",
   "first_seen": "2026-12-21T20:30:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Dane klientów IKEA skradzione. Wśród poszkodowanych także Polacy",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMFZqRUM0a3BfTzRxNEFMbG9ndnNoM0NtZGpZQ0JCOG5wb1pvQzU1N2xYVjE5VEc1bUR3c3lUNVBZMDVmV0FnQkZZcEJqY1FDTEdvMkw3cXJHOXRIalk3UDV5alhVQVZBODNqZDRxTzBLdXpaNVRtdnVObjNvN2ZzNEF5Qld0Z0k2bm42REhucWpEUVR6YnlsNUJTQUlJQ0toZ3NiMllBNUNMU1Vf?oc=5",
+  "published": "2026-12-21T20:11:00+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 2,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "479edfdd792c70fe",
+  "first_seen": "2026-12-21T21:30:28+00:00"
  },
  {
   "source": "googlenews",
@@ -811,7 +851,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "UODO",
     "date": null,
@@ -831,7 +871,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -851,7 +891,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "eToro",
     "date": null,
@@ -884,6 +924,26 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wykradziono dane tysięcy pracowników elektrownii jądrowych",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbVhJMHVtVmxkbGZreXZzSkk5LTE3enBVQnNnamhhd0hmSUVLZ3dIUENpbXd4R292OEJmb3NycE9fU29aTFlVeGliY0h0akZvOWJzS2F1NGtkYV9GY1FWXy1EcVNzZUJYVENaMW1ubWZNNXpYT3FtQ05SYktrTkpqWWwxVC1LQlU3dWhRdGxCYTVyYmNKSjNiQlpYMzVwZFJPLXl5XzMtelhadXVYNGlwUl9rZzVNTDNYbC1z?oc=5",
+  "published": "2026-12-21T09:12:16+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 2,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "ea27c84bb068d4f9",
+  "first_seen": "2026-12-21T21:30:28+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych klientów Rolex: przestępcy celują w rynek dóbr ultraluksusowych",
   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaHpyNWZMOWJ6TThzUTJDZENCVDZycHdpbmI2ZG9NQVp1V0ZuTnRlX19XejlYSHMtV2x3OXpzWlVqLTFsaE84V3Bua3FFTUNjTWdwRk9nN05wTGdpaUNZYWxyUTBrWVZSbk9jVHRjaS1OWWpBSTdzYVFHV1k1SGNUNUVnS1JmWUtLaXZLUEtVQXpPWU9COU9yZm1FdjZmcUFmM2pZZVdHX1M1UElBdXRoMHRvRkJDeEtQU0N4Rkl0dkoxUjVha2g0?oc=5",
   "published": "2026-12-21T07:16:19+00:00",
@@ -891,7 +951,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
@@ -911,9 +971,9 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
-    "firm": null,
+    "firm": "Microsoft",
     "date": null,
     "attack": "inne"
    }
@@ -931,7 +991,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -951,7 +1011,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
@@ -971,7 +1031,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -991,7 +1051,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
@@ -1011,7 +1071,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
@@ -1033,11 +1093,11 @@
    "orig_title": "Multiple Bangladeshi banks suspend digital services to address cyberattack risks",
    "translated": "google",
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "ddos"
    }
   },
   "id": "99b170705692d71a",
@@ -1053,7 +1113,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
@@ -1073,7 +1133,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -1110,7 +1170,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -1130,7 +1190,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,
@@ -1150,11 +1210,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 2,
+    "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek"
    }
   },
   "id": "211e5c27a8bd4d8c",
@@ -1170,11 +1230,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 2,
+    "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek"
    }
   },
   "id": "b42b56508131ec55",
@@ -1190,7 +1250,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Deichmann, JYSK, Douglas",
     "date": null,
@@ -1210,7 +1270,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Deichmann, JYSK, Douglas",
     "date": null,
@@ -1230,7 +1290,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1252,9 +1312,9 @@
    "domain": "nestle.com",
    "pwn_count": 1048287,
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
-    "firm": "Nestle",
+    "firm": "Nestlé",
     "date": "2026-12-07",
     "attack": "wyciek"
    }
@@ -1272,7 +1332,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -1292,7 +1352,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
@@ -1312,7 +1372,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1332,7 +1392,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": "2026-12-19",
@@ -1354,7 +1414,7 @@
    "orig_title": "1Password to stop using Linux devices after fake job interview led to breach",
    "translated": "google",
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
@@ -1374,7 +1434,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "OLX",
     "date": null,
@@ -1394,7 +1454,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "OLX",
     "date": null,
@@ -1414,7 +1474,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1434,11 +1494,11 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek"
    }
   },
   "id": "6e496f06b40f2309",
@@ -1454,7 +1514,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1474,7 +1534,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1494,7 +1554,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Faktura.pl",
     "date": null,
@@ -1514,7 +1574,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "inne",
     "firm": null,
     "date": null,
@@ -1534,7 +1594,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": "2026-12-17",
@@ -1554,7 +1614,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": null,
@@ -1574,7 +1634,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": null,
@@ -1594,7 +1654,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "Pepper.pl",
     "date": null,
@@ -1614,7 +1674,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "incydent",
     "firm": "szpital na Brochowie",
     "date": null,
@@ -1634,7 +1694,7 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 2,
     "cat": "poradnik",
     "firm": null,
     "date": null,

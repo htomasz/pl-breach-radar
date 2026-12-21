@@ -7,15 +7,18 @@
   },
   "alab": {
    "name": "ALAB",
-   "sector": "zdrowie"
+   "sector": "it",
+   "v": 1
   },
   "arimr": {
    "name": "ARiMR",
-   "sector": "administracja"
+   "sector": "administracja",
+   "v": 1
   },
   "arte": {
    "name": "ARTE",
-   "sector": "media"
+   "sector": "media",
+   "v": 1
   },
   "at t": {
    "name": "AT&T",
@@ -49,11 +52,13 @@
   },
   "breachforums": {
    "name": "BreachForums",
-   "sector": ""
+   "sector": "it",
+   "v": 1
   },
   "bromc": {
    "name": "Bromcom",
-   "sector": "edukacja"
+   "sector": "it",
+   "v": 1
   },
   "caix geral de depositos cgd": {
    "name": "Caixa Geral de Depositos (CGD)",
@@ -92,7 +97,8 @@
   },
   "decathlon": {
    "name": "Decathlon",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "deichmann": {
    "name": "Deichmann",
@@ -111,7 +117,8 @@
   },
   "doordash": {
    "name": "DoorDash",
-   "sector": "uslugi"
+   "sector": "handel",
+   "v": 1
   },
   "douglas": {
    "name": "Douglas",
@@ -140,7 +147,8 @@
   },
   "fnatic": {
    "name": "Fnatic",
-   "sector": "media"
+   "sector": "it",
+   "v": 1
   },
   "govee": {
    "name": "Govee",
@@ -169,11 +177,13 @@
   },
   "kfc": {
    "name": "KFC",
-   "sector": "uslugi"
+   "sector": "handel",
+   "v": 1
   },
   "klinik bizet": {
    "name": "klinika Bizet",
-   "sector": "zdrowie"
+   "sector": "zdrowie",
+   "v": 1
   },
   "konami": {
    "name": "Konami",
@@ -187,7 +197,8 @@
   },
   "lifestance": {
    "name": "LifeStance",
-   "sector": "zdrowie"
+   "sector": "zdrowie",
+   "v": 1
   },
   "liverpool fc": {
    "name": "Liverpool FC",
@@ -196,7 +207,8 @@
   },
   "lot": {
    "name": "LOT",
-   "sector": "transport"
+   "sector": "transport",
+   "v": 1
   },
   "nestle": {
    "name": "Nestlé",
@@ -215,7 +227,8 @@
   },
   "omzrik": {
    "name": "OMZRiK",
-   "sector": ""
+   "sector": "",
+   "v": 1
   },
   "orlen": {
    "name": "Orlen",
@@ -229,7 +242,8 @@
   },
   "pizz hut": {
    "name": "Pizza Hut",
-   "sector": "uslugi"
+   "sector": "handel",
+   "v": 1
   },
   "polregio": {
    "name": "POLREGIO",
@@ -248,7 +262,8 @@
   },
   "pzh": {
    "name": "PZH",
-   "sector": "administracja"
+   "sector": "zdrowie",
+   "v": 1
   },
   "redis": {
    "name": "Redis",
@@ -272,7 +287,8 @@
   },
   "smartspot": {
    "name": "Smartspot",
-   "sector": "handel"
+   "sector": "handel",
+   "v": 1
   },
   "szpital na brochow": {
    "name": "szpital na Brochowie",
@@ -306,7 +322,8 @@
   },
   "utk": {
    "name": "UTK",
-   "sector": "administracja"
+   "sector": "transport",
+   "v": 1
   },
   "vienn life": {
    "name": "Vienna Life",
