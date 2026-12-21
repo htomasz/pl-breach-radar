@@ -5,6 +5,7 @@ Dla każdego NOWEGO newsa model zwraca:
   firm    nazwa poszkodowanej firmy/instytucji albo null
   date    data zdarzenia RRRR-MM-DD albo null
   attack  wyciek | ransomware | ddos | wlamanie | phishing | inne
+  data    jakie dane wyciekły (radar/leak.py), np. [pesel, adres]; tylko wymienione we wpisie
 
 Wynik trafia do item.extra["ai"] i zostaje w stanie — ten sam wpis nie jest wysyłany drugi raz.
 Wpisy z oceną starszej wersji (VERSION) i archiwalne bez oceny przechodzą przez model raz, porcjami
@@ -31,11 +32,12 @@ from datetime import date, timedelta
 import requests
 
 from .group import stem
+from .leak import KINDS, validate
 from .models import Item
 
 log = logging.getLogger(__name__)
 
-VERSION = 2             # podniesienie = jednorazowa ponowna ocena wszystkich wpisów (recheck_items)
+VERSION = 3             # podniesienie = jednorazowa ponowna ocena wszystkich wpisów (recheck_items)
 CATS = ("incydent", "poradnik", "reklama", "inne")
 ATTACKS = ("wyciek", "ransomware", "ddos", "wlamanie", "phishing", "inne")
 DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
@@ -62,8 +64,12 @@ SYSTEM = (
     "TYLKO jeśli jest wprost w t, o lub s; inaczej pusty tekst \"\". Nie zgaduj na podstawie wiedzy własnej.\n"
     "- date: data zdarzenia RRRR-MM-DD, tylko jeśli jest wprost podana; inaczej pusty tekst \"\".\n"
     "- attack: wyciek | ransomware | ddos | wlamanie | phishing | inne.\n"
+    f"- data: jakie dane ludzi wyciekły albo mogły wyciec, po przecinku, tylko z listy: {', '.join(KINDS)} "
+    "(dowod = dowód osobisty lub paszport, konto = numer rachunku bankowego, adres = adres zamieszkania lub dostawy). "
+    "TYLKO rodzaje wprost wymienione we wpisie jako ujawnione. Pusty tekst \"\", gdy wpis o tym nie mówi, "
+    "gdy zaprzecza (np. 'hasła są bezpieczne') albo gdy to tylko porada (np. 'zmień hasło', 'zastrzeż PESEL').\n"
     "Odpowiedz wyłącznie obiektem JSON {\"wyniki\": [{\"id\": 1, \"cat\": \"...\", \"firm\": \"...\", "
-    "\"date\": \"...\", \"attack\": \"...\"}, ...]} — DOKŁADNIE jeden element dla KAŻDEGO wpisu, "
+    "\"date\": \"...\", \"attack\": \"...\", \"data\": \"...\"}, ...]} — DOKŁADNIE jeden element dla KAŻDEGO wpisu, "
     "w tej samej kolejności i z tym samym id. Nigdy nie zwracaj pustej listy."
 )
 
@@ -83,8 +89,9 @@ def schema(n: int) -> dict:
                         "firm": {"type": "string"},
                         "date": {"type": "string"},
                         "attack": {"type": "string", "enum": list(ATTACKS)},
+                        "data": {"type": "string"},      # po przecinku: lista w liście myli JSON Mode
                     },
-                    "required": ["id", "cat", "firm", "date", "attack"],
+                    "required": ["id", "cat", "firm", "date", "attack", "data"],
                 },
             }
         },
@@ -192,7 +199,8 @@ def parse_response(payload, batch: list[Item], stats: Counter | None = None) -> 
             stats["firma_odrzucona"] += 1
         out[it.id] = {"v": VERSION, "cat": cat, "firm": firm,
                       "date": valid_date(el.get("date"), it),
-                      "attack": attack if attack in ATTACKS else "inne"}
+                      "attack": attack if attack in ATTACKS else "inne",
+                      "data": validate(el.get("data"), _source_text(it)) if cat == "incydent" else []}
     stats["poprawne"] += len(out)
     return out
 
@@ -275,7 +283,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
             return 0
 
         def call(b, plain=False):
-            return ask(SYSTEM, _payload(b), None if plain else schema(len(b)), 120 * len(b) + 200)
+            return ask(SYSTEM, _payload(b), None if plain else schema(len(b)), 140 * len(b) + 200)
     size = max(1, min(int(cfg.get("batch", 15)), 25))
     done, stats = 0, Counter()
     for k in range(0, len(todo), size):

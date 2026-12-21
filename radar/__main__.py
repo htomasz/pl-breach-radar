@@ -167,6 +167,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
                     "severity": cfg.get("severity") or {}, "sources": active,
                     "retention": cfg.get("retention_days", 30), "state": state_all, "hide": hide,
                     "sectors": cfg.get("sectors"), "firms": firms, "cfg": cfg, "archive": archive,
+                    "companies_path": state.parent / "companies.json",
                     "schedule": {**(cfg.get("schedule") or {}),
                                  **({"minutes": mins} if (mins := cron_minutes(
                                      Path(__file__).resolve().parent.parent / ".github/workflows/radar.yml")) else {})}})

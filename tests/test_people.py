@@ -1,0 +1,160 @@
+"""Część dla każdego: rodzaje danych, strony firm, poradnik, start, sitemap."""
+import json
+import re
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from radar import ai, guide, leak
+from radar.companies import Companies
+from radar.models import Item
+from radar.page import base_url, redirect
+from radar.render import render_all
+
+NOW = datetime.now(timezone.utc).replace(microsecond=0)
+EVIL = '"><script>alert(1)</script>'
+
+
+def _i(title, firm=None, days=1.0, data=(), summary="", src="s", kind="news", cat="incydent", **extra):
+    e = dict(extra)
+    if kind == "news":
+        e["ai"] = {"v": ai.VERSION, "cat": cat, "firm": firm, "date": None, "attack": "wyciek", "data": list(data)}
+    return Item(src, src.upper(), title, f"https://x.pl/{src}/{abs(hash((title, days)))}",
+                (NOW - timedelta(days=days)).isoformat(), summary, kind, e)
+
+
+def _render(tmp_path, items, site="https://radar.example/r/", **ctx):
+    render_all(items, tmp_path, site, {}, {"companies_path": tmp_path / "data" / "companies.json", **ctx})
+    return lambda p: (tmp_path / p).read_text(encoding="utf-8")
+
+
+# ── rodzaje danych ──
+
+def test_model_cannot_invent_leaked_data():
+    text = "wyciekły numery pesel i adresy e-mail klientów"
+    assert leak.validate("pesel, email, haslo, zdrowie", text) == ["pesel", "email"]
+    assert leak.validate(["PESEL", 7, None, "<b>"], text) == ["pesel"]
+    assert leak.validate("adres", text) == []             # adres e-mail to nie adres zamieszkania
+    assert leak.validate({"pesel": 1}, text) == leak.validate(None, text) == []
+
+
+@pytest.mark.parametrize("kind,text", [
+    ("pesel", "wykradziono PESEL-e"), ("dowod", "numery PESEL i dowodów osobistych"), ("zdrowie", "dane medyczne pacjentów"),
+    ("karta", "numery kart płatniczych"), ("haslo", "wyciek haseł"), ("haslo", "skróty haseł i hasła"),
+    ("konto", "numerów rachunków bankowych"), ("adres", "adresy zamieszkania"), ("adres", "nazwiska, adresy, telefony"),
+    ("telefon", "numery telefonów"), ("email", "adresy, telefony i maile"), ("nazwisko", "imiona i nazwiska"),
+    ("urodzenie", "daty urodzenia"), ("zakupy", "historia zamówień")])
+def test_evidence_handles_polish_forms(kind, text):
+    assert leak.validate(kind, text) == [kind]
+
+
+def test_ai_answer_keeps_data_only_for_incidents():
+    batch = [_i("Wyciek numerów PESEL z firmy"), _i("Jak zastrzec PESEL")]
+    row = {"firm": "", "date": "", "attack": "wyciek", "data": "pesel, haslo"}
+    out = ai.parse_response({"wyniki": [{"id": 1, "cat": "incydent", **row}, {"id": 2, "cat": "poradnik", **row}]}, batch)
+    assert [out[i.id]["data"] for i in batch] == [["pesel"], []]
+
+
+def test_hibp_and_reported_need_no_ai_and_claims_get_no_tags():
+    h = _i("Firma — 10 kont", src="hibp", summary="Domena: a.pl · Wyciek z: 2026-12-01 · Email addresses, Passwords, Genders")
+    r = _i("Firma: włamanie", kind="reported", data_leaked=["hash hasła", "email", "PESEL"])
+    c = _i("Firma — Grupa", kind="ransomware", summary="PESEL, hasła")
+    assert leak.leaked(h) == ["haslo", "email"] and leak.leaked(r) == ["pesel", "haslo", "email"] and leak.leaked(c) == []
+
+
+# ── firmy ──
+
+def test_companies_merge_forms_and_skip_non_victims():
+    c = Companies().build([
+        _i("a", "Tauron"), _i("b", "TAURON S.A.", 2), _i("c", "Tauronu", 3), _i("d", "UODO"), _i("e", "urząd skarbowy"),
+        _i("f", "biznes.gov.pl"), _i("g", "Orlen", cat="poradnik"), _i("Pepper.pl: włamanie", kind="reported"),
+        _i("h", "Zła Firma")], {"companies": {"exclude": ["Zła firma"]}})
+    assert [(x.name, x.slug, len(x.items)) for x in c.list] == [
+        ("biznes.gov.pl", "biznes-gov-pl", 1), ("Pepper.pl", "pepper-pl", 1), ("Tauron", "tauron", 3)]
+
+
+def test_shared_article_does_not_assign_data_to_every_company():
+    both = _i("Wyciek z Orlenu i Tauronu", "Orlen, Tauron", data=["pesel"])
+    c = Companies().build([both, _i("Orlen", "Orlen", 2, data=["email"])])
+    assert {x.name: list(x.data()) for x in c.list} == {"Orlen": ["email"], "Tauron": []}
+    assert c.of_item(both) is None and c.of_group([both, both]) is None
+    assert c.of_group(c.list[0].items).name == "Orlen"
+
+
+def test_slug_is_stable_and_merged_company_redirects(tmp_path):
+    p = tmp_path / "companies.json"
+    c = Companies(p).build([_i("a", "Tauron Sprzedaż")]); c.save()
+    assert c.list[0].slug == "tauron-sprzedaz"
+    c = Companies(p).build([_i("a", "Tauron Sprzedaż"), _i("b", "Tauron")]); c.save()
+    assert [x.slug for x in c.list] == ["tauron"] and c.redirects == {"tauron-sprzedaz": "tauron"}
+    p.write_text(json.dumps({"tauron": "../../evil", "x": 1}))
+    assert Companies(p).build([_i("b", "Tauron")]).list[0].slug == "tauron"
+    p.write_text("{zepsuty")
+    assert Companies(p).slugs == {}
+
+
+def test_separate_cases_on_company_page(tmp_path):
+    items = [_i("Nowa sprawa", "ALAB", 2, data=["email"]), _i("Stara sprawa", "ALAB", 200, data=["pesel"])]
+    page = _render(tmp_path, items)("firma/alab.html")
+    assert page.count('<section class="week">') == 2 and page.index("Nowa sprawa") < page.index("Stara sprawa")
+    todo = page[page.index("Jesteś klientem"):page.index("Nowa sprawa")]
+    assert guide.BY_KIND["email"][0] in todo and guide.BY_KIND["pesel"][0] not in todo     # porady z najnowszej sprawy
+
+
+def test_criminals_claims_are_marked_and_not_indexed(tmp_path):
+    read = _render(tmp_path, [_i("Firma X — Akira", kind="ransomware"), _i("Wyciek", "Tauron")])
+    page = read("firma/firma-x.html")
+    assert "Nikt jej nie potwierdził" in page and 'content="noindex"' in page
+    assert 'content="noindex"' not in read("firma/tauron.html")
+    assert "firma/tauron.html" in read("sitemap.xml") and "firma-x" not in read("sitemap.xml")
+    start = read("index.html").split('id="start"')[1].split("</section>")[0]
+    assert "Tauron" in start and "Firma X" not in start
+    assert [f.get("u") for f in json.loads(read("firmy.json"))] == [1, None]
+
+
+# ── strony ──
+
+def test_hostile_text_is_escaped_everywhere(tmp_path):
+    items = [_i(f"Wyciek {EVIL}", f"Zła {EVIL}", data=["pesel", EVIL], src=f"s{EVIL}", summary=f"via X{EVIL}", domain=EVIL),
+             _i(f"Ofiara {EVIL} — Grupa", kind="ransomware")]
+    items[0].url = ""
+    _render(tmp_path, items)
+    pages = [p for p in tmp_path.rglob("*.html")]
+    assert len(pages) >= 7
+    for p in pages:
+        html = p.read_text(encoding="utf-8")
+        assert "<script>alert" not in html, p.name
+        assert "default-src 'none'" in html, p.name
+    for f in json.loads((tmp_path / "firmy.json").read_text()):
+        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", f["s"])
+
+
+def test_every_leak_links_to_the_guide(tmp_path):
+    read = _render(tmp_path, [_i("Wyciek PESEL", "Tauron", data=["pesel"]), _i("Coś innego", None)])
+    html = read("index.html")
+    assert 'href="co-zrobic.html#pesel"' in html and html.count('class="todo"') == 2
+    assert 'href="firma/tauron.html"' in html and 'href="../co-zrobic.html#pesel"' in read("firma/tauron.html")
+
+
+def test_guide_covers_every_kind_and_links_https_only():
+    body = guide.body()
+    assert set(guide.BY_KIND) == set(leak.KINDS)
+    ids = re.findall(r' id="([^"]+)"', body)
+    assert len(ids) == len(set(ids)) and set(leak.KINDS) <= set(ids)
+    assert all(u.startswith(("https://", "#")) for u in re.findall(r'href="([^"]+)"', body))
+
+
+def test_internal_links_exist(tmp_path):
+    _render(tmp_path, [_i("Wyciek PESEL", "Tauron", data=["pesel"]), _i("Firma X — Akira", kind="ransomware")])
+    for p in tmp_path.rglob("*.html"):
+        for u in re.findall(r'\s(?:href|src)="([^"#?]+)[^"]*"', p.read_text(encoding="utf-8")):
+            if not re.match(r"[a-z]+:", u):
+                assert (p.parent / u).exists(), f"{p.name}: {u}"
+
+
+def test_site_url_and_redirect_reject_bad_input(tmp_path):
+    assert base_url("https://a.pl/x") == "https://a.pl/x/" and base_url('https://a"b') == base_url("") == ""
+    with pytest.raises(ValueError):
+        redirect(tmp_path / "a.html", "https://evil.example")
+    _render(tmp_path, [_i("Wyciek", "Tauron")], site="")
+    assert not (tmp_path / "sitemap.xml").exists()

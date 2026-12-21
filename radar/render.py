@@ -4,7 +4,6 @@ import csv
 import json
 import re
 import shutil
-import unicodedata
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -15,26 +14,22 @@ from xml.etree import ElementTree as ET
 from .ai import hidden
 from .archive import public_row
 from .badges import write_badges
+from .companies import Companies, slug
+from .leak import leaked
 from .models import Item, parse_iso
+from .page import CSP, STATIC, TITLE, base_url, social, subpage, ver
+from .pages import group_line, item_line, start_section, write_pages
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
 from .weekly import weekly_body, weeks, write_weekly_rss
 
-TITLE = "PL Breach Radar"
 DESC = "Agregator polskich doniesień o wyciekach, włamaniach i ofiarach ransomware"
-STATIC = Path(__file__).parent / "static"
 ATTACKS = {"wyciek": "wyciek", "wlamanie": "włamanie", "ransomware": "ransomware", "ddos": "DDoS",
            "phishing": "phishing"}
 SPARK = "▁▂▃▄▅▆▇█"
 
 
 # ───────────────────────────── helpers ─────────────────────────────
-
-def slug(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s.replace("ł", "l").replace("Ł", "L"))
-    s = s.encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "x"
-
 
 def _pl(n: int, one: str = "wpis", few: str = "wpisy", many: str = "wpisów") -> str:
     if n == 1:
@@ -54,12 +49,6 @@ def sparkline(values: list[int]) -> str:
 def bar(n: int, top: int, width: int = 18) -> str:
     full = max(1, round(n / top * width)) if top else 0
     return "█" * full + "░" * (width - full)
-
-
-def _ver(name: str) -> str:
-    """Hash pliku w URL — po każdej zmianie przeglądarka pobiera nową wersję zamiast starej z cache."""
-    import hashlib
-    return hashlib.sha256((STATIC / name).read_bytes()).hexdigest()[:10]
 
 
 def _ts(s: str) -> int:
@@ -91,7 +80,8 @@ def write_json(items: list[Item], path: Path, groups: dict[str, str] | None = No
         "generated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "count": len(items),
         "items": [{**i.to_dict(), "group": groups.get(i.id), "severity": sev.get(i.id),
-                   "sectors": sectors.get(i.id, []), "attack": attack_of(i) or None} for i in items],
+                   "sectors": sectors.get(i.id, []), "attack": attack_of(i) or None,
+                   "data": leaked(i)} for i in items],
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -107,11 +97,12 @@ def write_csv(items: list[Item], path: Path, groups: dict[str, str], sev: dict[s
     sectors = sectors or {}
     with path.open("w", newline="", encoding="utf-8-sig") as f:  # BOM → Excel czyta UTF-8
         w = csv.writer(f)
-        w.writerow(["published", "source", "kind", "severity", "group", "sectors", "title", "url", "summary", "attack"])
+        w.writerow(["published", "source", "kind", "severity", "group", "sectors", "title", "url", "summary", "attack",
+                    "data"])
         for i in items:
             w.writerow([_cell(x) for x in (i.published, i.source_name, i.kind, sev.get(i.id, ""),
                                            groups.get(i.id, ""), " ".join(sectors.get(i.id, [])),
-                                           i.title, i.url, i.summary, attack_of(i))])
+                                           i.title, i.url, i.summary, attack_of(i), " ".join(leaked(i)))])
 
 
 _MD = re.compile(r"([\\`*_{}\[\]()#+!|<>~])")
@@ -228,7 +219,7 @@ def _tags(attack: str, sect: list[str], names: dict[str, str]) -> str:
 
 
 def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None = None,
-             names: dict[str, str] | None = None, skip: tuple[str, ...] | set[str] = ()) -> str:
+             names: dict[str, str] | None = None, skip: tuple[str, ...] | set[str] = (), line: str = "") -> str:
     """skip: znaczniki już widoczne w nagłówku wątku — w środku ich nie powtarzamy."""
     sect, names = sect or [], names or {}
     attack = attack_of(i)
@@ -252,7 +243,7 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
         + _tags(shown_attack, [s for s in sect if s not in skip], names)
         + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(i.title)}</a>'
            if i.url else f'<a>{escape(i.title)}</a>') +
-        f"{summary}</div></article>"
+        f"{line}{summary}</div></article>"
     )
 
 
@@ -396,8 +387,9 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     sev = {i.id: item_severity(i, sev_cfg) for i in items}
     names = sector_names(ctx.get("sectors"))
     sectors = assign_sectors(items, ctx.get("sectors"), ctx.get("firms"), groups)
-    art = lambda x, show_date=False, skip=(): _article(  # noqa: E731
-        x, sev[x.id], show_date, sectors.get(x.id), names, skip)
+    companies = ctx.get("companies") or Companies().build(state, ctx.get("cfg"))
+    art = lambda x, show_date=False, skip=(), in_group=False: _article(  # noqa: E731
+        x, sev[x.id], show_date, sectors.get(x.id), names, skip, item_line(x, companies, in_group))
 
     srcs = sorted({(i.source, i.source_name) for i in items}, key=lambda x: x[1].lower())
     opts = "".join(f'<option value="{escape(sid)}">{escape(n)}</option>' for sid, n in srcs)
@@ -426,7 +418,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         gsev = group_severity(grp, sev_cfg)
         nsrc = len({x.source for x in grp})
         gsect, gatk = _group_tags(g, grp, sectors, ctx.get("firms"), names)
-        inner = "".join(art(x, show_date=True, skip={*gsect, gatk}) for x in grp)
+        inner = "".join(art(x, show_date=True, skip={*gsect, gatk}, in_group=True) for x in grp)
         rows.append(
             f'<details class="grp" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
             f'<div class="t" data-ts="{_ts(grp[0].published)}">{grp[0].published_dt:%H:%M}</div><div class="c">'
@@ -435,7 +427,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
             f'{_tags(gatk, gsect, names)}'
             f'<span class="gsrc">{nsrc} {_pl(nsrc, "źródło", "źródła", "źródeł")}</span>'
             f'<a class="grss" href="feeds/group-{slug(g)}.xml" title="RSS tego wątku">rss</a></div>'
-            f'<span class="last">{escape(grp[0].title)}</span></div></summary>'
+            f'<span class="last">{escape(grp[0].title)}</span>{group_line(grp, companies, gatk)}</div></summary>'
             f'<div class="inner">{inner}</div></details>'
         )
 
@@ -475,13 +467,13 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     doc = f"""<!DOCTYPE html>
 <html lang="pl" data-theme="green"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{TITLE}</title><meta name="description" content="{DESC}">
+<title>{TITLE}: wycieki danych i cyberataki w Polsce</title>{social(TITLE, DESC, base_url(ctx.get("site_url") or ""))}
 <meta name="theme-color" content="#07090b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="alternate" type="application/rss+xml" href="feed.xml" title="{TITLE}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2307090b'/%3E%3Cpath d='M3 5l3 3-3 3' stroke='%233ddc84' stroke-width='1.8' fill='none'/%3E%3Crect x='8' y='10' width='5' height='1.8' fill='%233ddc84'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v={_ver("app.css")}">
+<link rel="stylesheet" href="app.css?v={ver("app.css")}">
 </head><body data-radar="{escape(boot_info)}">
 <div id="boot" hidden><pre id="bootlog"></pre></div>
 <main>
@@ -491,8 +483,9 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <h1>PL<span>_</span>BREACH<span>_</span>RADAR<span class="live">LIVE · {generated}</span><span class="next" id="next" hidden></span></h1>
 <p class="sub">{DESC}. Wpisy <span class="rwtxt">ransomware</span> to deklaracje przestępców z leak site'ów, nie potwierdzone incydenty.{ai_note}</p>
 </div>
-<div class="stats">{stats_tiles}</div>
 </section>
+{start_section(companies, now, sev_cfg)}
+<section class="term"><div class="stats">{stats_tiles}</div></section>
 
 <div class="bar">
 <div class="inp"><label for="q">$ grep -i</label><input id="q" type="search" placeholder="tauron, pesel, ransomware…" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
@@ -517,7 +510,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 {_filtered_panel(ctx.get("filtered") or [], sev_cfg)}
 <p class="nores" id="nores" hidden>// grep: brak dopasowań — <a href="#" id="clr">wyczyść filtry</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a></p>
 
-<footer><span>$ generated {generated}</span><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>
+<footer><span>$ generated {generated}</span><a href="co-zrobic.html">co zrobić po wycieku</a><a href="firmy.html">firmy</a><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>
 <a href="https://github.com/htomasz/pl-breach-radar">source</a><span>dane: ZTS · Niebezpiecznik · Sekurak · CyberDefence24 · ransomware.live · HIBP · CISA KEV · CERT Polska i inne</span></footer>
 </main>
 
@@ -540,33 +533,9 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div class="dim">// filtry lądują w URL — link z #q=tauron&amp;src=sekurak otwiera ten sam widok</div>
 </div></div>
 
-<script src="app.js?v={_ver("app.js")}" defer></script>
+<script src="app.js?v={ver("app.js")}" defer></script>
 </body></html>"""
     path.write_text(doc, encoding="utf-8")
-
-
-_CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
-        "connect-src 'self'; base-uri 'none'; form-action 'none'")
-
-
-def _subpage(path: Path, title: str, body: str, script: str | None = None) -> None:
-    """Prosta podstrona (archiwum, tydzień) w tym samym stylu i z tym samym CSP co index.html."""
-    js = f'<script src="{script}?v={_ver(script)}" defer></script>' if script else ""
-    path.write_text(f"""<!DOCTYPE html>
-<html lang="pl" data-theme="green"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)} — {TITLE}</title>
-<meta http-equiv="Content-Security-Policy" content="{_CSP}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="app.css?v={_ver("app.css")}">
-</head><body class="subpage">
-<main>
-<section class="term"><div class="tbar"><i></i><i></i><i></i><span>radar@pl-breach: ~/{escape(slug(title))}</span></div>
-<div class="thead"><div class="prompt"><a href="./">← radar</a></div><h1>{escape(title)}</h1></div></section>
-{body}
-</main>{js}
-</body></html>""", encoding="utf-8")
 
 
 def write_archive(archive, out_dir: Path, state: list[Item] | None = None) -> int:
@@ -592,7 +561,7 @@ def write_archive(archive, out_dir: Path, state: list[Item] | None = None) -> in
             """<p class="dim" id="ainfo">// ładuję archiwum…</p><section id="ares"></section><section id="atree"></section>"""
             """<p class="dim">// wszystkie zebrane wpisy, rok → miesiąc → dzień (UTC) · szukać można też po dacie, np. 2026-12-05 · """
             """<a href="archive/index.json">json</a></p>""")
-    _subpage(out_dir / "archive.html", "archiwum", body, "archive.js")
+    subpage(out_dir / "archive.html", "archiwum", body, "archive.js")
     return len(index)
 
 
@@ -611,9 +580,17 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     write_badges(out_dir, len(items), ctx.get("status") or {}, ctx.get("sources") or [], ctx.get("retention", 30))
     write_rss(items, out_dir / "feed.xml", site_url, groups)
     write_sub_feeds(items, out_dir, site_url, groups)
-    write_html(items, out_dir / "index.html", groups, ctx)
     archive = ctx.get("archive")
     state = ctx.get("state") or items
+    # strony firm: bieżące 30 dni i całe archiwum, bez wpisów ukrytych (poradniki, reklamy)
+    history = {i.id: i for i in (archive.items() if archive else [])}
+    history.update({i.id: i for i in state})
+    companies = Companies(ctx.get("companies_path")).build(
+        [i for i in history.values() if not hidden(i, ctx.get("hide") or ())], ctx.get("cfg"))
+    ctx = {**ctx, "companies": companies, "site_url": site_url}
+    write_html(items, out_dir / "index.html", groups, ctx)
+    write_pages(companies, out_dir, site_url, ATTACKS, attack_of)
+    companies.save()
     write_archive(archive, out_dir, state)
     # tydzień: cały stan + archiwum z ostatnich miesięcy (8 tygodni wychodzi poza retencję)
     hist = {i.id: i for i in (archive.items(archive.months()[-4:]) if archive else [])}
@@ -622,8 +599,8 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     ws = weeks(list(hist.values()), ctx.get("cfg") or {"sectors": ctx.get("sectors"),
                                                        "severity": ctx.get("severity")})
     write_weekly_rss(ws, out_dir / "weekly.xml", site_url)
-    _subpage(out_dir / "weekly.html", "tydzień w wyciekach",
-             f'<p class="dim">// poniedziałek–niedziela · <a href="weekly.xml">rss</a></p>{weekly_body(ws)}')
-    for f in ("app.css", "app.js", "archive.js"):
+    subpage(out_dir / "weekly.html", "tydzień w wyciekach",
+            f'<p class="dim">// poniedziałek–niedziela · <a href="weekly.xml">rss</a></p>{weekly_body(ws)}')
+    for f in ("app.css", "app.js", "archive.js", "page.js"):
         shutil.copy(STATIC / f, out_dir / f)
     shutil.copytree(STATIC / "fonts", out_dir / "fonts", dirs_exist_ok=True)

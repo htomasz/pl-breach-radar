@@ -282,7 +282,7 @@ def best_form(forms: Counter, key: tuple[str, ...]) -> str:
     return max(forms, key=lambda f: (firm_key(f) == key, not inflected(f), forms[f], -len(f), f))
 
 
-def _clusters(items: list[Item], window: timedelta) -> list[list[Item]]:
+def split_by_gap(items: list[Item], window: timedelta) -> list[list[Item]]:
     items = sorted(items, key=lambda i: i.published_dt)
     out: list[list[Item]] = []
     for i in items:
@@ -315,7 +315,7 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
     used_labels: set[str] = set()
     for key, its in by_key.items():
         name = best_form(Counter(firm[i.id] for i in its), key)    # ta sama nazwa we wszystkich wątkach firmy
-        for n, cl in enumerate(reversed(_clusters(its, window))):   # najnowszy klaster bez daty w nazwie
+        for n, cl in enumerate(reversed(split_by_gap(its, window))):   # najnowszy klaster bez daty w nazwie
             label = aliases.get(key[0]) if len(key) == 1 and key[0] in aliases else None
             label = label or name
             if label.isupper() and len(label) > 4 and " " not in label:

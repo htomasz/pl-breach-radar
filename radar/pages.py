@@ -1,0 +1,218 @@
+"""Część dla każdego: start na stronie głównej, strony firm (firma/<adres>.html), spis firm, poradnik, sitemap.
+
+Wszystko z internetu (tytuły, nazwy firm i źródeł) przechodzi przez escape(). Adresy stron firm to slugi
+z companies.py: tylko a-z, 0-9 i myślnik, więc nie wyjdą poza katalog firma/.
+"""
+from __future__ import annotations
+
+import re
+import shutil
+from collections import Counter
+from datetime import datetime
+from html import escape
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from . import guide
+from .companies import Companies, Company
+from .group import fold
+from .leak import KINDS, leaked
+from .models import Item
+from .page import base_url, compact, redirect, subpage
+from .weekly import PL
+
+_MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
+           "października", "listopada", "grudnia")
+_VIA = re.compile(r"^via\s+(.{2,60})$")
+CLAIM = ("Jedyna informacja o tej sprawie pochodzi od przestępców, którzy wpisali firmę na swoją stronę. "
+         "Nikt jej nie potwierdził i może być nieprawdziwa.")
+
+
+def pl(n: int, one: str, few: str, many: str) -> str:
+    if n == 1:
+        return one
+    return few if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else many
+
+
+def day(dt: datetime, year: bool = True) -> str:
+    d = dt.astimezone(PL)
+    return f"{d.day} {_MONTHS[d.month - 1]}" + (f" {d.year}" if year else "")
+
+
+def outlet(i: Item) -> str:
+    """Redakcja: przy Google News wydawca jest w opisie („via Bankier.pl”)."""
+    m = _VIA.match((i.summary or "").strip())
+    return m.group(1) if m else i.source_name
+
+
+def outlets(items: list[Item]) -> int:
+    return len({fold(outlet(i)) for i in items})
+
+
+def data_tags(kinds, root: str = "", limit: int = 12) -> str:
+    """Znaczniki „jakie dane wyciekły”; każdy prowadzi do porady dla tego rodzaju danych."""
+    kinds = [k for k in kinds if k in KINDS]
+    out = "".join(f'<a class="dt" href="{root}co-zrobic.html#{k}" title="Co zrobić, gdy wyciekło: {escape(KINDS[k])}">'
+                  f'{escape(KINDS[k])}</a>' for k in kinds[:limit])
+    return out + (f'<span class="dt more">+{len(kinds) - limit}</span>' if len(kinds) > limit else "")
+
+
+def _link(i: Item) -> str:
+    t = escape(i.title)
+    return (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{t}</a>' if i.url else t)
+
+
+# ───────────────────────────── strona główna ─────────────────────────────
+
+def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = None) -> str:
+    """Pierwszy ekran: wyszukiwarka firm, poradnik i najważniejsze sprawy ostatnich 7 dni."""
+    cards = []
+    for c, its in companies.top(now, sev_cfg):
+        n = outlets(its)
+        tags = data_tags(c.data(its), limit=4)
+        cards.append(
+            f'<li><a class="cname" href="firma/{c.slug}.html">{escape(c.name)}</a>'
+            f'<span class="cmeta">{n} {pl(n, "źródło", "źródła", "źródeł")} · {day(its[0].published_dt, False)}</span>'
+            f'<span class="ctitle">{escape(its[0].title)}</span>'
+            + (f'<span class="cdata">Mogły wyciec: {tags}</span>' if tags else "") + "</li>")
+    week = (f'<h2>Najważniejsze w ostatnich 7 dniach</h2><ol class="cards">{"".join(cards)}</ol>' if cards else "")
+    return f"""<section class="start" id="start">
+<h2 id="fh">Sprawdź firmę, sklep lub urząd</h2>
+<div class="inp find"><input id="fq" type="search" maxlength="60" aria-labelledby="fh" aria-describedby="fnote" placeholder="np. Tauron, ALAB, Booking" autocomplete="off" spellcheck="false"></div>
+<div id="fres" role="status"></div>
+<p class="fnote" id="fnote">Wpisz nazwę firmy, a nie swoje dane. Szukanie działa w Twojej przeglądarce i niczego nie wysyła.</p>
+<p class="cta"><a class="btn" href="co-zrobic.html">Moje dane wyciekły. Co robić?</a> <a class="btn alt" href="firmy.html">Wszystkie firmy ({len(companies.list)})</a></p>
+{week}
+</section>"""
+
+
+# ───────────────────────────── strona firmy ─────────────────────────────
+
+def _case(c: Company, its: list[Item], open_title: bool, attacks: dict[str, str], attack_of) -> str:
+    first, last = its[-1].published_dt, its[0].published_dt
+    same = first.astimezone(PL).date() == last.astimezone(PL).date()
+    when = day(last) if same else f"{day(first, first.year != last.year)} – {day(last)}"
+    data = c.data(its)
+    atk = Counter(a for i in its if i.id in c.own and i.kind != "ransomware" and (a := attack_of(i))).most_common(1)
+    n = outlets(its)
+    parts = [f"<h2>{when}</h2>",
+             f'<p>{len(its)} {pl(len(its), "wpis", "wpisy", "wpisów")} z {n} {pl(n, "źródła", "źródeł", "źródeł")}'
+             + (f" · najczęściej opisywane jako: {escape(attacks[atk[0][0]])}" if atk else "") + "</p>"]
+    if not c.claims_only and all(i.kind == "ransomware" for i in its):     # inaczej ostrzeżenie jest już u góry
+        parts.append(f'<p class="warn">⚠ {CLAIM}</p>')
+    if data:
+        rows = "".join(f'<li>{data_tags([k], "../")} <span class="dim">'
+                       f'{m} {pl(m, "wpis", "wpisy", "wpisów")}</span></li>' for k, m in data.items())
+        parts.append(f'<h3>Jakie dane mogły wyciec</h3><ul class="dlist">{rows}</ul>')
+    rows = "".join(
+        f'<li><span class="hd">{day(i.published_dt)} · {escape(outlet(i))}'
+        + (' · <span class="rwtxt">deklaracja przestępców</span>' if i.kind == "ransomware" else "")
+        + f"</span>{_link(i)}</li>" for i in its)
+    lst = f'<ul class="hist">{rows}</ul>'
+    parts.append(lst if open_title else
+                 f'<details><summary>Pokaż wpisy ({len(its)})</summary>{lst}</details>')
+    return f'<section class="week">{"".join(parts)}</section>'
+
+
+def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], attack_of) -> None:
+    cases = c.cases()
+    data = list(c.data(cases[0]))
+    n = len(c.items)
+    if c.claims_only:
+        intro = f'<p class="warn">⚠ {CLAIM}</p>'
+        desc = f"{c.name}: niepotwierdzona deklaracja grupy ransomware."
+    else:
+        src = outlets(c.items)
+        intro = (f'<p class="lead">Radar zebrał {n} {pl(n, "doniesienie", "doniesienia", "doniesień")} '
+                 f'z {src} {pl(src, "źródła", "źródeł", "źródeł")}. Ostatnie: {day(c.items[0].published_dt)}.</p>')
+        what = f" Mogły wyciec: {', '.join(KINDS[k] for k in data[:5])}." if data else ""
+        desc = f"{c.name}: doniesienia o wyciekach i atakach, stan na {day(c.items[0].published_dt)}.{what} Sprawdź, co zrobić."
+    history = "".join(_case(c, its, k == 0, attacks, attack_of) for k, its in enumerate(cases))
+    body = f"""<div class="prose">{intro}
+<p class="share"><button type="button" class="btn alt" id="share" hidden>Wyślij komuś tę stronę</button> <span id="shared" role="status"></span></p>
+<section class="week todo"><h2>{'Na wszelki wypadek' if c.claims_only else 'Jesteś klientem? Zrób to teraz'}</h2>{guide.short_tips(data, "../")}</section>
+{history}
+<p class="note">Lista powstaje automatycznie: firmę i rodzaj danych rozpoznaje AI na podstawie nagłówków i początku artykułów, więc może się pomylić.
+Obecność na niej nie znaczy, że firma zawiniła. Szczegóły sprawdź w źródle i w komunikacie firmy.
+<a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś błąd</a> · <a href="../firmy.html">Wszystkie firmy</a></p></div>"""
+    subpage(path, f"{c.name}: wycieki danych i ataki", body, heading=c.name, crumb=f"firma/{c.slug}", desc=desc,
+            url=f"{site}firma/{c.slug}.html" if site else "", root="../", noindex=c.claims_only)
+
+
+# ───────────────────────────── całość ─────────────────────────────
+
+def write_pages(companies: Companies, out: Path, site_url: str, attacks: dict[str, str], attack_of) -> None:
+    site = base_url(site_url)
+    d = out / "firma"
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    for c in companies.list:
+        company_page(c, d / f"{c.slug}.html", site, attacks, attack_of)
+    for old, new in companies.redirects.items():
+        redirect(d / f"{old}.html", new)
+
+    # indeks wyszukiwarki na stronie głównej (app.js): nazwa, adres, zapisy nazwy, liczba wpisów, ostatni dzień
+    (out / "firmy.json").write_text(compact([{
+        "n": c.name, "s": c.slug, "c": len(c.items), "d": day(c.items[0].published_dt),
+        "k": " ".join(sorted({fold(x) for x in (*c.forms, c.name)} | {fold(str(i.extra.get("domain") or "")) for i in c.items
+                                                                     if i.id in c.own} - {""})),
+        **({"u": 1} if c.claims_only else {})} for c in companies.list]), encoding="utf-8")
+
+    rows = "".join(
+        f'<li><a href="firma/{c.slug}.html">{escape(c.name)}</a> <span class="dim">{len(c.items)} '
+        f'{pl(len(c.items), "wpis", "wpisy", "wpisów")} · {day(c.items[0].published_dt)}'
+        + (" · niepotwierdzone" if c.claims_only else "") + "</span></li>" for c in companies.list)
+    subpage(out / "firmy.html", "Firmy i instytucje w doniesieniach o wyciekach",
+            f'<div class="prose"><p class="lead">Wybierz firmę, żeby zobaczyć, co o niej pisano i co zrobić.</p>'
+            f'<ul class="firms">{rows or "<li>Jeszcze żadnej.</li>"}</ul>'
+            f'<p class="dim">Nie ma Twojej firmy? To nie znaczy, że nic nie wyciekło. '
+            f'Sprawdź się na <a href="{guide.CHECK_URL}" target="_blank" rel="noopener noreferrer">bezpiecznedane.gov.pl</a>.</p></div>',
+            heading="Wszystkie firmy", crumb="firmy", desc="Lista firm i instytucji, o których wyciekach i atakach pisały media.",
+            url=site + "firmy.html" if site else "")
+    subpage(out / "co-zrobic.html", guide.TITLE, guide.body(), crumb="co-zrobic", desc=guide.DESC,
+            url=site + "co-zrobic.html" if site else "")
+    if site:
+        write_sitemap(companies, out / "sitemap.xml", site)
+
+
+def write_sitemap(companies: Companies, path: Path, site: str) -> None:
+    """Dla Google. Bez stron opartych tylko na deklaracjach przestępców (mają też noindex)."""
+    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+
+    def add(loc: str, mod: str = "") -> None:
+        u = ET.SubElement(root, "url")
+        ET.SubElement(u, "loc").text = site + loc
+        if mod:
+            ET.SubElement(u, "lastmod").text = mod
+    for p in ("", "co-zrobic.html", "firmy.html", "weekly.html", "archive.html"):
+        add(p)
+    for c in companies.list:
+        if not c.claims_only:
+            add(f"firma/{c.slug}.html", c.items[0].published_dt.strftime("%Y-%m-%d"))
+    ET.indent(root)
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def item_line(i: Item, companies: Companies, in_group: bool) -> str:
+    """Wiersz pod tytułem wpisu: rodzaje danych, a poza wątkiem też „co zrobić” i strona firmy."""
+    kinds = leaked(i)
+    out = data_tags(kinds)
+    if not in_group:
+        if kinds or (i.extra.get("ai") or {}).get("attack") == "wyciek":
+            out += '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
+        if c := companies.of_item(i):
+            out += f'<a class="firm" href="firma/{c.slug}.html">{escape(c.name)}: wszystko o sprawie</a>'
+    return f'<div class="dl">{out}</div>' if out else ""
+
+
+def group_line(grp: list[Item], companies: Companies, attack: str) -> str:
+    """To samo dla nagłówka wątku: rodzaje danych ze wszystkich jego wpisów o jednej firmie."""
+    c = companies.of_group(grp)
+    kinds = list(c.data(grp)) if c else [k for k in KINDS if any(k in leaked(i) for i in grp)]
+    out = data_tags(kinds, limit=5)
+    if kinds or attack == "wyciek":
+        out += '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
+    if c:
+        out += f'<a class="firm" href="firma/{c.slug}.html">strona firmy</a>'
+    return f'<div class="dl">{out}</div>' if out else ""

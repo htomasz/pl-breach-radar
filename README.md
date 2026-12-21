@@ -126,6 +126,7 @@ W skrócie: fork → nowy plik w `reported/` → pull request → automat sprawd
 
 | | |
 |---|---|
+| [Część dla każdego](docs/dla-kazdego.md) | poradnik po wycieku, strony firm, rodzaje danych |
 | [Obsługa strony](docs/obsluga.md) | skróty klawiszowe, filtry, archiwum, RSS |
 | [Źródła](docs/zrodla.md) | co radar czyta i jak to filtruje |
 | [Wdrożenie](docs/wdrozenie.md) | GitHub Actions, własny cron, Docker, LXC, lokalnie |

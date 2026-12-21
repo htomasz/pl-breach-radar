@@ -8,6 +8,10 @@ max_items: 2000
 user_agent: "pl-breach-radar/1.0 (+https://github.com/)"
 timeout: 20
 
+# Strony firm (firma/<nazwa>.html). Nazwy, które AI bierze za poszkodowaną firmę, a nią nie są, dopisz do exclude.
+companies:
+  exclude: []           # np. [Ministerstwo Cyfryzacji]; UODO, CERT Polska i podobne są pomijane zawsze
+
 # Słowa kluczowe (lowercase, dopasowanie podciągu w tytule + opisie).
 # Stosowane tylko do źródeł z filter: true.
 # Domyślnie dopasowanie tylko w tytule; filter_on: all w źródle = tytuł + opis.

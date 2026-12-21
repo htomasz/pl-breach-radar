@@ -196,6 +196,69 @@
   });
   addEventListener("hashchange", () => { readHash(); apply(); });
 
+  /* ── wyszukiwarka firm na starcie ─────────────────────
+     firmy.json pobierany raz, przy pierwszym użyciu pola. Wpisany tekst nie opuszcza przeglądarki,
+     a wyniki powstają tylko przez textContent; adres strony firmy musi pasować do SLUG. */
+  const fq = $("#fq"), fres = $("#fres");
+  const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  const foldTxt = (s) => String(s).toLowerCase().replace(/ł/g, "l").normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  let firmsP = null;
+  const loadFirms = () => {
+    if (!firmsP) {
+      firmsP = fetch("firmy.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+      firmsP.catch(() => { firmsP = null; });          // błąd sieci: następna litera spróbuje jeszcze raz
+    }
+    return firmsP;
+  };
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const mkLink = (href, text, ext) => { const a = mk("a", "", text); a.href = href; if (ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; } return a; };
+  const GOV = "https://bezpiecznedane.gov.pl/";
+  // PESEL, telefon, numer karty albo e-mail: to nie miejsce na takie dane
+  const personal = (s) => /@/.test(s) || /\d{9,}/.test(s.replace(/[\s-]/g, ""));
+  function firmHits(list, text) {
+    const words = foldTxt(text).split(/[^a-z0-9]+/).filter(Boolean);
+    if (!words.length) return [];
+    return list.filter((f) => f && SLUG.test(f.s)).filter((f) => {
+      const toks = foldTxt(f.k + " " + f.n).split(/[^a-z0-9]+/).filter(Boolean);
+      // „tauronu” też trafia w „tauron”
+      return words.every((w) => toks.some((t) => t.startsWith(w) || (t.length >= 4 && w.length - t.length <= 3 && w.startsWith(t))));
+    }).sort((a, b) => b.c - a.c);
+  }
+  let frun = 0;
+  async function findFirm() {
+    const text = fq.value.trim(), my = ++frun;
+    fres.textContent = "";
+    if (personal(text)) {
+      fq.value = "";
+      const p = mk("p", "warn", "Nie wpisuj tu swoich danych, wystarczy nazwa firmy. Czy Twój PESEL lub e-mail jest w wycieku, sprawdzisz na ");
+      p.append(mkLink(GOV, "bezpiecznedane.gov.pl", true), "."); fres.append(p); return;
+    }
+    if (text.length < 2) return;
+    let list;
+    try { list = await loadFirms(); } catch (e) {
+      if (my === frun) { const p = mk("p", "", "Nie udało się wczytać listy. Zobacz "); p.append(mkLink("firmy.html", "wszystkie firmy"), "."); fres.append(p); }
+      return;
+    }
+    if (my !== frun) return;                           // w międzyczasie wpisano coś innego
+    const hits = firmHits(Array.isArray(list) ? list : [], text);
+    if (!hits.length) {
+      const p = mk("p", "", `Nie mamy doniesień o „${text}”. To nie znaczy, że nic nie wyciekło. `);
+      p.append(mkLink("archive.html#q=" + encodeURIComponent(text), "Szukaj w artykułach"), " albo ", mkLink(GOV, "sprawdź swoje dane na bezpiecznedane.gov.pl", true), ".");
+      fres.append(p); return;
+    }
+    const ul = mk("ul", "fhits");
+    hits.slice(0, 6).forEach((f) => {
+      const li = mk("li"); li.append(mkLink(`firma/${f.s}.html`, f.n), mk("span", "cmeta", `${f.c} ${plural(f.c)} · ostatni ${f.d}${f.u ? " · niepotwierdzone" : ""}`));
+      ul.append(li);
+    });
+    fres.append(ul);
+  }
+  if (fq) {
+    fq.addEventListener("focus", () => { loadFirms().catch(() => { /* komunikat pokaże findFirm */ }); }, { once: true });
+    fq.addEventListener("input", findFirm);
+    fq.addEventListener("keydown", (e) => { const a = $("#fres .fhits a"); if (e.key === "Enter" && a) location.href = a.href; });
+  }
+
   /* ── klikane kafelki statystyk ───────────────────────── */
   const TILE = {
     all: () => clearAll(),

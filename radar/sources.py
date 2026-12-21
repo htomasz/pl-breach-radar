@@ -418,7 +418,8 @@ def load_reported(src: dict, cfg: dict, root: Path) -> tuple[list[Item], list[st
                 url=str(d.get("url") or ""), published=published.isoformat(),
                 summary=" ".join(p for p in parts if p), kind="reported",
                 extra={"domain": clean_text(str(d.get("domain") or ""), 80).lower(),
-                       "severity_override": sev, "file": f.name},
+                       "severity_override": sev, "file": f.name,
+                       "data_leaked": leaked},
             ))
         except Exception as e:  # jeden zły plik nie blokuje reszty — błąd widać w panelu sources
             errors.append(f"{f.name}: {e}")

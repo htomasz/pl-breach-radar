@@ -37,7 +37,8 @@ def test_parse_response_strict_validation():
     ]})
     out = ai.parse_response(raw, batch)
     assert out[batch[0].id]["firm"] == "Tauronu" and out[batch[0].id]["date"] == "2026-12-17"
-    assert out[batch[1].id] == {"v": ai.VERSION, "cat": "poradnik", "firm": None, "date": None, "attack": "inne"}
+    assert out[batch[1].id] == {"v": ai.VERSION, "cat": "poradnik", "firm": None, "date": None, "attack": "inne",
+                                 "data": []}
     assert out[batch[2].id]["firm"] is None and out[batch[2].id]["attack"] == "inne"
     assert out[batch[2].id]["cat"] == "incydent"
     assert batch[3].id not in out and len(out) == 3

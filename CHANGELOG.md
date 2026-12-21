@@ -2,6 +2,13 @@
 
 Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commity `data: …` nie są tu wymieniane.
 
+## Niewydane
+
+- Początek strony dla każdego: wyszukiwarka firm i najważniejsze sprawy z ostatnich 7 dni.
+- Poradnik „Co zrobić, gdy wyciekły moje dane” (`co-zrobic.html`).
+- Znaczniki rodzajów danych (PESEL, hasło, karta…) przy wpisach, wątkach i firmach, także w `items.json` i `items.csv`.
+- Stały adres dla każdej firmy (`firma/<nazwa>.html`), spis firm i `sitemap.xml`.
+
 ## [1.0.0] – 2026-12-21
 
 Pierwsze oznaczone wydanie.
