@@ -1,0 +1,24 @@
+# requirements.lock (zależności radaru) nie jest formatem znanym Dependabotowi:
+# znane CVE wykrywa w nim co tydzień pip-audit (python-security.yml).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }   # świeże wydanie musi tydzień poleżeć (ochrona przed przejętą paczką)
+    groups:
+      actions: { patterns: ["*"] }  # jeden zbiorczy PR
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+  - package-ecosystem: pip
+    directory: /.github/requirements
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      narzedzia-ci: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /tests/js
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }

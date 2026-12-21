@@ -31,7 +31,8 @@ def _api(method: str, path: str, token: str, body: dict | None = None):
         data=json.dumps(body).encode() if body is not None else None,
         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
                  "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "pl-breach-radar-alerts"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    # adres zaczyna się stałym https://api.github.com, więc file:/ itp. nie wchodzi w grę
+    with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310  # nosec B310
         data = r.read()
     return json.loads(data) if data else None
 

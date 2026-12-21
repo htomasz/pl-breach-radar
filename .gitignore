@@ -6,3 +6,5 @@ public/
 .venv/
 
 * copy*
+node_modules/
+.coverage

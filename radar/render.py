@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 
 from .ai import hidden
 from .archive import public_row
+from .badges import write_badges
 from .models import Item, parse_iso
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
@@ -607,6 +608,7 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     write_json(items, out_dir / "items.json", groups, sev, sectors)
     write_csv(items, out_dir / "items.csv", groups, sev, sectors)
     write_ha(items, out_dir / "ha.json", groups, ctx.get("severity") or {})
+    write_badges(out_dir, len(items), ctx.get("status") or {}, ctx.get("sources") or [], ctx.get("retention", 30))
     write_rss(items, out_dir / "feed.xml", site_url, groups)
     write_sub_feeds(items, out_dir, site_url, groups)
     write_html(items, out_dir / "index.html", groups, ctx)

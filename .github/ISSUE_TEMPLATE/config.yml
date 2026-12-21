@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Luka bezpieczeństwa
+    url: https://github.com/htomasz/pl-breach-radar/security/advisories/new
+    about: Zgłoś prywatnie, nie w publicznym issue.
+  - name: Zgłoszenie incydentu w firmie
+    url: https://github.com/htomasz/pl-breach-radar/blob/main/CONTRIBUTING.md
+    about: Wycieki i włamania zgłasza się przez pull request, bez danych osobowych.

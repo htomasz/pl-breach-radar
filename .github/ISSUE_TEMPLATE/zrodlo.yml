@@ -1,0 +1,18 @@
+name: Nowe źródło
+description: Zaproponuj feed do dodania
+labels: [enhancement]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Adres RSS lub API
+      description: Tylko publiczne adresy https, bez .onion
+    validations:
+      required: true
+  - type: textarea
+    id: dlaczego
+    attributes:
+      label: Co wnosi
+      description: Przykładowy wpis o polskim incydencie, którego radar dziś nie widzi
+    validations:
+      required: true

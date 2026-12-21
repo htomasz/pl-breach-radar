@@ -1,0 +1,30 @@
+"""Renderuje stronę z wrogimi i zwykłymi wpisami dla testów JS: python render_page.py KATALOG"""
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from radar.group import assign_groups  # noqa: E402
+from radar.models import Item  # noqa: E402
+from radar.render import render_all  # noqa: E402
+
+EVIL = '"><img src=x onerror=alert(1)><script>alert(1)</script>'
+
+
+def item(n: int, src: str, title: str, hours: int = 1, **kw) -> Item:
+    when = (datetime.now(timezone.utc) - timedelta(hours=hours)).replace(microsecond=0).isoformat()
+    return Item(src, kw.pop("name", src.upper()), title, kw.pop("url", f"https://example.pl/{n}"), when, **kw)
+
+
+items = [
+    item(1, "sekurak", "Wyciek danych w Orlenie"),
+    item(2, "zts", "Atak na Orlen, firma potwierdza", hours=2),
+    item(3, "zts", "Ransomware w szpitalu w Łodzi", hours=200),
+    item(4, "rw", "Firma Testowa", kind="ransomware", extra={"domain": "firma-testowa.pl", "group": "akira"}),
+    item(5, "zly", f"Wyciek w zla.pl {EVIL}", name=f"Zły {EVIL}", summary=EVIL, extra={"domain": f"zla.pl{EVIL}"}),
+    item(6, "zly", "Wyciek z linkiem js", name=f"Zły {EVIL}", url="javascript:alert(1)"),
+]
+sources = [{"id": s, "name": s, "type": "rss"} for s in ("sekurak", "zts", "rw", "zly")]
+render_all(items, Path(sys.argv[1]), groups=assign_groups(items, {}),
+           ctx={"sources": sources, "status": {"zly": {"ok": False, "error": EVIL}}})

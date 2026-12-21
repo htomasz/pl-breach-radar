@@ -1,0 +1,14 @@
+{
+  "name": "pl-breach-radar-tests",
+  "private": true,
+  "description": "Testy strony w jsdom. Radar i strona nie mają żadnych zależności npm.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

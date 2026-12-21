@@ -1,0 +1,22 @@
+# Konfiguracja narzędzi (testy, linter, skaner). Radar nie jest paczką — uruchamiasz go przez `python -m radar`.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["radar"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85          # spadek pokrycia poniżej progu = czerwony badge „testy”
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F", "S"]   # błędy składni, pyflakes, reguły bezpieczeństwa (bandit)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S"]     # testy celowo podają wrogie dane, atrapy tokenów i używają assert

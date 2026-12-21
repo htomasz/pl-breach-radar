@@ -1,0 +1,77 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { after, afterEach, before, test } = require("node:test");
+const { renderSite, open, injected } = require("./helpers.cjs");
+
+const EVIL = '"><img src=x onerror=alert(1)><script>alert(1)</script>';
+let dir, w;
+before(() => { dir = renderSite(); });
+after(() => fs.rmSync(dir, { recursive: true, force: true }));
+afterEach(() => { if (w) w.close(); w = null; });   // zatrzymuje zegary strony
+
+const $ = (s) => w.document.querySelector(s);
+const visible = () => [...w.document.querySelectorAll("#feed article")].filter((a) => !a.hidden);
+const page = (opts) => { w = open(dir, "index.html", "app.js", opts); };
+function cmd(line) {
+  $("#bcmd").click();
+  $("#pin").value = line;
+  $("#pin").dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+}
+
+test("wrogi feed nie wstrzykuje niczego do strony", () => {
+  page();
+  assert.equal(visible().length, 6);
+  assert.deepEqual(injected(w), []);
+});
+
+test("wrogi adres (#q, #src, #day…) nie wstrzykuje niczego", () => {
+  const e = encodeURIComponent(EVIL);
+  page({ hash: `#q=${e}&src=${e}&day=${e}&sector=${e}&attack=${e}&since=${e}&sev=${e}` });
+  assert.ok($("#chips").textContent.includes(EVIL));      // widać jako zwykły tekst
+  assert.deepEqual(injected(w), []);
+});
+
+test("paleta komend pokazuje wpisany tekst bez wykonywania HTML", () => {
+  page();
+  for (const c of ["", "src ", "since ", "sector ", "attack ", "theme ", "day ", "check ", "sev "]) {
+    cmd(c + EVIL);
+    assert.deepEqual(injected(w), [], c);
+  }
+});
+
+test(":check z trafieniem we wrogim wpisie escapuje tytuł i źródło", () => {
+  page();
+  cmd("check zla.pl");
+  assert.match($("#pout").textContent, /trafieni/);
+  assert.ok($("#pout").textContent.includes("<img src=x"));
+  assert.deepEqual(injected(w), []);
+});
+
+test("filtry z adresu: szukanie, źródło, czas, ransomware", () => {
+  page({ hash: "#q=orlen" });
+  assert.equal(visible().length, 2);
+  w.close(); page({ hash: "#src=zts&since=7d" });
+  assert.equal(visible().length, 1);
+  w.close(); page({ hash: "#rw=1" });
+  assert.deepEqual(visible().map((a) => a.dataset.kind), ["ransomware"]);
+});
+
+test("komendy zmieniają filtr i adres, :clear wszystko czyści", () => {
+  page();
+  cmd("grep orlen");
+  assert.equal(visible().length, 2);
+  assert.equal(w.location.hash, "#q=orlen");
+  cmd("clear");
+  assert.equal(visible().length, 6);
+  assert.equal(w.location.hash, "");
+});
+
+test("znacznik nowych: pierwsze wejście nic, stare wejście oznacza świeże wpisy", () => {
+  page();
+  assert.equal(w.document.querySelectorAll(".is-new").length, 0);
+  w.close();
+  const hourAgo = Math.floor(Date.now() / 1000) - 3600;
+  page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
+  assert.equal(w.document.querySelectorAll(".is-new").length, 5);   // bez wpisu sprzed 200 h
+});

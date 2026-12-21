@@ -7,7 +7,7 @@ COPY radar/ radar/
 COPY config.yaml .
 
 RUN useradd -r -u 10001 radar && mkdir -p data public && chown radar data public
-USER radar
+USER 10001
 
 VOLUME ["/app/data", "/app/public"]
 ENTRYPOINT ["python", "-m", "radar"]

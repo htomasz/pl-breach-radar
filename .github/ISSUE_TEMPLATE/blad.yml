@@ -1,0 +1,18 @@
+name: Błąd
+description: Coś na stronie albo w radarze nie działa
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Issue jest publiczne. Nie wklejaj tokenów, adresów e-mail ani danych osobowych."
+  - type: textarea
+    id: opis
+    attributes:
+      label: Co się dzieje i czego się spodziewasz
+    validations:
+      required: true
+  - type: textarea
+    id: kroki
+    attributes:
+      label: Jak to odtworzyć
+      description: Link do widoku z filtrami, przeglądarka albo polecenie i log

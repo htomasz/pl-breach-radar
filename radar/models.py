@@ -38,7 +38,7 @@ class Item:
         self.url = safe_url(self.url)
         if not self.id:
             key = normalize_url(self.url) if self.url else f"{self.source}:{self.title}"
-            self.id = hashlib.sha1(key.encode()).hexdigest()[:16]
+            self.id = hashlib.sha1(key.encode(), usedforsecurity=False).hexdigest()[:16]
         if not self.first_seen:
             self.first_seen = utcnow_iso()
 

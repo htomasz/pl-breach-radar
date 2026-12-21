@@ -1,31 +1,35 @@
 <div align="center">
 
-```
-██████╗ ██╗             ██████╗ ██████╗ ███████╗ █████╗  ██████╗██╗  ██╗
-██╔══██╗██║             ██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔════╝██║  ██║
-██████╔╝██║             ██████╔╝██████╔╝█████╗  ███████║██║     ███████║
-██╔═══╝ ██║             ██╔══██╗██╔══██╗██╔══╝  ██╔══██║██║     ██╔══██║
-██║     ███████╗███████╗██████╔╝██║  ██║███████╗██║  ██║╚██████╗██║  ██║
-╚═╝     ╚══════╝╚══════╝╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
-                 ██████╗  █████╗ ██████╗  █████╗ ██████╗
-                 ██╔══██╗██╔══██╗██╔══██╗██╔══██╗██╔══██╗
-                 ██████╔╝███████║██║  ██║███████║██████╔╝
-                 ██╔══██╗██╔══██║██║  ██║██╔══██║██╔══██╗
-                 ██║  ██║██║  ██║██████╔╝██║  ██║██║  ██║
-                 ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝
-```
+<a href="https://htomasz.github.io/pl-breach-radar/">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+<img src="docs/banner-light.svg" alt="PL Breach Radar" width="720">
+</picture>
+</a>
 
 **`> tail -f /var/log/incidents.pl`**
 
 Agregator polskich doniesień o wyciekach danych, włamaniach i ofiarach ransomware.<br>
 Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 
-[![radar](https://github.com/htomasz/pl-breach-radar/actions/workflows/radar.yml/badge.svg)](https://github.com/htomasz/pl-breach-radar/actions/workflows/radar.yml)
 [![live](https://img.shields.io/badge/live-htomasz.github.io-3ddc84?style=flat&logo=githubpages&logoColor=white)](https://htomasz.github.io/pl-breach-radar/)
 [![rss](https://img.shields.io/badge/feed-RSS-ffb020?style=flat&logo=rss&logoColor=white)](https://htomasz.github.io/pl-breach-radar/feed.xml)
-[![python](https://img.shields.io/badge/python-3.12-2bb7da?style=flat&logo=python&logoColor=white)](#)
-[![refresh](https://img.shields.io/badge/refresh-%2F1h-ff4d5e?style=flat)](#)
-[![Postaw kawę](https://img.shields.io/badge/Postaw_kaw%C4%99-cuplink.to-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=white)](https://cuplink.to/htomasz)
+[![radar](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/radar.yml?branch=main&label=radar&style=flat&logo=githubactions&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/radar.yml)
+[![źródła](https://img.shields.io/endpoint?url=https%3A%2F%2Fhtomasz.github.io%2Fpl-breach-radar%2Fbadges%2Fsources.json&style=flat)](https://htomasz.github.io/pl-breach-radar/)
+[![wpisy](https://img.shields.io/endpoint?url=https%3A%2F%2Fhtomasz.github.io%2Fpl-breach-radar%2Fbadges%2Fitems.json&style=flat)](https://htomasz.github.io/pl-breach-radar/)
+
+[![testy](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/tests.yml?branch=main&label=testy&style=flat&logo=pytest&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/tests.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/codeql.yml?branch=main&label=CodeQL&style=flat&logo=github&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/codeql.yml)
+[![Python security](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/python-security.yml?branch=main&label=Python%20security&style=flat&logo=python&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/python-security.yml)
+[![sekrety](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/gitleaks.yml?branch=main&label=sekrety&style=flat&logo=keycdn&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/gitleaks.yml)
+[![zizmor](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/zizmor.yml?branch=main&label=zizmor&style=flat&logo=githubactions&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/zizmor.yml)
+[![Docker](https://img.shields.io/github/actions/workflow/status/htomasz/pl-breach-radar/docker.yml?branch=main&label=Docker&style=flat&logo=docker&logoColor=white)](https://github.com/htomasz/pl-breach-radar/actions/workflows/docker.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/htomasz/pl-breach-radar/badge)](https://scorecard.dev/viewer/?uri=github.com/htomasz/pl-breach-radar)
+
+[![python](https://img.shields.io/badge/python-3.12-2bb7da?style=flat&logo=python&logoColor=white)](requirements.txt)
+[![refresh](https://img.shields.io/badge/refresh-%2F1h-ff4d5e?style=flat)](.github/workflows/radar.yml)
+[![Postaw kawę](https://img.shields.io/badge/Postaw_kaw%C4%99-cuplink.to-FFDD00?style=flat&logo=buymeacoffee&logoColor=white)](https://cuplink.to/htomasz)
+
 ### [`[ ./open --live ]`](https://htomasz.github.io/pl-breach-radar/)
 
 </div>
@@ -427,6 +431,7 @@ Wyjątek: usunięcie pliku z `reported/` usuwa zgłoszenie ze strony (treść zo
 │   ├── render.py       # HTML, RSS 2.0 (+ per wątek/źródło), JSON, CSV
 │   ├── severity.py     # S1–S5
 │   ├── meta.py         # status źródeł + statystyki dzienne
+│   ├── badges.py       # liczby do żywych badge w README
 │   ├── store.py        # stan w JSON, deduplikacja, retencja
 │   ├── notify.py       # ntfy / Telegram / webhook
 │   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy)
@@ -439,8 +444,26 @@ Wyjątek: usunięcie pliku z `reported/` usuwa zgłoszenie ze strony (treść zo
 ## `0x0A` // testy
 
 ```bash
-pip install pytest && python -m pytest -q
+pip install --require-hashes -r requirements.lock -r .github/requirements/tests.txt
+python -m pytest -q --cov                             # radar; pokrycie poniżej 85% = błąd
+npm ci --ignore-scripts --prefix tests/js             # raz, potrzebny Node 22+
+npm test --prefix tests/js                            # strona w jsdom: XSS, filtry, archiwum
 ```
+
+Po każdym pushu i w każdym PR testy i skany uruchamia GitHub Actions, a wynik widać w badge na górze:
+
+| Workflow | Co sprawdza |
+|---|---|
+| `tests.yml` | testy Pythona (3.12 i 3.13), testy strony, pliki w `reported/` |
+| `codeql.yml` | CodeQL: Python, JavaScript i same workflowy |
+| `python-security.yml` | Ruff, Bandit i pip-audit (znane CVE w `requirements.lock`), także co tydzień |
+| `gitleaks.yml` | sekrety w nowych commitach, co tydzień w całej historii gita |
+| `zizmor.yml` | bezpieczeństwo GitHub Actions |
+| `docker.yml` | Hadolint, build obrazu i start z ograniczeniami z `docker-compose.yml` |
+| `scorecard.yml` | ocena repo według OpenSSF |
+
+Badge „źródła” i „wpisy” czytają `badges/*.json`, które radar publikuje przy każdym przebiegu.
+Lukę bezpieczeństwa zgłoś prywatnie: [SECURITY.md](SECURITY.md).
 
 ---
 
