@@ -25,7 +25,7 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 [![rss](https://img.shields.io/badge/feed-RSS-ffb020?style=flat&logo=rss&logoColor=white)](https://htomasz.github.io/pl-breach-radar/feed.xml)
 [![python](https://img.shields.io/badge/python-3.12-2bb7da?style=flat&logo=python&logoColor=white)](#)
 [![refresh](https://img.shields.io/badge/refresh-%2F1h-ff4d5e?style=flat)](#)
-
+[![Postaw kawę](https://img.shields.io/badge/Postaw_kaw%C4%99-cuplink.to-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=white)](https://cuplink.to/htomasz)
 ### [`[ ./open --live ]`](https://htomasz.github.io/pl-breach-radar/)
 
 </div>
