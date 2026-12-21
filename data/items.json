@@ -1,5 +1,65 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "UODO ukarał lekarza. Ponad 20 tys. zł za brak współpracy",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9fN1VXdmNUZ1hobFdzVHY0bzhhRHQ4TFNVRjFBS3MzOEJtbWlOTEpnc0dtNXp0TkxvclRGVm42cFUwdVE3YmtEdXlUemNLWTNHcGFLTlNUSU4xSHk5d1FjZjJLTjVPMHRfd0E?oc=5",
+  "published": "2026-12-21T10:16:51+00:00",
+  "summary": "via CEO Magazyn",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "UODO",
+    "date": null,
+    "attack": "inne"
+   }
+  },
+  "id": "ed6acd713de06cdb",
+  "first_seen": "2026-12-21T10:20:39+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Carlsberg Polska potwierdza incydent dotyczący danych",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/carlsberg-polska-potwierdza-incydent-dotyczacy-danych",
+  "published": "2026-12-21T10:11:28+00:00",
+  "summary": "Carlsberg Polska potwierdza incydent dotyczący bezpieczeństwa danych swoich klientów biznesowych. Trwają działania mające na celu ograniczenie skutków zdarzenia.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Carlsberg Polska",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "61a14dff19bc6ae6",
+  "first_seen": "2026-12-21T10:20:33+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Carlsberg Polska potwierdza incydent dotyczący danych",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbHk4dUpNTEVXWUZFY01teFZrZklJODNWLXBqM2JjVklrVDN0cnZ2eld4bVM0aWJSY29Pa05nTXY0WTk2UkVIekZ4QXQzMHRDaWhkdXFINlQ2TzNBMXpSWEM2aURkc25GeUFHMVRkRUxlWXdINHQ3a0syWkhuY2lXLUhnQlZmRGVJSDZpdG1DYWNYM1FjalNaVjhWZG9Na2hkaDlfRFhWMF9JcnJmNEd4WjFzRFM?oc=5",
+  "published": "2026-12-21T10:11:28+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Carlsberg Polska",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "2bd51abf55379678",
+  "first_seen": "2026-12-21T10:20:39+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Hakerzy zyskali potężną broń. AI zmienia zasady cyberbezpieczeństwa",
@@ -6899,7 +6959,15 @@
   "published": "2026-12-01T08:00:00+00:00",
   "summary": "via Prawo.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "65fceae174305ec3",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -6911,7 +6979,15 @@
   "published": "2026-11-30T09:54:43+00:00",
   "summary": "via Magazyn MANAGER+",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ARiMR",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "e16dbd27aa5dc594",
   "first_seen": "2026-12-21T01:05:40+00:00"
  },
@@ -6923,7 +6999,15 @@
   "published": "2026-11-30T08:00:00+00:00",
   "summary": "via UODO",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "ARiMR",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "4ba0b215e9ca3585",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -6935,7 +7019,15 @@
   "published": "2026-11-30T08:00:00+00:00",
   "summary": "via Gazeta Prawna",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
   "id": "9a69f2c4e826fa1e",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -6947,7 +7039,15 @@
   "published": "2026-11-30T08:00:00+00:00",
   "summary": "via Radio VIA",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": "UODO",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "d634d63587383102",
   "first_seen": "2026-12-21T01:05:40+00:00"
  },
@@ -6961,7 +7061,14 @@
   "kind": "news",
   "extra": {
    "domain": "pzh.gov.pl",
-   "victim": "Institut National de Santé Publique de Pologne (PZH)"
+   "victim": "Institut National de Santé Publique de Pologne (PZH)",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "PZH",
+    "date": "2026-11-30",
+    "attack": "inne"
+   }
   },
   "id": "da4bc89a4c798a90",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -6976,7 +7083,14 @@
   "kind": "news",
   "extra": {
    "domain": "decathlon.fr",
-   "pwn_count": 137535
+   "pwn_count": 137535,
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Decathlon",
+    "date": "2026-11-22",
+    "attack": "wyciek"
+   }
   },
   "id": "241dcbe4c5c69ea7",
   "first_seen": "2026-12-18T19:59:57+00:00"
@@ -6989,7 +7103,15 @@
   "published": "2026-11-26T16:03:49+00:00",
   "summary": "Jeden z naszych czytelników uzyskał potwierdzenie od Autopay, że atakujący miał dostęp nie tylko do samego numeru karty płatniczej, ale również do pozostałych danych karty, w tym kodu CVV2: Różne banki zaczęły też albo zastrzegać karty klientom albo — jak mBank — tylko ograniczać funkcje kart, blokując na nich obsługę transakcji bez 3DSecure: Jeśli Wasz bank […]",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
   "id": "5c82c76bd61ce02c",
   "first_seen": "2026-12-18T19:48:21+00:00"
  },
@@ -7001,7 +7123,15 @@
   "published": "2026-11-26T08:00:00+00:00",
   "summary": "via Magazyn MANAGER+",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "OMZRiK",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "5f9c775b1f8706ae",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -7013,7 +7143,15 @@
   "published": "2026-11-26T02:39:00+00:00",
   "summary": "via Szczecin.eu",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "poradnik",
+    "firm": "UODO",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "a93023cecdd04766",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -7027,7 +7165,14 @@
   "kind": "news",
   "extra": {
    "domain": "utk.gov.pl",
-   "victim": "Urząd Transportu Kolejowego (UTK)"
+   "victim": "Urząd Transportu Kolejowego (UTK)",
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "UTK",
+    "date": "2026-11-26",
+    "attack": "wyciek"
+   }
   },
   "id": "8e6481b457ed6e0b",
   "first_seen": "2026-12-18T20:42:06+00:00"
@@ -7040,7 +7185,15 @@
   "published": "2026-11-25T08:00:00+00:00",
   "summary": "via | Serwis Samorządowy PAP",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "UODO",
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "4b2cae5c9e051bcd",
   "first_seen": "2026-12-21T01:05:40+00:00"
  },
@@ -7069,7 +7222,15 @@
   "published": "2026-11-23T22:29:00+00:00",
   "summary": "via Szczecin.eu",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne"
+   }
+  },
   "id": "64a929e8cece114b",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
@@ -7083,7 +7244,14 @@
   "kind": "news",
   "extra": {
    "domain": "bromcom.com",
-   "pwn_count": 355051
+   "pwn_count": 355051,
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Bromcom",
+    "date": "2026-09-06",
+    "attack": "wyciek"
+   }
   },
   "id": "a5fabf1bfd912347",
   "first_seen": "2026-12-18T19:59:57+00:00"
