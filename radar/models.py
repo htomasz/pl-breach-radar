@@ -3,10 +3,25 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 _TRACKING = {"fbclid", "gclid", "mc_cid", "mc_eid"}
+# Znaki sterujące i połówki par UTF-16 (JSON przepuszcza \ud800) psują RSS albo wywracają zapis plików,
+# a znaki zmiany kierunku pisma (U+202E…) pozwalają podrobić wygląd tytułu.
+_BAD_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069"
+                        "\ud800-\udfff\ufdd0-\ufdef\ufffe\uffff]")
+
+
+def clean_chars(v):
+    """Usuwa _BAD_CHARS z tekstu, także w listach i słownikach (Item.extra)."""
+    if isinstance(v, str):
+        return _BAD_CHARS.sub("", v)
+    if isinstance(v, list):
+        return [clean_chars(x) for x in v]
+    if isinstance(v, dict):
+        return {k: clean_chars(x) for k, x in v.items()}
+    return v
 
 
 def normalize_url(url: str) -> str:
@@ -35,6 +50,8 @@ class Item:
     first_seen: str = ""
 
     def __post_init__(self) -> None:
+        self.title, self.summary = clean_chars(self.title), clean_chars(self.summary)
+        self.source_name, self.extra = clean_chars(self.source_name), clean_chars(self.extra)
         self.url = safe_url(self.url)
         if not self.id:
             key = normalize_url(self.url) if self.url else f"{self.source}:{self.title}"
@@ -69,11 +86,26 @@ def safe_url(url: str) -> str:
     url = (url or "").strip()
     if not re.match(r"^https?://[^\s\"'<>]+$", url, re.I) or is_onion(url):
         return ""
-    return url
+    try:
+        urlsplit(url).port      # „http://[::1” albo port spoza zakresu: zepsuty link, a nie cały kanał
+    except ValueError:
+        return ""
+    return "" if _BAD_CHARS.search(url) else url
 
 
 def utcnow_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def sane_date(s: str) -> str:
+    """Data z cudzego serwera. Rok 9999 wywracał generowanie strony, a 2099 przypinał wpis na górze na zawsze,
+    więc data niemożliwa (z przyszłości, sprzed 2000 r., nieczytelna) = czas pobrania, jak przy braku daty."""
+    now = datetime.now(timezone.utc)
+    try:
+        ok = datetime(2000, 1, 1, tzinfo=timezone.utc) <= parse_iso(s) <= now + timedelta(days=1)
+    except (ValueError, OverflowError):
+        ok = False
+    return s if ok else utcnow_iso()
 
 
 def parse_iso(s: str) -> datetime:

@@ -16,6 +16,7 @@ import time
 
 import requests
 
+from .meta import safe_error
 from .models import Item
 from .sources import clean_text
 
@@ -107,7 +108,7 @@ def translate_items(items: list[Item], langs: dict[str, str], session: requests.
         try:
             out = fn(texts, lang, session)
         except Exception as e:  # tłumaczenie to dodatek — błąd nie blokuje zbierania
-            log.warning("tłumaczenie (%s) nieudane: %s", name, e)
+            log.warning("tłumaczenie (%s) nieudane: %s", name, safe_error(e))
             continue
         for i, t in zip(group, out):
             i.extra.update(orig_title=i.title, translated=name)

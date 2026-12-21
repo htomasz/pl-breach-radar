@@ -2,10 +2,25 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .models import utcnow_iso
+from .models import clean_chars, utcnow_iso
+
+
+SECRETS = ("NTFY_URL", "NTFY_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "WEBHOOK_URL", "DEEPL_API_KEY",
+           "ANTHROPIC_API_KEY", "RANSOMWARE_LIVE_API_KEY", "CF_ACCOUNT_ID", "CF_AI_TOKEN")
+
+
+def safe_error(err: object) -> str:
+    """Tekst błędu trafia na publiczną stronę i do repo (status.json). requests potrafi zacytować w nim
+    nagłówek z kluczem, więc wartości sekretów wycinamy. Jedna linia: „::polecenie” nie trafi do logu Actions."""
+    text = str(err)
+    for name in SECRETS:
+        if len(value := os.getenv(name, "").strip()) >= 4:
+            text = text.replace(value, "***")
+    return clean_chars(" ".join(text.split()))
 
 
 def _load(path: Path) -> dict:
@@ -39,7 +54,7 @@ class Status:
         prev = self.data.get(src["id"], {})
         self.data[src["id"]] = {
             **prev, "name": src["name"], "type": src["type"], "ok": False,
-            "last_run": utcnow_iso(), "error": str(err)[:300], "fails": prev.get("fails", 0) + 1,
+            "last_run": utcnow_iso(), "error": safe_error(err)[:300], "fails": prev.get("fails", 0) + 1,
         }
 
     def prune(self, active_ids: set[str]) -> None:

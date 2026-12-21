@@ -15,7 +15,7 @@ from .ai import classify_items, hidden, recheck_items
 from .archive import Archive
 from .firms import Firms
 from .group import assign_groups
-from .meta import Stats, Status
+from .meta import Stats, Status, safe_error
 from .notify import notify
 from .render import render_all
 from .models import Item, parse_iso
@@ -106,7 +106,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
         except Exception as e:  # jedno padnięte źródło nie blokuje reszty
             errors += 1
             status.fail(src, e)
-            log.error("%-20s BŁĄD: %s", src["id"], e)
+            log.error("%-20s BŁĄD: %s", src["id"], safe_error(e))
     status.prune({s["id"] for s in active})
 
     # ponowne przefiltrowanie zapisanych wpisów — zmiana keywords/filter_on działa też wstecz

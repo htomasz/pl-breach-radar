@@ -116,6 +116,11 @@ def md_safe(text: str, limit: int = 160) -> str:
     return _MD.sub(r"\\\1", text)
 
 
+def md_url(url: str) -> str:
+    """Link do [tytuł](link) w karcie HA: nawias w adresie zamknąłby link i dokleił np. obrazek śledzący."""
+    return re.sub(r"[()\[\]\\`|]", lambda m: f"%{ord(m.group()):02X}", url)
+
+
 def write_ha(items: list[Item], path: Path, groups: dict[str, str], sev_cfg: dict, rows: int = 10) -> None:
     """ha.json — mały, stabilny format dla Home Assistant (REST sensor + karta Markdown).
     Jeden wiersz na wątek albo pojedynczy wpis, najnowsze na górze, ~3 KB (limit atrybutów HA: 16 KB)."""
@@ -135,7 +140,7 @@ def write_ha(items: list[Item], path: Path, groups: dict[str, str], sev_cfg: dic
         latest = grp[0]
         out.append({
             "title": md_safe(latest.title),
-            "url": latest.url,                       # już przefiltrowany do https przez safe_url
+            "url": md_url(latest.url),               # już przefiltrowany do http(s) przez safe_url
             "source": md_safe(latest.source_name, 40),
             "kind": latest.kind,
             "severity": group_severity(grp, sev_cfg) if g else item_severity(latest, sev_cfg),

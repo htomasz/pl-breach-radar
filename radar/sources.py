@@ -4,10 +4,13 @@ import html
 import ipaddress
 import json
 import os
+import signal
 import socket
+import threading
 import time
 import logging
 import re
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
@@ -16,16 +19,16 @@ from urllib.parse import urljoin, urlsplit
 import feedparser
 import requests
 
-from .models import Item, is_onion, parse_iso
+from .models import Item, clean_chars, is_onion, parse_iso, sane_date
 
 log = logging.getLogger(__name__)
 
-_TAG_RE = re.compile(r"<[^>]+>")
+_TAG_RE = re.compile(r"<[^<>]+>")   # bez „<” w środku: ciąg samych „<” nie blokuje procesora na minuty
 _WS_RE = re.compile(r"\s+")
 
 
 def clean_text(s: str, limit: int = 400) -> str:
-    s = html.unescape(_TAG_RE.sub(" ", s or ""))
+    s = clean_chars(html.unescape(_TAG_RE.sub(" ", s or "")))
     s = _WS_RE.sub(" ", s).strip()
     return s if len(s) <= limit else s[: limit - 1].rstrip() + "…"
 
@@ -38,7 +41,10 @@ def matches(text: str, keywords: Iterable[str]) -> bool:
 def _struct_to_iso(st) -> str | None:
     if not st:
         return None
-    return datetime(*st[:6], tzinfo=timezone.utc).isoformat()
+    try:
+        return datetime(*st[:6], tzinfo=timezone.utc).isoformat()
+    except ValueError:
+        return None
 
 
 def _naive_date_iso(raw: str | None, src: dict) -> str | None:
@@ -60,7 +66,10 @@ def _naive_date_iso(raw: str | None, src: dict) -> str | None:
             dt = dt.replace(tzinfo=ZoneInfo(src.get("tz", "Europe/Warsaw")))
         except Exception:  # brak bazy stref / zła nazwa — przyjmij UTC
             dt = dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+    try:
+        return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+    except OverflowError:
+        return None
 
 
 _EXCLUDE: dict = {}  # ustawiane z config.yaml przez set_excludes()
@@ -144,11 +153,16 @@ def _to_iso(value: str) -> str:
     value = value.strip().replace(" ", "T", 1)
     try:
         return parse_iso(value).isoformat()
-    except ValueError:
+    except (ValueError, OverflowError):
         try:
             return datetime.strptime(value[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc).isoformat()
         except ValueError:
             return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _dicts(data) -> list[dict]:
+    """Element, który nie jest obiektem, pomijamy — jeden śmieć nie kasuje reszty listy."""
+    return [x for x in data if isinstance(x, dict)] if isinstance(data, list) else []
 
 
 def parse_ransomware_live(data, src: dict) -> list[Item]:
@@ -156,7 +170,7 @@ def parse_ransomware_live(data, src: dict) -> list[Item]:
     if isinstance(data, dict):
         data = data.get("victims") or data.get("data") or []
     items: list[Item] = []
-    for v in data:
+    for v in _dicts(data):
         # dane z leak site'ów piszą przestępcy — czyścimy i przycinamy jak tekst z RSS
         victim = clean_text(_first(v, "victim", "post_title", "name"), 200)
         group = clean_text(_first(v, "group", "group_name"), 60)
@@ -194,7 +208,7 @@ def parse_hibp(data: list, src: dict, retention_days: int = 30) -> list[Item]:
     cutoff = datetime.now(timezone.utc).timestamp() - retention_days * 86400
     suffixes = tuple(src.get("domain_suffix") or ())
     items = []
-    for b in data:
+    for b in _dicts(data):
         added = _to_iso(b.get("AddedDate", ""))
         if parse_iso(added).timestamp() < cutoff or b.get("IsSpamList") or b.get("IsFabricated"):
             continue
@@ -221,7 +235,7 @@ def parse_rw_attacks(data, src: dict) -> list[Item]:
     if isinstance(data, dict):
         data = data.get("attacks") or data.get("data") or []
     items = []
-    for a in data:
+    for a in _dicts(data):
         victim = clean_text(_first(a, "victim", "name", "company"), 120)
         title = clean_text(_first(a, "title", "headline"), 300)
         url = _first(a, "url", "link", "source")
@@ -244,7 +258,7 @@ def parse_kev(data: dict, src: dict, max_age_days: int = 14) -> list[Item]:
     """CISA Known Exploited Vulnerabilities — podatności aktywnie wykorzystywane w atakach."""
     cutoff = datetime.now(timezone.utc).timestamp() - max_age_days * 86400
     items = []
-    for v in data.get("vulnerabilities", []):
+    for v in _dicts(data.get("vulnerabilities")):
         added = _to_iso(v.get("dateAdded", ""))
         if parse_iso(added).timestamp() < cutoff:
             continue
@@ -267,6 +281,34 @@ def count_lines(text: str) -> int:
 
 
 MAX_BYTES = 15 * 1024 * 1024  # wrogi lub zepsuty serwer nie zapcha pamięci runnera
+MAX_ITEMS = 500               # wpisów z jednego pobrania (największe źródło daje ok. 150)
+SOURCE_SECONDS = 120          # na jedno źródło: pobranie z ponowieniami i odczyt
+_NAT64 = ipaddress.ip_network("64:ff9b::/96")   # adres IPv4 (także prywatny) zapisany w IPv6
+
+
+class _Deadline(BaseException):
+    """Nie Exception, żeby „except Exception” w bibliotece jej nie połknął."""
+
+
+@contextmanager
+def time_limit(seconds: float):
+    """Twardy limit czasu. Sam timeout w requests liczy się od nowa przy każdym bajcie, więc serwer
+    wysyłający bajt co kilka sekund wstrzymywał cały przebieg. Działa w głównym wątku na Linuksie i macOS."""
+    if threading.current_thread() is not threading.main_thread() or not hasattr(signal, "setitimer"):
+        yield
+        return
+
+    def stop(*_):
+        raise _Deadline
+    old = signal.signal(signal.SIGALRM, stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    except _Deadline:
+        raise TimeoutError(f"źródło nie zmieściło się w {seconds:g} s") from None
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
 
 
 def _is_public(url: str) -> bool:
@@ -283,7 +325,7 @@ def _is_public(url: str) -> bool:
         return False
     for *_, sa in infos:
         ip = ipaddress.ip_address(sa[0])
-        if not ip.is_global:
+        if not ip.is_global or ip.is_multicast or (ip.version == 6 and ip in _NAT64):
             return False
     return True
 
@@ -301,11 +343,19 @@ def _get(session: requests.Session, url: str, timeout: int, headers: dict | None
             time.sleep(wait)
 
 
+def _origin(url: str) -> tuple:
+    p = urlsplit(url)
+    return p.scheme, p.hostname, p.port
+
+
 def _get_once(session: requests.Session, url: str, timeout: int, headers: dict | None) -> bytes:
+    home = _origin(url)
     for _ in range(6):  # przekierowania obsługujemy sami, żeby sprawdzić każdy adres
         if not _is_public(url):
             raise ValueError(f"zablokowano adres niepubliczny: {urlsplit(url).hostname}")
-        r = session.get(url, timeout=timeout, stream=True, allow_redirects=False, headers=headers)
+        # klucz API (headers) tylko do serwera z config.yaml, nigdy tam, dokąd on przekieruje
+        r = session.get(url, timeout=timeout, stream=True, allow_redirects=False,
+                        headers=headers if _origin(url) == home else None)
         if r.is_redirect:
             nxt = urljoin(url, r.headers.get("location", ""))
             r.close()
@@ -324,12 +374,13 @@ def _get_once(session: requests.Session, url: str, timeout: int, headers: dict |
 
 def fetch_stat(src: dict, cfg: dict, session: requests.Session) -> int:
     """Źródła statystyczne (type: stat_lines) — zwracają liczbę, nie wpisy."""
-    return count_lines(_get(session, src["url"], max(cfg.get("timeout", 20), 60)).decode("utf-8", "replace"))
+    with time_limit(SOURCE_SECONDS):
+        return count_lines(_get(session, src["url"], max(cfg.get("timeout", 20), 60)).decode("utf-8", "replace"))
 
 
 def source_request(src: dict) -> tuple[str, dict | None]:
     """Jeśli źródło ma auth_env i ten sekret jest ustawiony → użyj url_auth + nagłówka z kluczem."""
-    key = os.getenv(src["auth_env"]) if src.get("auth_env") else None
+    key = os.getenv(src["auth_env"], "").strip() if src.get("auth_env") else None
     if key and src.get("url_auth"):
         return src["url_auth"], {src.get("auth_header", "X-API-KEY"): key}
     return src["url"], None
@@ -428,7 +479,17 @@ def load_reported(src: dict, cfg: dict, root: Path) -> tuple[list[Item], list[st
 
 def fetch_source(src: dict, cfg: dict, session: requests.Session) -> list[Item]:
     url, headers = source_request(src)
-    body = _get(session, url, cfg.get("timeout", 20), headers)
+    with time_limit(SOURCE_SECONDS):
+        items = _parse(src, _get(session, url, cfg.get("timeout", 20), headers), cfg)
+    for i in items:
+        i.published = sane_date(i.published)
+    if len(items) > MAX_ITEMS:
+        log.warning("%s: %d wpisów naraz, biorę %d najnowszych", src["id"], len(items), MAX_ITEMS)
+        items = sorted(items, key=lambda i: i.published_dt, reverse=True)[:MAX_ITEMS]
+    return items
+
+
+def _parse(src: dict, body: bytes, cfg: dict) -> list[Item]:
     if src["type"] == "rss":
         return parse_rss(body, src, cfg.get("keywords", []))
     if src["type"] == "ransomware_live":
