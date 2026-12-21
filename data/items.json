@@ -844,6 +844,26 @@
   "first_seen": "2026-12-21T09:46:27+00:00"
  },
  {
+  "source": "telko",
+  "source_name": "Telko.in",
+  "title": "Polskie Sieci Elektroenergetyczne mitygują cyberatak",
+  "url": "https://www.telko.in/polskie-sieci-elektroenergetyczne-mityguja-cyberatak",
+  "published": "2026-12-20T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "Polskie Sieci Elektroenergetyczne",
+    "date": null,
+    "attack": "wlamanie"
+   }
+  },
+  "id": "990c215b696ad936",
+  "first_seen": "2026-12-21T19:30:47+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych w sieci kosmetycznej. Hakerzy uzyskali dostęp do informacji klientów",
@@ -6885,6 +6905,26 @@
   },
   "id": "aee504e32e4516cf",
   "first_seen": "2026-12-21T02:11:26+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów sklepu JYSK",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeVA5cFFTNk5VMWZqWVhfS1ZYQktzdzFlY3A4cVMzTVYtTmdnclZsTy1Fcm5oWnZ0aGt1bWJ2ZGJDUTNPdFJoeURVanE2QWVkanBuOFY2cXVkWW9mTzFwNmdzLTJXSW9KdjBMRG1EYlIyZENHRXZ6UnN1QXFfcjVraW1leTdMQlZVRFZTVDJUX1VEZHV0elc3dGJPWQ?oc=5",
+  "published": "2026-12-10T08:00:00+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 1,
+    "cat": "incydent",
+    "firm": "JYSK",
+    "date": null,
+    "attack": "wyciek"
+   }
+  },
+  "id": "3191eed884256438",
+  "first_seen": "2026-12-21T19:30:27+00:00"
  },
  {
   "source": "googlenews-uodo",
