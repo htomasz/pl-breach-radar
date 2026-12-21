@@ -88,8 +88,11 @@ BY_KIND: dict[str, tuple[str, str]] = {
               "Nie pamiętasz numeru banku? Zadzwoń pod 828 828 828, to wspólny numer do zastrzegania kart. "
               "Sprawdź historię transakcji i zareklamuj w banku te, których nie znasz."),
     "haslo": ("Zmień hasło w tym serwisie i wszędzie, gdzie było takie samo.",
-              "Także wtedy, gdy firma pisze o „zaszyfrowanych” hasłach lub hashach: słabe hasła da się z nich odgadnąć. "
+              "Nie czekaj na wiadomość od firmy. "
               "Potem włącz logowanie dwuetapowe."),
+    "hash": ("Zmień hasło w tym serwisie i wszędzie, gdzie było takie samo, choć wyciekł tylko jego hash.",
+             "Hash to zakodowana postać hasła: nie widać z niego hasła wprost, ale krótkie i popularne hasła da się odgadnąć. "
+             "Potem włącz logowanie dwuetapowe."),
     "konto": ("Obserwuj historię konta i nie ufaj telefonom „z banku”.",
               "Sam numer konta nie wystarczy do zalogowania się ani zlecenia przelewu, ale uwiarygodnia oszusta. "
               "Włącz w banku powiadomienia o każdej operacji."),

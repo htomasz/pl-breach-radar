@@ -40,7 +40,7 @@ def test_model_cannot_invent_leaked_data():
 
 @pytest.mark.parametrize("kind,text", [
     ("pesel", "wykradziono PESEL-e"), ("dowod", "numery PESEL i dowodów osobistych"), ("zdrowie", "dane medyczne pacjentów"),
-    ("karta", "numery kart płatniczych"), ("haslo", "wyciek haseł"), ("haslo", "skróty haseł i hasła"),
+    ("karta", "numery kart płatniczych"), ("haslo", "wyciek haseł"), ("hash", "skróty haseł"),
     ("konto", "numerów rachunków bankowych"), ("adres", "adresy zamieszkania"), ("adres", "nazwiska, adresy, telefony"),
     ("telefon", "numery telefonów"), ("email", "adresy, telefony i maile"), ("nazwisko", "imiona i nazwiska"),
     ("urodzenie", "daty urodzenia"), ("zakupy", "historia zamówień")])
@@ -59,7 +59,7 @@ def test_hibp_and_reported_need_no_ai_and_claims_get_no_tags():
     h = _i("Firma — 10 kont", src="hibp", summary="Domena: a.pl · Wyciek z: 2026-12-01 · Email addresses, Passwords, Genders")
     r = _i("Firma: włamanie", kind="reported", data_leaked=["hash hasła", "email", "PESEL"])
     c = _i("Firma — Grupa", kind="ransomware", summary="PESEL, hasła")
-    assert leak.leaked(h) == ["haslo", "email"] and leak.leaked(r) == ["pesel", "haslo", "email"] and leak.leaked(c) == []
+    assert leak.leaked(h) == ["haslo", "email"] and leak.leaked(r) == ["pesel", "hash", "email"] and leak.leaked(c) == []
 
 
 # ── firmy ──
@@ -181,3 +181,27 @@ def test_leaks_come_before_advice(tmp_path):
     assert home.index('id="fq"') < home.index('class="cards"') < home.index('class="btn"') < home.index('class="rules"')
     assert firm.index("Jakie dane mogły wyciec") < firm.index("Jesteś klientem") < firm.index('class="rules"')
     assert "Pokaż pozostałe wpisy (3)" in firm and "Wcześniejsze sprawy" not in firm
+
+
+def test_password_hash_is_not_a_password():
+    for text in ("wyciekły hasła w formie hashy", "adresy e-mail i skróty haseł", "zaszyfrowane hasła klientów", "hash hasła"):
+        assert leak.validate("haslo", text) == ["hash"], text
+        assert leak.validate("hash", text) == ["hash"], text
+    assert leak.validate("haslo", "wyciekły hasła klientów") == ["haslo"]
+    assert leak.validate("haslo", "hasła jawnym tekstem, część jako hash") == ["haslo", "hash"]
+    assert leak.validate("hash", "wyciekły hasła klientów") == []
+    assert leak.validate("haslo", "hasła z HashiCorp Vault") == ["haslo"]
+
+
+def test_reported_facts_win_over_ai_in_the_whole_case(tmp_path):
+    items = [_i("Pepper.pl: dostęp do bazy", 1, kind="reported", data_leaked=["email", "hash hasła", "ID użytkownika"]),
+             _i("Pepper.pl: wyciekły hasła i telefony", "Pepper.pl", 2, data=["haslo", "telefon"]),
+             _i("Pepper.pl: stary wyciek haseł", "Pepper.pl", 300, data=["haslo"])]
+    items[0].published = items[1].published
+    c = Companies().build(items).list[0]
+    new, old = c.cases()
+    assert c.data(new) == {"hash": 2, "email": 1} and c.data(old) == {"haslo": 1}      # inna sprawa bez zmian
+    read = _render(tmp_path, items)
+    rows = {r["title"]: r["data"] for r in json.loads(read("items.json"))["items"]}
+    assert rows["Pepper.pl: wyciekły hasła i telefony"] == ["hash"]
+    assert "co-zrobic.html#telefon" not in read("index.html")

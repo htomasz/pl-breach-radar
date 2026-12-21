@@ -3,7 +3,8 @@
 - newsy: AI (radar/ai.py) wskazuje rodzaje, ale znacznik powstaje tylko wtedy, gdy dany rodzaj jest
   naprawdę wymieniony w tytule albo opisie (EVIDENCE) — model nie może dopisać „PESEL” z własnej wiedzy,
 - Have I Been Pwned: stała lista klas danych z ich API,
-- własne zgłoszenia (reported/*.yaml): pole data_leaked.
+- własne zgłoszenia (reported/*.yaml): pole data_leaked. Opierają się na komunikacie firmy, więc ich lista
+  wygrywa z oceną AI w całej sprawie (radar/companies.py).
 
 Deklaracje z leak site'ów ransomware nie dostają znaczników: to niepotwierdzone słowa przestępców.
 """
@@ -20,6 +21,7 @@ KINDS: dict[str, str] = {
     "zdrowie": "dane medyczne",
     "karta": "karta płatnicza",
     "haslo": "hasło",
+    "hash": "hash hasła",
     "konto": "numer konta",
     "adres": "adres",
     "telefon": "telefon",
@@ -37,6 +39,8 @@ EVIDENCE: dict[str, re.Pattern] = {k: re.compile(rx, re.I) for k, rx in {
     "karta": r"kart\w* (płatnicz|kredytow|bankow|debetow)|(dan\w+|numer\w*) kart\b|\bcvv|\bcvc\b|"
              r"(credit|debit|payment) cards?",
     "haslo": r"\bhas(ło|ła|eł|łem|łami|łach)\b|password",
+    "hash": r"\bhas(h|z)(e|y|a|u|em|ów|om|ach|ami|es)?\b|skró\w* hase?ł|za(hash|hasz|szyfr)owan\w* has(ło|ła|eł)|"
+            r"has(ło|ła|eł)\w* .{0,25}za(hash|hasz|szyfr)owan|(hashed|encrypted) password|password hash",
     "konto": r"(numer\w*|nr) (kont|rachunk)|rachunk\w* bankow|kont\w* bankow|\biban\b|bank account",
     "adres": r"\badres\w*\b(?! (e-?mail|mail|poczty|ip\b|url|www|stron))|(home|physical|postal|street) address",
     "telefon": r"telefon|phone",
@@ -57,6 +61,16 @@ _HIBP = {
 }
 
 
+_PLAIN = re.compile(r"\bjawn|otwart\w+ tek|niezaszyfrowan|niezahas|plain ?text", re.I)
+
+
+def _hashes(kinds: set[str], text: str) -> set[str]:
+    """Hash to nie hasło: gdy tekst mówi o hashach, „hasło” zostaje tylko przy wzmiance o hasłach jawnych."""
+    if kinds & {"haslo", "hash"} and EVIDENCE["hash"].search(text):
+        return (kinds | {"hash"}) - (set() if _PLAIN.search(text) else {"haslo"})
+    return kinds
+
+
 def validate(value, text: str) -> list[str]:
     """Rodzaje z odpowiedzi modelu („pesel, adres” albo lista): tylko z KINDS i tylko wymienione w tekście."""
     if isinstance(value, str):
@@ -64,7 +78,8 @@ def validate(value, text: str) -> list[str]:
     if not isinstance(value, list):
         return []
     asked = {v.strip().lower() for v in value[:40] if isinstance(v, str)}
-    return [k for k in KINDS if k in asked and EVIDENCE[k].search(text)]
+    found = _hashes({k for k in KINDS if k in asked and EVIDENCE[k].search(text)}, text)
+    return [k for k in KINDS if k in found]
 
 
 def leaked(i: Item) -> list[str]:
@@ -72,7 +87,8 @@ def leaked(i: Item) -> list[str]:
     if i.kind == "reported":
         names = i.extra.get("data_leaked")
         text = " ; ".join(str(n) for n in names) if isinstance(names, list) else ""
-        return [k for k in KINDS if EVIDENCE[k].search(text)]
+        found = _hashes({k for k in KINDS if EVIDENCE[k].search(text)}, text)
+        return [k for k in KINDS if k in found]
     if i.kind != "news":
         return []
     if i.source == "hibp":
@@ -86,7 +102,7 @@ def leaked(i: Item) -> list[str]:
     return validate(data, text) if isinstance(data, list) else []
 
 
-def union(items: list[Item]) -> dict[str, int]:
+def union(items: list[Item], kinds_of=leaked) -> dict[str, int]:
     """{rodzaj: ile wpisów o nim mówi}, w kolejności KINDS."""
-    per = [set(leaked(i)) for i in items]
+    per = [set(kinds_of(i)) for i in items]
     return {k: n for k in KINDS if (n := sum(k in p for p in per))}

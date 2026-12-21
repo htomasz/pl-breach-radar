@@ -21,7 +21,7 @@ from pathlib import Path
 
 from .firms import split_firms
 from .group import GENERIC, best_form, canon_keys, firm_key, fold, split_by_gap, stem
-from .leak import union
+from .leak import KINDS, leaked, union
 from .models import Item
 from .severity import group_severity
 
@@ -48,6 +48,7 @@ class Company:
     items: list[Item] = field(default_factory=list)      # od najnowszych
     own: set[str] = field(default_factory=set)           # id wpisów tylko o tej firmie
     forms: set[str] = field(default_factory=set)         # zapisy nazwy — do wyszukiwarki
+    official: dict[str, list[str]] = field(default_factory=dict)   # id wpisu → dane z naszego zgłoszenia
 
     @property
     def claims_only(self) -> bool:
@@ -56,7 +57,22 @@ class Company:
 
     def data(self, items: list[Item] | None = None) -> dict[str, int]:
         """Rodzaje danych — bez wpisów o kilku firmach naraz, bo nie wiadomo, czyich danych dotyczą."""
-        return union([i for i in (self.items if items is None else items) if i.id in self.own])
+        return union([i for i in (self.items if items is None else items) if i.id in self.own], self.kinds_of)
+
+    def kinds_of(self, i: Item) -> list[str]:
+        """Rodzaje danych wpisu. Gdy sprawę opisuje zgłoszenie z reported/, liczy się tylko jego lista."""
+        kinds, facts = leaked(i), self.official.get(i.id)
+        if facts is None:
+            return kinds
+        if "haslo" in kinds and "hash" in facts and "haslo" not in facts:
+            kinds = [*kinds, "hash"]               # artykuł pisze ogólnie „hasła”
+        return [k for k in KINDS if k in kinds and k in facts]
+
+    def settle(self) -> None:
+        for case in self.cases():
+            facts = {k for i in case if i.kind == "reported" for k in leaked(i)}
+            if facts:
+                self.official.update({i.id: [k for k in KINDS if k in facts] for i in case if i.id in self.own})
 
     def cases(self) -> list[list[Item]]:
         """Osobne sprawy (przerwa > CASE_GAP), najnowsza pierwsza."""
@@ -142,6 +158,7 @@ class Companies:
             c = Company(key, name, self._slug(key, name),
                         sorted(members[key].values(), key=lambda i: i.published_dt, reverse=True),
                         own.get(key, set()), set(forms[key]))
+            c.settle()
             self.list.append(c)
             for i in c.items:
                 self._of.setdefault(i.id, []).append(c)
@@ -158,6 +175,10 @@ class Companies:
         """Strona dla wpisu — tylko gdy dotyczy jednej firmy."""
         hit = self._of.get(i.id) or []
         return hit[0] if len(hit) == 1 else None
+
+    def kinds_of(self, i: Item) -> list[str]:
+        c = self.of_item(i)
+        return c.kinds_of(i) if c else leaked(i)
 
     def of_group(self, items: list[Item]) -> Company | None:
         """Strona dla wątku: firma, której dotyczy większość wpisów."""

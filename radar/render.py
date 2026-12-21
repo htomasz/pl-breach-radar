@@ -74,14 +74,14 @@ def attack_of(i: Item) -> str:
 # ───────────────────────────── data outputs ─────────────────────────────
 
 def write_json(items: list[Item], path: Path, groups: dict[str, str] | None = None,
-               sev: dict[str, int] | None = None, sectors: dict[str, list[str]] | None = None) -> None:
+               sev: dict[str, int] | None = None, sectors: dict[str, list[str]] | None = None, kinds_of=leaked) -> None:
     groups, sev, sectors = groups or {}, sev or {}, sectors or {}
     payload = {
         "generated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "count": len(items),
         "items": [{**i.to_dict(), "group": groups.get(i.id), "severity": sev.get(i.id),
                    "sectors": sectors.get(i.id, []), "attack": attack_of(i) or None,
-                   "data": leaked(i)} for i in items],
+                   "data": kinds_of(i)} for i in items],
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -93,7 +93,7 @@ def _cell(v) -> str:
 
 
 def write_csv(items: list[Item], path: Path, groups: dict[str, str], sev: dict[str, int],
-              sectors: dict[str, list[str]] | None = None) -> None:
+              sectors: dict[str, list[str]] | None = None, kinds_of=leaked) -> None:
     sectors = sectors or {}
     with path.open("w", newline="", encoding="utf-8-sig") as f:  # BOM → Excel czyta UTF-8
         w = csv.writer(f)
@@ -102,7 +102,7 @@ def write_csv(items: list[Item], path: Path, groups: dict[str, str], sev: dict[s
         for i in items:
             w.writerow([_cell(x) for x in (i.published, i.source_name, i.kind, sev.get(i.id, ""),
                                            groups.get(i.id, ""), " ".join(sectors.get(i.id, [])),
-                                           i.title, i.url, i.summary, attack_of(i), " ".join(leaked(i)))])
+                                           i.title, i.url, i.summary, attack_of(i), " ".join(kinds_of(i)))])
 
 
 _MD = re.compile(r"([\\`*_{}\[\]()#+!|<>~])")
@@ -574,12 +574,6 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
         "generated": int(datetime.now(timezone.utc).timestamp()), "count": len(items)}), encoding="utf-8")
     sev = {i.id: item_severity(i, ctx.get("severity") or {}) for i in items}
     sectors = assign_sectors(items, ctx.get("sectors"), ctx.get("firms"), groups)
-    write_json(items, out_dir / "items.json", groups, sev, sectors)
-    write_csv(items, out_dir / "items.csv", groups, sev, sectors)
-    write_ha(items, out_dir / "ha.json", groups, ctx.get("severity") or {})
-    write_badges(out_dir, len(items), ctx.get("status") or {}, ctx.get("sources") or [], ctx.get("retention", 30))
-    write_rss(items, out_dir / "feed.xml", site_url, groups)
-    write_sub_feeds(items, out_dir, site_url, groups)
     archive = ctx.get("archive")
     state = ctx.get("state") or items
     # strony firm: bieżące 30 dni i całe archiwum, bez wpisów ukrytych (poradniki, reklamy)
@@ -588,6 +582,12 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     companies = Companies(ctx.get("companies_path")).build(
         [i for i in history.values() if not hidden(i, ctx.get("hide") or ())], ctx.get("cfg"))
     ctx = {**ctx, "companies": companies, "site_url": site_url}
+    write_json(items, out_dir / "items.json", groups, sev, sectors, companies.kinds_of)
+    write_csv(items, out_dir / "items.csv", groups, sev, sectors, companies.kinds_of)
+    write_ha(items, out_dir / "ha.json", groups, ctx.get("severity") or {})
+    write_badges(out_dir, len(items), ctx.get("status") or {}, ctx.get("sources") or [], ctx.get("retention", 30))
+    write_rss(items, out_dir / "feed.xml", site_url, groups)
+    write_sub_feeds(items, out_dir, site_url, groups)
     write_html(items, out_dir / "index.html", groups, ctx)
     write_pages(companies, out_dir, site_url, ATTACKS, attack_of)
     companies.save()

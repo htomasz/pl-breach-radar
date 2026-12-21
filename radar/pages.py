@@ -16,7 +16,7 @@ from xml.etree import ElementTree as ET
 from . import guide
 from .companies import Companies, Company
 from .group import fold
-from .leak import KINDS, leaked
+from .leak import KINDS
 from .models import Item
 from .page import base_url, compact, redirect, subpage
 from .weekly import PL
@@ -208,7 +208,7 @@ def write_sitemap(companies: Companies, path: Path, site: str) -> None:
 
 def item_line(i: Item, companies: Companies, in_group: bool) -> str:
     """Wiersz pod tytułem wpisu: rodzaje danych, a poza wątkiem też „co zrobić” i strona firmy."""
-    kinds = leaked(i)
+    kinds = companies.kinds_of(i)
     out = data_tags(kinds)
     if not in_group:
         if kinds or (i.extra.get("ai") or {}).get("attack") == "wyciek":
@@ -221,7 +221,7 @@ def item_line(i: Item, companies: Companies, in_group: bool) -> str:
 def group_line(grp: list[Item], companies: Companies, attack: str) -> str:
     """To samo dla nagłówka wątku: rodzaje danych ze wszystkich jego wpisów o jednej firmie."""
     c = companies.of_group(grp)
-    kinds = list(c.data(grp)) if c else [k for k in KINDS if any(k in leaked(i) for i in grp)]
+    kinds = list(c.data(grp)) if c else [k for k in KINDS if any(k in companies.kinds_of(i) for i in grp)]
     out = data_tags(kinds, limit=5)
     if kinds or attack == "wyciek":
         out += '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
