@@ -189,3 +189,10 @@ dt{color:var(--amb);white-space:nowrap}dd{margin:0;color:var(--mut)}
 .week h2{font:600 14px var(--mono);color:var(--acc);margin:0 0 8px}.week h3{font:12px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}
 .week ol,.week ul{margin:0;padding-left:22px;line-height:1.6}.week a{color:var(--fg)}.week a:hover{color:var(--acc)}
 #ares article{grid-template-columns:96px 1fr}
+
+/* nowe od Twojej wizyty — dyskretnie: pasek po lewej, „+N” przy wątku, jedna linia pod paskiem */
+article.is-new{border-left-color:var(--new);background:rgba(199,146,234,.045)}
+.gnew{font:11px var(--mono);color:var(--new);margin-left:6px;letter-spacing:.02em}
+.seen{font:12px var(--mono);color:var(--dim);margin:-2px 0 8px}.seen b{color:var(--new);font-weight:600}
+.seenbtn{font:12px var(--mono);color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.seenbtn:hover,.seenbtn:focus-visible{color:var(--fg)}

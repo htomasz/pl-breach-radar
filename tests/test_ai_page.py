@@ -17,3 +17,11 @@ def test_ai_note_only_when_ai_was_used(tmp_path):
                ctx={"filtered": [_i("Webinar <b>x</b>", ai="reklama")]})
     html = (tmp_path / "b" / "index.html").read_text()
     assert "model AI" in html and 'href="#p-ai"' in html and "(1)" in html
+
+
+def test_articles_carry_first_seen_for_new_marker(tmp_path):
+    it = Item("s", "S", "Wyciek w Tauronie", "https://x.pl/t", "2026-12-17T10:00:00+00:00",
+              first_seen="2026-12-17T12:00:00+00:00")
+    render_all([it], tmp_path, ctx={})
+    html = (tmp_path / "index.html").read_text()
+    assert 'data-fs="1797508800"' in html and 'id="seen"' in html

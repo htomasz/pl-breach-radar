@@ -61,6 +61,14 @@ def _ts(s: str) -> int:
     return int(parse_iso(s).timestamp())
 
 
+def _fs(i: Item) -> int:
+    """Kiedy radar pierwszy raz zobaczył wpis — do znacznika „nowe od Twojej wizyty”."""
+    try:
+        return _ts(i.first_seen)
+    except (ValueError, TypeError, AttributeError):
+        return _ts(i.published)
+
+
 # ───────────────────────────── data outputs ─────────────────────────────
 
 def write_json(items: list[Item], path: Path, groups: dict[str, str] | None = None,
@@ -211,7 +219,7 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     return (
         f'<article class="nav{kind_cls}" data-id="{escape(i.id)}" data-src="{escape(i.source)}" '
         f'data-srcname="{escape(i.source_name)}" data-kind="{escape(i.kind)}" data-sev="{sev}" '
-        f'data-ts="{_ts(i.published)}" data-day="{dt:%Y-%m-%d}" '
+        f'data-ts="{_ts(i.published)}" data-fs="{_fs(i)}" data-day="{dt:%Y-%m-%d}" '
         f'data-domain="{escape(domain)}" data-sector="{escape(" ".join(sect))}">'
         f'<div class="t" data-ts="{_ts(i.published)}">{when}</div><div class="c">'
         f'<span class="tag">[{escape(i.source_name)}]</span>{_sev_badge(sev)}'
@@ -439,6 +447,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <button id="bhelp" type="button" title="Skróty klawiszowe (?)">?</button>
 </div>
 <div id="chips"></div>
+<p id="seen" class="seen" hidden></p>
 
 <section class="panels">
 <details class="panel" id="p-heat"><summary class="nav"><span class="dchev">▶</span>activity <span class="dim">// 30 dni</span></summary><div class="pbody">{_heatmap(items)}</div></details>
@@ -468,6 +477,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <dl><dt>:src &lt;id&gt;</dt><dd>źródło (all = wszystkie)</dd><dt>:since 24h</dt><dd>okno czasu (h/d/w, all)</dd>
 <dt>:sev 4</dt><dd>minimalna waga 1–5</dd><dt>:rw</dt><dd>tylko ransomware</dd>
 <dt>:day 2026-12-18</dt><dd>jeden dzień</dd><dt>:sector zdrowie</dt><dd>branża (all = wszystkie)</dd><dt>:theme amber</dt><dd>green · amber · blue</dd>
+<dt>:new</dt><dd>tylko nowe od Twojej wizyty</dd><dt>:forget</dt><dd>zapomnij czas wizyty</dd>
 <dt>:check domena.pl</dt><dd>czy domena jest w danych</dd><dt>:export csv</dt><dd>csv · json</dd>
 <dt>:open · :close</dt><dd>rozwiń / zwiń wszystko</dd><dt>:status · :boot</dt><dd>panel źródeł · intro</dd></dl></div>
 <div class="dim">// filtry lądują w URL — link z #q=tauron&amp;src=sekurak otwiera ten sam widok</div>
