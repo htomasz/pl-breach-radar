@@ -24,7 +24,7 @@ from pathlib import Path
 
 import requests
 
-from .ai import MAX_TRIES, TEXT_LIMIT, _rows, cloudflare
+from .ai import MAX_TRIES, _rows, cloudflare
 from .group import GENERIC, best_form, canon_keys, firm_key
 from .models import Item
 
