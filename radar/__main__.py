@@ -19,6 +19,7 @@ from .budget import Budget
 from .dedup import fresh, unique
 from .firms import Firms
 from .group import assign_groups
+from .journal import Journal
 from .meta import Stats, Status, safe_error
 from .notify import notify
 from .render import render_all
@@ -143,6 +144,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
     ai_cfg = dict(cfg.get("ai") or {})
     ai_cfg["_budget"] = budget = Budget(state.parent / "ai-usage.json", ai_cfg)
+    ai_cfg["_journal"] = journal = Journal(state.parent / "ai-log.json")
     # rated= tylko gdy bliźniak (ten sam tytuł z innego źródła) jest już oceniony w stanie
     classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
                    rated=[i for i in store.sorted() if i.extra.get("ai")])
@@ -198,9 +200,11 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
         new_total.sort(key=lambda i: i.published_dt, reverse=True)
         notify(new_total, session)
     # na końcu, gdy strona jest gotowa: porównanie modeli, tylko bez zaległości i w granicach bezpiecznika
-    compare.run(ai_cfg, budget, state.parent / "ai-models.json", session,
-                backlog=sum(needs(i) for i in store.sorted() + archived_news))
+    waiting = sum(needs(i) for i in store.sorted() + archived_news)
+    compare.run(ai_cfg, budget, state.parent / "ai-models.json", session, backlog=waiting)
     budget.save()
+    if ai_cfg.get("enabled"):
+        journal.save(waiting)
     return 1 if errors and errors == len(active) else 0
 
 

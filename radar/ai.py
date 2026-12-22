@@ -36,6 +36,7 @@ import requests
 
 from .budget import LimitReached, neurons, tokens
 from .group import fold, not_victim, same_word
+from .journal import NO_KEYS, Journal
 from .leak import KINDS, validate
 from .models import Item
 
@@ -47,6 +48,7 @@ ATTACKS = ("wyciek", "ransomware", "ddos", "wlamanie", "phishing", "inne")
 DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 MAX_TRIES = 3            # tyle przebiegów próbujemy z wpisem, którego model nie oddał poprawnie
 TEXT_LIMIT = 300
+COMPARE = "porównanie modeli"   # etap w dzienniku: wpisy ze wzorca, więc bez listy tytułów
 
 _ACCOUNT = re.compile(r"^[0-9a-f]{32}$")
 _MODEL = re.compile(r"^@(cf|hf)/[A-Za-z0-9._\-]+/[A-Za-z0-9._\-]+$")
@@ -298,6 +300,24 @@ class ApiError(RuntimeError):
         self.status, self.code = status, code
 
 
+def reason(e: Exception) -> str:
+    """Powód do dziennika (radar/journal.py): zawsze nasz opis, nigdy tekst cudzego błędu."""
+    if isinstance(e, ApiError):
+        return str(e)
+    if isinstance(e, LimitReached):
+        return "dzienny bezpiecznik radaru (ai.daily_neurons)"
+    if isinstance(e, requests.ConnectionError):
+        return "brak połączenia z Cloudflare"
+    if isinstance(e, requests.Timeout):
+        return "Cloudflare nie odpowiedział na czas"
+    if type(e) is RuntimeError and str(e) in ("za wolno", "success=false"):
+        return {"za wolno": "skończył się czas na ten etap"}.get(str(e), "Cloudflare zgłosił błąd bez kodu")
+    return NO_ANSWER if isinstance(e, ValueError) else f"błąd {type(e).__name__}"
+
+
+NO_ANSWER = "odpowiedź przyszła, ale bez poprawnego wyniku"
+
+
 def _error_code(r) -> int | None:
     """errors[0].code z odpowiedzi Cloudflare: sam numer; cokolwiek innego pomijamy."""
     try:
@@ -376,7 +396,7 @@ def cloudflare(cfg: dict, session: requests.Session):
     if not _MODEL.match(model) or ".." in model:
         log.warning("AI: niepoprawna nazwa modelu w config.yaml — pomijam klasyfikację")
         return None
-    budget, usage = cfg.get("_budget"), cfg.get("_usage")
+    budget, usage, journal = cfg.get("_budget"), cfg.get("_usage"), cfg.get("_journal") or Journal()
 
     def ask(system: str, rows: list[dict], js: dict | None, max_tokens: int):
         tok_in = tokens(system) + tokens(json.dumps(rows, ensure_ascii=False))
@@ -386,6 +406,7 @@ def cloudflare(cfg: dict, session: requests.Session):
         if left <= 0:
             raise RuntimeError("za wolno")
         start, out, real_in, real_out = time.monotonic(), None, None, None
+        journal.request()
         try:
             out, real_in, real_out = _post(session, *creds, model, system, rows, js, max_tokens, min(120, max(5, left)))
         except (ApiError, requests.ConnectionError):
@@ -396,6 +417,7 @@ def cloudflare(cfg: dict, session: requests.Session):
             a = tok_in if real_in is None else real_in
             b = real_out if real_out is not None else (tokens(text) if out is not None else max_tokens // 2)
             cost = neurons(model, a, b)
+            journal.cost(cost)
             if budget:
                 budget.add(cost)
             if usage is not None:
@@ -494,9 +516,14 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     todo = todo[: int(cfg.get("max_per_run", 60))]
     if not todo:
         return 0
+    journal, stage = cfg.get("_journal") or Journal(), cfg.get("_stage", "nowe wpisy")
+
+    def note(batch: list[Item], ok, why: str) -> None:
+        journal.record(stage, [i.title for i in batch], [i.id in ok for i in batch], why, stage != COMPARE)
     if call is None:
         ask = cloudflare(cfg, session)
         if ask is None:
+            note(todo, (), NO_KEYS)
             log.info("AI: brak CF_ACCOUNT_ID/CF_AI_TOKEN — %d wpisów bez klasyfikacji (działają reguły)", len(todo))
             return 0
 
@@ -518,6 +545,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
                 log.warning("AI: zapytanie nieudane (%s) — reszta poczeka do następnego przebiegu",
                             type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:90])
                 log.info("AI: sklasyfikowano %d z %d wpisów", done, len(todo))
+                note(batch, (), reason(e))
                 return done
             try:
                 res = parse_response(raw, batch, stats)
@@ -527,6 +555,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
             if res:
                 stats["tryb_tekst" if plain else "tryb_schemat"] += 1
                 break
+        note(batch, res, NO_ANSWER)
         for i in batch:
             if i.id in res:
                 i.extra["ai"] = _keep_firm(res[i.id], i.extra.get("ai"))
@@ -552,7 +581,7 @@ def recheck_items(items: list[Item], cfg: dict, session: requests.Session, call=
     if not todo:
         return []
     batch = todo[:limit]
-    classify_items(batch, {**cfg, "max_per_run": limit, "_backlog": True}, session, call, rated=items)
+    classify_items(batch, {**cfg, "max_per_run": limit, "_backlog": True, "_stage": "zaległe wpisy"}, session, call, rated=items)
     log.info("AI: zaległe wpisy — zostało %d z %d", sum(needs(i) for i in todo), len(todo))
     return batch
 

@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Dziennik wysyłki do AI: co wysłano, co przetworzono, a co nie i dlaczego. W podsumowaniu każdego przebiegu w Actions i w `data/ai-log.json` (3 dni).
 - Ten sam artykuł podany dwa razy (z serwisu i przez Google News) to jeden wpis na stronie, w licznikach, RSS i powiadomieniach. W danych i w archiwum zostają oba. Sprawa z jednym takim artykułem zachowuje wiersz firmy i kanał RSS, z licznikiem ×1.
 - Zagraniczne marki z klientami w Polsce (eToro, Nestlé, Rolex, 1Password) nie są chowane pod „pokaż wszystko”.
 - Rodzaje danych, które wyciekły, także z początku artykułu (tylko zaufane serwisy, zapisywany jest sam wynik).

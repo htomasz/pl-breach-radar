@@ -89,6 +89,25 @@ Co trafia do AI, a co nie:
   „odfiltrowane”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (kategoria, firma, data, typ ataku).
 - test połączenia z własnym tokenem: `python -m radar.ai` (3 przykładowe wpisy, wynik na ekranie).
 
+## Dziennik wysyłki
+
+Po każdym przebiegu widać, co poszło do AI i czy zostało przetworzone:
+
+- **GitHub**: Actions → radar → wybrany przebieg → *Summary*, na dole „Wysyłka do AI”: wynik każdej paczki z powodem
+  niepowodzenia, lista tytułów (✓ przetworzone, ✗ nieprzetworzone) i tabela przebiegów z ostatnich 24 godzin,
+- **plik**: `data/ai-log.json`, ostatnie 3 dni, od najnowszego przebiegu.
+
+| Wynik | Znaczenie |
+|---|---|
+| przetworzone | zapytanie wyszło i każda pozycja dostała poprawny wynik |
+| częściowo | zapytanie wyszło, ale model nie oddał poprawnego wyniku dla części pozycji |
+| nieprzetworzone | zapytanie wyszło, a wyniku nie ma: błąd Cloudflare, brak odpowiedzi albo zły format |
+| niewysłane | radar nie wysłał zapytania: bezpiecznik neuronów, brak sekretów albo czasu |
+
+„Czeka” to newsy bez aktualnej oceny. Po odrzuconym zapytaniu etap się kończy, więc reszta wpisów nie jest wysyłana.
+Wpis z tym samym tytułem co już oceniony dostaje jego ocenę bez pytania AI, więc nie ma go w dzienniku.
+Są tu tylko publiczne tytuły, liczby i powody; nigdy token, ID konta ani treść odpowiedzi.
+
 ## Gdy AI nie odpowiada
 
 Radar zbiera wpisy dalej, a ocena czeka: gdy AI wróci, zaległe wpisy ocenią się same (najpierw nowe, do 60 na przebieg).

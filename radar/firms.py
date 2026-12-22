@@ -27,8 +27,9 @@ from pathlib import Path
 
 import requests
 
-from .ai import MAX_TRIES, _rows, cloudflare, no_schema
+from .ai import MAX_TRIES, NO_ANSWER, _rows, cloudflare, no_schema, reason
 from .group import GENERIC, best_form, canon_keys, firm_key, split_firms
+from .journal import NO_KEYS, Journal
 from .models import Item
 
 log = logging.getLogger(__name__)
@@ -229,7 +230,9 @@ class Firms:
         if not todo:
             return 0
         call = call or cloudflare(cfg, session)
+        journal = cfg.get("_journal") or Journal()
         if call is None:
+            journal.record("branże firm", [f["name"] for f in todo], [False] * len(todo), NO_KEYS)
             return 0
         ids = [*names, UNKNOWN]
         system = SYSTEM % "\n".join(
@@ -240,6 +243,7 @@ class Firms:
             rows = [{"id": n, "firma": f["name"], "tytuly": [t[:150] for t in f["titles"]]} for n, f in enumerate(batch, 1)]
             res: dict[int, str] = {}
             regions: dict[int, str] = {}
+            labels = [f["name"] for f in batch]
             for plain in (False, True):      # jak w ai.py: schemat, a gdy pusto — zwykły tekst
                 try:
                     raw = call(system, rows, None if plain else _schema(len(batch), ids), 35 * len(batch) + 100)
@@ -248,10 +252,12 @@ class Firms:
                         continue
                     log.warning("AI: branże — zapytanie nieudane (%s), reszta w następnym przebiegu",
                                 str(e)[:60] if isinstance(e, RuntimeError) else type(e).__name__)
+                    journal.record("branże firm", labels, [False] * len(batch), reason(e))
                     return done
                 if res := parse_sectors(raw, len(batch), ids):
                     regions = parse_sectors(raw, len(batch), list(REGIONS), "zasieg")
                     break
+            journal.record("branże firm", labels, [n in res for n in range(1, len(batch) + 1)], NO_ANSWER)
             for n, f in enumerate(batch, 1):
                 entry = self.firms.setdefault(f["key"], {"name": f["name"]})
                 if n in res:

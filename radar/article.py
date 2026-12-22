@@ -28,8 +28,9 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 
-from .ai import _INJECTION, _rows, _twin_key, cloudflare, hidden, no_schema
+from .ai import _INJECTION, _rows, _twin_key, cloudflare, hidden, no_schema, reason
 from .budget import LimitReached
+from .journal import NO_KEYS, Journal
 from .leak import KINDS, leaked, validate
 from .models import Item
 from .robots import Robots
@@ -337,7 +338,13 @@ def read_articles(items: list[Item], cfg: dict, ai_cfg: dict, session: requests.
     todo = [i for i in items if wants(i, doms, hide)]
     # _backlog: zostawia rezerwę neuronów na ocenę nowych wpisów
     call = call or cloudflare({**ai_cfg, "_backlog": True}, session)
+    journal = ai_cfg.get("_journal") or Journal()
+
+    def note(i: Item, ok: bool, why: str = "") -> None:
+        journal.record("dane z artykułów", [i.title], [ok], why)
     if call is None:
+        if todo:
+            journal.record("dane z artykułów", [i.title for i in todo[:limit]], [False] * len(todo[:limit]), NO_KEYS)
         return 0
     reader = reader or Reader(doms)
     n = found = 0
@@ -356,15 +363,20 @@ def read_articles(items: list[Item], cfg: dict, ai_cfg: dict, session: requests.
             log.warning("artykuł nieprzeczytany (%s): %s", type(e).__name__, urlsplit(i.url).hostname)
             i.extra["lead"] = {"tries": lead.get("tries", 0) + 1}
             continue
+        asks = bool(text) and not _INJECTION.search(text)     # pusty albo podejrzany tekst nie idzie do AI
         try:
             data = ask(i, text, call) if text else []
-        except ValueError:
+        except ValueError as e:
+            note(i, False, reason(e))
             i.extra["lead"] = {"tries": lead.get("tries", 0) + 1}
             continue
         except Exception as e:      # limit dzienny, API nie działa: bez kar dla wpisu
             log.info("rodzaje danych z artykułów: przerwane (%s)",
                      "limit neuronów" if isinstance(e, LimitReached) else type(e).__name__)
+            note(i, False, reason(e))
             break
+        if asks:
+            note(i, True)
         i.extra["lead"] = {"v": VERSION, "data": data}
         n += 1
         found += bool(data)

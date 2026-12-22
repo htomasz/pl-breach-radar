@@ -37,7 +37,7 @@ def measure(model: str, cfg: dict, budget: Budget, session: requests.Session, ro
     usage: Counter = Counter()
     stats: Counter = Counter()
     conf = {**cfg, "enabled": True, "model": model, "max_per_run": len(rows), "_budget": budget, "_backlog": True,
-            "_usage": usage, "_deadline": time.monotonic() + MAX_SECONDS}
+            "_stage": ai.COMPARE, "_usage": usage, "_deadline": time.monotonic() + MAX_SECONDS}
     ai.classify_items([it for it, _ in rows], conf, session, stats=stats)
     if stats["przerwane"]:
         raise RuntimeError(f"przerwane po {sum(bool(it.extra.get('ai')) for it, _ in rows)} z {len(rows)} wpisów")
