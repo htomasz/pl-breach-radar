@@ -2,7 +2,7 @@
 
 [← README](../README.md)
 
-Zgłaszasz jako osoba z zewnątrz? Zacznij od [CONTRIBUTING.md](../CONTRIBUTING.md). Poniżej: dodawanie wpisów we własnym repo.
+Zgłaszasz jako osoba z zewnątrz? Wypełnij [formularz](https://htomasz.github.io/pl-breach-radar/zglos.html) (`radar/report.py`, `radar/static/report.js`); zasady są w [CONTRIBUTING.md](../CONTRIBUTING.md). Poniżej: dodawanie wpisów we własnym repo.
 
 Dostałeś maila „wykryliśmy incydent”, zanim napisały o nim media? Dodaj go sam — jeden plik = jedno zgłoszenie.
 

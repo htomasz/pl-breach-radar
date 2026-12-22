@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from . import guide
+from . import guide, report
 from .companies import Companies, Company
 from .group import fold, headline
 from .leak import KINDS
@@ -180,7 +180,8 @@ def write_pages(companies: Companies, out: Path, site_url: str, attacks: dict[st
             f'<div class="prose"><p class="lead">Wybierz firmę, żeby zobaczyć, co o niej pisano i co zrobić.</p>'
             f'<ul class="firms">{rows or "<li>Jeszcze żadnej.</li>"}</ul>'
             f'<p class="dim">Nie ma Twojej firmy? To nie znaczy, że nic nie wyciekło. '
-            f'Sprawdź się na <a href="{guide.CHECK_URL}" target="_blank" rel="noopener noreferrer">bezpiecznedane.gov.pl</a>.</p></div>',
+            f'Sprawdź się na <a href="{guide.CHECK_URL}" target="_blank" rel="noopener noreferrer">bezpiecznedane.gov.pl</a>. '
+            f'Firma napisała Ci o wycieku? <a href="zglos.html">Zgłoś to</a>.</p></div>',
             heading="Wszystkie firmy", crumb="firmy",
             desc="Lista firm, sklepów i urzędów, o których wyciekach danych i cyberatakach pisały media. "
                  "Sprawdź, co mogło wyciec i co zrobić.",
@@ -192,6 +193,8 @@ def write_pages(companies: Companies, out: Path, site_url: str, attacks: dict[st
                  "datePublished": guide.PUBLISHED, "dateModified": guide.checked_iso(),
                  "author": publisher(site), "publisher": publisher(site)},
                 breadcrumbs(site, (guide.TITLE, "co-zrobic.html"))])
+    subpage(out / "zglos.html", report.TITLE, report.body(), "report.js", crumb="zgłoszenie", desc=report.DESC,
+            site=site, loc="zglos.html", schema=[breadcrumbs(site, (report.TITLE, "zglos.html"))])
     not_found(out / "404.html", site)
     if site:
         write_sitemap(companies, out / "sitemap.xml", site)
@@ -209,6 +212,7 @@ def write_sitemap(companies: Companies, path: Path, site: str) -> None:
     today = datetime.now(PL).strftime("%Y-%m-%d")
     for p in ("", "firmy.html", "weekly.html", "archive.html"):     # zmieniają się przy każdym przebiegu
         add(p, today)
+    add("zglos.html", report.CHANGED)
     add("co-zrobic.html", guide.checked_iso())
     for c in companies.list:
         if not c.claims_only:

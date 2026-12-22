@@ -39,7 +39,7 @@ box-shadow:0 0 0 1px rgba(var(--acc-rgb),.04),0 20px 60px -30px rgba(0,0,0,.8)}
 .tbar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel2);font:12px var(--mono);color:var(--mut)}
 .tbar i{width:11px;height:11px;border-radius:50%;display:inline-block}
 .tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
-.tbar>span{margin-left:8px}.tbar i{flex:none}.tbar .motto{font:600 14px/1.35 var(--sans);color:var(--fg);min-width:0}
+.tbar>span{margin-left:8px}.tbar i{flex:none}.tbar .motto{font:600 13.5px/1.35 var(--sans);color:var(--fg);min-width:0}
 .thead{padding:12px 20px}
 .prompt{font:13px var(--mono);color:var(--mut)}.prompt b{color:var(--acc);font-weight:500}.prompt em{color:var(--acc2);font-style:normal}
 h1{margin:0 0 4px;font:700 26px/1.2 var(--mono);letter-spacing:-.01em}h1 span{color:var(--acc)}
@@ -269,10 +269,21 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 .prose .rules h2{font:700 19px/1.35 var(--sans);color:var(--acc);margin:0 0 8px}
 .rules ol{margin:0;padding-left:24px}.rules li{margin:8px 0}.rules li::marker{color:var(--acc);font-weight:700}
 .rules b{display:block;font-size:18px;line-height:1.35;color:var(--fg)}.rules span{color:var(--mut);font-size:15px}.rules p{margin:8px 0 0}
-/* dwa przyciski na pasku okna; na telefonie osobny rząd na całą szerokość */
-.tnav{display:flex;gap:8px;margin-left:auto;flex:none}
-.tnav a{font:600 13.5px/1.3 var(--sans);color:var(--fg);border:1px solid var(--acc);border-radius:6px;padding:6px 12px;text-decoration:none;text-align:center}
-.tnav a:first-child{color:var(--bg);background:var(--acc)}
+/* przyciski na pasku okna; na węższym ekranie osobny rząd na całą szerokość */
+.tnav{display:flex;gap:6px;margin-left:auto;flex:none}
+.tnav a{font:600 13px/1.3 var(--sans);color:var(--fg);border:1px solid var(--acc);border-radius:6px;padding:6px 8px;text-decoration:none;text-align:center}
+.tnav a[href="co-zrobic.html"]{color:var(--bg);background:var(--acc)}
 .tnav a:hover{filter:brightness(1.15)}.tnav a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-@media(max-width:760px){.tbar:has(.tnav){flex-wrap:wrap}.tbar .motto{flex:1}
- .tnav{flex:1 0 100%;margin:4px 0 2px}.tnav a{flex:1 1 auto;padding:11px 8px;display:grid;place-items:center}}
+@media(max-width:1020px){.tbar:has(.tnav){flex-wrap:wrap}.tbar .motto{flex:1}
+ .tnav{flex:1 0 100%;flex-wrap:wrap;margin:4px 0 2px}.tnav .tip{order:1}.tnav a{flex:1 1 auto;padding:11px 8px;display:grid;place-items:center}}
+@media(max-width:480px){.tnav a{flex-basis:40%}}
+/* formularz „Zgłoś wyciek” */
+.rform>p,.rform fieldset{margin:0 0 18px}.rform>p>label,.rform legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+.rform small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.rform input:not([type=checkbox]),.rform select,.rform textarea{width:100%;min-height:46px;font:16px/1.4 var(--sans);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.rform input:focus-visible,.rform select:focus-visible,.rform textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.rform fieldset{border:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px}
+.rform fieldset label,.rform .rok label{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:400;cursor:pointer}
+.rform [type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+@media(max-width:480px){.rform fieldset{grid-template-columns:1fr 1fr;gap:2px 8px}}
+#r-text{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}

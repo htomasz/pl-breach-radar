@@ -1,4 +1,5 @@
-<!-- Zgłoszenie incydentu? Zasady: CONTRIBUTING.md. Zmiana kodu? Usuń tę checklistę i opisz zmianę. -->
+<!-- Zgłoszenie z formularza na stronie? Nic tu nie wpisuj, kliknij „Create pull request”.
+     Zgłoszenie ręczne? Zasady: CONTRIBUTING.md. Zmiana kodu? Usuń tę checklistę i opisz zmianę. -->
 
 ### Zgłoszenie incydentu
 

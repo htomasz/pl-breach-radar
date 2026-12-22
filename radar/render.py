@@ -37,7 +37,7 @@ ATTACKS = {"wyciek": "wyciek danych", "wlamanie": "włamanie", "ransomware": "at
            "ddos": "zablokowanie strony", "phishing": "podszywanie się"}
 JARGON = {"ransomware": "ransomware", "ddos": "DDoS", "phishing": "phishing"}
 WEEKDAYS = ("poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela")
-ASSETS = ("app.css", "app.js", "archive.js", "page.js", "favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png",
+ASSETS = ("app.css", "app.js", "archive.js", "page.js", "report.js", "favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png",
           "icon-512.png", "og.png")
 SPARK = "▁▂▃▄▅▆▇█"
 
@@ -586,7 +586,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div id="boot" hidden><pre id="bootlog"></pre></div>
 <main>
 <section class="term">
-<div class="tbar"><i></i><i></i><i></i><span class="motto">Sprawdź, czyje dane ostatnio wyciekły w Polsce</span><nav class="tnav" aria-label="Na skróty"><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav></div>
+<div class="tbar"><i></i><i></i><i></i><span class="motto">Sprawdź, czyje dane ostatnio wyciekły w Polsce</span><nav class="tnav" aria-label="Na skróty"><a class="tip" href="zglos.html" title="Wiesz o wycieku danych? Zgłoś go">Bądź 60: zgłoś, co masz</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav></div>
 <div class="thead">
 <div class="hl"><h1>PL<span>_</span>BREACH<span>_</span>RADAR <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
 <p class="sub">Zbieramy w jednym miejscu to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić. <a href="#about">Skąd to wiemy?</a></p>
@@ -626,7 +626,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <p>Wpisy oznaczone <span class="rwtxt">„tak twierdzą przestępcy”</span> pochodzą ze stron, na których przestępcy chwalą się atakami (ransomware). Nikt ich nie potwierdził i mogą być nieprawdziwe.</p>
 </section>
 
-<footer><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a href="weekly.html">Tydzień po tygodniu</a><a href="archive.html">Archiwum</a>
+<footer><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a href="zglos.html">Zgłoś wyciek</a><a href="weekly.html">Tydzień po tygodniu</a><a href="archive.html">Archiwum</a>
 <details class="adv" id="adv"><summary>Dla zaawansowanych</summary><div>
 <button id="bcmd" type="button" title="Klawisz :">komendy</button><button id="bhelp" type="button" title="Klawisz ?">skróty klawiszowe</button>
 <a href="feed.xml">RSS</a><a href="weekly.xml">RSS tygodniowy</a><a href="items.json">JSON</a><a href="items.csv">CSV</a><a href="https://github.com/htomasz/pl-breach-radar">kod źródłowy</a>

@@ -31,7 +31,7 @@ function open(dir, page, script, { hash = "", fetch, storage = {}, body } = {}) 
 function injected(w) {
   const bad = [];
   for (const el of w.document.querySelectorAll("*")) {
-    if (el.tagName === "SCRIPT" && !/^(app|archive)\.js\?v=/.test(el.getAttribute("src") || "")) bad.push(el.outerHTML);
+    if (el.tagName === "SCRIPT" && !/^(app|archive|report)\.js\?v=/.test(el.getAttribute("src") || "")) bad.push(el.outerHTML);
     if (el.tagName === "IMG" && el.getAttribute("src") === "x") bad.push(el.outerHTML);
     for (const a of el.attributes) {
       if (/^on/i.test(a.name)) bad.push(`${el.tagName} ${a.name}`);

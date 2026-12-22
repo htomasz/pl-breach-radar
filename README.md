@@ -115,7 +115,7 @@ i CERT Polska. Pełna lista z filtrami: **[docs/zrodla.md](docs/zrodla.md)**.
 ## `0x03` // zgłoś incydent
 
 Zgłoszenia od innych są mile widziane — **[CONTRIBUTING.md](CONTRIBUTING.md)** opisuje wszystko krok po kroku.
-W skrócie: fork → nowy plik w `reported/` → pull request → automat sprawdza → opiekun akceptuje.
+Najszybciej przez **[formularz](https://htomasz.github.io/pl-breach-radar/zglos.html)**, który układa gotowy pull request. Potem sprawdza go automat i akceptuje opiekun.
 
 > [!IMPORTANT]
 > **PR nie jest anonimowy** — widać Twoje konto GitHub (i e-mail z commita, jeśli nie używasz adresu *noreply*).

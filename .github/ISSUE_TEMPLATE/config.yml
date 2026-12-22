@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/htomasz/pl-breach-radar/security/advisories/new
     about: Zgłoś prywatnie, nie w publicznym issue.
   - name: Zgłoszenie incydentu w firmie
-    url: https://github.com/htomasz/pl-breach-radar/blob/main/CONTRIBUTING.md
-    about: Wycieki i włamania zgłasza się przez pull request, bez danych osobowych.
+    url: https://htomasz.github.io/pl-breach-radar/zglos.html
+    about: Krótki formularz, który przygotuje gotowe zgłoszenie (pull request). Bez danych osobowych.

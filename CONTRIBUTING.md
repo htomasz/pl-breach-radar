@@ -3,6 +3,9 @@
 Dostałeś maila „wykryliśmy incydent bezpieczeństwa”, SMS od banku albo widzisz komunikat na stronie
 firmy, a media jeszcze o tym nie piszą? Dodaj zgłoszenie — pojawi się na radarze z tagiem **✉ [ZGŁOSZONE]**.
 
+**Najszybciej: [wypełnij formularz](https://htomasz.github.io/pl-breach-radar/zglos.html).** Sam ułoży plik i otworzy go na GitHubie, zostaje kilka kliknięć.
+Poniższe zasady obowiązują także w formularzu.
+
 ## Najpierw: co jest publiczne
 
 Repo jest publiczne. **Pull request zawsze pokazuje Twoje konto GitHub**, a commit — adres e-mail
@@ -34,6 +37,8 @@ tokeny w linkach, nagłówki maili i powitania z imieniem. To siatka bezpieczeń
 **przeczytaj swoje zgłoszenie przed wysłaniem.**
 
 ## A — pull request
+
+Z [formularza](https://htomasz.github.io/pl-breach-radar/zglos.html) albo ręcznie:
 
 1. **Fork** repo (przycisk *Fork*).
 2. Skopiuj wzór `reported/_WZOR.yaml` → `reported/RRRR-MM-DD-nazwa-firmy.yaml` i wypełnij.

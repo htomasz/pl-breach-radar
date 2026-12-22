@@ -291,7 +291,8 @@
     const hits = firmHits(Array.isArray(list) ? list : [], text);
     if (!hits.length) {
       const p = mk("p", "", `Nie mamy doniesień o „${text}”. To nie znaczy, że nic nie wyciekło. `);
-      p.append(mkLink("archive.html#q=" + encodeURIComponent(text), "Szukaj w artykułach"), " albo ", mkLink(GOV, "sprawdź swoje dane na bezpiecznedane.gov.pl", true), ".");
+      p.append(mkLink("archive.html#q=" + encodeURIComponent(text), "Szukaj w artykułach"), " albo ", mkLink(GOV, "sprawdź swoje dane na bezpiecznedane.gov.pl", true),
+        ". Firma napisała Ci o wycieku? ", mkLink("zglos.html", "Zgłoś to"), ".");
       fres.append(p); return;
     }
     const ul = mk("ul", "fhits");
