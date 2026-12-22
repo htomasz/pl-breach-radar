@@ -6,8 +6,8 @@ Radar odróżnia **nowe wycieki** od **dalszego ciągu znanych spraw**. Każdy n
 
 | Kod | Znaczenie | Na stronie |
 |---|---|---|
-| WYCIEK | nowe zdarzenie, dane wyciekły albo mogły wyciec | na górze dnia, „nowa sprawa” |
-| ATAK | nowe włamanie lub awaria, bez mowy o danych | na górze dnia, „nowa sprawa” |
+| WYCIEK | nowe zdarzenie, dane wyciekły albo mogły wyciec | na górze dnia |
+| ATAK | nowe włamanie lub awaria, bez mowy o danych | na górze dnia |
 | DALEJ | kolejny artykuł o znanej sprawie | w wątku tej sprawy, zwinięty |
 | KARA | kara, wyrok, odszkodowanie | zwinięta część dnia |
 | NIE | porady, statystyki, reklama, nie na temat | panel „odfiltrowane” |

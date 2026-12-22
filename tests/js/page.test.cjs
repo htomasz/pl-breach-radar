@@ -125,17 +125,31 @@ test("dalszy ciąg spraw: zwinięty, otwiera się przy szukaniu, znika bez pasuj
   const fold = (b) => {
     const a = b.querySelector("#feed .dbody > article:not([data-region=kev])"), d = b.ownerDocument.createElement("details");
     d.className = "later"; d.innerHTML = '<summary class="nav"><span class="lcnt"></span></summary>';
-    a.before(d); d.append(a); b.querySelector("#feed details.grp").setAttribute("data-new", "");
+    a.before(d); d.append(a);
   };
   page({ body: fold });
   const later = () => w.document.querySelector("#feed .later");
   assert.equal(later().open, false);
   assert.equal(later().querySelector(".lcnt").textContent, "(1)");
-  assert.equal(w.document.querySelector("#feed .grp[data-new]").closest(".dayg").querySelector(".dnew").textContent, "1 nowa sprawa");
   cmd("src " + later().querySelector("article").dataset.src);
   assert.equal(later().open, true);
   cmd("grep nicpasujacego");
   assert.equal(later().hidden, true);
   cmd("clear");
   assert.equal(later().open, false);
+});
+
+test("znaczniki nowych, także na zwiniętej części, znikają po odświeżeniu", () => {
+  const fold = (b) => {
+    const a = b.querySelector("#feed details.grp"), d = b.ownerDocument.createElement("details");
+    d.className = "later"; d.innerHTML = '<summary class="nav"><span class="lcnt"></span></summary>';
+    a.before(d); d.append(a);
+  };
+  const hourAgo = Math.floor(Date.now() / 1000) - 3600;
+  page({ body: fold, storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
+  assert.equal(w.document.querySelector(".later>summary .gnew").textContent, "2 nowe");
+  const seen = JSON.parse(w.localStorage.getItem("radar.seenGen"));
+  w.close();
+  page({ body: fold, storage: { "radar.seenGen": seen, "radar.seenAt": seen } });       // F5
+  assert.equal(w.document.querySelectorAll(".is-new, .gnew").length, 0);
 });

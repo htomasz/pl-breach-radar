@@ -65,11 +65,13 @@
   const nowe = (n) => n === 1 ? "nowy wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe wpisy" : "nowych wpisów";
   let newTotal = 0;
   $$("#feed article").forEach((a) => { if (isNew(a)) { a.classList.add("is-new"); newTotal++; } });
-  $$("#feed details.grp").forEach((g) => {
-    const n = $$("article.is-new", g).length;
+  $$("#feed details.grp, #feed details.later").forEach((g) => {
+    // część zwinięta: artykuł o dwóch firmach raz i bez spraw ukrytych na starcie (zagranica, luki)
+    const later = g.classList.contains("later");
+    const n = $$("article.is-new", g).filter((a) => !later || (!a.hasAttribute("data-dup") && a.dataset.region === "pl")).length;
     if (!n) return;
-    const b = document.createElement("span"); b.className = "gnew"; b.textContent = "+" + n;
-    b.title = n + " od Twojego poprzedniego wejścia"; const gn = $(".gname", g); if (gn) gn.after(b);
+    const b = document.createElement("span"); b.className = "gnew"; b.textContent = nowe(n).split(" ")[0]; b.prepend(n + " ");
+    b.title = n + " od Twojego poprzedniego wejścia"; const gn = $(later ? ".lcnt" : ".gname", g); if (gn) gn.after(b);
   });
 
   /* ── stan filtrów (↔ URL hash) ───────────────────────── */
@@ -122,7 +124,6 @@
     return true;
   }
 
-  const noweSprawy = (n) => n === 1 ? "nowa sprawa" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe sprawy" : "nowych spraw";
   const plural = (n) => n === 1 ? "wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "wpisy" : "wpisów";
 
   function apply() {
@@ -143,8 +144,6 @@
       $(".lcnt", d).textContent = "(" + vis + ")";
     });
     $$("#feed details.dayg").forEach((d) => {
-      const fresh = $$("[data-new]:not([hidden])", d).length;
-      $(".dnew", d).textContent = fresh ? fresh + " " + noweSprawy(fresh) : "";
       const shown = $$("article:not([hidden])", d), vis = single(shown) || shown.length;
       d.hidden = !vis;
       d.classList.toggle("has-new", shown.some((a) => a.classList.contains("is-new")));

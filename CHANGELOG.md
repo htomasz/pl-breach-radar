@@ -4,7 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
-- Nowe wycieki osobno od dalszego ciągu znanych spraw. W każdym dniu na górze są nowe sprawy, a kolejne artykuły o znanych sprawach i kary są zwinięte pod spodem.
+- Nowe wycieki osobno od dalszego ciągu znanych spraw. W każdym dniu na górze są nowe sprawy, a kolejne artykuły o znanych sprawach i kary są zwinięte pod spodem. „Nowe” oznacza tylko to, co doszło od poprzedniego wejścia, i znika po odświeżeniu strony.
 - Wszystkie dotychczasowe newsy ocenione ręcznie (`radar/ratings.json`); AI dostaje tylko nowe, a część z nich rozstrzygają reguły bez pytania AI.
 - Nowe prompty, osobno ułożone dla Cloudflare i Gemini: lista znanych spraw, podpowiedzi, krótka odpowiedź w jednej linii na wpis (`radar/prompt.py`).
 - Kod sprawdza odpowiedź AI: nowa sprawa z obcą nazwą w tytule nie zniknie pod cudzą. Druga wpadka tej samej firmy to osobny wątek.

@@ -238,8 +238,8 @@ def in_scope(region: str) -> bool:
 
 def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None = None,
              names: dict[str, str] | None = None, skip: tuple[str, ...] | set[str] = (), line: str = "",
-             region: str = PL, dup: bool = False, badge: tuple[str, bool] = ("", False)) -> str:
-    """badge: (znacznik ze stage(), czy to nowa sprawa).
+             region: str = PL, dup: bool = False, badge: str = "") -> str:
+    """badge: znacznik ze stage().
     skip: znaczniki już widoczne w nagłówku wątku — w środku ich nie powtarzamy.
     dup: ten sam wpis w drugim wątku (artykuł o kilku firmach), nieliczony w sumach."""
     sect, names = sect or [], names or {}
@@ -259,11 +259,11 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
         f'data-srcname="{escape(i.source_name)}" data-kind="{escape(i.kind)}" data-sev="{sev}" '
         f'data-ts="{_ts(i.published)}" data-fs="{_fs(i)}" data-day="{dt:%Y-%m-%d}" '
         f'data-domain="{escape(domain)}" data-sector="{escape(" ".join(sect))}" data-attack="{attack}" data-region="{region}"'
-        + (" data-dup" if dup else "") + (" data-new" if badge[1] else "") + ">"
+        + (" data-dup" if dup else "") + ">"
         f'<div class="t" data-ts="{_ts(i.published)}">{when}</div><div class="c">'
         f'<span class="tag">[{escape(i.source_name)}]</span>{_sev_badge(sev)}'
         + ("" if in_scope(region) else f'<span class="reg">{"luka" if region == KEV else "zagranica"}</span>')
-        + _stage_badge(*badge) + _tags(shown_attack, [s for s in sect if s not in skip], names)
+        + _stage_badge(badge) + _tags(shown_attack, [s for s in sect if s not in skip], names)
         + '<h3 class="ti">' + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(i.title)}</a>'
                                if i.url else f'<a>{escape(i.title)}</a>') + "</h3>" +
         f"{line}{summary}</div></article>"
@@ -411,29 +411,29 @@ def _verification(cfg: dict | None) -> str:
                    if re.fullmatch(r"[A-Za-z0-9_-]{16,100}", code := str(seo.get(key) or "")))
 
 
-def stage(grp: list[Item], day: str) -> tuple[bool, str, bool]:
-    """(na wierzchu dnia?, znacznik, nowa sprawa?) dla wątku albo pojedynczego wpisu.
+def stage(grp: list[Item], day: str) -> tuple[bool, str]:
+    """(na wierzchu dnia?, znacznik) dla wątku albo pojedynczego wpisu.
 
     Nowa jest sprawa, której pierwszy wpis jest z tego samego dnia albo z poprzedniego. Wcześniejsze sprawy i kary idą do
     zwijanej części dnia. Wpis bez oceny, deklaracja z leak site'u i wszystko niepewne zostaje na wierzchu."""
     rated = [(i, a) for i in grp if i.kind == "news" and (a := i.extra.get("ai") or {}).get("cases")]
     if len(rated) < len(grp):
-        return True, "", False
+        return True, ""
     root = next((i for i, a in rated if i.id in a["cases"]), None)
     typ = root.extra["ai"].get("typ") if root else ""
     if typ == "kara" or all(a.get("typ") == "kara" for _, a in rated):
-        return False, "kara", False
+        return False, "kara"
     if root is None:
-        return False, "dalszy ciąg", False
+        return False, "dalszy ciąg"
     if typ not in ("wyciek", "atak"):       # AI nie umiało wskazać sprawy
-        return True, "", False
+        return True, ""
     if (datetime.strptime(day, "%Y-%m-%d").date() - root.published_dt.date()).days <= 1:
-        return True, "nowa sprawa", True
-    return False, f"od {root.published_dt:%d.%m}", False
+        return True, ""
+    return False, f"od {root.published_dt:%d.%m}"
 
 
-def _stage_badge(text: str, new: bool = False) -> str:
-    return f'<span class="stan{" new" if new else ""}">{escape(text)}</span>' if text else ""
+def _stage_badge(text: str) -> str:
+    return f'<span class="stan">{escape(text)}</span>' if text else ""
 
 
 # ───────────────────────────── page ─────────────────────────────
@@ -452,7 +452,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     regions = ctx.get("regions") or assign_regions(items, groups, ctx.get("firms"))
     local = [i for i in items if in_scope(regions[i.id])]
     companies = ctx.get("companies") or Companies().build(state, ctx.get("cfg"))
-    art = lambda x, show_date=False, skip=(), in_group=False, dup=False, badge=("", False): _article(  # noqa: E731
+    art = lambda x, show_date=False, skip=(), in_group=False, dup=False, badge="": _article(  # noqa: E731
         x, sev[x.id], show_date, sectors.get(x.id), names, skip, item_line(x, companies, in_group), regions[x.id], dup, badge)
 
     srcs = sorted({(i.source, i.source_name) for i in items}, key=lambda x: x[1].lower())
@@ -460,12 +460,12 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 
     members = members_of(items, groups)          # od najnowszych; wpis o kilku firmach jest w kilku wątkach
 
-    def in_thread(x: Item) -> tuple[str, bool]:
+    def in_thread(x: Item) -> str:
         """Znacznik wpisu w wątku: tylko to, czego nie mówi nagłówek."""
         a = x.extra.get("ai") or {}
-        return ("prawdopodobnie ta sprawa" if a.get("prob") else "kara" if a.get("typ") == "kara" else ""), False
+        return "prawdopodobnie ta sprawa" if a.get("prob") else "kara" if a.get("typ") == "kara" else ""
 
-    def thread(g: str, badge: tuple[str, bool]) -> str:
+    def thread(g: str, badge: str) -> str:
         grp = members[g]
         gsev = group_severity(grp, sev_cfg)
         nsrc = len({x.source for x in grp})
@@ -473,11 +473,11 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         inner = "".join(art(x, show_date=True, skip={*gsect, gatk}, in_group=True, dup=groups[x.id] != g,
                             badge=in_thread(x)) for x in grp)
         return (
-            f'<details class="grp{"" if len(grp) > 1 else " solo"}" data-name="{escape(g)}" data-sev="{gsev}"{" data-new" if badge[1] else ""}><summary class="nav">'
+            f'<details class="grp{"" if len(grp) > 1 else " solo"}" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
             f'<span class="t" data-ts="{_ts(grp[0].published)}">{grp[0].published_dt:%H:%M}</span><span class="c">'
             f'<span class="gh"><span class="chev">▶</span><span class="gname">{escape(g)}</span>'
             f'<span class="cnt">×{len(grp)}</span>{_sev_badge(gsev)}'
-            f'{_stage_badge(*badge)}{_tags(gatk, gsect, names)}'
+            f'{_stage_badge(badge)}{_tags(gatk, gsect, names)}'
             f'<span class="gsrc">{nsrc} {_pl(nsrc, "źródło", "źródła", "źródeł")}</span>'
             f'<a class="grss" href="feeds/group-{slug(g)}.xml" title="Kanał RSS tylko o tej sprawie">rss</a></span>'
             f'<span class="last">{escape(headline(grp, g).title)}</span>{group_line(grp, companies, gatk)}</span></summary>'
@@ -492,23 +492,23 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         rows = days.setdefault(day, ([], []))
         mine = threads_of(i, groups)
         if not mine:
-            top, *badge = stage([i], day)
-            rows[not top].append(art(i, badge=tuple(badge)))
+            top, badge = stage([i], day)
+            rows[not top].append(art(i, badge=badge))
             day_count[day] += 1
         for g in mine:
             if g not in done:
                 done.add(g)
-                top, *badge = stage(members[g], day)
-                rows[not top].append(thread(g, tuple(badge)))
+                top, badge = stage(members[g], day)
+                rows[not top].append(thread(g, badge))
                 day_count[day] += sum(groups[x.id] == g for x in members[g])
     days = {d: r for d, r in days.items() if any(r)}
 
     def later(rows: list[str]) -> str:
-        return (f'<details class="later"><summary class="nav"><span class="dchev">▶</span>dalszy ciąg znanych spraw i kary '
+        return (f'<details class="later"><summary class="nav"><span class="dchev">▶</span>wcześniejsze sprawy i kary '
                 f'<span class="lcnt">({len(rows)})</span></summary>{"".join(rows)}</details>') if rows else ""
 
     feed = "".join(
-        f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{d}<span class="dnew"></span>'
+        f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{d}'
         f'<span class="dcnt">{day_count[d]} {_pl(day_count[d])}</span></summary>'
         f'<div class="dbody">{"".join(top)}{later(rest)}</div></details>'
         for d, (top, rest) in days.items()

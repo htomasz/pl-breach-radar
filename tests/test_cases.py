@@ -230,16 +230,16 @@ def test_page_puts_new_cases_first_and_folds_the_rest(tmp_path):
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
     feed = html[html.index('<section id="feed">'):html.index("</section>", html.index('<section id="feed">'))]
     top, later = feed.split('<details class="later">')
-    assert "Medorze" in top and "nowa sprawa" in top and "Nieznana sprawa" in top and "Atak &lt;b&gt;" in top     # niepewne na wierzchu
+    assert "Medorze" in top and "Nieznana sprawa" in top and "Atak &lt;b&gt;" in top     # niepewne na wierzchu
     assert "Kara dla szkoły" in later and "Prawdopodobnie Tauron" in later and "prawdopodobnie ta sprawa" in later
-    assert "(2)" in later and feed.count(" data-new>") == 1 and "<b>na" not in html
+    assert "(2)" in later and "nowa sprawa" not in html and "<b>na" not in html
 
 
 def test_case_from_yesterday_is_still_new_and_older_shows_its_start(tmp_path):
     from radar.render import stage
     day = f"{NOW:%Y-%m-%d}"
-    assert stage([_i("b", 0, typ="dalej", root=KIR), KIR], day) == (True, "nowa sprawa", True)
-    assert stage([_i("b", 0, typ="dalej", root=TAURON), TAURON], day) == (False, f"od {TAURON.published_dt:%d.%m}", False)
+    assert stage([_i("b", 0, typ="dalej", root=KIR), KIR], day) == (True, "")
+    assert stage([_i("b", 0, typ="dalej", root=TAURON), TAURON], day) == (False, f"od {TAURON.published_dt:%d.%m}")
     assert stage([_i("bez oceny")], day)[0] and stage([_i("b", typ="dalej", root=TAURON)], day)[1] == "dalszy ciąg"
 
 
