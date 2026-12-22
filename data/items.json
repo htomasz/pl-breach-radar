@@ -1,5 +1,26 @@
 [
  {
+  "source": "reported",
+  "source_name": "Zgłoszone",
+  "title": "test.dupa: wyciek danych klientów",
+  "url": "https://test.dupa.link/",
+  "published": "2026-12-22T18:42:00+00:00",
+  "summary": "test.dupa.tresc Dane: PESEL, dowód lub paszport, dane medyczne. Źródło: e-mail od firmy.",
+  "kind": "reported",
+  "extra": {
+   "domain": "",
+   "severity_override": null,
+   "file": "2026-12-22-test-dupa-2.yaml",
+   "data_leaked": [
+    "PESEL",
+    "dowód lub paszport",
+    "dane medyczne"
+   ]
+  },
+  "id": "rep-2026-12-22-test-dupa-2",
+  "first_seen": "2026-12-22T18:48:45+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na serwis KIR. Wyciek danych i ryzyko wyłudzenia kredytów",
