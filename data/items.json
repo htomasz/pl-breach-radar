@@ -1,5 +1,29 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Zhakowano Krajową Izbę Rozliczeniową. Wyciekły dane klientów, w tym dowodów osobistych",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/zhakowano-krajowa-izbe-rozliczeniowa-wyciekly-dane-klientow-w-tym-dowodow-osobistych",
+  "published": "2026-12-22T08:48:48+00:00",
+  "summary": "Na skutek ataku hakerskiego doszło do wycieku danych klientów Krajowej Izby Rozliczeniowej. Zdarzenie obejmuje m.in. dane dowodów osobistych, numery PESEL czy certyfikatów. To stwarza duże ryzyko dla osób poszkodowanych.",
+  "kind": "news",
+  "extra": {},
+  "id": "644b0e66ae6f928d",
+  "first_seen": "2026-12-22T09:00:54+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Zhakowano Krajową Izbę Rozliczeniową. Wyciekły dane klientów, w tym dowodów osobistych",
+  "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZzR1QWtQRE4xWWRXQVdEV293Z09KdHk4d1ViQ0NFVHdldXpFekZpeUhJVWdvcWxBVWdwUXQyRExpU3BiOUZnTng5Q3lGWGtfMks2LWJ0RGJVVktiNVpZVV9rVGc1SlMyS2pNbnMxb2F4VE1PazJrUU02aHZLQ3lLWS13d1hWTWlNZ1VBX2gtdzNEaTl5dmYwUmdyWWR0QlAxeDVySTA4M0dFQTREOG5fWE80NGdrUFhpZ2VjTEhVdnlzbjFuZTVpZDQ2WEhTYnRrcjJVMnlaQ1laTW9ZMFE?oc=5",
+  "published": "2026-12-22T08:48:48+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {},
+  "id": "dd0cf2ddf6db970c",
+  "first_seen": "2026-12-22T09:01:04+00:00"
+ },
+ {
   "source": "energetyka24",
   "source_name": "Energetyka24",
   "title": "Cyberatak na PSE. Czy polska sieć była zagrożona?",
