@@ -9,14 +9,17 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 _TRACKING = {"fbclid", "gclid", "mc_cid", "mc_eid"}
 # Znaki sterujące i połówki par UTF-16 (JSON przepuszcza \ud800) psują RSS albo wywracają zapis plików,
 # a znaki zmiany kierunku pisma (U+202E…) pozwalają podrobić wygląd tytułu.
-_BAD_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069"
-                        "\ud800-\udfff\ufdd0-\ufdef\ufffe\uffff]")
+_BAD_CHARS = dict.fromkeys(c for a, b in (
+    (0x00, 0x08), (0x0B, 0x0C), (0x0E, 0x1F), (0x7F, 0x9F),              # sterujące (bez tabulatora i końca linii)
+    (0x200E, 0x200F), (0x202A, 0x202E), (0x2066, 0x2069),                # kierunek pisma
+    (0xD800, 0xDFFF), (0xFDD0, 0xFDEF), (0xFFFE, 0xFFFF),                # połówki par i kody bez znaku
+) for c in range(a, b + 1))
 
 
 def clean_chars(v):
     """Usuwa _BAD_CHARS z tekstu, także w listach i słownikach (Item.extra)."""
     if isinstance(v, str):
-        return _BAD_CHARS.sub("", v)
+        return v.translate(_BAD_CHARS)
     if isinstance(v, list):
         return [clean_chars(x) for x in v]
     if isinstance(v, dict):
@@ -90,7 +93,7 @@ def safe_url(url: str) -> str:
         urlsplit(url).port      # „http://[::1” albo port spoza zakresu: zepsuty link, a nie cały kanał
     except ValueError:
         return ""
-    return "" if _BAD_CHARS.search(url) else url
+    return url if clean_chars(url) == url else ""
 
 
 def utcnow_iso() -> str:

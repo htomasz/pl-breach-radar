@@ -88,7 +88,7 @@ Stronę z `public/` wystaw np. przez Nginx (`nginx.conf` w repo). Sekrety leżą
 ## Lokalnie
 
 ```bash
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.lock
 python -m radar                 # jednorazowo
 python -m radar --loop 15 -v    # daemon co 15 min
 python -m radar --no-notify     # bez powiadomień

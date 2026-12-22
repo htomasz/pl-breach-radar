@@ -164,7 +164,7 @@ def test_translate_deepl(monkeypatch, tmp_path):
     pl = Item("zts", "ZTS", "Wyciek", "https://x.pl/2", "2026-12-17T00:00:00+00:00")
     sess = _Sess({"translations": [{"text": "Zhakowano polski bank"}]})
     n = translate_items([en, pl], {"bc": "en", "zts": "pl"}, sess)
-    assert n == 1 and "api-free.deepl.com" in sess.calls[0][0]
+    assert n == 1 and sess.calls[0][0] == "https://api-free.deepl.com/v2/translate"
     assert en.title == "Zhakowano polski bank" and en.extra["orig_title"] == "Polish bank hacked"
     assert en.summary == "Data stolen"                        # opis bez zmian
     assert sess.calls[0][1]["json"]["text"] == ["Polish bank hacked"]
