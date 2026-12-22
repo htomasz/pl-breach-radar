@@ -273,6 +273,7 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 .tnav{display:flex;gap:6px;margin-left:auto;flex:none}
 .tnav a{font:600 13px/1.3 var(--sans);color:var(--fg);border:1px solid var(--acc);border-radius:6px;padding:6px 8px;text-decoration:none;text-align:center}
 .tnav a[href="co-zrobic.html"]{color:var(--bg);background:var(--acc)}
+.tnav .tip{color:var(--bg);background:var(--red);border-color:var(--red)}
 .tnav a:hover{filter:brightness(1.15)}.tnav a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 @media(max-width:1020px){.tbar:has(.tnav){flex-wrap:wrap}.tbar .motto{flex:1}
  .tnav{flex:1 0 100%;flex-wrap:wrap;margin:4px 0 2px}.tnav .tip{order:1}.tnav a{flex:1 1 auto;padding:11px 8px;display:grid;place-items:center}}
