@@ -1,5 +1,41 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Prezes Orlenu: Nie doszliśmy do stuprocentowej sprawności po cyberataku",
+  "url": "https://www.rmf24.pl/fakty/polska/news-prezes-orlenu-nie-doszlismy-do-stuprocentowej-sprawnosci-po-,nIdn,1031411",
+  "published": "2026-12-22T12:37:00+00:00",
+  "summary": "Prezes Orlenu: Nie doszliśmy do stuprocentowej sprawności po cyberataku",
+  "kind": "news",
+  "extra": {},
+  "id": "b78410e747a9f4ee",
+  "first_seen": "2026-12-22T13:01:28+00:00"
+ },
+ {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberatak był „dobrą nauczką”? Fąfara przyznaje: nie odzyskaliśmy 100 proc. sprawności",
+  "url": "https://energetyka24.com/gospodarka/spolki/cyberatak-byl-dobra-nauczka-fafara-przyznaje-nie-odzyskalismy-100-proc-sprawnosci",
+  "published": "2026-12-22T12:28:28+00:00",
+  "summary": "Jak zaznaczył prezes Orlenu Ireneusz Fąfara, spółka powraca do normalnego funkcjonowania po ataku cybernetycznym, ale nie osiągnęła jeszcze 100 proc. sprawności.",
+  "kind": "news",
+  "extra": {},
+  "id": "a37a6afc8a756749",
+  "first_seen": "2026-12-22T13:03:30+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów w znanej sieci sklepów. Uważaj na te wiadomości",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOME9DV1hGeEFnZVlxTnVnV3pEU29pTGkwMkpxajlabDRwa0o4Q19yWXNjNVVIaWgyZm8wRnRhVlFWbDNodjVDaVplajdWc19LcE1sTFg5MHN1VjNIUGZCN1EyQm53UEZNMFprVFpPNWNIa0JQTS1pR0F5eDJ3NWdWbWoyam43Y25Fbkp4Q0JHbDdXSE9tT0NCbV9lcw?oc=5",
+  "published": "2026-12-22T12:04:22+00:00",
+  "summary": "via BiznesINFO.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "3b3751dd5d4a3de6",
+  "first_seen": "2026-12-22T13:00:52+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych z KIR: numery PESEL i dokumenty w rękach atakujących",
@@ -635,6 +671,18 @@
   },
   "id": "2f9a13f3089d246e",
   "first_seen": "2026-12-22T07:31:30+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Fala zgłoszeń do UODO o wyciekach danych. „Nie było jeszcze czegoś takiego\"",
+  "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQU1V0b083T3Y1UFB3NDMwOTZwcWRiTnA0RkV2RWtWTExGRE9yZEJ3em9TNXFMTWV1c1JpMEhVWTZPbW1GaTN4ekR2WHZNX3V0elVuVHg4eDJLOU9lWjgyeXIwa2tMWmxsRzBGeHhvMDRWX2R6bDNoT0E2UHJEYnJ5dnU0d3VPMHQ0M1F6VXA4TVhjVVZfV3ZyRVByVnJjdEFZVk1CLVZUSWdLTjFWcVJJ?oc=5",
+  "published": "2026-12-22T06:47:25+00:00",
+  "summary": "via Radio Zet",
+  "kind": "news",
+  "extra": {},
+  "id": "822d0ca53aa99577",
+  "first_seen": "2026-12-22T13:00:53+00:00"
  },
  {
   "source": "googlenews",
