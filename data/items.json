@@ -1,5 +1,41 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "To jest powódź – tak prezes UODO mówi o rekordowym wzroście zgłoszeń wycieków danych",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUk12NkN2LXlxbV9QU1dpbThrXzg1MUt1T1lDSjE3M21VVDZvRVdzNjBRWk8ya3gtbmFWTW0zcE1ibnlaYTBEYjdoSXUwbE9QOVhTR2dLRHh1MVNVbmEwWGJDUGRDbF9mTDdQdDBDY2pOTi14b2I1YjhRUTBnOXBLZUVkN1lWSVFTM1Rkd0pzc3AzR21QTTJieTh5NmNXbTY1UEgydXBTeHhOOVRWOUdJdU00ZDJia0JFTF9oUXBBSQ?oc=5",
+  "published": "2026-12-22T03:37:00+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {},
+  "id": "1df42e58fc386011",
+  "first_seen": "2026-12-22T04:00:51+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "UODO zalany zgłoszeniami o wyciekach danych. Listonosze przynoszą ich całe worki",
+  "url": "https://www.rp.pl/dane-osobowe/art45665821-uodo-zalany-zgloszeniami-o-wyciekach-danych-listonosze-przynosza-ich-cale-worki",
+  "published": "2026-12-22T03:37:00+00:00",
+  "summary": "Do UODO wpłynęło w tym roku ok. 90 tys. zgłoszeń o incydentach związanych z wyciekami danych, 12 razy więcej niż jeszcze przed sześcioma laty. Urząd nie nadąża nawet z ich rejestracją.",
+  "kind": "news",
+  "extra": {},
+  "id": "daf2007bdc0a4307",
+  "first_seen": "2026-12-22T04:01:02+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "„Rz”: w tym roku do UODO wpłynęło już 90 tys. zgłoszeń o wyciekach danych",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQVFFZ3VTN05CdWNKV191dTRkRXRhd0lZWE9QTTFvSEZzT2tHd2ZjVEZ3cU5xRnFOTEdiYjZVVENkVl9wYkVfSGdkYXRXakhYSDQ4WDJ5UTR6Ylh3eU1DWHhDOG5OMG9SRGFfY0pHaDAwX2RKSGhJWWNmVXhwd0o0a09mQW1CWjlGWGZFd0RlVHVsbDZWeEt4NVo3YkZZdmZmenNzdnRvSWs3anM?oc=5",
+  "published": "2026-12-22T03:35:00+00:00",
+  "summary": "via wnp.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "1c518b943ca53921",
+  "first_seen": "2026-12-22T04:00:51+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "System zgłaszania wycieków danych prowadzi do absurdu. Trzeba zmienić RODO",

@@ -1,5 +1,17 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Prezes UODO interweniuje w sprawie danych osobowych w systemach aptecznych",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBDVk5NdnVYUXhyRHpGZW1XZS1MVnRrVFVnZDNILWFoMHpDMGdZME9tWk82aWdvRkE1T05Dck80cmt4dWJ6THc?oc=5",
+  "published": "2026-09-30T12:33:11+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {},
+  "id": "9296fa1f19b3df82",
+  "first_seen": "2026-12-22T04:00:51+00:00"
+ },
+ {
   "id": "3208d887afa76388",
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
