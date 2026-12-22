@@ -1,5 +1,26 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Ikei. Sprawa dotyczy też Polski",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE85aUFxYU5qa3NZREQxRVRhZEp6NVc4TDN3anpJdW9ZSlZ3dThMR1gtX0RfSm5vS2Y4bk5ycVNZYkFsOUVHcUh2eGZ6Ykw2emFfLTNNQXlxbHc5LTZScDVwSlJYbXFYMXdVZ0l4Sk9fTXJ0RnRmQWJONS1Qcw?oc=5",
+  "published": "2026-12-22T10:45:00+00:00",
+  "summary": "via PKB24.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Ikea",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
+  "id": "8378741b668cf2aa",
+  "first_seen": "2026-12-22T11:00:50+00:00"
+ },
+ {
   "source": "itwiz",
   "source_name": "ITwiz",
   "title": "Cyberatak na KIR. Wyciekły dane klientów, w tym PESEL",
@@ -522,6 +543,27 @@
   "first_seen": "2026-12-22T08:01:13+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych IKEA Family w Polsce. Co zrobić teraz",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNEZBVUo5UWJSQ1pSWVV1Sl9wZDNxVzZCNTVUOUNBbDJpUHpJQU5HOVprTFpBYkdRN1pkWUlMUFVSNUxLVVBJZGtqd0hySklQOHE5OXhtaDZHQWxJdmk5ZkhPNFAwWThnY1JMZlVhU2Jvck9JU2FPaUlzWDRBTzBJNmFLT0h3ZU9sSkJNQW9MYUp5bVF1cGdNMGtWOUdBbC1o?oc=5",
+  "published": "2026-12-22T07:01:00+00:00",
+  "summary": "via Devstock Academy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
+  "id": "bf5d690799166810",
+  "first_seen": "2026-12-22T11:00:50+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Orlen po cyberataku. Są nowe informacje o sytuacji",
@@ -790,6 +832,33 @@
   },
   "id": "716935d45b1f2bf4",
   "first_seen": "2026-12-22T06:31:32+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane klientów sieci Ikea",
+  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOU3V5NFJqcFFNQ3ExblgwbXFidW1SMzBlWjJXQ215LXNzclZTVGV1T3NSa3pKWjQwa3JDM0hFWHk5YnRsWVN6M2V4b005TjRmT1VXRVdfLW8yejVMRUpIbkRyT2FHaWpjdTlNNUtrcTg5aUlxQVNuUnF3YkpzSUlwamxQbw?oc=5",
+  "published": "2026-12-22T05:33:44+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Ikea",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email"
+    ]
+   }
+  },
+  "id": "88ce4bbf1f466482",
+  "first_seen": "2026-12-22T11:00:50+00:00"
  },
  {
   "source": "rmf24",
@@ -5101,6 +5170,14 @@
     "date": "2026-12-07",
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email"
+    ]
    }
   },
   "id": "f12f2d276fcfddc7",
@@ -5122,6 +5199,14 @@
     "date": "2026-12-07",
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email"
+    ]
    }
   },
   "id": "a6fc2ac6ae49a7d8",
@@ -5210,6 +5295,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "ce1a40c057998cad",
@@ -5230,6 +5319,10 @@
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -5252,6 +5345,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "b85a6060ed269ade",
@@ -5272,6 +5369,10 @@
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -5399,6 +5500,10 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "3379463a8021d253",
@@ -5420,6 +5525,9 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "tries": 1
    }
   },
   "id": "af5c79026b6ef35b",
@@ -5482,6 +5590,10 @@
     "firm": "TAURON",
     "date": null,
     "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -5655,6 +5767,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "2e8ee5ed0c28f4c2",
@@ -5678,6 +5794,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "1ed2567a2790f0b7",
@@ -5699,6 +5819,10 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "1a438be2c83c8249",
@@ -5719,6 +5843,10 @@
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -10008,11 +10136,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
-    "firm": "UODO",
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "4b2cae5c9e051bcd",
@@ -10045,11 +10174,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "inne",
+    "v": 4,
+    "cat": "reklama",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "64a929e8cece114b",
@@ -10067,11 +10197,14 @@
    "domain": "bromcom.com",
    "pwn_count": 355051,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Bromcom",
     "date": "2026-09-06",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ]
    }
   },
   "id": "a5fabf1bfd912347",

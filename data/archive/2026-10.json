@@ -8,7 +8,16 @@
   "published": "2026-10-28T07:04:06+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -20,7 +29,16 @@
   "published": "2026-10-27T09:29:42+00:00",
   "kind": "news",
   "summary": "Branża fotograficzna zarabia nie tylko na utrwalaniu ważnych chwil i podniosłych momentów, ale także na przetwarzaniu danych osobowych, choć zwykle to nie z tym fotografów kojarzycie. Dane osobowe, w tym wizerunek, powinny być odpowiednio zabezpieczone przed dostępem osób nieuprawnionych, nie wspominając już o prawie do prywatności. Problem w tym, że w branży fotograficznej powszechne jest udostę…",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:00+00:00"
  },
  {
@@ -32,7 +50,16 @@
   "published": "2026-10-27T07:03:27+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -44,7 +71,16 @@
   "published": "2026-10-26T09:03:16+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -56,7 +92,16 @@
   "published": "2026-10-23T08:37:27+00:00",
   "kind": "news",
   "summary": "Większość firm zaczyna poważnie myśleć o ochronie przed cyberzagrożeniami dopiero wtedy, gdy dojdzie już do incydentu. W takiej sytuacji najważniejsze nie jest już tylko powstrzymanie ataku, ale przede wszystkim szybkie przywrócenie pełnej sprawności organizacji i ograniczenie jego skutków. Przepisy prawne zaczynają nadążać za tymi zmianami, zwłaszcza dzięki unijnej dyrektywie NIS2. Bezpieczeństw…",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:08+00:00"
  },
  {
@@ -68,7 +113,16 @@
   "published": "2026-10-20T06:28:45+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "phishing",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -80,7 +134,16 @@
   "published": "2026-10-16T12:15:21+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -92,7 +155,16 @@
   "published": "2026-10-16T10:35:14+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -104,7 +176,16 @@
   "published": "2026-10-16T09:00:00+00:00",
   "kind": "news",
   "summary": "Cisza po incydencie cyberbezpieczeństwa jest równie groźna jak sam atak. Gdy brakuje rzetelnych informacji, szybko pojawiają się plotki, domysły i dezinformacja. Dlatego skuteczna komunikacja kryzysowa nie jest dodatkiem do reagowania na incydent, ale jednym z jego kluczowych elementów. Przygotowaliśmy praktyczny zbiór najważniejszych informacji, które pomogą zapanować nad chaosem i poinformować…",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:20+00:00"
  },
  {
@@ -133,7 +214,16 @@
   "published": "2026-10-15T08:02:34+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -147,7 +237,15 @@
   "summary": "La police cybernétique polonaise a confirmé une cyberattaque contre le système de traitement de l'eau dans la ville de Wołkowice, située dans le voïvodie de Silésie. L'information concernant cet incident remonte à octobre 2026. Par ailleurs, l'Institut national de santé publique polonais a égalemen…",
   "extra": {
    "domain": "wojkowickiewody.pl",
-   "victim": "Système de traitement de l'eau de Wołkowice"
+   "victim": "Système de traitement de l'eau de Wołkowice",
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  },
@@ -159,7 +257,18 @@
   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPX0otaXR0ZXNYWVBWN3Z3c3lIYmtSZkxXbkVJNFgyVGgxQjF3VlBRNXpvSnFhSHdfMHFCRFhRd2I1NURVUW4zNGJiamZFQ1RGN185U2llQnl1QVYyTHltWXFaVHJjNGQyXzNBWDl5Y0ZCVHJXQ0hOSDNtMUpYM2dmclgzekdPMEZubzdsUjRNcVF3bTZmaGlEMWFraUpDR2pyNnR3WV9OY1Y?oc=5",
   "published": "2026-10-14T07:00:00+00:00",
   "kind": "news",
-  "summary": "via Prawo.pl"
+  "summary": "via Prawo.pl",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
+  "first_seen": "2026-12-22T11:03:13+00:00"
  },
  {
   "source": "niebezpiecznik",
@@ -169,7 +278,18 @@
   "published": "2026-10-09T08:20:35+00:00",
   "summary": "Otrzymujemy od Was informacje, że ENEL-MED zaczął Was informować o kradzieży Waszych danych. Poniżej wiadomość, jaka jest wysyłana do pacjentów e-mailem: Z przykrością informujemy, że w dniu 24 września 2026 r. Centrum Medyczne ENEL-MED S.A. zidentyfikowała cyberatak, w wyniku którego doszło do naruszenia poufności Państwa danych osobowych. Zdarzenie zostało szybko wykryte, a cyberatak przerwany.…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "ENEL-MED",
+    "date": "2026-09-24",
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
+   }
+  },
   "id": "152f6c2e50cc52c4",
   "first_seen": "2026-12-21T22:19:26+00:00"
  },
@@ -182,7 +302,16 @@
   "published": "2026-10-08T11:48:55+00:00",
   "kind": "news",
   "summary": "Ataki na polskie firmy, nie tylko z branży medycznej, coś się ostatnio nasiliły. Jak uchronić się przed coraz szybszymi/częstszymi włamaniami? Czy da się je wykrywać z pomocą AI? Tak. Czy można użyć AI do analizy incydentu? Tak. A jak to zrobić? Tego dowiecie się z naszego najnowszego ~2h praktycznego szkolenia online pt. “Jak używać AI do ochrony przed […]",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:00+00:00"
  },
  {
@@ -194,7 +323,18 @@
   "published": "2026-10-07T10:42:25+00:00",
   "kind": "news",
   "summary": "Pewnie Was to nie zdziwi, ale kolejny dostawca oprogramowania dla polskich placówek medycznych — firma IQ Dental — poinformowała obsługiwane przez siebie kliniki, że dane osobowe ich pacjentów i “dane dotyczące wizyt” mogły zostać wykradzione. Jak w wiadomości do klientów informuje IQ Dental: Do nieuprawnionego dostępu doszło w okresie od czwartku, 1 października, około godz. […]",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IQ Dental",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ]
+   }
+  },
   "first_seen": "2026-12-21T21:11:00+00:00"
  },
  {
@@ -205,7 +345,18 @@
   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZ1ZhXzJjMTlqWDZDZVlvUEI4QlFxWWlhZlFoS2VDd1BmWS13YVg4RDdoZjNOUHNON200ZWZwMHRwYS1XWjFkOTlieXRfbklOVUU2anl6YkJmcnFYRzBUd2V5N1lENXNmcTA5ODFCREw3QTBoODlMV3l3UGp0NWpxQk5ndHJmRGplU0Q4?oc=5",
   "published": "2026-10-07T07:00:00+00:00",
   "kind": "news",
-  "summary": "via TVN24"
+  "summary": "via TVN24",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
+  "first_seen": "2026-12-22T11:03:13+00:00"
  },
  {
   "id": "b1fcc97d2bda1ad4",
@@ -215,7 +366,18 @@
   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOOUhsVndXTmgyZ0tLbEtBNk1qS0NzbTA3RzFLNTA3Z1RuV2NaT1oxY1pGYkRKelE5bXpVVG9ZRzNqTTRCbGNHWnMyTHE1YTREbFI1X29LN09JcGtrVHZCODlVRlVzR09EamotRTdjOUR4OFJOaERzQUV0dkVseFJvM0p3b1o4SUFtZXFybV81Nk1vdzc5Tmp0ZUNFdUVza196S3RQdHlUVXdNcENpUXpUc0RhNzdCZ2w5emVRR3V6U08weGFGZDlCUGUySFZ3Zw?oc=5",
   "published": "2026-10-06T07:00:00+00:00",
   "kind": "news",
-  "summary": "via Gazeta Prawna"
+  "summary": "via Gazeta Prawna",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
+  "first_seen": "2026-12-22T11:03:13+00:00"
  },
  {
   "id": "af4b6c8faa385da2",
@@ -226,7 +388,16 @@
   "published": "2026-10-05T13:07:26+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -238,7 +409,16 @@
   "published": "2026-10-05T08:01:43+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  }
 ]

@@ -94,6 +94,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "careers360": {
+   "name": "Careers360",
+   "sector": "edukacja",
+   "region": "pl",
+   "v": 3
+  },
   "carlsberg polsk": {
    "name": "Carlsberg Polska",
    "sector": "produkcja",
@@ -172,6 +178,18 @@
    "v": 3,
    "region": "pl"
   },
+  "enel med": {
+   "name": "ENEL-MED",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "epuap": {
+   "name": "ePUAP",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
   "etoro": {
    "name": "eToro",
    "sector": "finanse",
@@ -219,6 +237,12 @@
    "sector": "uslugi",
    "v": 3,
    "region": "pl"
+  },
+  "iq dental": {
+   "name": "IQ Dental",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
   },
   "jysk": {
    "name": "JYSK",
@@ -310,11 +334,23 @@
    "v": 3,
    "region": "pl"
   },
+  "ops w legionow": {
+   "name": "OPS w Legionowie",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
   "orlen": {
    "name": "Orlen",
    "sector": "energetyka",
    "v": 3,
    "region": "pl"
+  },
+  "osrodek pomoc spolecznej w legionow": {
+   "name": "Ośrodek Pomocy Społecznej w Legionowie",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
   },
   "payoneer": {
    "name": "Payoneer",
@@ -350,6 +386,12 @@
    "name": "polskie spółki energetyczne",
    "sector": "energetyka",
    "v": 1
+  },
+  "powiatow urzad prac w zgorzelc": {
+   "name": "Powiatowy Urząd Pracy w Zgorzelcu",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
   },
   "pse": {
    "name": "PSE",
@@ -416,6 +458,12 @@
    "sector": "produkcja",
    "v": 3,
    "region": "pl"
+  },
+  "too lost": {
+   "name": "Too Lost",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
   },
   "trend micro": {
    "name": "Trend Micro",

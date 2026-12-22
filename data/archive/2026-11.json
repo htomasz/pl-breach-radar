@@ -9,8 +9,25 @@
   "kind": "news",
   "summary": "Domena: toolost.com · Wyciek z: 2026-11-02 · Dates of birth, Driver's licenses, Email addresses, Government issued IDs, IP addresses, Names, Partial credit card data, Passport numbers, Passwords, Payment histories, Physical addresses, Places of birth, Social media profiles, Usernames",
   "extra": {
-   "domain": "toolost.com"
-  }
+   "domain": "toolost.com",
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Too Lost",
+    "date": "2026-11-02",
+    "attack": "wyciek",
+    "data": [
+     "dowod",
+     "karta",
+     "haslo",
+     "adres",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "first_seen": "2026-12-22T11:03:13+00:00"
  },
  {
   "id": "4f3628412bd3af47",
@@ -21,7 +38,16 @@
   "published": "2026-11-20T08:00:00+00:00",
   "kind": "news",
   "summary": "via | Serwis Samorządowy PAP",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -34,8 +60,21 @@
   "kind": "news",
   "summary": "Domena: careers360.com · Wyciek z: 2026-11-14 · Academic records, Castes, Email addresses, Genders, Names, Phone numbers",
   "extra": {
-   "domain": "careers360.com"
-  }
+   "domain": "careers360.com",
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Careers360",
+    "date": "2026-11-14",
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "first_seen": "2026-12-22T11:03:13+00:00"
  },
  {
   "source": "niebezpiecznik",
@@ -45,7 +84,18 @@
   "published": "2026-11-19T06:00:34+00:00",
   "summary": "Autopay, firma pośrednicząca w płatnościach, została zhackowana. Informowaliśmy o tym incydencie na naszym Twitterze już tydzień temu (na marginesie, warto nas tam śledzić, bo tam piszemy najszybciej i najcześciej). Wczoraj spółka odpowiedziała na nasze pytania i z odpowiedzi maluje się dojść przerażający obraz, który potwierdzają nieoficjalnie pracownicy banków. Autopay zhackowane przez AI? Spół…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "karta"
+    ]
+   }
+  },
   "id": "4e972c50f856dd5b",
   "first_seen": "2026-12-21T21:24:30+00:00"
  },
@@ -58,7 +108,16 @@
   "published": "2026-11-18T08:00:00+00:00",
   "kind": "news",
   "summary": "via | Serwis Samorządowy PAP",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -70,7 +129,16 @@
   "published": "2026-11-16T09:01:15+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Ośrodek Pomocy Społecznej w Legionowie",
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -82,7 +150,16 @@
   "published": "2026-11-16T08:00:00+00:00",
   "kind": "news",
   "summary": "via Prawo.pl",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "OPS w Legionowie",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -96,7 +173,15 @@
   "summary": "Le Powiatowy Urząd Pracy (PUP) de Zgorzelec a été victime d'une cyberattaque externe. L'incident, signalé le 13 novembre 2026, a entraîné des perturbations dans le fonctionnement des systèmes informatiques. Les données des clients potentiellement compromises incluent le nom, le prénom, le numéro PE…",
   "extra": {
    "domain": "zgorzelec.praca.gov.pl",
-   "victim": "Powiatowy Urząd Pracy w Zgorzelcu"
+   "victim": "Powiatowy Urząd Pracy w Zgorzelcu",
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Powiatowy Urząd Pracy w Zgorzelcu",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  },
@@ -111,7 +196,15 @@
   "summary": "Autopay S.A., une société polonaise, a signalé une cyberattaque le 11 novembre 2026, impliquant un accès non autorisé à une partie de son infrastructure et à des données de paiement. L'entreprise décrit l'incident comme une attaque de nouvelle génération utilisant massivement des outils d'intellige…",
   "extra": {
    "domain": "autopay.pl",
-   "victim": "Autopay S.A."
+   "victim": "Autopay S.A.",
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Autopay S.A.",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  },
@@ -126,7 +219,15 @@
   "summary": "Une cyberattaque a été découverte et stoppée sur le système gouvernemental polonais ePUAP. Le ministre de la Digitalisation, Krzysztof Gawkowski, a confirmé que les équipes de sécurité ont agi rapidement pour maintenir la stabilité de l'infrastructure. Des travaux techniques sont actuellement en co…",
   "extra": {
    "domain": "epuap.gov.pl",
-   "victim": "ePUAP (Système gouvernemental polonais)"
+   "victim": "ePUAP (Système gouvernemental polonais)",
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "ePUAP",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  },
@@ -155,7 +256,18 @@
   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdlVjY0c4Q0dvclBVcmM5M09WQlFrWlg1elZ6SVByVW8ta2hwZUhvS3VsdXgyNUo4QVgwV0VmVllUTDBLMkFqdlpZa2dhR3lxa0JJa3ZQWTVxN09yX19PQmJiR0FpRXhFcnF3VzQxZ1ctRDBfNnM2SzBJSXFpblczWWRQaGVRZFYzQVpSNXN3bFlEaHpOTkdCN1pKWVBwNzNzdk54SkNTS2JId0l6bWtCZ0dIeWV4T1JjRnVac2pjWldoQ0k?oc=5",
   "published": "2026-11-05T08:00:00+00:00",
   "kind": "news",
-  "summary": "via Termedia"
+  "summary": "via Termedia",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "reklama",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
+  "first_seen": "2026-12-22T11:03:13+00:00"
  },
  {
   "id": "d827edf1a3f72e23",
@@ -166,7 +278,16 @@
   "published": "2026-11-03T09:01:43+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -178,7 +299,16 @@
   "published": "2026-11-02T12:00:52+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -190,7 +320,16 @@
   "published": "2026-11-02T09:00:49+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -202,7 +341,16 @@
   "published": "2026-11-02T08:00:00+00:00",
   "kind": "news",
   "summary": "via Sekurak",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "phishing",
+    "data": []
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -213,6 +361,17 @@
   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOG5BS3hXd3k2d1VvSk43d3dEbVlHdnEwRzYzX09OTHhfdDZ3SExWTHBxVkhYUFN0VWhkTlNGWHBWS0Y3aEMtc1JLelF6N2ZtUlNmeUstS2xSYzkxbzRCb296ak5qZjA3a3lWNzVJWDhocFRNUWZ0NjUyMHF5NVhJRENxSDM0emRNUUpUVTMwUXJNU0lFUU0wbVRnTEQ?oc=5",
   "published": "2026-11-02T08:00:00+00:00",
   "kind": "news",
-  "summary": "via Prawo.pl"
+  "summary": "via Prawo.pl",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
+  "first_seen": "2026-12-22T11:03:13+00:00"
  }
 ]
