@@ -25,6 +25,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych z KIR. Ktoś może zaciągnąć pożyczkę na twoje nazwisko",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbEhmQ1hvSWxKV0xwXzIxZGsxVTAxeUw2N0sycG1NRzhHUGFUb2Jqdk1uOWsycGlVc1g1ZmZrU1Z1c25lakpxU2tyZ09NZXE2cktvU0JLZzE1bFVWT1hqOFhWd1RtSE1ZRktIQlNGLXZYSEgwazJOcWZQYVVwX1lLb0VOR2V6Y2xZaGRYLUZrQWlLaEh4WHk1RGNOVHB4SVp4Zlo0UFRKUll0YzdpcHd5cXpkcERscXc?oc=5",
+  "published": "2026-12-22T16:58:30+00:00",
+  "summary": "via Legio24.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   }
+  },
+  "id": "2e95ac8c2b2ce0a3",
+  "first_seen": "2026-12-22T17:23:10+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych klientów po cyberataku na bank w Hiszpanii: uwaga na fałszywe SMS-y",
   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxON3BDTk1IYWdMYldoV3VZUU92UUlWZ2cxX0M4RDBBRkhjX2ZiOTlwS3pYWHhiRTlfYXhpeXc1TmhWOXVPdG9RWUZxaXpDLUtwT3Yzc1N1YURJRUEzY0VOQVl1cTV3NEtXT1ktUU5kNHdSaDVsOWdNZE0wN0lqZXE5SkFYb3ZkZ3FpSWpHcVR5Y1J3a0JGbVZHSXhSOFNlT0w1Qk1OSi1pVQ?oc=5",
   "published": "2026-12-22T16:53:33+00:00",
@@ -97,6 +123,10 @@
     "cases": [
      "990c215b696ad936"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "6e0cf31b16285205",
@@ -122,6 +152,15 @@
     "by": "reczna",
     "cases": [
      "c499ac5949f7543c"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
     ]
    }
   },
@@ -205,6 +244,10 @@
      "990c215b696ad936"
     ],
     "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "87b7c15e77a13024",
@@ -258,6 +301,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "13b39d928deff44c",
@@ -418,6 +465,12 @@
     "cases": [
      "0cdb3d480fa7958c"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo"
+    ]
    }
   },
   "id": "0cdb3d480fa7958c",
@@ -470,6 +523,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "b78410e747a9f4ee",
@@ -496,6 +553,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "a37a6afc8a756749",
@@ -1171,6 +1232,10 @@
     "cases": [
      "c1a72dda61d25027"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "d89c2fef05afb32f",
@@ -2417,6 +2482,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "ac035d4674eb87c0",

@@ -2,7 +2,7 @@
  "modele": {
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "blad": "przerwane po 0 z 90 wpisów",
-   "proby": 1
+   "proby": 2
   }
  },
  "wersja": "5-850d7ede2164"

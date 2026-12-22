@@ -9,6 +9,202 @@
      "ai": "Cloudflare → Gemini",
      "etap": "nowe wpisy",
      "lista": [
+      "✓ Wyciek danych z KIR. Ktoś może zaciągnąć pożyczkę na twoje nazwisko"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 2
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak na polską energetykę. Nie wierzę, że możemy spać spokojnie"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak na Orlen i Tauron. Ile kosztuje utrata ciągłości działania?"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Zamiast starych gier pobierał się wirus. Jedna z najpopularniejszych stron z ROM-ami została zhakowa"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Prezes Orlenu: Nie doszliśmy do stuprocentowej sprawności po cyberataku"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak był „dobrą nauczką”? Fąfara przyznaje: nie odzyskaliśmy 100 proc. sprawności"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Spodziewaj się maila od Ikei. Wycieków jest tak dużo, że polski urząd nie wyrabia"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak, rosyjski ślad i lekcja dla Orlenu. Ekspertka ocenia reakcję spółki"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✗ „Drastyczny wzrost cyberataków”. Są nowe rekomendacje dla spółek Skarbu Państwa"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 1,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "",
+     "etap": "branże firm",
+     "lista": [
+      "✗ Krajowa Izba Gospodarcza",
+      "✗ Vimm's Lair",
+      "✗ MyDr",
+      "✗ Starostwo Powiatowe w Wałczu",
+      "✗ adwokatura.info",
+      "✗ Medyc",
+      "✗ SPZOZ Warszawa-Ursynów",
+      "✗ Zdrowit",
+      "✗ Żabka",
+      "✗ PaKK-MED",
+      "✗ Urząd Miejski w Nowej Rudzie",
+      "✗ Ministerstwo Sprawiedliwości",
+      "✗ Szpital Wojewódzki w Szczecinie",
+      "✗ Uniwersytet Warszawski",
+      "✗ Smyk",
+      "✗ POLSA",
+      "✗ Big Cheese Studio",
+      "✗ Agata",
+      "✗ ZDZiT Olsztyn",
+      "✗ Szpital MSWiA w Złocieńcu"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 20,
+     "przetworzone": 0,
+     "wynik": "niewysłane",
+     "zapytania": 0
+    },
+    {
+     "ai": "Cloudflare",
+     "etap": "porównanie modeli",
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany",
+     "pozycje": 15,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    }
+   ],
+   "przebieg": "2026-12-22T17:23:33+00:00",
+   "przetworzone": 10,
+   "wyslane": 26,
+   "zapytania": 13
+  },
+  {
+   "czeka": 0,
+   "neurony": 0.0,
+   "nieprzetworzone": 16,
+   "paczki": [
+    {
+     "ai": "Cloudflare → Gemini",
+     "etap": "nowe wpisy",
+     "lista": [
       "✓ Wyciek danych z KIR: kogo dotyczy i co z podpisem Szafir",
       "✓ Wyciek danych klientów po cyberataku na bank w Hiszpanii: uwaga na fałszywe SMS-y",
       "✓ Miał zlecić zabójstwo badacza Google, który tropił jego grupę. Proces hakera z ShinyHunters, w tle C"
