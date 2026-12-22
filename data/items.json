@@ -1,5 +1,28 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Włamanie na maila Krajowej Izby Gospodarczej. Zagrożone numery paszportów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/wlamanie-na-maila-krajowej-izby-gospodarczej-zagrozone-numery-paszportow",
+  "published": "2026-12-22T16:05:04+00:00",
+  "summary": "Krajowa Izba Gospodarcza poinformowała o włamaniu na służbowego maila jednego z pracowników. Pierwsze nieuprawnione logowanie odnotowano ponad rok temu. Incydent skutkował naruszeniem ochrony danych osobowych. Potencjalnie mowa m.in. o numerach i seriach paszportów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Gospodarcza",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "dowod"
+    ]
+   }
+  },
+  "id": "708817fe67d6ade0",
+  "first_seen": "2026-12-22T16:27:30+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie",
@@ -7,7 +30,16 @@
   "published": "2026-12-22T15:58:00+00:00",
   "summary": "Polskie Sieci Energetyczne (PSE) padły wczoraj po południu ofiarą cyberataku. Jak podkreśla wiceminister cyfryzacji Dariusz Standerski, atak ten nie był powiązany z tym na Orlen i ich cele były całkowicie różne. Widocznym skutkiem ataku na szczęście nie było działanie sieci elektroenergetycznej, a problemy z działaniem strony PSE. Widocznym, acz łatwym do przeoczenia, ponieważ serwis ten nawet na…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Polskie Sieci Energetyczne",
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "6e0cf31b16285205",
   "first_seen": "2026-12-22T16:00:54+00:00"
  },
@@ -19,9 +51,42 @@
   "published": "2026-12-22T15:54:00+00:00",
   "summary": "Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Rozliczeniowa",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "bbefab1deb5941ca",
   "first_seen": "2026-12-22T16:01:16+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na KIR: wyciek danych osobowych, numerów PESEL i dokumentów tożsamości. Komunikat instytucji",
+  "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNQ0p4dUJqLWdBOU81eWdFdV9ZVFFEaVdrem9FNVBmLWpqbmdqY3M2Tm1Ib0s3eFNfTVNiMkRSMENMTUdpSnA0eVktbG5VN3dZMTB2WDNwYjVQUmRzYXU0ekNOQjVMaG1lUWdXWVFvWjd3WVhQd0Y2ZkRTXzd6blhESnNfbWI4NkFVb0RjTHJrZnhsUUJBZEUyMnpKVXo2YWV1MXp1NFVTNDJTOWtJX2Fjb3p1NElNOHdCbURWLWxDMW1Id3FuRlNtMUdxTFhzMWtIcndhTzJRTU9LWlpFdU9VelRxUHhjNVhoa2hPcnVYSy00SHdVOHlaRw?oc=5",
+  "published": "2026-12-22T15:33:57+00:00",
+  "summary": "via Gazeta Prawna",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ]
+   }
+  },
+  "id": "353857adb8e58cba",
+  "first_seen": "2026-12-22T16:27:39+00:00"
  },
  {
   "source": "googlenews",
@@ -31,7 +96,16 @@
   "published": "2026-12-22T15:20:15+00:00",
   "summary": "via satkurier.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "37ed5b47a5bba99a",
   "first_seen": "2026-12-22T15:34:32+00:00"
  },
@@ -43,7 +117,16 @@
   "published": "2026-12-22T15:10:00+00:00",
   "summary": "Cyberatak na polską energetykę. Nie wierzę, że możemy spać spokojnie",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "87b7c15e77a13024",
   "first_seen": "2026-12-22T15:34:25+00:00"
  },
@@ -55,7 +138,16 @@
   "published": "2026-12-22T14:21:28+00:00",
   "summary": "Grudniowe cyberataki na Orlen i Tauron skłaniają do spojrzenia na cyberbezpieczeństwo przez pryzmat rentowności przedsiębiorstw, wartości zagrożonych przychodów oraz opłacalności inwestycji w ciągłość działania.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": "Orlen, Tauron",
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "13b39d928deff44c",
   "first_seen": "2026-12-22T15:01:27+00:00"
  },
@@ -67,7 +159,16 @@
   "published": "2026-12-22T14:21:00+00:00",
   "summary": "via Termedia",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "530dfa70e0bb2568",
   "first_seen": "2026-12-22T15:01:02+00:00"
  },
@@ -79,7 +180,19 @@
   "published": "2026-12-22T14:00:48+00:00",
   "summary": "via Interia Biznes",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Rozliczeniowa",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ]
+   }
+  },
   "id": "00e32f10950bb7c1",
   "first_seen": "2026-12-22T15:01:01+00:00"
  },
@@ -91,7 +204,16 @@
   "published": "2026-12-22T14:00:00+00:00",
   "summary": "via DTS24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "0ac2f5960cc9d134",
   "first_seen": "2026-12-22T15:01:01+00:00"
  },
@@ -103,7 +225,20 @@
   "published": "2026-12-22T13:58:54+00:00",
   "summary": "Do poważnego incydentu bezpieczeństwa doszło w Krajowej Izbie Rozliczeniowej – instytucji obsługującej infrastrukturę polskiego sektora bankowego. Wskutek ataku hakerskiego z 15 grudnia naruszona została poufność danych osobowych części klientów, w tym numerów PESEL, serii i numerów dokumentów tożsamości, a nawet informacji o stanie zdrowia. KIR uspokaja, że wydane certyfikaty pozostają bezpieczn…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Rozliczeniowa",
+    "date": "2026-12-15",
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod",
+     "zdrowie"
+    ]
+   }
+  },
   "id": "f1448ff326065660",
   "first_seen": "2026-12-22T15:01:18+00:00"
  },
@@ -115,7 +250,16 @@
   "published": "2026-12-22T13:55:04+00:00",
   "summary": "via Magazyn MANAGER+",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "cd364f34b8cfa942",
   "first_seen": "2026-12-22T15:01:02+00:00"
  },
@@ -127,7 +271,16 @@
   "published": "2026-12-22T13:45:00+00:00",
   "summary": "Zamiast starych gier pobierał się wirus. Jedna z najpopularniejszych stron z ROM-ami została zhakowana",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
+  },
   "id": "0cdb3d480fa7958c",
   "first_seen": "2026-12-22T14:00:55+00:00"
  },
@@ -139,7 +292,16 @@
   "published": "2026-12-22T13:22:48+00:00",
   "summary": "via PKB24.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": "MyDr, Qbusoft",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "1e64f326fe37f36b",
   "first_seen": "2026-12-22T14:01:01+00:00"
  },
@@ -151,7 +313,16 @@
   "published": "2026-12-22T12:37:00+00:00",
   "summary": "Prezes Orlenu: Nie doszliśmy do stuprocentowej sprawności po cyberataku",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "b78410e747a9f4ee",
   "first_seen": "2026-12-22T13:01:28+00:00"
  },
@@ -163,7 +334,16 @@
   "published": "2026-12-22T12:28:28+00:00",
   "summary": "Jak zaznaczył prezes Orlenu Ireneusz Fąfara, spółka powraca do normalnego funkcjonowania po ataku cybernetycznym, ale nie osiągnęła jeszcze 100 proc. sprawności.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
+  },
   "id": "a37a6afc8a756749",
   "first_seen": "2026-12-22T13:03:30+00:00"
  },
@@ -175,7 +355,16 @@
   "published": "2026-12-22T12:04:22+00:00",
   "summary": "via BiznesINFO.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "3b3751dd5d4a3de6",
   "first_seen": "2026-12-22T13:00:52+00:00"
  },
@@ -187,7 +376,16 @@
   "published": "2026-12-22T11:58:46+00:00",
   "summary": "via Strefa Biznesu",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "a0faeaed9f963ec6",
   "first_seen": "2026-12-22T14:01:01+00:00"
  },
@@ -199,7 +397,18 @@
   "published": "2026-12-22T11:26:38+00:00",
   "summary": "via MamStartup",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
+   }
+  },
   "id": "c456c36bc22d92f2",
   "first_seen": "2026-12-22T11:29:05+00:00"
  },
@@ -211,7 +420,16 @@
   "published": "2026-12-22T11:23:36+00:00",
   "summary": "via CEO Magazyn",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "1edbfeb65631599c",
   "first_seen": "2026-12-22T11:29:06+00:00"
  },
@@ -223,7 +441,16 @@
   "published": "2026-12-22T11:10:03+00:00",
   "summary": "via Wiadomości handlowe",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "e05f40501404a663",
   "first_seen": "2026-12-22T11:29:05+00:00"
  },
@@ -279,7 +506,16 @@
   "published": "2026-12-22T10:18:00+00:00",
   "summary": "via WNP.PL",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "7ee60b0010ebc225",
   "first_seen": "2026-12-22T11:29:05+00:00"
  },
@@ -811,7 +1047,16 @@
   "published": "2026-12-22T07:00:00+00:00",
   "summary": "via Bankier.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "c499ac5949f7543c",
   "first_seen": "2026-12-22T14:01:01+00:00"
  },
@@ -848,7 +1093,16 @@
   "published": "2026-12-22T06:47:25+00:00",
   "summary": "via Radio Zet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "822d0ca53aa99577",
   "first_seen": "2026-12-22T13:00:53+00:00"
  },

@@ -1,6 +1,150 @@
 {
  "przebiegi": [
   {
+   "czeka": 24,
+   "neurony": 0.0,
+   "nieprzetworzone": 15,
+   "paczki": [
+    {
+     "ai": "Cloudflare → Gemini",
+     "etap": "nowe wpisy",
+     "lista": [
+      "✓ Włamanie na maila Krajowej Izby Gospodarczej. Zagrożone numery paszportów",
+      "✓ Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie",
+      "✓ Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”",
+      "✓ Cyberatak na KIR: wyciek danych osobowych, numerów PESEL i dokumentów tożsamości. Komunikat instytuc",
+      "✓ 600 tys. podatników, 27 tys. kont. Co wyciekło z belgijskiego fiskusa?",
+      "✓ Cyberatak na polską energetykę. Nie wierzę, że możemy spać spokojnie",
+      "✓ Cyberatak na Orlen i Tauron. Ile kosztuje utrata ciągłości działania?",
+      "✓ Ponad 20 tys. zł kary od UODO dla lekarza wystawiającego recepty na osobę, która nie była jego pacje",
+      "✓ Cyberatak w Krajowej Izbie Rozliczeniowej. Mogły wyciec dokumenty tożsamości i numery PESEL",
+      "✓ Kolejne wycieki danych Polaków. Co zrobić, żeby nikt nie ukradł nam tożsamości?",
+      "✓ Cyberatak na Krajową Izbę Rozliczeniową. Wyciekły numery PESEL, dane z dokumentów tożsamości i infor",
+      "✓ UODO: 56,6 tys. zł kary za naruszenia związane z IOD",
+      "✓ Zamiast starych gier pobierał się wirus. Jedna z najpopularniejszych stron z ROM-ami została zhakowa",
+      "✓ PESEL w wycieku z MyDr i Qbusoft: co teraz zrobić i dlaczego to ważniejsze, niż myślisz",
+      "✓ Prezes Orlenu: Nie doszliśmy do stuprocentowej sprawności po cyberataku"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 15,
+     "przetworzone": 15,
+     "wynik": "przetworzone",
+     "zapytania": 2
+    },
+    {
+     "ai": "Gemini",
+     "etap": "nowe wpisy",
+     "lista": [
+      "✓ Cyberatak był „dobrą nauczką”? Fąfara przyznaje: nie odzyskaliśmy 100 proc. sprawności",
+      "✓ Wyciek danych klientów w znanej sieci sklepów. Uważaj na te wiadomości",
+      "✓ Wyciekły wrażliwe dane klientów. Ważna instytucja potwierdza cyberatak",
+      "✓ Wyciek danych z KIR: numery PESEL i dokumenty w rękach atakujących",
+      "✓ UODO ostrzega przed cyberatakami na infrastrukturę krytyczną",
+      "✓ IKEA potwierdza wyciek danych klientów",
+      "✓ Kolejny cyberatak na polską firmę. Wyciek wrażliwych danych klientów",
+      "✓ Atak hakerski na KIR. Wyciekły dane części użytkowników podpisu elektronicznego",
+      "✓ Fala zgłoszeń do UODO o wyciekach danych. „Nie było jeszcze czegoś takiego\""
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 9,
+     "przetworzone": 9,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "zaległe wpisy",
+     "lista": [
+      "✓ Ponad 31 tys. kary od prezesa UODO dla administratora lexspace.pl i adwokatura.info",
+      "✓ Chińska platforma, polski interes. Po wycieku danych Prezes UODO interweniuje u Prokuratora Generaln",
+      "✓ Był nakaz, jest kara za nieprzestrzeganie decyzji Prezesa UODO",
+      "✓ Nagrywał sąsiadów mimo zakazu i przekazywał materiały policji. UODO uznał, że naruszył RODO",
+      "✓ Miliony Polaków poszkodowane. Po nowym wycieku danych medycznych PUODO zapowiada kontrolę",
+      "✓ Z Medyc wyciekły dane kontaktowe i numery PESEL. Będzie kontrola",
+      "✓ MikroTrick: analiza techniczna, proces ujawnienia i zastosowanie agentów LLM",
+      "✓ Dodatkowe kontrole UODO w podmiotach sektora ochrony zdrowia",
+      "✓ \"UODO rusza w kraj” – trzy aktywne dni w Kluczborku, Opolu i Wrocławiu za nami",
+      "✓ OD AI ACT DO KRAJOWYCH REGULACJI – webinarium UODO",
+      "✓ Nowości od CERT Polska - premiera wiedza.cert.pl i nowa funkcja w moje.cert.pl",
+      "✓ Pełne ręce roboty w UODO. Rekordowy wzrost naruszeń i kar",
+      "✓ SPZOZ Warszawa-Ursynów: Atak na sieć przychodni w Warszawie. Możliwy wyciek danych",
+      "✓ Sprawozdanie z działalności Prezesa UODO w roku 2025",
+      "✓ Zdrowit S.A.: Cyberatak na Zdrowit. Spółka potwierdza"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 15,
+     "przetworzone": 15,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "zaległe wpisy",
+     "lista": [
+      "✗ Kara za niezapewnienie niezależności inspektorowi ochrony danych osobowych",
+      "✗ NSA podtrzymuje decyzję Prezesa UODO w sprawie kary pieniężnej 52 tys. zł dla spółdzielni mieszkanio",
+      "✗ Prezes UODO skontroluje spółkę MyDr",
+      "✗ MSWiA odpowiada Prezesowi UODO w sprawie zastrzeżeń dotyczących zbierania danych policjantów",
+      "✗ MyDr: Incydent MyDr",
+      "✗ Uzupełnienie raportu z incydentu w sektorze energii w grudniu 2025 roku",
+      "✗ Zabka: В Польше произошла кибератака на сеть магазинов Zabka",
+      "✗ Smartfony na oddziałach psychiatrycznych mogą prowadzić do naruszenia ochrony danych osobowych",
+      "✗ PaKK-MED: Atak hakerski na sieć polskich placówek zdrowotnych. Wydano komunikat",
+      "✗ Prezes UODO wskazuje na potrzebę uregulowania stosowania systemów AI w zatrudnieniu",
+      "✗ Pierwsza kara Prezesa UODO związana z prywatnym monitoringiem",
+      "✗ Kara za niewdrożenie środków zapewniających bezpieczeństwo danych osobowych",
+      "✗ Nowa Ruda: Uwaga. Atak cybernetyczny w Urzędzie Miejskim w Nowej Rudzie",
+      "✗ Wykorzystanie nieautoryzowanych narzędzi przetwarzania danych powodem naruszenia",
+      "✗ Kara dla Ministra Sprawiedliwości za udostępnienie danych osobowych sędziów"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 15,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✗ Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 1,
+     "przetworzone": 0,
+     "wynik": "niewysłane",
+     "zapytania": 0
+    },
+    {
+     "ai": "",
+     "etap": "branże firm",
+     "lista": [
+      "✗ Krajowa Izba Gospodarcza",
+      "✗ Polskie Sieci Energetyczne",
+      "✗ adwokatura.info",
+      "✗ Medyc",
+      "✗ SPZOZ Warszawa-Ursynów",
+      "✗ Zdrowit S.A."
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 6,
+     "przetworzone": 0,
+     "wynik": "niewysłane",
+     "zapytania": 0
+    }
+   ],
+   "przebieg": "2026-12-22T16:28:10+00:00",
+   "przetworzone": 39,
+   "wyslane": 54,
+   "zapytania": 5
+  },
+  {
    "czeka": 61,
    "neurony": 0.0,
    "nieprzetworzone": 31,
