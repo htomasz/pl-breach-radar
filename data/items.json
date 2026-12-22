@@ -1,5 +1,53 @@
 [
  {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "IKEA potwierdza wyciek danych. Chodzi o polskich klientów",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/ikea-wyciek-danych-polska",
+  "published": "2026-12-22T08:15:52+00:00",
+  "summary": "IKEA potwierdziła, że doszło do wycieku danych polskich klientów. Polski oddział IKEA potwierdził w rozmowie z serwisem CyberDefence24 , że doszło do wycieku danych klientów. Atak został przeprowadzony na zewnętrznego dostawcę usług. Chodzi konkretnie o firmę Yotpo, która obsługuje dla sklepu system ocen i opinii klientów. Wyciek danych z IKEA Incydent dotknął w sumie klientów z aż 32 krajów, w t…",
+  "kind": "news",
+  "extra": {},
+  "id": "75fab18f208d98d6",
+  "first_seen": "2026-12-22T08:19:38+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych. Chodzi o polskich klientów",
+  "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9NeXVuWjFmSWdxOHJSSTNfaENBbXBDejBveWRQdnlXc2tNR20tcEJkQ1lSbWpuc2c3aTBuaXJUeXRBd2JYRnRmbWw2V1FlQjVCaTdKN3pkWU9pdlBjV0VsdXRtRVQtYTZpUnlCTUNfMnE4N3h6b05yYUl3?oc=5",
+  "published": "2026-12-22T08:15:52+00:00",
+  "summary": "via Telepolis.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "555c22ba6333f2b9",
+  "first_seen": "2026-12-22T08:19:45+00:00"
+ },
+ {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Incydent bezpieczeństwa w Krajowej Izbie Rozliczeniowej (KIR). Wyciek danych osobowych w tym numerów dokumentów tożsamości.",
+  "url": "https://sekurak.pl/incydent-bezpieczenstwa-w-krajowej-izbie-rozliczeniowej-kir-wyciek-danych-osobowych-w-tym-numerow-dokumentow-tozsamosci/",
+  "published": "2026-12-22T08:10:38+00:00",
+  "summary": "Jak czytamy na stronie elektronicznypodpis.pl: Krajowa Izba Rozliczeniowa S.A. (KIR) informuje, że w dniu 15 grudnia 2026 r. doszło do ataku hakerskiego, na fragment serwisu sprzedażowego KIR do obsługi wniosków o odnowienia online certyfikatów na karcie, który to atak doprowadził do naruszenia poufności danych części klientów Mogło dojść do ujawnienia... Artykuł Incydent bezpieczeństwa w Krajowe…",
+  "kind": "news",
+  "extra": {},
+  "id": "d8ef341af587c31f",
+  "first_seen": "2026-12-22T08:19:36+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Incydent bezpieczeństwa w Krajowej Izbie Rozliczeniowej (KIR). Wyciek danych osobowych w tym numerów dokumentów tożsamości.",
+  "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSVJvRy1lakE2SUxYcy1FVzBRellfVDhkd1VfdnZvQ3N2eHR4U0VzYWlveFozLU15blFPUUMxVGZmUkFZMnRSMjZQZXN1aFcwWHJoQ3Z0aEFhLXZXdncyb183UGJwTzJTaERQSmhqR1ZhR1laT1RvbFh1NTRPZjJqS081SktlTGowMEc2bzZQTEs4aUJha1h0ZmRJUzN5dm9tVUZ1QWdvTTRtSDhJRVpvdDFFcGhxOWFmZ1NsZnJGMGNsNXRCYUl4NWE0RkV6WXIyOW5fb0tn?oc=5",
+  "published": "2026-12-22T08:10:00+00:00",
+  "summary": "via Sekurak",
+  "kind": "news",
+  "extra": {},
+  "id": "71e7a3bd38909a71",
+  "first_seen": "2026-12-22T08:19:45+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych klientów IKEA. Cyberatak objął również Polskę",

@@ -131,6 +131,18 @@
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "\"UODO rusza w kraj” – trzy aktywne dni w Kluczborku, Opolu i Wrocławiu za nami",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1BTDBkMmo2S2hNSlRPVE9aNWRESkNaYlFiRkduTmJTLXVXaU4yUndGQ1hFZFRvZFFsQTJSRGY1U1FFX1NZd2c?oc=5",
+  "published": "2026-09-07T09:01:59+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {},
+  "id": "8f6e29c078f8159f",
+  "first_seen": "2026-12-22T08:19:46+00:00"
+ },
+ {
   "id": "0e23e324e2b5a42e",
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
