@@ -1,5 +1,41 @@
 [
  {
+  "source": "kapitanhack",
+  "source_name": "Kapitan Hack",
+  "title": "Atak na 1Password rozpoczął się od fałszywej rekrutacji. Hakerzy przejęli konto dewelopera i wdrożyli złośliwy kod na produkcję",
+  "url": "https://kapitanhack.pl/atak-na-1password-rozpoczal-sie-od-falszywej-rekrutacji-hakerzy-przejeli-konto-dewelopera-i-wdrozyli-zlosliwy-kod-na-produkcje/",
+  "published": "2026-12-22T06:28:11+00:00",
+  "summary": "Incydent bezpieczeństwa w 1Password pokazuje, jak pozornie niewinne zadanie rekrutacyjne może stać się początkiem ataku na infrastrukturę dużej firmy technologicznej. Cyberprzestępcy wykorzystali fałszywą ofertę pracy, zainfekowali komputer dewelopera, przejęli token GitHub i wprowadzili niezatwierdzony kod do jednego z serwisów produkcyjnych. Z systemów firmy pobrano część danych klientów, ale –…",
+  "kind": "news",
+  "extra": {},
+  "id": "975deebd39403e02",
+  "first_seen": "2026-12-22T06:31:12+00:00"
+ },
+ {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Fala cyberataków będzie kosztować. \"Włamywacz wszedł do mieszkania\"",
+  "url": "https://businessinsider.com.pl/finanse/gotowka-w-domu-i-przerwy-w-bliku-knf-szykuje-banki-i-klientow-na-fale-atakow/qs4hgwy",
+  "published": "2026-12-22T06:05:28+00:00",
+  "summary": "— Przyzwyczailiśmy się do wygody, ale to nie jest niestety dane raz na zawsze — ostrzega przewodniczący Komisji Nadzoru Finansowego Jacek Jastrzębski, kreśląc nową rzeczywistość dla banków i ich klientów. Fala ataków wspieranych przez AI sprawia, że nadzór zaczyna przedkładać bezpieczeństwo nad ciągłość usług oraz mówi o domowym zapasie gotówki. Sięga też po bezprecedensowy budżet warty miliardy…",
+  "kind": "news",
+  "extra": {},
+  "id": "cb976699724ae269",
+  "first_seen": "2026-12-22T06:31:29+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Lawina zgłoszeń w UODO. Od sierpnia wpłynęło ich rekordowe ponad 60 tysięcy",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSk1icUp6dF9ZVHpMczRJNnVsUVpQMzF6MVJqUEM1a2ZZc2ZDdG16WkRpWWUybDBzVGM0V1ZqdHVfZUt4QUg5UXJhdTUtMVJjVS1QLUZ6U2FwOWRxb0NHWDFyRzNjY0sxSGFMLXQzOGh5aDQ2RXA4SU5TMmVkQ28ySnJoLVoycmtqVHJZcFJBdE96TTU0ZWxxeWJWeE9WcjJ3b2U4bVBSc0hPTGtlUklrbXZuZm9zYUxQby1Xbg?oc=5",
+  "published": "2026-12-22T06:00:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "7aa6f20a0b75206d",
+  "first_seen": "2026-12-22T06:31:17+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Lawina wycieków danych w Polsce. UODO bije absolutny rekord",
@@ -34,6 +70,18 @@
   "extra": {},
   "id": "21195c55c914bdeb",
   "first_seen": "2026-12-22T06:00:56+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Wyciekły dane klientów sieci Ikea",
+  "url": "https://tvn24.pl/biznes/ze-swiata/wyciekly-dane-klientow-sieci-ikea-st9400058",
+  "published": "2026-12-22T05:33:44+00:00",
+  "summary": "Wyciekły dane członków programu lojalnościowego sieci Ikea. Jak przekazało biuro prasowe polskiego oddziału firmy dotyczy to także klientów sieci w Polsce.",
+  "kind": "news",
+  "extra": {},
+  "id": "716935d45b1f2bf4",
+  "first_seen": "2026-12-22T06:31:32+00:00"
  },
  {
   "source": "rmf24",
