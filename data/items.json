@@ -1,5 +1,29 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Zamiast starych gier pobierał się wirus. Jedna z najpopularniejszych stron z ROM-ami została zhakowana",
+  "url": "https://spidersweb.pl/2026/12/wirus-zamiast-starych-gier-strona-shakowana.html",
+  "published": "2026-12-22T13:45:00+00:00",
+  "summary": "Zamiast starych gier pobierał się wirus. Jedna z najpopularniejszych stron z ROM-ami została zhakowana",
+  "kind": "news",
+  "extra": {},
+  "id": "0cdb3d480fa7958c",
+  "first_seen": "2026-12-22T14:00:55+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "PESEL w wycieku z MyDr i Qbusoft: co teraz zrobić i dlaczego to ważniejsze, niż myślisz",
+  "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdVg5Vk5wTGU2aVBPLXNCWFJvMlMxWDgxSGtnYlgxaklvZFdyamdzeVZ6WXdvUWYxX2NBUkN2VlFyUTRQY19xaDg5Q3JQZzlVSlpxTlNsVTVPYnA0U2I2WTVKT1kxd3pnU3RXYnc0ZGJERm9CMjNEUHRoNGlHbjc5YXpR?oc=5",
+  "published": "2026-12-22T13:22:48+00:00",
+  "summary": "via PKB24.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "1e64f326fe37f36b",
+  "first_seen": "2026-12-22T14:01:01+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Prezes Orlenu: Nie doszliśmy do stuprocentowej sprawności po cyberataku",
@@ -34,6 +58,18 @@
   "extra": {},
   "id": "3b3751dd5d4a3de6",
   "first_seen": "2026-12-22T13:00:52+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły wrażliwe dane klientów. Ważna instytucja potwierdza cyberatak",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSm9vY3o5VTloSVlRVl9Odm5fX0FCYkdBd3NNc1pGNEljNC1TNXhRSHktQWw1OHFmYUF2UWdiMWpJNkU4Tkx1STBvV0lPOXRzNDVWYzhWck9XdXoxczlIUDhJMm1XNndmY1AzVU8tb1JQbklRNUlZd0tFRjRxRGsxQkg3MjFTM3NXd3haalNuMVVYWHk1UHpLc2pPNG9SM3dNQ3ZpTjRMQ1N0RENScl9zdg?oc=5",
+  "published": "2026-12-22T11:58:46+00:00",
+  "summary": "via Strefa Biznesu",
+  "kind": "news",
+  "extra": {},
+  "id": "a0faeaed9f963ec6",
+  "first_seen": "2026-12-22T14:01:01+00:00"
  },
  {
   "source": "googlenews",
@@ -646,6 +682,18 @@
   },
   "id": "bf5d690799166810",
   "first_seen": "2026-12-22T11:00:50+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerski na KIR. Wyciekły dane części użytkowników podpisu elektronicznego",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU1UxNWVWOFpYSGN3RnZjVmNxd2tVeXlPbTBpdlR6YnBTSHBOaW9rdkJ0WC1xa09PQWNkUkdYejRtczNNMnVtUDJQcDlFMzdfMWpDQWZhcFhqWldOOWhxZ2ZfcWNQVVpuMkdZaU85ZkhHV0VYZGFUZGtqMEtodGQ3SXlyWEJzNVdITnZreEg1U21EeXYyR3JQUGpQSmNNRlJuY29fcFg5SXE3X0xteEtfaEpNWDZ5Q0tKRHRfZW4xSEZnZw?oc=5",
+  "published": "2026-12-22T07:00:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "c499ac5949f7543c",
+  "first_seen": "2026-12-22T14:01:01+00:00"
  },
  {
   "source": "tvn24",
