@@ -1,27 +1,5 @@
 [
  {
-  "source": "reported",
-  "source_name": "Zgłoszone",
-  "title": "test.test: wyciek danych klientów",
-  "url": "https://test.test/",
-  "published": "2026-12-22T17:44:00+00:00",
-  "summary": "Nic wiecej nie wiem Dane: PESEL, karta płatnicza, hasło, telefon. Źródło: e-mail od firmy.",
-  "kind": "reported",
-  "extra": {
-   "domain": "",
-   "severity_override": null,
-   "file": "2026-12-22-test-test.yaml",
-   "data_leaked": [
-    "PESEL",
-    "karta płatnicza",
-    "hasło",
-    "telefon"
-   ]
-  },
-  "id": "rep-2026-12-22-test-test",
-  "first_seen": "2026-12-22T17:45:34+00:00"
- },
- {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na serwis KIR. Wyciek danych i ryzyko wyłudzenia kredytów",
@@ -8679,6 +8657,14 @@
     "cases": [
      "ea03374c90157a38"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo",
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "ab63d44cf62fb45e",
@@ -8704,6 +8690,14 @@
     "by": "reczna",
     "cases": [
      "ea03374c90157a38"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo",
+     "email",
+     "nazwisko"
     ]
    }
   },
@@ -8780,6 +8774,14 @@
     "cases": [
      "8eb19d880bbadf92"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email"
+    ]
    }
   },
   "id": "3121cae46b3320bc",
@@ -8805,6 +8807,14 @@
     "by": "reczna",
     "cases": [
      "8eb19d880bbadf92"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email"
     ]
    }
   },
@@ -8832,6 +8842,10 @@
     "cases": [
      "86f229ca6ca5b745"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "86f229ca6ca5b745",
@@ -8966,6 +8980,14 @@
     "by": "reczna",
     "cases": [
      "ea03374c90157a38"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo",
+     "email",
+     "nazwisko"
     ]
    }
   },
@@ -9456,6 +9478,10 @@
     "cases": [
      "50c395c36158b259"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "50c395c36158b259",
@@ -9927,6 +9953,14 @@
      "119a02a96643a667",
      "efef8c847dd9dd9e"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "hash",
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "5f5ca6b01e933aaf",
@@ -10028,6 +10062,12 @@
     "by": "reczna",
     "cases": [
      "90146caab831fc53"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "zdrowie"
     ]
    }
   },
@@ -10691,6 +10731,15 @@
     "cases": [
      "90146caab831fc53"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "zdrowie",
+     "adres",
+     "nazwisko"
+    ]
    }
   },
   "id": "9af7db21366327cc",
@@ -10794,6 +10843,14 @@
     "by": "reczna",
     "cases": [
      "ea9ab89bf4cd026f"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
     ]
    }
   },
@@ -11858,6 +11915,10 @@
     "cases": [
      "70db1a77309ad495"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "70db1a77309ad495",
