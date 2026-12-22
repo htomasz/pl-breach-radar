@@ -1,5 +1,29 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Nowy pad Xbox Elite wyciekł. Microsoft wreszcie odrobił lekcję?",
+  "url": "https://spidersweb.pl/2026/12/xbox-elite-3-kontroler-2027.html",
+  "published": "2026-12-22T04:57:00+00:00",
+  "summary": "Nowy pad Xbox Elite wyciekł. Microsoft wreszcie odrobił lekcję?",
+  "kind": "news",
+  "extra": {},
+  "id": "588aefd07abe7422",
+  "first_seen": "2026-12-22T05:00:44+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Dane wyciekają szerokim strumieniem. Rekord zgłoszeń do UODO",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNc2hfdFZxQ2lrdkRSTlNvbl9hNnV4TkthZjV3MnB4MjBXYnVsTWF2RnY3Mi10ODNtNUxEUThUaFJQVEtUSmozOGtfZmt2aU85cW1nR1B6U3FoVUFlZld0SktGTlNwVG1EUWQ1REJ2SHY2NXFqN3UwbEMtcl9JNHBoSHZocU80SnJtSllONWg2MmI4WlB6d1VSbzE1bkxrVEdkUW8xU1RJRWYtYmVIVTcyaTZERXlmUkVXTmh0ag?oc=5",
+  "published": "2026-12-22T04:24:00+00:00",
+  "summary": "via TVP Info",
+  "kind": "news",
+  "extra": {},
+  "id": "9b779d72c2520b03",
+  "first_seen": "2026-12-22T05:00:49+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "To jest powódź – tak prezes UODO mówi o rekordowym wzroście zgłoszeń wycieków danych",
@@ -8723,6 +8747,18 @@
   },
   "id": "65fceae174305ec3",
   "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberbezpieczeństwo pod presją. Wyciek pełnych danych kart płatniczych z Smartspot",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPS3VBZ3YyZVpSYUU0aFkyS2ZodW95dWVyNEVnRll6NnktNWNTbnp2NTdyb2ZlZ3F4aFNQNDZpdXFadlJUTkt0Z0ZQb2F4OWIxVjRpMHhOVjVzRUVFd2ZSWjVyelE5bllGNlVhWkNwZnF5X0JybXlwYmJDUEJfVVpGZzl4QXpJMkhGTzZ5M3VhZ1RNZk9XcUpxSWYzMGhvVElVanVBY05sLUhtaVpiOFU5VU8yeTRfTEx0REZBaS12TzlCNFp4MnZKaGJwV3hhd9IBwgFBVV95cUxQa0w4MVdKa0JyWHRPQ1hSVTllalMwa3VUMmR4S0tJa0s5dDBSYUxsNWFoQmJGSlRQMkRMMUh0RE1WbUJ4cFJLT0pQdW50Rnh1cnBEa3J1M3NMLThxT2NHS1VsbkJqblRRODN5UFJHd0F0c3hXcUZxVXNFenRDSm90MEYyNHpqYldWR2NUa29XUmlmZmtqc1JEd2o4NmdYSV9xMFpEUjBMX084R21Hd3c3a0hjTlhPRnF6WWxDakpNanBRQQ?oc=5",
+  "published": "2026-12-01T08:00:00+00:00",
+  "summary": "via Biznes Wprost",
+  "kind": "news",
+  "extra": {},
+  "id": "1aaca4e94fa9550d",
+  "first_seen": "2026-12-22T05:00:49+00:00"
  },
  {
   "source": "googlenews-uodo",
