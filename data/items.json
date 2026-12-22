@@ -1,5 +1,65 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów IKEA. Cyberatak objął również Polskę",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbHdWaURkT2dDNTV5Q21nX1oySHBUNGhOcTVYWlZrNU1JR1RENGxVQnktSHQ3SDBteG9nZXRBcnpFVWVPdVlleGo2S2RrSGFEMTYwRGl2dlN3U0JzeG5aUG9QRlVVeC1mQ1VKcTFZOW55TnVFVEhLaUpIczU3Qkptc2pFVFRSNXBYQjN3YVVXNUhLY1ZDdkZWUVhZVTZxTHZPT2VHTWRwRFBnMUg5TVHSAaMBQVVfeXFMUEpKU1FmaGtaek5EZFdOWVZaS1lORnpNMkhoUzFJRTByYzFDU1hhS0p2YU5JQ3J3My0xUWF0TXF4R2xDZTJYNUNocmliZ1Zwc1JnWVRqZmxsd3g3Ym13WW5Ub3RFU1U5TkpTeXhUMDNCYV9qV0xKV0dlSElMcUJTNzlhTndweV81VzJxNE5wSGpHeWFGX2FBQ0pBMk9oVG5fNGJPZw?oc=5",
+  "published": "2026-12-22T07:54:00+00:00",
+  "summary": "via Biznes Wprost",
+  "kind": "news",
+  "extra": {},
+  "id": "b00bfc0eeaa72cfc",
+  "first_seen": "2026-12-22T08:01:13+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Spodziewaj się maila od Ikei. Wycieków jest tak dużo, że polski urząd nie wyrabia",
+  "url": "https://spidersweb.pl/2026/12/ikea-wyciek-uodo-rekord.html",
+  "published": "2026-12-22T07:53:00+00:00",
+  "summary": "Spodziewaj się maila od Ikei. Wycieków jest tak dużo, że polski urząd nie wyrabia",
+  "kind": "news",
+  "extra": {},
+  "id": "d89c2fef05afb32f",
+  "first_seen": "2026-12-22T08:01:08+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Orlen po cyberataku. Są nowe informacje",
+  "url": "https://www.telepolis.pl/wiadomosci/orlen-po-cyberataku-sa-nowe-informacje",
+  "published": "2026-12-22T07:48:00+00:00",
+  "summary": "Jak Orlen poradził sobie z zeszłotygodniowym cyberatakiem? Spółka przekazała nowe informacje. Cyberatak na Orlen Orlen poinformował, że udało się już usunąć utrudnienia spowodowane przez cyberatak z zeszłego tygodnia. Aktualnie utrudnienia mogą być odczuwalne jedynie przez klientów na Słowacji. Natomiast w Polsce i na Litwie wszystko działa już bez żadnych problemów. Do ataku na Orlen doszło w cz…",
+  "kind": "news",
+  "extra": {},
+  "id": "1cab2d77b2c16092",
+  "first_seen": "2026-12-22T08:01:07+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych Polaków. Klienci mają czekać na jedną wiadomość",
+  "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOLU05ZklYdUZyLVFhMG1kNmNpMzNMSl9QQVFBQXVVRGJtMFpDdE5XSW9GaDdfVzZWd1lpenowSTV5bE9CTFJwQV92cTBhZEpRVExxNFprY0VKMU9BQVBwVkVwd19pRFNzbVBXaTJwcFUwUl8zdjRDNTZmZTdsUk8tLXdYdlJuOGY3cDVzWWNIZFJZVkFvOUJRejc0N0xVTFN6allUbQ?oc=5",
+  "published": "2026-12-22T07:47:51+00:00",
+  "summary": "via naTemat.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "4c300862ea7a737d",
+  "first_seen": "2026-12-22T08:01:13+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych Nestlé: katalog Microsoft Entra ID z ponad milionem adresów e-mail trafił do sieci",
+  "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPQ05FbWRKYTZoUU52TGNVNFNqMFgxQXVSOGg3cWZLR0NVb3RyalB6M2psc2NkX2MyLWRKSFh3X2N4eVFxNHlFbHJIeDJNS2VZV0RGaWo5N2pNdW1sQ1NjVEdhc0ZGRTFiMUVnZm5wdjBMWDJ2aDBsR2FHMlZkQ1VCSUUxdWw1aVFZQ01HZFR2TEdKcmNhNk5yMnlnYVJoQjB0UFdnQ0N0X3MwcFFXRGV0WHJ3QTBXOWFVZzFxTFZuU3lvRGdmeHN4eVM4YWQ3dFBsUTdsOU94azZaYnZTWXB5QQ?oc=5",
+  "published": "2026-12-22T07:28:12+00:00",
+  "summary": "via Computerworld.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "154c1414ceab5cd1",
+  "first_seen": "2026-12-22T08:01:13+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Rekordowa liczba zgłoszeń do UODO. Tak źle jeszcze nie było",
@@ -10,6 +70,18 @@
   "extra": {},
   "id": "fdb4aa3119b224a6",
   "first_seen": "2026-12-22T07:31:11+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych. Dotknął również polskich klientów",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGNDbUZJRldBMTFpQlNaVXpYUGR1dnhXUUN6SDc1ajkyT2ZobUNQdlBiVEhsRXFyUVhRS2h2aDFZSE82Z1JucHVsWTFBaE1QYnZqMDEtTzd3bjlaY01VSTVCd2hqMUxTR05XZEpSbVFYSkZqTHRCeHI1UVVBY2hwXzJBSFhQcVI2T08tTERqTnp1VDJLeVNsVDl3WllKVVZIemFhdklJRQ?oc=5",
+  "published": "2026-12-22T07:08:58+00:00",
+  "summary": "via Dzień Dobry TVN",
+  "kind": "news",
+  "extra": {},
+  "id": "294ea58f095a9ae1",
+  "first_seen": "2026-12-22T08:01:13+00:00"
  },
  {
   "source": "tvn24",
