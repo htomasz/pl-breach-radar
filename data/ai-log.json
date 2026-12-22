@@ -7,6 +7,75 @@
    "paczki": [
     {
      "ai": "Cloudflare → Gemini",
+     "etap": "zaległe wpisy",
+     "lista": [
+      "✗ Kara za niezapewnienie niezależności inspektorowi ochrony danych osobowych",
+      "✗ NSA podtrzymuje decyzję Prezesa UODO w sprawie kary pieniężnej 52 tys. zł dla spółdzielni mieszkanio",
+      "✗ Prezes UODO skontroluje spółkę MyDr",
+      "✗ MSWiA odpowiada Prezesowi UODO w sprawie zastrzeżeń dotyczących zbierania danych policjantów",
+      "✗ MyDr: Incydent MyDr",
+      "✗ Uzupełnienie raportu z incydentu w sektorze energii w grudniu 2025 roku",
+      "✗ Zabka: В Польше произошла кибератака на сеть магазинов Zabka",
+      "✗ Smartfony na oddziałach psychiatrycznych mogą prowadzić do naruszenia ochrony danych osobowych",
+      "✗ PaKK-MED: Atak hakerski na sieć polskich placówek zdrowotnych. Wydano komunikat",
+      "✗ Prezes UODO wskazuje na potrzebę uregulowania stosowania systemów AI w zatrudnieniu",
+      "✗ Pierwsza kara Prezesa UODO związana z prywatnym monitoringiem",
+      "✗ Kara za niewdrożenie środków zapewniających bezpieczeństwo danych osobowych",
+      "✗ Nowa Ruda: Uwaga. Atak cybernetyczny w Urzędzie Miejskim w Nowej Rudzie",
+      "✗ Wykorzystanie nieautoryzowanych narzędzi przetwarzania danych powodem naruszenia",
+      "✗ Kara dla Ministra Sprawiedliwości za udostępnienie danych osobowych sędziów"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 15,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 2
+    },
+    {
+     "ai": "",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✗ Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 1,
+     "przetworzone": 0,
+     "wynik": "niewysłane",
+     "zapytania": 0
+    },
+    {
+     "ai": "",
+     "etap": "branże firm",
+     "lista": [
+      "✗ Krajowa Izba Gospodarcza",
+      "✗ Polskie Sieci Energetyczne",
+      "✗ adwokatura.info",
+      "✗ Medyc",
+      "✗ SPZOZ Warszawa-Ursynów",
+      "✗ Zdrowit S.A."
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 6,
+     "przetworzone": 0,
+     "wynik": "niewysłane",
+     "zapytania": 0
+    }
+   ],
+   "przebieg": "2026-12-22T17:02:09+00:00",
+   "przetworzone": 0,
+   "wyslane": 15,
+   "zapytania": 2
+  },
+  {
+   "czeka": 24,
+   "neurony": 0.0,
+   "nieprzetworzone": 15,
+   "paczki": [
+    {
+     "ai": "Cloudflare → Gemini",
      "etap": "nowe wpisy",
      "lista": [
       "✓ Włamanie na maila Krajowej Izby Gospodarczej. Zagrożone numery paszportów",
