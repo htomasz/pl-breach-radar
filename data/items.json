@@ -1,5 +1,41 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Lawina wycieków danych w Polsce. UODO bije absolutny rekord",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUXhxVmZhei03RFhIR1VUU0RDSVQyNWhuTlFMSUNEMW80M1lMb09LdnpIRmk2OGloREE2aDd1emFNd3c2Q1d1aWViWnVhYkZIbGNzdHU5YnZjdGF0OGV5TW5ybFZ6NUtfLTdRXzgyTER1Q08yMTh1dnhCNGNUUTRzQ2d0RU5PUWk3Qk9WdjdVSGU3a2s5Z1RMZ3pFaG5yUHJONHFuczhNeXhZd1p4TG03dWJlWQ?oc=5",
+  "published": "2026-12-22T05:46:24+00:00",
+  "summary": "via Money.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "db5633d122278453",
+  "first_seen": "2026-12-22T06:00:56+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "IKEA potwierdza wyciek danych polskich klientów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/ikea-potwierdza-wyciek-danych-polskich-klientow",
+  "published": "2026-12-22T05:36:00+00:00",
+  "summary": "Polski oddział IKEA potwierdził CyberDefence24 wyciek danych klientów, do którego doszło na skutek cyberataku na zewnętrznego dostawcę usług Yotpo. Sprawa dotyczy osób, które w dzieliły się w internecie opiniami na temat produktów.",
+  "kind": "news",
+  "extra": {},
+  "id": "a03a3d7620eb5cb7",
+  "first_seen": "2026-12-22T06:00:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych polskich klientów",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOT3ZWYnlGZDNGUk5zTmRkR3VpbmNEUlVNZGlreXhfZjRyZEprZjlScFZiTzdsNFdpTEh2LXVhRE9XU1RXS2xaWEJaejM0cXZaVVNDME9sc0p3VjZBaVpQaW9IMDlWbHJweUpBcFhOZVIwWU9DWG9KUGhDTjBqcjY0LXFXdXhlTkc3elNYX0d4RF9sTVNSdFlMZEV1SllqM3o4WF9wcjQ0b3dxaFV0?oc=5",
+  "published": "2026-12-22T05:36:00+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {},
+  "id": "21195c55c914bdeb",
+  "first_seen": "2026-12-22T06:00:56+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Rośnie liczba cyberataków na sektor medyczny. Ustalenia RMF FM",
@@ -608,6 +644,35 @@
   },
   "id": "8942c01ccd852635",
   "first_seen": "2026-12-21T22:19:27+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "CyberFolks informuje o kolejnym ataku z użyciem AI. Zagrożone dane klientów",
+  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMGRnaWVIUFU0ZWZvWktQYm1YUnV6c1VCZjlkRUNjcUhVelRadEVsM0s0by1EZWxSZTB2Y1JNV0JZcWVpTUVEYlZCZ0ZqQWRMTzRkR3FDaXoyZHFxN1RHSi1vdm9aZDg2eDQycHpKWkdtZWJWZmlsS3JkQUxzR0xPQlE3Wk9xaTdZeVFzS3NVaVJfVnYwQlJhSGlERGM0MU8yU2ZXSGZrYTZHbEFCRFZvQVgzcEtjVE5zeTNoMk4wck1kdDdQeUtZODl0OA?oc=5",
+  "published": "2026-12-21T16:13:32+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "CyberFolks",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "2dfd0fcca86f9fb0",
+  "first_seen": "2026-12-22T06:00:56+00:00"
  },
  {
   "source": "cyberdefence24",
