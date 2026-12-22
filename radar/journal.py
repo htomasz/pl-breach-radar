@@ -1,27 +1,30 @@
-"""Dziennik wysyłki do AI (data/ai-log.json): co poszło do modelu i czy zostało przetworzone.
+"""Dziennik AI (data/ai-log.json): jedna linia na przebieg, np. {"data": "2026-12-22 18:23", "cloudflare": 0, "gemini": 1}.
 
-Każdy przebieg to jeden wpis, a w nim paczki: etap, wynik, powód niepowodzenia, liczba zapytań HTTP, neurony i tytuły
-z ✓ (przetworzone) albo ✗ (nieprzetworzone). To samo w czytelnej tabeli pokazuje podsumowanie przebiegu w GitHub
-Actions. „Wysłane” znaczy, że zapytanie naprawdę wyszło (do Cloudflare albo do zapasu), a nie że radar miał taki zamiar.
-Pole „ai” mówi, kogo radar pytał: „Cloudflare → Gemini” to odmowa Cloudflare i pytanie do zapasu.
+1 = AI dało w tym przebiegu choć jeden poprawny wynik, 0 = było pytane i nie dało żadnego, null = nie było pytane
+(Gemini to zapas: gdy Cloudflare działa, radar go nie pyta). „Pytane” znaczy, że zapytanie naprawdę wyszło.
+Podsumowanie przebiegu w GitHub Actions ma tę samą tabelę, a pod nią zwinięte szczegóły: paczki, powody i tytuły.
 
 Repo jest publiczne: w dzienniku są tylko publiczne tytuły, liczby i powody z naszej listy (radar/ai.py → reason).
 Nigdy token, ID konta ani treść odpowiedzi. Tytuły są niezaufane, więc w podsumowaniu stoją w bloku kodu.
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
-from datetime import datetime, timedelta, timezone
+import re
+from datetime import datetime, timedelta
 from pathlib import Path
 
-from .meta import _load, _save
+from .meta import _load
 from .models import clean_chars, parse_iso, utcnow_iso
 from .weekly import PL
 
 log = logging.getLogger(__name__)
 
-KEEP_DAYS = 3           # plik jest zapisywany w repo co godzinę, więc ma być mały
+WHO = ("Cloudflare", "Gemini")     # nazwy z request(); w pliku małymi literami
+KEEP_DAYS = 7
+_DATE = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d", re.ASCII)
 TITLE_LIMIT = 100
 NOT_SENT = "niewysłane"
 NO_KEYS = "brak sekretów CF_ACCOUNT_ID i CF_AI_TOKEN albo zła nazwa modelu"
@@ -39,11 +42,14 @@ class Journal:
         self.batches: list[dict] = []
         self._http, self._neurons = 0, 0.0
         self._asked: list[str] = []
+        self.asked: set[str] = set()        # kogo pytano w tym przebiegu
+        self.worked: set[str] = set()       # kto dał choć jeden poprawny wynik
 
     def request(self, who: str = "Cloudflare") -> None:
         """Tuż przed wysłaniem zapytania HTTP."""
         self._http += 1
         self._asked.append(who)
+        self.asked.add(who)
 
     def cost(self, neurons: float) -> None:
         self._neurons += neurons
@@ -51,8 +57,10 @@ class Journal:
     def record(self, stage: str, titles: list[str], ok: list[bool], why: str = "", list_titles: bool = True) -> None:
         """Zamyka paczkę: wszystkie zapytania od poprzedniego record() dotyczyły właśnie jej."""
         http, neurons, asked = self._http, self._neurons, " → ".join(dict.fromkeys(self._asked))
-        self._http, self._neurons, self._asked = 0, 0.0, []
         done = sum(ok)
+        if done and self._asked:
+            self.worked.add(self._asked[-1])     # wynik jest od ostatniego pytanego: poprzedni odmówił
+        self._http, self._neurons, self._asked = 0, 0.0, []
         result = (NOT_SENT if not http else "przetworzone" if done == len(ok) else
                   "częściowo" if done else "nieprzetworzone")
         self.batches.append({"etap": stage, "ai": asked, "wynik": result, "powod": why if done < len(ok) else "",
@@ -66,61 +74,57 @@ class Journal:
                 "zapytania": sum(b["zapytania"] for b in sent), "neurony": round(sum(b["neurony"] for b in sent), 1),
                 "czeka": waiting, "paczki": self.batches}
 
+    def row(self) -> dict:
+        """Jedna linia pliku: 1 = dało wynik, 0 = pytane i ani jednego wyniku, None = w tym przebiegu niepytane."""
+        when = f"{parse_iso(self.start).astimezone(PL):%Y-%m-%d %H:%M}"
+        return {"data": when, **{who.lower(): int(who in self.worked) if who in self.asked else None for who in WHO}}
+
     def save(self, waiting: int = 0) -> None:
         """waiting: ile newsów nadal czeka na ocenę po tym przebiegu."""
-        run = self.run(waiting)
+        run, row = self.run(waiting), self.row()
         why = "; ".join(dict.fromkeys(b["powod"] for b in self.batches if b["powod"]))
+        log.info("AI: %s", ", ".join(f"{who}: {_mark(row[who.lower()])}" for who in WHO))
         log.info("AI: wysłano %d, przetworzono %d, nieprzetworzone %d, czeka %d%s", run["wyslane"], run["przetworzone"],
                  run["nieprzetworzone"], waiting, f" ({why})" if why else "")
         if not self.path:
             return
-        runs = [run, *_recent(_load(self.path))]
-        _save(self.path, {"przebiegi": runs})
+        rows = [row, *_recent(_load(self.path))]
+        # jeden przebieg = jedna linia, data na początku (meta._save sortuje klucze i łamie linie)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n", encoding="utf-8")
         if summary := os.getenv("GITHUB_STEP_SUMMARY"):
             with open(summary, "a", encoding="utf-8") as f:
-                f.write(markdown(runs))
+                f.write(markdown(run, rows))
+
+
+def _mark(value: int | None) -> str:
+    return "niepytane" if value is None else str(value)
 
 
 def _recent(data) -> list[dict]:
-    """Przebiegi z ostatnich KEEP_DAYS dni; uszkodzony plik albo wpis nie zatrzymuje radaru."""
-    runs = data.get("przebiegi") if isinstance(data, dict) else None
-    cutoff = datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)
-    out = []
-    for r in runs if isinstance(runs, list) else []:
-        try:
-            if parse_iso(r["przebieg"]) >= cutoff and all(type(r[k]) is int for k in _COUNTS):
-                out.append(r)
-        except (KeyError, TypeError, ValueError, AttributeError):
-            continue
-    return out
+    """Przebiegi z ostatnich KEEP_DAYS dni. Uszkodzony plik albo linia (też dawny, długi format) jest pomijana."""
+    cutoff = f"{datetime.now(PL) - timedelta(days=KEEP_DAYS):%Y-%m-%d %H:%M}"
+    keys = [who.lower() for who in WHO]
+    return [{"data": r["data"], **{k: r.get(k) for k in keys}} for r in (data if isinstance(data, list) else [])
+            if isinstance(r, dict) and isinstance(r.get("data"), str) and _DATE.fullmatch(r["data"]) and r["data"] >= cutoff
+            and all(r.get(k) is None or (type(r[k]) is int and r[k] in (0, 1)) for k in keys)]
 
 
-_COUNTS = ("wyslane", "przetworzone", "nieprzetworzone", "czeka")
-
-
-def _reasons(run: dict) -> str:
-    found = [b.get("powod") for b in run.get("paczki") or [] if isinstance(b, dict)]
-    return "; ".join(dict.fromkeys(str(p).replace("|", "/") for p in found if p)) or "–"
-
-
-def markdown(runs: list[dict]) -> str:
-    """Podsumowanie przebiegu w Actions: ten przebieg z tytułami i ostatnie 24 h w tabeli."""
-    now = runs[0]
-    out = ["## Wysyłka do AI", ""]
+def markdown(now: dict, rows: list[dict]) -> str:
+    """Podsumowanie przebiegu w Actions: tabela 0/1 z ostatnich 24 h, a pod nią zwinięte szczegóły tego przebiegu."""
+    out = ["## Czy AI odpowiedziało", "", "1 = tak, 0 = nie, niepytane = radar nie wysłał mu zapytania", "",
+           "| Data | " + " | ".join(WHO) + " |", "|---|" + "--:|" * len(WHO)]
+    day = f"{parse_iso(now['przebieg']).astimezone(PL) - timedelta(hours=24):%Y-%m-%d %H:%M}"
+    out += [f"| {r['data']} | " + " | ".join(_mark(r[who.lower()]) for who in WHO) + " |" for r in rows if r["data"] >= day]
+    out += ["", "<details><summary>Szczegóły tego przebiegu</summary>", ""]
     if not now["paczki"]:
         out += ["Nic do wysłania: wszystkie wpisy mają już ocenę.", ""]
     else:
-        out += [f"**Wysłane: {now['wyslane']}, przetworzone: {now['przetworzone']}, nieprzetworzone: "
-                f"{now['nieprzetworzone']}.** Na ocenę czeka jeszcze: {now['czeka']}.", "",
+        out += [f"Wysłane: {now['wyslane']}, przetworzone: {now['przetworzone']}, nieprzetworzone: "
+                f"{now['nieprzetworzone']}. Na ocenę czeka jeszcze: {now['czeka']}.", "",
                 "| Etap | AI | Wynik | Pozycje | Przetworzone | Zapytania | Neurony | Powód |", "|---|---|---|--:|--:|--:|--:|---|"]
         out += [f"| {b['etap']} | {b['ai'] or '–'} | {b['wynik']} | {b['pozycje']} | {b['przetworzone']} | {b['zapytania']} "
                 f"| {b['neurony']} | {b['powod'] or '–'} |" for b in now["paczki"]]
         lines = [f"[{b['etap']}: {b['wynik']}]\n" + "\n".join(b["lista"]) for b in now["paczki"] if b.get("lista")]
-        out += ["", "<details><summary>Tytuły (✓ przetworzone, ✗ nieprzetworzone)</summary>", "",
-                "```text", *lines, "```", "", "</details>", ""]
-    day = parse_iso(now["przebieg"]) - timedelta(hours=24)
-    out += ["### Ostatnie 24 godziny", "", "| Przebieg (czas polski) | Wysłane | Przetworzone | Nieprzetworzone | Czeka | Powód |",
-            "|---|--:|--:|--:|--:|---|"]
-    out += [f"| {parse_iso(r['przebieg']).astimezone(PL):%d.%m %H:%M} | " + " | ".join(str(r[k]) for k in _COUNTS)
-            + f" | {_reasons(r)} |" for r in runs if parse_iso(r["przebieg"]) >= day]
-    return "\n".join(out) + "\n\n"
+        out += ["", "```text", *lines, "```", ""]
+    return "\n".join([*out, "</details>"]) + "\n\n"

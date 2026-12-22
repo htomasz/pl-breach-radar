@@ -92,7 +92,7 @@ def test_refusal_switches_to_gemini_for_the_whole_run():
     assert net.who == ["cf", "gem", "gem", "gem"]       # Cloudflare pytany raz, także w następnym etapie
     j = cfg["_journal"]
     assert [b["ai"] for b in j.batches] == ["Cloudflare → Gemini", "Gemini", "Gemini"]
-    assert "| Cloudflare → Gemini | przetworzone |" in markdown([j.run()])
+    assert "| Cloudflare → Gemini | przetworzone |" in markdown(j.run(), [j.row()])
     assert items[0].extra["ai"]["attack"] == "wyciek"
 
 

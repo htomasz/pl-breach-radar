@@ -146,13 +146,20 @@ Co trafia do AI, a co nie:
   „pominięte wpisy”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (typ, sprawa, firma, dane, typ ataku).
 - test połączenia z własnym tokenem: `python -m radar.ai` (3 przykładowe wpisy, wynik na ekranie).
 
-## Dziennik wysyłki
+## Dziennik AI
 
-Po każdym przebiegu widać, co poszło do AI i czy zostało przetworzone:
+`data/ai-log.json`: jedna linia na przebieg, od najnowszego, ostatnie 7 dni, czas polski.
 
-- **GitHub**: Actions → radar → wybrany przebieg → *Summary*, na dole „Wysyłka do AI”: wynik każdej paczki z powodem
-  niepowodzenia, lista tytułów (✓ przetworzone, ✗ nieprzetworzone) i tabela przebiegów z ostatnich 24 godzin,
-- **plik**: `data/ai-log.json`, ostatnie 3 dni, od najnowszego przebiegu.
+```json
+{"data": "2026-12-22 18:23", "cloudflare": 0, "gemini": 1}
+```
+
+- `1`: AI dało w tym przebiegu przynajmniej jeden poprawny wynik (część zapytań mogła się nie udać),
+- `0`: było pytane i nie dało żadnego,
+- `null`: nie było pytane, np. Gemini, gdy Cloudflare działa, albo nie było nic do wysłania.
+
+Ta sama tabela jest na GitHubie: Actions → radar → wybrany przebieg → *Summary*. Pod nią, w „Szczegóły tego przebiegu”,
+jest wynik każdej paczki z powodem niepowodzenia i lista tytułów (✓ przetworzone, ✗ nieprzetworzone):
 
 | Wynik | Znaczenie |
 |---|---|
