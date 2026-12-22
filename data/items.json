@@ -1,5 +1,31 @@
 [
  {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Cyberattack forces Japan's Suntory to halt alcohol, food shipments",
+  "url": "https://japannews.yomiuri.co.jp/business/companies/20261211-363556/",
+  "published": "2026-12-22T18:13:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Suntory",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "5c579212c816088d"
+    ]
+   }
+  },
+  "id": "5c579212c816088d",
+  "first_seen": "2026-12-22T21:02:18+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na serwis KIR. Wyciek danych i ryzyko wyłudzenia kredytów",
@@ -2037,6 +2063,38 @@
   },
   "id": "c68f214e22d4ee6f",
   "first_seen": "2026-12-22T03:31:15+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-138442 — ServiceNow ServiceNow AI Platform: ServiceNow AI Platform Unsafe Reflection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+  "published": "2026-12-22T00:00:00+00:00",
+  "summary": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-138442",
+   "ransomware_use": false,
+   "vendor": "ServiceNow"
+  },
+  "id": "03da5e1a82be732c",
+  "first_seen": "2026-12-22T21:02:18+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-145459 — Apple iOS and iPadOS: Apple iOS and iPadOS SQL Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+  "published": "2026-12-22T00:00:00+00:00",
+  "summary": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-145459",
+   "ransomware_use": false,
+   "vendor": "Apple"
+  },
+  "id": "02695a13cdadbe42",
+  "first_seen": "2026-12-22T21:02:18+00:00"
  },
  {
   "source": "googlenews",

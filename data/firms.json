@@ -513,6 +513,12 @@
    "region": "pl",
    "v": 3
   },
+  "suntor": {
+   "name": "Suntory",
+   "sector": "produkcja",
+   "region": "swiat",
+   "v": 3
+  },
   "szpital mswi w zlocienc": {
    "name": "Szpital MSWiA w Złocieńcu",
    "sector": "zdrowie",
