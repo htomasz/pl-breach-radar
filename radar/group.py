@@ -315,6 +315,12 @@ class Groups(dict):
         super().__init__(*a)
         self.also = also or {}
 
+    def only(self, items: list[Item]) -> "Groups":
+        """Te same wątki, ale tylko dla podanych wpisów (po schowaniu powtórek)."""
+        ids = {i.id for i in items}
+        return Groups({k: v for k, v in self.items() if k in ids},
+                      also={k: v for k, v in self.also.items() if k in ids})
+
 
 def threads_of(i: Item, groups: dict[str, str]) -> list[str]:
     """Wszystkie wątki wpisu, główny pierwszy."""

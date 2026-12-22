@@ -115,7 +115,7 @@
     if (st.rw && a.dataset.kind !== "ransomware") return false;
     if (st.sev && +a.dataset.sev < st.sev) return false;
     if (st.day && a.dataset.day !== st.day) return false;
-    if (st.threads && !a.closest("details.grp")) return false;
+    if (st.threads && !a.closest("details.grp:not(.solo)")) return false;     // solo: jeden artykuł, bez powtórek
     if (st.sector && !(a.dataset.sector || "").split(" ").includes(st.sector)) return false;
     if (st.attack && a.dataset.attack !== st.attack) return false;
     if (st.fresh && !a.classList.contains("is-new")) return false;

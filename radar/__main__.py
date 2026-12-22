@@ -16,6 +16,7 @@ from .ai import Hide, classify_items, hidden, needs, recheck_items
 from .archive import Archive
 from .article import read_articles
 from .budget import Budget
+from .dedup import fresh, unique
 from .firms import Firms
 from .group import assign_groups
 from .meta import Stats, Status, safe_error
@@ -170,9 +171,12 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # strona pokazuje cały stan (retention_days); max_items to tylko bezpiecznik rozmiaru
     state_all = store.sorted()
     recent = state_all[: cfg.get("max_items", 2000)]
-    shown = [i for i in recent if not hidden(i, hide)]
-    filtered = [i for i in recent if hidden(i, hide)]
-    groups = assign_groups(shown, {**(cfg.get("grouping") or {}), "_keywords": kw})
+    # ten sam artykuł z serwisu i z Google News to na stronie jeden wpis; w stanie zostają oba
+    visible = [i for i in recent if not hidden(i, hide)]
+    shown = unique(visible)
+    filtered = unique([i for i in recent if hidden(i, hide)])
+    # wątki liczone razem z powtórkami: sprawa z jednym artykułem podanym dwa razy zachowuje wiersz i kanał RSS
+    groups = assign_groups(visible, {**(cfg.get("grouping") or {}), "_keywords": kw}).only(shown)
     render_all(shown, out, os.getenv("SITE_URL", ""), groups,
                ctx={"status": status.data, "stats": stats.data, "filtered": filtered,
                     "ai_waiting": sum(needs(i) and not i.extra.get("ai") and not i.extra.get("ai_fail") for i in recent) if ai_cfg.get("enabled") else 0,
@@ -183,12 +187,14 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
                     "schedule": {**(cfg.get("schedule") or {}),
                                  **({"minutes": mins} if (mins := cron_minutes(
                                      Path(__file__).resolve().parent.parent / ".github/workflows/radar.yml")) else {})}})
-    log.info("nowych: %d, do archiwum: %d, odrzuconych filtrem: %d (przywróconych: %d), na stronie: %d z %d, "
-             "błędów źródeł: %d", len(new_total), archived, refiltered, len(back), len(shown), len(state_all), errors)
+    log.info("nowych: %d, do archiwum: %d, odrzuconych filtrem: %d (przywróconych: %d), na stronie: %d z %d "
+             "(powtórek: %d), błędów źródeł: %d", len(new_total), archived, refiltered, len(back), len(shown),
+             len(state_all), len(visible) - len(shown), errors)
 
     # przy pierwszym uruchomieniu nie spamujemy całą historią
     if do_notify and not first_run:
         new_total = [i for i in new_total if not hidden(i, hide)]   # bez poradników i reklam
+        new_total = fresh(new_total, [i for i in state_all if not hidden(i, hide)])     # i bez powtórek
         new_total.sort(key=lambda i: i.published_dt, reverse=True)
         notify(new_total, session)
     # na końcu, gdy strona jest gotowa: porównanie modeli, tylko bez zaległości i w granicach bezpiecznika

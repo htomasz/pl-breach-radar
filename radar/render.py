@@ -15,6 +15,7 @@ from .ai import hidden
 from .archive import public_row
 from .badges import write_badges
 from .companies import Companies, slug
+from .dedup import unique
 from .group import headline, members_of, threads_of
 from .leak import leaked
 from .meta import quiet
@@ -418,7 +419,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     sources_cfg = ctx.get("sources") or []
     status = ctx.get("status") or {}
     # heatmapa i panel ransomware: cały stan, także gdy max_items przytnie listę
-    state = [i for i in ctx.get("state") or items if not hidden(i, ctx.get("hide") or ())]
+    state = unique([i for i in ctx.get("state") or items if not hidden(i, ctx.get("hide") or ())])
     sev = {i.id: item_severity(i, sev_cfg) for i in items}
     names = sector_names(ctx.get("sectors"))
     sectors = assign_sectors(items, ctx.get("sectors"), ctx.get("firms"), groups)
@@ -440,7 +441,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         gsect, gatk = _group_tags(g, grp, sectors, ctx.get("firms"), names)
         inner = "".join(art(x, show_date=True, skip={*gsect, gatk}, in_group=True, dup=groups[x.id] != g) for x in grp)
         return (
-            f'<details class="grp" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
+            f'<details class="grp{"" if len(grp) > 1 else " solo"}" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
             f'<span class="t" data-ts="{_ts(grp[0].published)}">{grp[0].published_dt:%H:%M}</span><span class="c">'
             f'<span class="gh"><span class="chev">▶</span><span class="gname">{escape(g)}</span>'
             f'<span class="cnt">×{len(grp)}</span>{_sev_badge(gsev)}'
@@ -481,7 +482,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     n_rw = sum(1 for i in items if i.kind == "ransomware")
     status_html, okc = _status_panel(status, sources_cfg)
     ok_all = okc == len(sources_cfg)
-    n_threads = sum(any(in_scope(regions[x.id]) for x in m) for m in members.values())
+    n_threads = sum(len(m) > 1 and any(in_scope(regions[x.id]) for x in m) for m in members.values())
     n_kev = sum(regions[i.id] == KEV for i in items)
     n_world = len(items) - len(local) - n_kev
     stats_tiles = (
@@ -633,7 +634,7 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     history = {i.id: i for i in (archive.items() if archive else [])}
     history.update({i.id: i for i in state})
     companies = Companies(ctx.get("companies_path")).build(
-        [i for i in history.values() if not hidden(i, ctx.get("hide") or ())], ctx.get("cfg"))
+        unique([i for i in history.values() if not hidden(i, ctx.get("hide") or ())]), ctx.get("cfg"))
     ctx = {**ctx, "companies": companies, "regions": regions, "site_url": site_url}
     write_json(items, out_dir / "items.json", groups, sev, sectors, companies.kinds_of, regions)
     write_csv(items, out_dir / "items.csv", groups, sev, sectors, companies.kinds_of, regions)
@@ -650,7 +651,7 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     hist = {i.id: i for i in (archive.items(archive.months()[-4:]) if archive else [])}
     hist.update({i.id: i for i in state})
     hist = {k: i for k, i in hist.items() if not hidden(i, ctx.get("hide") or ())}
-    ws = weeks(list(hist.values()), ctx.get("cfg") or {"sectors": ctx.get("sectors"),
+    ws = weeks(unique(list(hist.values())), ctx.get("cfg") or {"sectors": ctx.get("sectors"),
                                                        "severity": ctx.get("severity")})
     write_weekly_rss(ws, out_dir / "weekly.xml", site_url)
     subpage(out_dir / "weekly.html", "Wycieki danych w Polsce tydzień po tygodniu",

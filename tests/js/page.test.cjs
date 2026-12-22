@@ -110,3 +110,13 @@ test("stare dane: ostrzeżenie zamiast zielonej aktualizacji", () => {
   assert.ok($("#live").classList.contains("old"));
   assert.equal($("#next").hidden, true);
 });
+
+test("„głośne sprawy” pomijają wiersz firmy z jednym artykułem (solo)", () => {
+  page({ body: (b) => b.querySelector("#feed details.grp").classList.add("solo") });
+  cmd("threads");
+  assert.equal(visible().length, 0);
+  w.close();
+  page();
+  cmd("threads");
+  assert.equal(visible().length, 2);
+});

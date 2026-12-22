@@ -39,7 +39,8 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 radar@pl-breach:~$ ./radar --whoami
 [+] 55 źródeł           : polskie serwisy security, portale tech, Google News, zagraniczne media,
                          ransomware.live, HIBP, CISA KEV, CERT Polska
-[+] deduplikacja       : po znormalizowanym URL (bez utm_*, fbclid, końcowych /)
+[+] deduplikacja       : po znormalizowanym URL (bez utm_*, fbclid, końcowych /); ten sam artykuł
+                         z serwisu i z Google News = jeden wpis
 [+] filtr              : słowa kluczowe w tytule + wykluczenia poradników i promocji
 [+] grupowanie         : ORLEN / Orlenu / Orlenie → jeden wątek, zwijany (też artykuły EN)
 [+] sektory            : #finanse #energetyka #zdrowie #administracja … → filtr :sector

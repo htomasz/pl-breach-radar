@@ -7,9 +7,10 @@
 ```
 .
 ├── radar/
-│   ├── __main__.py     # pętla: fetch → filter → translate → ai → group → render → notify
+│   ├── __main__.py     # pętla: fetch → filter → translate → ai → dedup → group → render → notify
 │   ├── sources.py      # parsery RSS / ransomware.live / HIBP, filtry, wykluczenia
 │   ├── group.py        # wątki: po firmie od AI (okno czasowe) albo po nazwach własnych
+│   ├── dedup.py        # ten sam artykuł z serwisu i z Google News = jeden wpis na stronie
 │   ├── ai.py           # klasyfikacja AI: incydent/poradnik/reklama + firma (Cloudflare)
 │   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)
 │   ├── sector.py       # lista branż; słowa kluczowe, gdy firma nieznana
