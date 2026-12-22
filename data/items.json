@@ -1,5 +1,29 @@
 [
  {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/pse-polskie-sieci-energetyczne-hakerzy-energetyka-bezpieczenstwo-cyberbezpieczenstwo",
+  "published": "2026-12-22T15:58:00+00:00",
+  "summary": "Polskie Sieci Energetyczne (PSE) padły wczoraj po południu ofiarą cyberataku. Jak podkreśla wiceminister cyfryzacji Dariusz Standerski, atak ten nie był powiązany z tym na Orlen i ich cele były całkowicie różne. Widocznym skutkiem ataku na szczęście nie było działanie sieci elektroenergetycznej, a problemy z działaniem strony PSE. Widocznym, acz łatwym do przeoczenia, ponieważ serwis ten nawet na…",
+  "kind": "news",
+  "extra": {},
+  "id": "6e0cf31b16285205",
+  "first_seen": "2026-12-22T16:00:54+00:00"
+ },
+ {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”",
+  "url": "https://www.rmf24.pl/fakty/ekonomia/news-cyberatak-na-krajowa-izbe-rozliczeniowa-naruszenie-poufnosci,nIdn,1031444",
+  "published": "2026-12-22T15:54:00+00:00",
+  "summary": "Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”",
+  "kind": "news",
+  "extra": {},
+  "id": "bbefab1deb5941ca",
+  "first_seen": "2026-12-22T16:01:16+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "600 tys. podatników, 27 tys. kont. Co wyciekło z belgijskiego fiskusa?",

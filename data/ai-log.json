@@ -1,6 +1,81 @@
 {
  "przebiegi": [
   {
+   "czeka": 61,
+   "neurony": 0.0,
+   "nieprzetworzone": 31,
+   "paczki": [
+    {
+     "etap": "nowe wpisy",
+     "lista": [
+      "✗ Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie",
+      "✗ Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”",
+      "✗ 600 tys. podatników, 27 tys. kont. Co wyciekło z belgijskiego fiskusa?",
+      "✗ Cyberatak na polską energetykę. Nie wierzę, że możemy spać spokojnie",
+      "✗ Cyberatak na Orlen i Tauron. Ile kosztuje utrata ciągłości działania?",
+      "✗ Ponad 20 tys. zł kary od UODO dla lekarza wystawiającego recepty na osobę, która nie była jego pacje",
+      "✗ Cyberatak w Krajowej Izbie Rozliczeniowej. Mogły wyciec dokumenty tożsamości i numery PESEL",
+      "✗ Kolejne wycieki danych Polaków. Co zrobić, żeby nikt nie ukradł nam tożsamości?",
+      "✗ Cyberatak na Krajową Izbę Rozliczeniową. Wyciekły numery PESEL, dane z dokumentów tożsamości i infor",
+      "✗ UODO: 56,6 tys. zł kary za naruszenia związane z IOD",
+      "✗ Zamiast starych gier pobierał się wirus. Jedna z najpopularniejszych stron z ROM-ami została zhakowa",
+      "✗ PESEL w wycieku z MyDr i Qbusoft: co teraz zrobić i dlaczego to ważniejsze, niż myślisz",
+      "✗ Prezes Orlenu: Nie doszliśmy do stuprocentowej sprawności po cyberataku",
+      "✗ Cyberatak był „dobrą nauczką”? Fąfara przyznaje: nie odzyskaliśmy 100 proc. sprawności",
+      "✗ Wyciek danych klientów w znanej sieci sklepów. Uważaj na te wiadomości"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany",
+     "pozycje": 15,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    },
+    {
+     "etap": "zaległe wpisy",
+     "lista": [
+      "✗ Ponad 31 tys. kary od prezesa UODO dla administratora lexspace.pl i adwokatura.info",
+      "✗ Chińska platforma, polski interes. Po wycieku danych Prezes UODO interweniuje u Prokuratora Generaln",
+      "✗ Był nakaz, jest kara za nieprzestrzeganie decyzji Prezesa UODO",
+      "✗ Nagrywał sąsiadów mimo zakazu i przekazywał materiały policji. UODO uznał, że naruszył RODO",
+      "✗ Miliony Polaków poszkodowane. Po nowym wycieku danych medycznych PUODO zapowiada kontrolę",
+      "✗ Z Medyc wyciekły dane kontaktowe i numery PESEL. Będzie kontrola",
+      "✗ MikroTrick: analiza techniczna, proces ujawnienia i zastosowanie agentów LLM",
+      "✗ Dodatkowe kontrole UODO w podmiotach sektora ochrony zdrowia",
+      "✗ \"UODO rusza w kraj” – trzy aktywne dni w Kluczborku, Opolu i Wrocławiu za nami",
+      "✗ OD AI ACT DO KRAJOWYCH REGULACJI – webinarium UODO",
+      "✗ Nowości od CERT Polska - premiera wiedza.cert.pl i nowa funkcja w moje.cert.pl",
+      "✗ Pełne ręce roboty w UODO. Rekordowy wzrost naruszeń i kar",
+      "✗ SPZOZ Warszawa-Ursynów: Atak na sieć przychodni w Warszawie. Możliwy wyciek danych",
+      "✗ Sprawozdanie z działalności Prezesa UODO w roku 2025",
+      "✗ Zdrowit S.A.: Cyberatak na Zdrowit. Spółka potwierdza"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany",
+     "pozycje": 15,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    },
+    {
+     "etap": "dane z artykułów",
+     "lista": [
+      "✗ Hakerzy uderzyli w dostawcę baz danych. Zagrożone bezpieczeństwo klientów"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany",
+     "pozycje": 1,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    }
+   ],
+   "przebieg": "2026-12-22T16:03:26+00:00",
+   "przetworzone": 0,
+   "wyslane": 31,
+   "zapytania": 3
+  },
+  {
    "czeka": 59,
    "neurony": 0.0,
    "nieprzetworzone": 31,
