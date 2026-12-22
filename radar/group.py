@@ -16,6 +16,8 @@ Heurystyka:
   prawie zawsze stoi to samo drugie słowo — dwa słowa (Trend Micro, Wizz Air),
 - wpisy, dla których AI (radar/ai.py) podało firmę, grupuje się po tej firmie, w oknie czasowym
   (window_days, domyślnie 7 dni przerwy) — reguły powyżej działają dla reszty i gdy AI nie działa,
+- wpisy, o których wiadomo, której sprawy dotyczą (extra["ai"]["cases"], radar/cases.py), grupuje się po tej sprawie:
+  druga wpadka tej samej firmy to osobny wątek, a wpis bez nazwy firmy może należeć do wątku z nazwą,
 - przetłumaczone wpisy (EN → PL) liczą też oryginalny tytuł, a wpis bez nazwy w tytule
   („Polscy giganci energetyczni…”) dołącza do istniejącej grupy, jeśli jej nazwa jest
   w oryginalnym tytule albo na początku opisu („Orlen and Tauron have been hit…”).
@@ -381,9 +383,14 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
     window = timedelta(days=cfg.get("window_days", 7))
     aliases = {stem(fold(k)): v for k, v in (cfg.get("aliases") or {}).items()}
 
-    news = [i for i in items if i.kind == "news"]
+    from .cases import Cases            # tutaj, bo cases.py korzysta z tego modułu
+    known = [i for i in items if i.kind == "news" and (i.extra.get("ai") or {}).get("cases")]
+    cased = {i.id for i in known}
+    registry = sorted(Cases(known).all.values(), key=lambda c: (c.last, c.key), reverse=True)
+
+    news = [i for i in items if i.kind == "news" and i.id not in cased]
     firm = {i.id: names for i in news if (names := split_firms((i.extra.get("ai") or {}).get("firm")))}
-    canon = canon_keys({firm_key(n) for names in firm.values() for n in names})
+    canon = canon_keys({firm_key(n) for names in [*firm.values(), *(split_firms(c.firm) for c in registry)] for n in names})
     by_key: dict[tuple, list[Item]] = defaultdict(list)
     forms: dict[tuple, Counter] = defaultdict(Counter)
     keys: dict[str, list[tuple]] = {}             # firmy wpisu, w kolejności z artykułu
@@ -405,21 +412,41 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
         mine = [k for k in keys[i.id] if (i.id, k) in solid]
         return key in mine if mine else key == keys[i.id][0]
 
+    def near(i: Item, cl: list[Item]) -> bool:
+        return cl[0].published_dt - window <= i.published_dt <= cl[-1].published_dt + window
+
     # klastry: ta sama firma, kolejne wpisy nie dalej niż `window` od poprzedniego
     clusters = []    # (klucz, etykieta, członkowie)
     used_labels: set[str] = set()
+
+    def named(name: str, start) -> str:
+        """Etykieta wątku; druga sprawa tej samej firmy dostaje datę początku."""
+        key = firm_key(name)
+        label = (aliases.get(key[0]) if len(key) == 1 else None) or name
+        if label.isupper() and len(label) > 4 and " " not in label:
+            label = label.capitalize()            # TAURON → Tauron, jak w regułach
+        if label in used_labels:
+            label = f"{label} ({start:%d.%m})"
+        base, n = label, 2
+        while label in used_labels:
+            label, n = f"{base} #{n}", n + 1
+        used_labels.add(label)
+        return label
+
+    for c in registry:                            # od najnowszej: ona ma etykietę bez daty
+        key = firm_key(c.firm) if c.firm else ()
+        clusters.append((canon.get(key, key), named(c.name, c.first), sorted(c.items, key=lambda i: i.published_dt)))
+    n_cases = len(clusters)
     for key, parts in split.items():
         name = best_form(forms[key], key)                          # ta sama nazwa we wszystkich wątkach firmy
         kept = [k for cl in parts if (k := [i for i in cl if keeps(i, key)])]
-        for n, cl in enumerate(reversed(kept)):                    # najnowszy klaster bez daty w nazwie
-            label = aliases.get(key[0]) if len(key) == 1 and key[0] in aliases else None
-            label = label or name
-            if label.isupper() and len(label) > 4 and " " not in label:
-                label = label.capitalize()        # TAURON → Tauron, jak w regułach
-            if n or label in used_labels:
-                label = f"{label} ({cl[0].published_dt:%d.%m})"
-            used_labels.add(label)
-            clusters.append((key, label, cl))
+        for cl in reversed(kept):                                  # najnowszy klaster bez daty w nazwie
+            # wpisy ze starszą oceną, bez wskazanej sprawy: dołączają do znanej sprawy tej firmy
+            if hit := next((c for c in clusters[:n_cases] if c[0] == key and any(near(i, c[2]) for i in cl)), None):
+                hit[2].extend(cl)
+                hit[2].sort(key=lambda i: i.published_dt)
+                continue
+            clusters.append((key, named(name, cl[0].published_dt), cl))
 
     result: dict[str, str] = {}
     also: dict[str, list[str]] = {}
@@ -430,11 +457,8 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
             else:
                 result[i.id] = label
 
-    def near(i: Item, cl: list[Item]) -> bool:
-        return cl[0].published_dt - window <= i.published_dt <= cl[-1].published_dt + window
-
     # reszta: reguły; grupa z reguł o tej samej firmie (Tauron) dołącza do klastra AI
-    rest = [i for i in items if i.id not in firm]
+    rest = [i for i in items if i.id not in firm and i.id not in cased]
     by_id = {i.id: i for i in rest}
     for iid, lbl in _rule_groups(rest, cfg).items():
         it = by_id[iid]

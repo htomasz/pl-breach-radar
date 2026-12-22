@@ -11,10 +11,10 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import compare
+from . import compare, ratings
 from .ai import Hide, classify_items, hidden, needs, recheck_items
 from .archive import Archive
-from .article import read_articles
+from .article import Reader, domains, openings, read_articles
 from .budget import Budget
 from .dedup import fresh, unique
 from .firms import Firms
@@ -142,23 +142,26 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # tłumaczenie wpisów ze źródeł z lang != pl (tylko nieprzetłumaczonych, wynik zostaje w stanie)
     langs = {s["id"]: s.get("lang", "pl") for s in cfg["sources"]}
     translate_items(store.sorted(), langs, session)
-    # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
+    # AI (Cloudflare Workers AI): nowy wyciek, dalszy ciąg znanej sprawy, kara czy nic z tego — tylko nowe wpisy, wynik w stanie
     ai_cfg = dict(cfg.get("ai") or {})
     ai_cfg["_budget"] = budget = Budget(state.parent / "ai-usage.json", ai_cfg)
     ai_cfg["_backup"] = backup = Gemini.build(ai_cfg.get("fallback"))     # None bez GEMINI_API_KEY
     ai_cfg["_journal"] = journal = Journal(state.parent / "ai-log.json")
-    # rated= tylko gdy bliźniak (ten sam tytuł z innego źródła) jest już oceniony w stanie
-    classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
-                   rated=[i for i in store.sorted() if i.extra.get("ai")])
-    # jednorazowo: wpisy ze starszą oceną, potem archiwum; po przejściu całości nic już tu nie trafia
+    ai_cfg["_leads"] = openings(cfg.get("articles"), reader := Reader(domains(cfg.get("articles"))))
     archived_news = [i for i in archive.items() if i.kind == "news"]
     archived_news.sort(key=lambda i: i.published_dt, reverse=True)
+    if ai_cfg.get("enabled"):       # ręczne oceny (radar/ratings.json) wygrywają z AI, także w archiwum
+        archive.add([i for i in ratings.apply(store.sorted() + archived_news) if i.id not in store.items])
+    # rated: bliźniaki i lista znanych spraw (sprawa może zaczynać się w archiwum)
+    classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
+                   rated=[i for i in store.sorted() + archived_news if i.extra.get("ai")])
+    # jednorazowo: wpisy ze starszą oceną, potem archiwum; po przejściu całości nic już tu nie trafia
     checked = recheck_items([i for i in store.sorted() if i.extra.get("ai")] + archived_news, ai_cfg, session)
     archive.add([i for i in checked if i.id not in store.items])
     hide = Hide.build(ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else [], store.sorted())
     # jakie dane wyciekły: początek artykułu z dozwolonych serwisów; zostaje tylko lista rodzajów, nigdy tekst
     try:
-        read_articles(store.sorted(), cfg.get("articles"), ai_cfg, session, hide)
+        read_articles(store.sorted(), cfg.get("articles"), ai_cfg, session, hide, reader=reader)
     except Exception as e:          # dodatek — nie może zatrzymać radaru
         log.warning("rodzaje danych z artykułów: %s", type(e).__name__)
     # branża: AI pytane raz o każdą nową firmę, wynik w data/firms.json

@@ -110,7 +110,15 @@ table.st{width:100%;border-collapse:collapse;font:12px/1.6 var(--mono);margin:8p
 .dchev,.chev{display:inline-block;transition:transform .15s}
 .dayg[open]>.day .dchev,.grp[open] .chev{transform:rotate(90deg)}
 .day .dcnt{order:3;color:var(--dim)}.day:hover{color:var(--fg)}
+.day .dnew{order:1;color:var(--new)}
 .dbody{padding-bottom:8px}
+.later{margin:8px 0 4px;border-left:1px dashed var(--line)}
+.later>summary{list-style:none;cursor:pointer;user-select:none;padding:7px 12px;font:12px var(--mono);color:var(--mut);border-radius:0 6px 6px 0}
+.later>summary::-webkit-details-marker{display:none}.later>summary:hover{color:var(--fg)}
+.later[open]>summary .dchev{transform:rotate(90deg)}.later>summary .dchev{margin-right:8px}
+.later>article,.later>.grp{margin-left:12px}
+.stan{font:11px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
+.stan.new{color:var(--new);border-color:currentColor}.gh .stan{margin:0}
 
 article,.grp>summary{display:grid;grid-template-columns:78px 1fr;gap:0 14px;padding:10px 12px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
 article{content-visibility:auto;contain-intrinsic-size:auto 80px}

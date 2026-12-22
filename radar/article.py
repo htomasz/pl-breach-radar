@@ -30,9 +30,11 @@ import requests
 
 from .ai import _INJECTION, _rows, _twin_key, connect, hidden, no_schema, reason
 from .budget import LimitReached
+from .cases import clip
 from .journal import NO_KEYS, Journal
 from .leak import KINDS, leaked, validate
 from .models import Item
+from .prompt import LEAD_LIMIT
 from .robots import Robots
 from .sources import _is_public, clean_text, time_limit
 
@@ -108,6 +110,7 @@ class Reader:
         self.domains, self.timeout = doms, timeout
         self.robots: dict[str, Robots | None] = {}
         self.last: dict[str, float] = {}
+        self.read: dict[str, str] = {}          # tekst przeczytany w tym przebiegu: drugi raz o niego nie prosimy
 
     def _get(self, url: str, limit: int, check=None) -> tuple[int, dict, bytes, str]:
         """(status, nagłówki, treść do limitu, adres końcowy). check(url) dodatkowo przed każdym zapytaniem."""
@@ -161,6 +164,8 @@ class Reader:
 
     def text(self, url: str) -> str:
         """Początek artykułu jako zwykły tekst."""
+        if url in self.read:
+            return self.read[url]
         with time_limit(PAGE_SECONDS):
             status, head, body, _ = self._get(url, MAX_PAGE, self._permitted)
             if status in (401, 402, 403, 404, 410, 451):
@@ -176,7 +181,8 @@ class Reader:
                 html = body.decode(m.group(1) if m else "utf-8", "replace")
             except LookupError:
                 html = body.decode("utf-8", "replace")
-            return lead_text(html)
+            self.read[url] = lead_text(html)
+            return self.read[url]
 
 
 # ───────────────────────────── treść ─────────────────────────────
@@ -307,6 +313,33 @@ def wants(i: Item, doms: frozenset[str], hide=()) -> bool:
     a, lead = i.extra.get("ai") or {}, i.extra.get("lead") or {}
     return (i.kind == "news" and a.get("cat") == "incydent" and lead.get("v") != VERSION
             and lead.get("tries", 0) < MAX_TRIES and allowed(i.url, doms) and not leaked(i) and not hidden(i, hide))
+
+
+def openings(cfg: dict, reader: Reader):
+    """→ f(wpisy) = {id: początek artykułu} dla wpisów bez opisu (radar/ai.py): z samego tytułu trudno poznać, czy to nowy
+    wyciek. Te same zasady i ten sam limit co przy czytaniu rodzajów danych. Tekst zostaje w pamięci."""
+    left = [int((cfg or {}).get("max_per_run", 12)) if (cfg or {}).get("enabled", False) else 0]
+    end = [None]
+
+    def get(items: list[Item]) -> dict[str, str]:
+        out = {}
+        end[0] = end[0] or time.monotonic() + STAGE_SECONDS
+        for i in items:
+            about = clip(i.summary)
+            if left[0] <= 0 or time.monotonic() > end[0]:
+                break
+            if (about and about != i.title) or not allowed(i.url, reader.domains):
+                continue
+            left[0] -= 1
+            try:
+                text = reader.text(i.url)
+            except Exception as e:      # zakaz serwisu, sieć, zepsuty HTML: pytamy bez tego
+                log.info("początek artykułu niedostępny (%s): %s", type(e).__name__, urlsplit(i.url).hostname)
+                continue
+            if text and not _INJECTION.search(text):
+                out[i.id] = " ".join(text.split())[:LEAD_LIMIT]
+        return out
+    return get
 
 
 def copy_twins(items: list[Item]) -> int:

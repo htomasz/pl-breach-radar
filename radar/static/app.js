@@ -122,6 +122,7 @@
     return true;
   }
 
+  const noweSprawy = (n) => n === 1 ? "nowa sprawa" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe sprawy" : "nowych spraw";
   const plural = (n) => n === 1 ? "wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "wpisy" : "wpisów";
 
   function apply() {
@@ -134,7 +135,16 @@
       $(".cnt", d).textContent = "×" + vis;
       if (act && vis && (st.q || st.day)) d.open = true;   // w trybie "tylko wątki" zostają zwinięte — lista spraw
     });
+    // dalszy ciąg znanych spraw: zwinięty, chyba że ktoś czegoś szuka (sam zakres czasu to za mało)
+    const looking = !!(st.q || st.src || st.sev || st.rw || st.threads || st.sector || st.attack || st.fresh);
+    $$("#feed details.later").forEach((d) => {
+      const vis = $$(":scope>article:not([hidden]),:scope>details.grp:not([hidden])", d).length;
+      d.hidden = !vis; d.open = looking && !!vis;
+      $(".lcnt", d).textContent = "(" + vis + ")";
+    });
     $$("#feed details.dayg").forEach((d) => {
+      const fresh = $$("[data-new]:not([hidden])", d).length;
+      $(".dnew", d).textContent = fresh ? fresh + " " + noweSprawy(fresh) : "";
       const shown = $$("article:not([hidden])", d), vis = single(shown) || shown.length;
       d.hidden = !vis;
       d.classList.toggle("has-new", shown.some((a) => a.classList.contains("is-new")));

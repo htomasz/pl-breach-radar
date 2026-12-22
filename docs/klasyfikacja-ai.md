@@ -2,11 +2,45 @@
 
 [← README](../README.md)
 
-Każdy nowy news trafia raz do małego modelu na Cloudflare Workers AI (darmowe 10 000 neuronów
-dziennie, Cloudflare nie trenuje na tych danych). Model ocenia, czy to **incydent**, **poradnik**,
-**reklama** czy **inne**, i podaje poszkodowaną firmę. Poradniki, reklamy i „inne” (premiery gier, polityka) znikają z listy, RSS
-i powiadomień (do podejrzenia w panelu „odfiltrowane” pod listą), a wpisy o tej samej firmie
-łączą się w jeden wątek, jeśli dzieli je najwyżej `grouping.window_days` dni.
+Radar odróżnia **nowe wycieki** od **dalszego ciągu znanych spraw**. Każdy nowy news dostaje jedną ocenę:
+
+| Kod | Znaczenie | Na stronie |
+|---|---|---|
+| WYCIEK | nowe zdarzenie, dane wyciekły albo mogły wyciec | na górze dnia, „nowa sprawa” |
+| ATAK | nowe włamanie lub awaria, bez mowy o danych | na górze dnia, „nowa sprawa” |
+| DALEJ | kolejny artykuł o znanej sprawie | w wątku tej sprawy, zwinięty |
+| KARA | kara, wyrok, odszkodowanie | zwinięta część dnia |
+| NIE | porady, statystyki, reklama, nie na temat | panel „odfiltrowane” |
+
+Kolejność, od najtańszej:
+
+1. **Ręczna ocena** z [`radar/ratings.json`](../radar/ratings.json). Wygrywa ze wszystkim. Claude ocenił tak 2026-12-22 wszystkie
+   wpisy ze strony i archiwum, więc AI dostaje tylko nowe. Pomyłkę AI poprawisz, dopisując tam wiersz (opis pól: `radar/ratings.py`).
+2. **Ten sam tytuł** w innym źródle: ocena jest przepisywana.
+3. **Reguły** (`radar/cases.py`): tytuł wymienia tylko znane, bieżące sprawy → DALEJ; oczywiste statystyki → NIE. Każda wątpliwość
+   („kolejny atak”, obca nazwa w tytule, kara, nowy rodzaj danych) oddaje wpis AI.
+4. **AI**: mały model na Cloudflare Workers AI (darmowe 10 000 neuronów dziennie, Cloudflare nie trenuje na tych danych),
+   a gdy nie odpowie, Google Gemini.
+
+**Pytanie do AI** (`radar/prompt.py`). Wejście jest tanie, wyjście drogie, więc pytanie ma dużo podpowiedzi, a odpowiedź to
+jedna krótka linia na wpis. Zasady są wspólne, układ osobny dla Llamy (kroki i przykłady tekstem) i dla Gemini (znaczniki XML, dane
+przed zadaniem):
+
+```
+ZNANE SPRAWY
+S1 | KIR = Krajowa Izba Rozliczeniowa | od 22.12 | wyciek: pesel, dowod | 13 wpisów, ostatni 22.12
+NOWE WPISY
+W1 | 22.12 17:05 | CyberDefence24
+T: tytuł
+A: opis albo początek artykułu
+Podobne: S1
+```
+
+Odpowiedź: `W1 | DALEJ | S1`, `W2 | WYCIEK | Firma | pesel, adres`, `W3 | NIE`.
+
+**Kod nie ufa odpowiedzi** (`radar/ai.py` → `resolve`): liczy się tylko kod z listy i numer sprawy z tego pytania, a firma musi być we wpisie.
+Wpis bez nazwy firmy dostaje znacznik „prawdopodobnie ta sprawa” i nie trafia na jej stronę. Gdy AI wskaże znaną sprawę, a w tytule stoi obca
+nazwa, wpis zostaje osobno na wierzchu.
 
 **Konfiguracja Cloudflare krok po kroku** (ok. 5 minut, bez karty płatniczej):
 
@@ -28,14 +62,14 @@ i powiadomień (do podejrzenia w panelu „odfiltrowane” pod listą), a wpisy 
    - **Docker / LXC / lokalnie**: zmienne środowiskowe `CF_AI_TOKEN` i `CF_ACCOUNT_ID` — szczegóły
      w [wdrozenie.md](wdrozenie.md). Plik `.env` jest w `.gitignore`, więc nie trafi do repo.
 6. Sprawdź połączenie (lokalnie, z ustawionymi zmiennymi): `python -m radar.ai` → trzy przykładowe
-   wpisy powinny wyjść jako *incydent*, *poradnik* i *reklama*. W GitHub Actions w logu kroku
-   „Zbierz źródła” szukaj linii `AI: sklasyfikowano N z M wpisów` i `AI: diagnostyka …`.
+   wpisy powinny wyjść jako *wyciek*, *nie* i *nie*. W GitHub Actions w logu kroku
+   „Zbierz źródła” szukaj linii `AI: oceniono N z M wpisów` i `AI: diagnostyka …`.
 
-Bez sekretów albo przy awarii / wyczerpaniu limitu radar działa jak dotąd (grupowanie regułami),
-a niesklasyfikowane wpisy czekają na kolejny przebieg. Wynik modelu jest ściśle walidowany: firma musi
+Bez sekretów albo przy awarii / wyczerpaniu limitu radar działa na samych regułach,
+a nieocenione wpisy czekają na kolejny przebieg. Wynik modelu jest ściśle walidowany: firma musi
 występować w tytule/opisie wpisu, a z odpowiedzi nie są brane żadne linki ani HTML.
 
-**Branże firm.** Po klasyfikacji radar pyta AI o branżę firm, których jeszcze nie ma w `data/firms.json`
+**Branże firm.** Po ocenie radar pyta AI o branżę firm, których jeszcze nie ma w `data/firms.json`
 (nazwa + do trzech tytułów). Każda firma jest sprawdzana raz, także gdy odpowiedź brzmi „nie wiem”;
 usunięcie jej z pliku oznacza pytanie od nowa. Model nie szuka w internecie, więc przy małych firmach
 może się mylić. Wyłączenie: `ai.sectors: false`.
@@ -60,11 +94,13 @@ na podstawie wersji z dłuższym opisem, a drugi wpis dostaje tę samą ocenę.
 
 **Pomiar trafności.** `tests/ocena/wpisy.json` to prawdziwe wpisy z ręcznie ustaloną poprawną odpowiedzią.
 Po zmianie promptu albo modelu uruchom **Actions → ocena AI → Run workflow** (można podać inny model)
-albo lokalnie `python -m radar.evaluate`. Wynik: ile kategorii, firm i typów ataku się zgadza oraz lista pomyłek.
+albo lokalnie `python -m radar.evaluate`. Wynik: „nowe widoczne” (najważniejsze: ile nowych spraw zostało na wierzchu),
+„powtórki zwinięte”, zgodność typu, firmy i danych oraz lista pomyłek. Mierzone jest samo AI, bez reguł.
 Jeden pomiar zużywa zwykle ok. 1000–1500 neuronów (szacunek, poza dziennym bezpiecznikiem radaru), niczego nie zapisuje i nie zmienia strony. Gdy radar pomyli się na stronie,
 dopisz ten wpis do wzorca.
 
-**W razie wątpliwości wpis zostaje na liście.** „Inne”, które mówi wprost o ataku albo kradzieży danych
+**W razie wątpliwości wpis zostaje na liście.** NIE nie ukrywa wpisu, gdy tytuł mówi o ataku i wymienia znaną ofiarę albo coś, co się stało
+(„wyciekły dane…”). Starsze oceny (przed wersją 5) mają własne kategorie: „inne”, które mówi wprost o ataku albo kradzieży danych
 (np. narada rządu po cyberataku), nie jest ukrywane. „Poradnik” też nie, gdy jego tytuł mówi o ataku i wymienia znaną już ofiarę, pisze o czymś,
 co się stało („wyciekły dane…”), albo gdy model sam podał przy nim rodzaj ataku.
 
@@ -100,13 +136,14 @@ radar zadaje to samo pytanie modelowi Gemini 3.5 Flash-Lite. Bez sekretu `GEMINI
 ## Co trafia do AI
 
 Co trafia do AI, a co nie:
-- **trafia**: tylko publiczne nagłówki, data i początek opisu (do 300 znaków) newsów z feedów — te same,
-  które są na stronie; prompt i format: [`radar/ai.py`](../radar/ai.py) (`SYSTEM`),
-- **trafia** też początek publicznego artykułu z serwisu z listy `articles.domains`, gdy nie wiadomo, jakie dane wyciekły,
+- **trafia**: tylko publiczne nagłówki, data i początek opisu (do 300 znaków) newsów z feedów oraz lista znanych
+  spraw (nazwa, data, rodzaje danych), czyli to, co jest na stronie; prompt i format: [`radar/prompt.py`](../radar/prompt.py),
+- **trafia** też początek publicznego artykułu z serwisu z listy `articles.domains`, gdy wpis nie ma opisu (do 300 znaków)
+  albo nie wiadomo, jakie dane wyciekły,
 - **nie trafia**: wpisy z leak site'ów ransomware, CISA KEV i Twoje zgłoszenia z `reported/`,
   żadne sekrety ani dane z repo,
 - strona mówi o tym wprost: gdy AI cokolwiek oceniło, w nagłówku jest informacja z linkiem do panelu
-  „odfiltrowane”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (kategoria, firma, data, typ ataku).
+  „odfiltrowane”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (typ, sprawa, firma, dane, typ ataku).
 - test połączenia z własnym tokenem: `python -m radar.ai` (3 przykładowe wpisy, wynik na ekranie).
 
 ## Dziennik wysyłki

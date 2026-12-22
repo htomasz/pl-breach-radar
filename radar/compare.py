@@ -26,25 +26,26 @@ MAX_SECONDS = 300      # job ma 20 minut; wolny model nie może zatrzymać publi
 
 
 def estimate(model: str, rows: list, batch: int) -> float:
-    n = len(rows)
-    text = sum(len(str(r)) for r in ai._payload([it for it, _ in rows]))
-    tok_in = tokens(ai.SYSTEM) * -(-n // batch) + tokens(" " * text)
-    return neurons(model, tok_in, 60 * n + (ai.OPTIONS.get(model, {}).get("extra_tokens", 0) * -(-n // batch)) // 2)
+    todo = evaluate.parts(rows, batch)
+    text = sum(len(ai.prompt.build(b, ai.Cases(before)).text) + len(ai.prompt.SYSTEM) for b, before in todo)
+    extra = ai.OPTIONS.get(model, {}).get("extra_tokens", 0)
+    return neurons(model, tokens(" " * text), sum(ai.prompt.max_tokens(len(b)) + extra for b, _ in todo) // 2)
 
 
 def measure(model: str, cfg: dict, budget: Budget, session: requests.Session, rows: list) -> dict:
     """Jeden model na całym wzorcu. Rzuca wyjątek, gdy model nie odpowiedział na wszystko przez błąd API."""
     usage: Counter = Counter()
     stats: Counter = Counter()
-    conf = {**cfg, "enabled": True, "model": model, "max_per_run": len(rows), "_budget": budget, "_backlog": True,
+    conf = {**cfg, "enabled": True, "model": model, "_budget": budget, "_backlog": True,
             "_stage": ai.COMPARE, "_usage": usage, "_backup": None, "_deadline": time.monotonic() + MAX_SECONDS}
-    ai.classify_items([it for it, _ in rows], conf, session, stats=stats)
+    evaluate.measure(rows, conf, session, stats)
+    todo = [it for it, _ in evaluate.asked(rows)]
     if stats["przerwane"]:
-        raise RuntimeError(f"przerwane po {sum(bool(it.extra.get('ai')) for it, _ in rows)} z {len(rows)} wpisów")
+        raise RuntimeError(f"przerwane po {sum(bool(it.extra.get('ai')) for it in todo)} z {len(todo)} wpisów")
     total, wrong = evaluate.score(rows)
-    return {"wynik": {k: list(v) for k, v in total.items()}, "wpisy": len(rows),
-            "bez_odpowiedzi": sum(not it.extra.get("ai") for it, _ in rows),
-            "paczki": {k: stats[k] for k in ("tryb_schemat", "tryb_tekst", "schemat_odrzucony", "zły_format")},
+    return {"wynik": {k: list(v) for k, v in total.items()}, "wpisy": len(todo),
+            "bez_odpowiedzi": sum(not it.extra.get("ai") for it in todo),
+            "paczki": {k: stats[k] for k in ("zwrócone", "zły_kod", "zły_numer", "inne_linie", "firma_odrzucona", "zła_sprawa", "osobno", "scalone")},
             "tokeny": [usage["in"], usage["out"]], "tokeny_szacowane": bool(usage["estimated"]),
             "neurony": round(usage["neurons"]), "sekundy": round(usage["ms"] / 1000), "pomylki": wrong}
 

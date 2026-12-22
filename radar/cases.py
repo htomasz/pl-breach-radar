@@ -1,0 +1,288 @@
+"""Znane sprawy: co jest nowym wyciekiem, a co dalszym ciągiem czegoś, o czym radar już pisał.
+
+Sprawa to wpis, od którego się zaczęła, i wszystkie następne. Każdy wpis z oceną ma w extra["ai"]["cases"] id tych
+pierwszych wpisów (zwykle jedno; artykuł o Orlenie i Tauronie dwa). Osobnego pliku ze sprawami nie ma: lista powstaje
+przy każdym przebiegu z ocenionych wpisów, więc nie może się z nimi rozjechać.
+
+Kolejność, od najtańszej: ręczna ocena (radar/ratings.py) → reguły z tego pliku → AI (radar/prompt.py). Reguła
+decyduje tylko wtedy, gdy nie ma wątpliwości; każda niepewność (słowo „kolejny”, obca nazwa w tytule, kara, nowy rodzaj
+danych) oddaje wpis AI, bo gorzej ukryć nowy wyciek pod starą sprawą niż zapytać model raz za dużo.
+"""
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+from datetime import datetime, timedelta
+
+from .group import DEFAULT_STOP, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
+from .leak import EVIDENCE, KINDS
+from .models import Item
+
+ACTIVE = timedelta(days=14)         # tyle od ostatniego wpisu sprawa jest „bieżąca”: podpowiadana i dopasowywana regułą
+REMEMBER = timedelta(days=365)      # starszą wskazujemy tylko wtedy, gdy jej nazwa jest we wpisie
+SAME_WAVE = timedelta(days=2)       # „kolejny atak” na tę samą firmę w dwa dni to jeszcze ta sama fala doniesień
+NAME_LIMIT = 60
+
+_WORD = re.compile(r"\w+")
+_DROP = {"sa", "spolka", "sp", "oo", "grupa", "group", "inc", "ltd", "com", "gov", "net", "org", "www", "the"}
+
+AGAIN = re.compile(r"\b(kolejn\w+|ponown\w+|zn[óo]w(u)?|drug(i|a|ie|iego)|nast[ęe]pn\w+|now(y|ego|ym) (cyber)?(atak|wyciek|incydent)\w*"
+                   r"|inn(y|a|e|ego|ej|ym)|tym razem|nie tylko|again|another|second)\b", re.I)
+PENALTY = re.compile(r"\bkar(a|y|ę|ą|ami|om|ach)\b|\bukara|\bgrzywn|\bfined?\b", re.I)
+_EVENT = re.compile(r"atak|wyci[eę]k|wykrad|skradz|kradzie|włama|hake|haker|zhak|zhack|incyden|narusz|okup|ransom|breach|hack|dan(e|ych)\b", re.I)
+
+# po fold(): zwykłe słowa z początku tytułu („Cyberataki: Orlen i Tauron”), a nie nazwy; CyberFolks to nazwa
+_COMMON = re.compile(r"(cyber)?(atak|napad|incyden|przestep|bezpiecz)|wycie[kc]|haker|zhak|zhac|wlaman|kradzie|narusz|okup")
+
+
+def clip(s: str | None, limit: int = 300) -> str:
+    s = (s or "").strip()
+    # Hacker News („Article URL: …”) i Google News („via Wydawca”) nie mają prawdziwego opisu
+    if s.startswith("Article URL:") or re.match(r"via\s", s):
+        return ""
+    return s[:limit]
+
+
+def text_of(i: Item, lead: str = "") -> str:
+    """Wszystko, co wiemy z wpisu: tytuł, tytuł oryginalny, opis i (tylko w pamięci) początek artykułu."""
+    return " ".join([i.title[:300], (i.extra.get("orig_title") or "")[:300], clip(i.summary), lead])
+
+
+def _name_words(name: str) -> tuple[str, ...]:
+    words = [w for w in _WORD.findall(fold(name)) if w not in _DROP and w != "pl"]
+    return tuple([w for w in words if len(w) >= 3] or words)
+
+
+def _capitals(text: str) -> list[tuple[str, bool, bool]]:
+    """(słowo, które może być nazwą; czy to tylko wielka litera na początku zdania; czy z adresu .gov.pl). Nazwą może być słowo z wielką literą
+    w dowolnym miejscu (eToro), z cyfrą na początku (1Password) i główna część domeny (faktura.pl → faktura)."""
+    doms = _domains(text)
+    out = [(text[a:b], False, ".gov." in name) for *_, a, b, name in doms]
+    for m in _WORD.finditer(text):
+        w = m.group()
+        if any(a <= m.start() < b for a, b, *_ in doms) or not (w[0].isdigit() or any(c.isupper() for c in w)):
+            continue
+        before = text[:m.start()].rstrip(" „\"'([")
+        start = not before or before[-1] in ".!?:–—-|"
+        out.append((w, start and not any(c.isupper() for c in w[1:]), False))
+    return out
+
+
+_RUN = re.compile(r"(?:\b[^\W\d_a-ząćęłńóśźż]\w+(?:\s+|\b)){3,}")      # co najmniej trzy słowa z wielkiej litery obok siebie
+
+
+def _initials(text: str) -> set[str]:
+    """„Krajową Izbę Rozliczeniową” → KIR. Tylko ciągi 3–5 słów z wielkiej litery."""
+    out = set()
+    for run in _RUN.findall(text[:700]):
+        first = [w[0] for w in run.split()]
+        out |= {"".join(first[a:a + n]).upper() for n in (3, 4, 5) for a in range(len(first) - n + 1)}
+    return out
+
+
+class Case:
+    """Jedna sprawa. key: id pierwszego wpisu."""
+
+    def __init__(self, key: str):
+        self.key = key
+        self.items: list[Item] = []
+        self.forms: Counter = Counter()
+
+    def add(self, i: Item) -> None:
+        a = i.extra["ai"]
+        self.items.append(i)
+        if not a.get("prob") and (len(a["cases"]) == 1 or i.id == self.key):      # wpis o kilku sprawach nie mówi, czyja to nazwa
+            self.forms.update(split_firms(a.get("firm")))
+
+    @property
+    def root(self) -> Item:
+        return next((i for i in self.items if i.id == self.key), min(self.items, key=lambda i: i.published_dt))
+
+    @property
+    def first(self) -> datetime:
+        return self.root.published_dt
+
+    @property
+    def last(self) -> datetime:
+        return max(i.published_dt for i in self.items)
+
+    @property
+    def typ(self) -> str:
+        """Czym sprawa była na początku: wyciek, atak, kara albo dalej (radar nie zna jej początku)."""
+        return self.root.extra["ai"]["typ"]
+
+    @property
+    def firm(self) -> str | None:
+        """Nazwa firmy; None dla sprawy bez nazwy. Pierwszy wpis o kilku firmach (KFC, Pizza Hut) daje obie."""
+        names = split_firms(self.root.extra["ai"].get("firm"))
+        if len(names) > 1:
+            return ", ".join(names)
+        return best_form(self.forms, firm_key(self.forms.most_common(1)[0][0])) if self.forms else None
+
+    @property
+    def name(self) -> str:
+        """Nagłówek wątku: firma, nazwa nadana ręcznie albo skrócony tytuł."""
+        if n := self.firm or self.root.extra["ai"].get("name"):
+            return n
+        t = self.root.title
+        return t if len(t) <= NAME_LIMIT else t[:NAME_LIMIT].rsplit(" ", 1)[0] + "…"
+
+    @property
+    def full(self) -> str | None:
+        """Pełna nazwa do skrótu, znaleziona w tytułach sprawy: KIR → „Krajowa Izba Rozliczeniowa”."""
+        if not (short := self.firm) or not short.isupper() or not 3 <= len(short) <= 5:
+            return None
+        runs = Counter(" ".join(words[a:a + len(short)]) for i in self.items for run in _RUN.findall(i.title[:300])
+                       for words in [run.split()] for a in range(len(words)) if _initials(" ".join(words[a:a + len(short)])) == {short})
+        return max(runs, key=lambda r: (not re.search(r"(ą|ę|ej)\b", r), runs[r], r), default=None)      # najlepiej mianownik
+
+    @property
+    def kinds(self) -> list[str]:
+        """Rodzaje danych, tylko z pewnych wpisów o tej jednej sprawie."""
+        got = {k for i in self.items if not i.extra["ai"].get("prob") and len(i.extra["ai"]["cases"]) == 1
+               for k in [*(i.extra["ai"].get("data") or []), *((i.extra.get("lead") or {}).get("data") or [])]}
+        return [k for k in KINDS if k in got]
+
+    @property
+    def leaked(self) -> bool:
+        own = [i.extra["ai"].get("attack") == "wyciek" for i in self.items if len(i.extra["ai"]["cases"]) == 1]
+        return self.typ == "wyciek" or bool(self.kinds) or sum(own) * 2 > len(own)
+
+
+class Cases:
+    ACTIVE = ACTIVE
+
+    def __init__(self, items: list[Item] = ()):
+        self.all: dict[str, Case] = {}
+        self.common: set[str] = set()       # zwykłe słowa: występują małą literą
+        self.stems: set[str] = set()
+        for i in sorted((i for i in items if i.kind == "news"), key=lambda i: i.published_dt):
+            self.add(i)
+
+    def add(self, i: Item) -> None:
+        plain = {fold(w) for w in _WORD.findall(_DOMAIN.sub(" ", f"{i.title[:300]} {clip(i.summary)}")) if w.islower()}
+        self.common |= plain
+        self.stems |= {stem(w) for w in plain if len(w) >= 5}
+        for key in (i.extra.get("ai") or {}).get("cases") or []:
+            self.all.setdefault(key, Case(key)).add(i)
+
+    # ── nazwa w tekście ──
+
+    def _named(self, case: Case, caps: list[tuple[str, bool, bool]], initials: set[str]) -> bool:
+        for form in case.forms:
+            if form.isupper() and form in initials:
+                return True
+            if any(len(form.split()) >= 3 and w in _initials(form) for w, *_ in caps if w.isupper()):
+                return True
+            words = _name_words(form)
+            gov = ".gov." in form           # „PAP Biznes” to nie biznes.gov.pl
+            hit = [next(((w, start) for w, start, g in caps if same_word(n, fold(w)) and g >= gov), None) for n in words]
+            if not words or None in hit:
+                continue
+            # „Faktury z wycieku” to nie Faktura.pl: nazwa będąca zwykłym słowem nie liczy się na początku zdania
+            if len(words) > 1 or words[0] not in self.common or not hit[0][1] or hit[0][0].isupper():
+                return True
+        return False
+
+    def named(self, text: str, when: datetime, within: timedelta = REMEMBER) -> list[Case]:
+        """Sprawy, których firma jest w tekście; najwyżej jedna (najnowsza) na firmę."""
+        caps, initials = _capitals(text), _initials(text)
+        out: dict[tuple, Case] = {}
+        for c in sorted(self.all.values(), key=lambda c: c.first):
+            if -SAME_WAVE <= when - c.last <= within and self._named(c, caps, initials):
+                out[firm_key(c.firm or c.key)] = c
+        return list(out.values())
+
+    def mentions(self, text: str, found: list[Case]) -> list[Case]:
+        """Te z podanych spraw, których nazwa naprawdę pada w tekście."""
+        caps, initials = _capitals(text), _initials(text)
+        return [c for c in found if self._named(c, caps, initials)]
+
+    @property
+    def victims(self) -> tuple[tuple[str, ...], ...]:
+        """Nazwy ofiar w postaci dla radar/ai.py → _names_victim."""
+        words = {tuple(w for w in _name_words(f) if len(w) >= 3) for c in self.all.values() for f in c.forms}
+        return tuple(sorted(w for w in words if w))
+
+    def of_firm(self, firm: str, when: datetime) -> Case | None:
+        """Najnowsza sprawa firmy o tej nazwie, także pod skrótem (KIR = Krajowa Izba Rozliczeniowa)."""
+        # tylko nazwa, więc każde jej słowo traktujemy jak zapisane wielką literą
+        hits = self.named(" ".join(w[:1].upper() + w[1:] for w in firm.split()), when)
+        key = firm_key(firm)
+        exact = [c for c in hits if key in {firm_key(f) for f in c.forms}]
+        return max(exact or hits, key=lambda c: c.first, default=None)
+
+    # ── reguły zamiast AI ──
+
+    def strangers(self, title: str, known: list[Case]) -> bool:
+        """Czy w tytule jest nazwa, której nie znamy: „Nie tylko Orlen. Tauron potwierdza cyberatak”."""
+        victims = {w for v in self.victims for w in v}
+        mine = {n for c in known for f in c.forms for n in (*_name_words(f), fold(f))}
+        plain = {stem(fold(w)) for w in (*DEFAULT_STOP, *PLACES, *(p for v in NOT_VICTIMS for p in v.split()))}
+        domains = {fold(title[a:b]) for *_, a, b, _ in _domains(title)}
+        for w, start, _ in _capitals(title):
+            f = fold(w)
+            # „Drastyczny wzrost…”: zwykłe słowo na początku zdania, z listy albo znane w innej odmianie
+            if start and f not in victims and (stem(f) in self.stems or f in STARTS):
+                continue
+            if w.isdigit() or len(f) < 3 or (f in self.common and f not in domains) or stem(f) in plain or _COMMON.match(f):
+                continue
+            if any(same_word(n, f) for n in mine) or (w.isupper() and w in {x for c in known for y in c.forms for x in _initials(y)}):
+                continue
+            if any(f in {fold(p) for p in run.split()} and _initials(run) & {x for c in known for x in c.forms}
+                   for run in _RUN.findall(title)):
+                continue            # słowo z pełnej nazwy znanej ze skrótu
+            return True
+        return False
+
+    def rule(self, i: Item) -> list[Case] | None:
+        """Dalszy ciąg bez pytania AI: tytuł wymienia tylko znane, bieżące sprawy. None = niech oceni AI."""
+        t = i.title[:300]
+        if AGAIN.search(t) or PENALTY.search(t) or not _EVENT.search(t):
+            return None
+        when = i.published_dt
+        hits = self.named(t, when, ACTIVE)
+        if not hits or self.strangers(t, hits):
+            return None
+        # rodzaj danych, którego sprawa jeszcze nie ma: albo nowy fakt do zapisania, albo druga wpadka
+        if {k for k, rx in EVIDENCE.items() if rx.search(text_of(i))} - {k for c in hits for k in c.kinds}:
+            return None
+        return hits
+
+    # ── podpowiedzi dla AI ──
+
+    def similar(self, i: Item, lead: str = "", limit: int = 3) -> list[Case]:
+        """Sprawy, które ten wpis może kontynuować: najpierw wymienione z nazwy, potem najbardziej podobne z 14 dni."""
+        when, text = i.published_dt, text_of(i, lead)
+        out = self.named(text, when)[:limit]
+        live = [c for c in self.all.values() if c not in out and -SAME_WAVE <= when - c.last <= ACTIVE]
+        if len(out) >= limit or not live:
+            return out
+        docs = {c.key: {stem(fold(w)) for x in c.items[:3] + c.items[-5:] for w in _WORD.findall(text_of(x)) if len(w) > 3} for c in live}
+        df = Counter(w for d in docs.values() for w in d)
+        mine = {stem(fold(w)) for w in _WORD.findall(text) if len(w) > 3}
+
+        def score(c: Case) -> float:
+            fresh = sum(abs(when - x.published_dt) <= SAME_WAVE for x in c.items)
+            return (sum(math.log(1 + len(live) / df[w]) for w in mine & docs[c.key]) / math.sqrt(4 + len(docs[c.key]))
+                    + 0.5 * math.log1p(fresh))
+        return out + sorted(live, key=lambda c: (-score(c), c.key))[:limit - len(out)]
+
+
+# miejsca, ludzie i skróty z tytułów, które nie są poszkodowaną firmą
+PLACES = ("Polska", "Polacy", "Polak", "Polskie", "Rosja", "Rosjanie", "Litwa", "Czechy", "Słowacja", "Europa", "Ukraina", "Gawkowski", "Tusk",
+          "Siemoniak", "Balczun", "Fąfara", "Standerski", "Skarb", "RODO", "PESEL", "NIP", "CVV", "MAP", "MRiT", "MSWiA", "KNF", "PAP",
+          "Biznes", "Internet", "Google", "Portugalia", "Niemcy", "Francja", "Hiszpania", "Włochy", "Szwajcaria", "Belgia", "Korea")
+
+# zwykłe słowa, od których zaczynają się tytuły i drugie zdania (po fold); przejrzane ręcznie na 517 tytułach z 2026-12-22
+STARTS = frozenset("""
+algorytm beda bezplatne brytyjski chinska dodatkowe donald dotyczyl drastyczny duzy eksperci ekspert ekspertka final gigant
+gigantyczny gielda grozny ile imiona klienci kolejni lawina lawinowy lepiej lekarz listonosze mam mamy masz ministerstwo mozesz
+mozliwy nadchodzi nagrywal najnowsze najpierw najpowazniejsze nasilaja nastepstwo niemal nieoficjalnie nieudzielanie
+niezidentyfikowane nieznana nowosci odwolano ogromny pelne pendrive phishing pierwsza piloci pobrano podano pojawila policja polscy
+poszkodowani powazne powazny pozyskiwanie prezes przedstawiciele przedszkole przejelismy przeprowadzono przez publikacja rafineria
+recepty rekomendacje rekordowa rekrutacja resort rzad sasiad sezon smartfony spodziewaj sprawozdanie stacje ucierpieli ujawniam
+uwaga uwazaj uzupelnienie weto wicemarszalek wiele wielki wraca wykradziono wykryto wyslal wyslales zagrozone zapobieganie zarzad
+zawieszono zazadano zhakowano zlekcewazyl znana znany
+""".split())

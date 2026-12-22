@@ -91,10 +91,10 @@ Własny cron, LXC i uruchamianie lokalne: **[docs/wdrozenie.md](docs/wdrozenie.m
   ransomware.live API (PL) ─────▶│           keywords   items.json  tylko EN    │
   Have I Been Pwned API ────────▶│           exclude       │                    │
                                  │                         ▼                    │
-                                 │   AI: incydent / poradnik / reklama + firma  │
+                                 │   AI: nowy wyciek, dalszy ciąg, kara, nie    │
                                  │   (Cloudflare, zapas Gemini; opcjonalnie)    │
                                  │                         ▼                    │
-                                 │       group (po firmie od AI albo regułami)  │
+                                 │       group (po sprawie albo regułami)       │
                                  │                         │                    │
                                  │       index.html · feed.xml · items.json     │
                                  └─────────────────────────┬────────────────────┘

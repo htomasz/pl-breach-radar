@@ -4,22 +4,26 @@
     python -m radar.evaluate --model @cf/…/…        # inny model, bez zmiany ustawień radaru
     python -m radar.evaluate --model gemini-3.5-flash-lite     # zapas (GEMINI_API_KEY, ok. 6 zapytań)
 
-Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN (Gemini: GEMINI_API_KEY). Mierzy zawsze jeden model, bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów
-z dziennego limitu. We wzorcu lista oznacza kilka dopuszczalnych odpowiedzi (np. poradnik albo inne).
+Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN (Gemini: GEMINI_API_KEY). Mierzy zawsze jeden model, bez reguł z radar/cases.py
+i bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów z dziennego limitu.
+
+Wzorzec (oceny ustalił Claude 2026-12-22, ta sama praca co radar/ratings.json): wiersz z „historia” to wcześniejszy wpis,
+z którego powstaje lista znanych spraw; pozostałe wpisy ocenia model, a przed każdą paczką zna on poprawną historię.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import requests
 import yaml
 
 from . import ai, gemini
-from .firms import split_firms
-from .group import firm_key
+from .cases import text_of
+from .group import firm_key, split_firms
 from .models import Item
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,49 +31,99 @@ GOLD = ROOT / "tests" / "ocena" / "wpisy.json"
 
 
 def load(path: Path = GOLD) -> list[tuple[Item, dict]]:
+    """Wszystkie wiersze wzorca, od najstarszego. Wpisy do oceny to te bez „historia”."""
     out = []
-    for n, g in enumerate(json.loads(path.read_text(encoding="utf-8"))):
-        it = Item("ocena", "Ocena", g["t"], f"https://example.org/{n}", f"{g['d']}T12:00:00+00:00", summary=g.get("s", ""))
+    for g in json.loads(path.read_text(encoding="utf-8")):
+        it = Item("ocena", g["z"], g["t"], f"https://example.org/{g['id']}", g["d"], summary=g.get("s", ""))
+        it.id = g["id"]
         if g.get("o"):
             it.extra["orig_title"] = g["o"]
         out.append((it, g))
+    return sorted(out, key=lambda r: (r[0].published_dt, r[0].id))
+
+
+def asked(rows: list[tuple[Item, dict]]) -> list[tuple[Item, dict]]:
+    return [(i, g) for i, g in rows if not g.get("historia")]
+
+
+def _true(it: Item, g: dict) -> Item:
+    """Kopia wpisu z poprawną oceną."""
+    new = Item(**it.to_dict())
+    event = g["typ"] != "nie"
+    new.extra = {**it.extra, "ai": {
+        "v": ai.VERSION, "typ": g["typ"], "cat": "incydent" if event else "inne", "firm": g.get("firma"), "date": None,
+        "attack": ai.attack_type(g["typ"], text_of(it)), "data": g.get("dane") or [], "by": "reczna",
+        **({"cases": g["sprawy"]} if event else {}), **({"name": g["nazwa"]} if g.get("nazwa") else {}),
+        **({"prob": True} if g.get("pewne") is False else {})}}
+    return new
+
+
+def parts(rows: list[tuple[Item, dict]], size: int) -> list[tuple[list[Item], list[Item]]]:
+    """[(paczka, poprawnie ocenione wpisy sprzed niej)]"""
+    todo = [i for i, _ in asked(rows)]
+    out = []
+    for k in range(0, len(todo), size):
+        batch = todo[k:k + size]
+        ids = {i.id for i in batch}
+        # sprawa, która zaczęła się w trakcie paczki, też musi być na liście (radar pytałby o te wpisy w osobnych przebiegach)
+        roots = {c for i, g in rows if i.id in ids for c in g.get("sprawy", [])}
+        out.append((batch, [_true(i, g) for i, g in rows if i.id not in ids
+                            and (i.published_dt <= batch[0].published_dt or i.id in roots)]))
     return out
+
+
+def measure(rows: list[tuple[Item, dict]], cfg: dict, session, stats: Counter | None = None) -> int:
+    """Pyta model o wpisy wzorca, paczka po paczce. Zwraca liczbę ocenionych."""
+    stats, done = Counter() if stats is None else stats, 0
+    size = max(1, min(int(cfg.get("batch", 15)), 25))
+    for batch, before in parts(rows, size):
+        done += ai.classify_items(batch, {**cfg, "max_per_run": size}, session, rated=before, stats=stats, rules=False)
+        if stats["przerwane"]:
+            break
+    return done
 
 
 def _firms(name: str | None) -> set[tuple[str, ...]]:
     return {firm_key(p) for p in split_firms(name)}
 
 
-def check(answer: dict | None, gold: dict) -> dict[str, bool]:
-    """Które pola się zgadzają. Firma i typ ataku liczą się tylko przy incydentach — reszta jest ukryta."""
-    a = answer or {}
-    out = {"kategoria": a.get("cat") in gold["cat"]}
-    if gold["cat"] == ["incydent"]:
-        it = Item("ocena", "Ocena", gold["t"], "", f"{gold['d']}T12:00:00+00:00", summary=gold.get("s", ""))
-        it.extra["ai"] = a
-        out["widoczne"] = not ai.hidden(it, ("poradnik", "reklama", "inne"))    # ukryta sprawa to najgorszy błąd
-        out["firma"] = any(_firms(a.get("firm")) == _firms(f) for f in gold["firm"])
-        out["atak"] = a.get("attack") in gold["attack"]
-        if "data" in gold:          # tylko wpisy, w których pada nazwa jakichś danych
-            out["dane"] = sorted(a.get("data") or []) == sorted(gold["data"])
+def check(it: Item, gold: dict) -> dict[str, bool]:
+    """Które pola się zgadzają. „nowe widoczne” to najważniejsza miara: nowy wyciek nie może zniknąć ani trafić pod cudzą
+    sprawę. Osobno „powtórki zwinięte”: dalszy ciąg rozpoznany jako dalszy ciąg właściwej sprawy."""
+    a, typ = it.extra.get("ai") or {}, gold["typ"]
+    out = {"typ": a.get("typ") == typ}
+    new = typ in ("wyciek", "atak")
+    if new:
+        out["nowe widoczne"] = a.get("typ") in ("wyciek", "atak") or a.get("cases") == [it.id]
+        # nazwy, której nie ma we wpisie („znana drogeria”), model nie może podać
+        if names := [n for n in split_firms(gold.get("firma")) if ai.valid_firm(n, it)]:
+            out["firma"] = _firms(a.get("firm")) == _firms(", ".join(names))
+    elif typ == "dalej":
+        out["powtórki zwinięte"] = bool(set(a.get("cases") or []) & set(gold["sprawy"]))
+    if typ != "nie":
+        out["nieukryte"] = bool(a) and not ai.hidden(it, ("poradnik", "reklama", "inne"))
+        if "dane" in gold:          # tylko wpisy, w których pada nazwa jakichś danych
+            out["dane"] = sorted(a.get("data") or []) == sorted(gold["dane"])
     return out
 
 
 def score(rows: list[tuple[Item, dict]]) -> tuple[dict[str, tuple[int, int]], list[str]]:
     """({pole: (trafione, wszystkie)}, opis pomyłek)"""
     total: dict[str, list[int]] = {}
-    wrong = []
-    for it, gold in rows:
+    wrong, name = [], {g["id"]: g.get("firma") or g["t"][:40] for _, g in rows}
+    for it, gold in asked(rows):
         a = it.extra.get("ai")
-        res = check(a, gold)
+        res = check(it, gold)
         for k, ok in res.items():
             t = total.setdefault(k, [0, 0])
             t[0] += ok
             t[1] += 1
         if bad := [k for k, ok in res.items() if not ok]:
-            got = f"{a['cat']} / {a['firm'] or '-'} / {a['attack']} / {','.join(a.get('data') or []) or '-'}" if a else "brak odpowiedzi"
-            want = " / ".join("|".join(x or "-" for x in gold[k]) for k in ("cat", "firm", "attack"))
-            want += " / " + (",".join(gold["data"]) or "-" if "data" in gold else "dowolne")
+            def show(typ, cases, firm, data):
+                old = ", ".join(name.get(c, "?") for c in cases or [] if c != it.id)
+                return f"{typ} / {old or '-'} / {firm or '-'} / {','.join(data or []) or '-'}"
+            got = show(a.get("typ"), a.get("cases"), a.get("firm"), a.get("data")) if a else "brak odpowiedzi"
+            want = show(gold["typ"], gold.get("sprawy"), gold.get("firma"), gold.get("dane"))
             wrong.append(f"{it.title[:80]}\n    źle: {', '.join(bad)}; model: {got}; wzorzec: {want}")
     return {k: (a, b) for k, (a, b) in total.items()}, wrong
 
@@ -90,16 +144,16 @@ def main() -> int:
         print("Brak CF_ACCOUNT_ID / CF_AI_TOKEN (dla Gemini: GEMINI_API_KEY) albo zła nazwa modelu.")
         return 2
     rows = load()
-    cfg["max_per_run"] = len(rows)
-    done = ai.classify_items([it for it, _ in rows], cfg, requests.Session())
+    n_all = len(asked(rows))
+    done = measure(rows, cfg, requests.Session())
     total, wrong = score(rows)
     print(f"Model: {cfg.get('model') or ai.DEFAULT_MODEL}, wersja promptu: {ai.VERSION}")
-    print(f"Ocenione: {done} z {len(rows)}")
+    print(f"Ocenione: {done} z {n_all}")
     for k, (ok, n) in total.items():
-        print(f"{k:10} {ok:3} / {n:3}  ({100 * ok / n:.0f}%)")
+        print(f"{k:18} {ok:3} / {n:3}  ({100 * ok / n:.0f}%)")
     print("\nPomyłki:" if wrong else "\nBez pomyłek.")
     print("\n".join(f"- {w}" for w in wrong))
-    return 0 if done == len(rows) else 1
+    return 0 if done == n_all else 1
 
 
 if __name__ == "__main__":

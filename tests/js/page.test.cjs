@@ -120,3 +120,22 @@ test("„głośne sprawy” pomijają wiersz firmy z jednym artykułem (solo)", 
   cmd("threads");
   assert.equal(visible().length, 2);
 });
+
+test("dalszy ciąg spraw: zwinięty, otwiera się przy szukaniu, znika bez pasujących wpisów", () => {
+  const fold = (b) => {
+    const a = b.querySelector("#feed .dbody > article:not([data-region=kev])"), d = b.ownerDocument.createElement("details");
+    d.className = "later"; d.innerHTML = '<summary class="nav"><span class="lcnt"></span></summary>';
+    a.before(d); d.append(a); b.querySelector("#feed details.grp").setAttribute("data-new", "");
+  };
+  page({ body: fold });
+  const later = () => w.document.querySelector("#feed .later");
+  assert.equal(later().open, false);
+  assert.equal(later().querySelector(".lcnt").textContent, "(1)");
+  assert.equal(w.document.querySelector("#feed .grp[data-new]").closest(".dayg").querySelector(".dnew").textContent, "1 nowa sprawa");
+  cmd("src " + later().querySelector("article").dataset.src);
+  assert.equal(later().open, true);
+  cmd("grep nicpasujacego");
+  assert.equal(later().hidden, true);
+  cmd("clear");
+  assert.equal(later().open, false);
+});

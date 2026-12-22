@@ -40,8 +40,8 @@ class Api:
 
 
 def _ok(*ids):
-    rows = [{"id": n, "cat": "incydent", "firm": "", "date": "", "attack": "wyciek", "data": ""} for n in ids]
-    return 200, {"success": True, "result": {"response": {"wyniki": rows}, "usage": {"prompt_tokens": 1000, "completion_tokens": 100}}}
+    text = "\n".join(f"W{n} | WYCIEK | -" for n in ids)
+    return 200, {"success": True, "result": {"response": text, "usage": {"prompt_tokens": 1000, "completion_tokens": 100}}}
 
 
 LIMIT = 429, {"errors": [{"code": 4006, "message": "tajne"}]}
@@ -80,9 +80,9 @@ def test_reason_is_our_text_only(answer, why):
     assert "aaaa" not in str(b) and "sekret" not in str(b)
 
 
-def test_wrong_format_counts_both_attempts():
+def test_wrong_format_is_one_attempt():
     b = _run(Api((200, {"success": True, "result": {"response": "nie json"}}))).batches[0]
-    assert (b["wynik"], b["zapytania"], b["powod"]) == ("nieprzetworzone", 2, ai.NO_ANSWER)
+    assert (b["wynik"], b["zapytania"], b["powod"]) == ("nieprzetworzone", 1, ai.NO_ANSWER)
 
 
 def test_not_sent_is_not_called_sent(monkeypatch):

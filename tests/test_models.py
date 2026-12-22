@@ -29,10 +29,12 @@ class Api:
         model = url.split("/ai/run/")[1]
         self.sent.append((model, json))
         status = self.status_for(model, json)
-        rows = js.loads(json["messages"][1]["content"])
-        text = js.dumps({"wyniki": [{"id": r["id"], "cat": "incydent", "firm": "", "date": "", "attack": "wyciek", "data": ""}
-                                    for r in rows]})
-        result = {"response": {"response": js.loads(text)}, "choices": {"choices": [{"message": {"content": text}}]},
+        asked = json["messages"][1]["content"]
+        if asked.startswith("["):       # branże firm: nadal JSON
+            text = js.dumps({"wyniki": [{"id": r["id"], "branza": "energetyka"} for r in js.loads(asked)]})
+        else:
+            text = "\n".join(f"W{n} | WYCIEK | -" for n in range(1, asked.count("\nT: ") + 1))
+        result = {"response": {"response": text}, "choices": {"choices": [{"message": {"content": text}}]},
                   "output": {"output": [{"type": "reasoning", "content": [{"text": "myślę {"}]},
                                         {"type": "message", "content": [{"text": text}]}]}}[self.shape]
         names = ("input_tokens", "output_tokens") if self.shape == "output" else ("prompt_tokens", "completion_tokens")
@@ -105,13 +107,11 @@ def test_missing_usage_is_estimated_and_timeout_is_counted():
     assert b.used == before                         # odrzucone zapytanie nic nie kosztuje
 
 
-def test_model_without_json_mode_is_asked_in_plain_text():
-    api = Api(lambda m, b: 400 if "response_format" in b else 200, shape="choices")
-    items = _items(2)
-    assert ai.classify_items(items, {"enabled": True, "model": OSS}, api) == 2
-    schema_req, plain_req = api.sent[0][1], api.sent[1][1]
-    assert schema_req["reasoning_effort"] == "low" and "reasoning_effort" not in plain_req
-    assert plain_req["max_tokens"] > 3000
+def test_reasoning_model_gets_its_options_and_room_to_think():
+    api = Api(shape="choices")
+    assert ai.classify_items(_items(2), {"enabled": True, "model": OSS}, api) == 2
+    (_, req), = api.sent
+    assert req["reasoning_effort"] == "low" and req["max_tokens"] > 3000 and "response_format" not in req
 
 
 # ── porównanie ───────────────────────────────────────
@@ -124,9 +124,9 @@ def test_compare_one_model_per_run_once_and_only_without_backlog(tmp_path):
     assert compare.run(CFG, b, p, api, backlog=5) is None and not api.sent
     assert [compare.run(CFG, b, p, api, 0) for _ in range(4)] == [LLAMA, OSS, GEMMA, None]
     data = json.loads(p.read_text())["modele"]
-    n = len(evaluate.load())
+    n = len(evaluate.asked(evaluate.load()))
     assert set(data) == {LLAMA, OSS, GEMMA} and data[OSS]["wpisy"] == n and data[OSS]["bez_odpowiedzi"] == 0
-    assert set(data[OSS]["wynik"]) == {"kategoria", "widoczne", "firma", "atak", "dane"} and data[OSS]["pomylki"]
+    assert set(data[OSS]["wynik"]) == {"typ", "nowe widoczne", "firma", "nieukryte", "powtórki zwinięte", "dane"} and data[OSS]["pomylki"]
     assert data[OSS]["tokeny"][0] == 1000 * -(-n // 15) and not data[OSS]["tokeny_szacowane"]
     assert b.used > 0 and "sekret-token" not in p.read_text()
 

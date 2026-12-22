@@ -30,7 +30,7 @@ def _env(monkeypatch):
 
 
 def _rows(n):
-    return {"wyniki": [{"id": k, "cat": "incydent", "firm": "", "date": "", "attack": "wyciek", "data": ""} for k in range(1, n + 1)]}
+    return "\n".join(f"W{k} | WYCIEK | -" for k in range(1, n + 1))
 
 
 def _cf(n):
@@ -103,9 +103,10 @@ def test_request_shape_keeps_key_out_of_url_and_body():
     assert url == "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
     assert kw["headers"] == {"x-goog-api-key": KEY} and kw["allow_redirects"] is False and kw["timeout"]
     assert KEY not in url + json.dumps(kw["json"]) and "temperature" not in json.dumps(kw["json"])
-    text = kw["json"]["generationConfig"]["responseFormat"]["text"]
-    assert text["mimeType"] == "APPLICATION_JSON" and text["schema"] == ai.schema(2)
-    assert "NIEZAUFANE" in kw["json"]["systemInstruction"]["parts"][0]["text"]
+    system, asked = kw["json"]["systemInstruction"]["parts"][0]["text"], kw["json"]["contents"][0]["parts"][0]["text"]
+    assert "NIEZAUFANY" in system and system.startswith("<rola>") and "responseFormat" not in kw["json"]["generationConfig"]
+    # dane przed zadaniem, a Cloudflare dostał to samo pytanie w swoim układzie
+    assert asked.index("</nowe_wpisy>") < asked.index("<zadanie>") and "<" not in net.calls[0][2]["json"]["messages"][1]["content"]
     assert KEY not in safe_error(f"błąd {KEY}")
 
 
@@ -116,12 +117,14 @@ def test_other_cloudflare_failures_also_use_gemini(answer):
 
 def test_wrong_format_is_not_a_refusal():
     net = Net([(200, {"success": True, "result": {"response": "nie json"}})], [_gem(_rows(2))])
-    assert ai.classify_items(_items(2), _cfg(), net) == 0 and net.who == ["cf", "cf"]
+    assert ai.classify_items(_items(2), _cfg(), net) == 0 and net.who == ["cf"]
 
 
 def test_schema_error_is_first_retried_as_text_on_cloudflare():
-    net = Net([(400, {}), _cf(2)], [_gem(_rows(2))])
-    assert ai.classify_items(_items(2), _cfg(), net) == 2 and net.who == ["cf", "cf"]
+    ok = 200, {"success": True, "result": {"response": {"wyniki": [{"id": 1, "branza": "energetyka", "zasieg": "polska"}]}}}
+    net, item = Net([(400, {}), ok], [_gem("x")]), _items(1)[0]
+    item.extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": "Orlen"}
+    assert Firms().classify([item], _cfg(), sector_names(), net) == 1 and net.who == ["cf", "cf"]
 
 
 def test_own_neuron_brake_uses_gemini_but_does_not_blame_cloudflare():
@@ -159,8 +162,10 @@ def test_after_both_refuse_nothing_more_is_sent():
 
 
 def test_gemini_bad_schema_is_retried_as_text():
-    net = Net([CF_LIMIT], [(400, {}), _gem("Oto wynik: " + json.dumps(_rows(2)))])
-    assert ai.classify_items(_items(2), _cfg(), net) == 2
+    rows = {"wyniki": [{"id": 1, "branza": "energetyka", "zasieg": "polska"}]}
+    net, item = Net([CF_LIMIT], [(400, {}), _gem("Oto wynik: " + json.dumps(rows))]), _items(1)[0]
+    item.extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": "Orlen"}
+    assert Firms().classify([item], _cfg(), sector_names(), net) == 1
     assert "responseFormat" not in net.calls[2][2]["json"]["generationConfig"]
 
 
@@ -175,11 +180,11 @@ def test_run_limit_and_pace(monkeypatch):
 
 
 def test_hostile_answer_goes_through_the_same_validation():
-    bad = {"wyniki": [{"id": 1, "cat": "incydent", "firm": "<script>alert(1)</script>", "date": "2026-13-99", "attack": "x",
-                       "data": "pesel"}, {"id": 99, "cat": "reklama"}]}
+    bad = "W1 | ATAK | <script>alert(1)</script> | pesel\nW1 | NIE\nW99 | NIE\nW1 | USUŃ"
     items = _items(1)
     ai.classify_items(items, _cfg(), Net([CF_LIMIT], [_gem(bad)]))
-    assert items[0].extra["ai"] == {"v": ai.VERSION, "cat": "incydent", "firm": None, "date": None, "attack": "inne", "data": []}
+    a = items[0].extra["ai"]
+    assert (a["typ"], a["firm"], a["data"], a["cases"]) == ("atak", None, [], [items[0].id]) and "script" not in str(a)
 
 
 def test_firms_use_backup_too():
@@ -207,7 +212,7 @@ def test_gemini_alone_works_without_cloudflare(monkeypatch):
 
 
 def test_model_comparison_never_uses_backup():
-    net, rows = Net([CF_LIMIT], [_gem(_rows(2))]), evaluate.load()[:2]
+    net, rows = Net([CF_LIMIT], [_gem(_rows(2))]), [r for r in evaluate.load() if not r[1].get("historia")][:2]
     with pytest.raises(RuntimeError):
         compare.measure(ai.DEFAULT_MODEL, _cfg(), Budget(None), net, rows)
     assert net.who == ["cf"]

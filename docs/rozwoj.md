@@ -9,9 +9,12 @@
 ├── radar/
 │   ├── __main__.py     # pętla: fetch → filter → translate → ai → dedup → group → render → notify
 │   ├── sources.py      # parsery RSS / ransomware.live / HIBP, filtry, wykluczenia
-│   ├── group.py        # wątki: po firmie od AI (okno czasowe) albo po nazwach własnych
+│   ├── group.py        # wątki: po sprawie, po firmie od AI (okno czasowe) albo po nazwach własnych
 │   ├── dedup.py        # ten sam artykuł z serwisu i z Google News = jeden wpis na stronie
-│   ├── ai.py           # klasyfikacja AI: incydent/poradnik/reklama + firma (Cloudflare)
+│   ├── ai.py           # ocena wpisów: nowy wyciek, dalszy ciąg, kara, nie (Cloudflare), sprawdzanie odpowiedzi
+│   ├── prompt.py       # pytanie do AI (układ dla Cloudflare i Gemini) i czytanie odpowiedzi
+│   ├── cases.py        # lista znanych spraw, reguły bez AI, podpowiedzi „Podobne”
+│   ├── ratings.py      # ręczne oceny (ratings.json), wygrywają z AI
 │   ├── gemini.py       # zapas dla AI, gdy Cloudflare nie odpowie (Google Gemini)
 │   ├── journal.py      # dziennik wysyłki do AI (data/ai-log.json, podsumowanie w Actions)
 │   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)

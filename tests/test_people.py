@@ -49,10 +49,14 @@ def test_evidence_handles_polish_forms(kind, text):
 
 
 def test_ai_answer_keeps_data_only_for_incidents():
-    batch = [_i("Wyciek numerów PESEL z firmy"), _i("Jak zastrzec PESEL")]
-    row = {"firm": "", "date": "", "attack": "wyciek", "data": "pesel, haslo"}
-    out = ai.parse_response({"wyniki": [{"id": 1, "cat": "incydent", **row}, {"id": 2, "cat": "poradnik", **row}]}, batch)
-    assert [out[i.id]["data"] for i in batch] == [["pesel"], []]
+    items = [_i("Wyciek numerów PESEL z firmy"), _i("Jak zastrzec PESEL")]
+    for i in items:
+        i.extra.pop("ai", None)
+
+    def call(q):
+        return "\n".join(f"W{n} | {'WYCIEK' if 'Wyciek' in i.title else 'NIE'} | - | pesel, haslo" for n, i in enumerate(q.batch, 1))
+    ai.classify_items(items, {"enabled": True}, None, call)
+    assert [i.extra["ai"]["data"] for i in items] == [["pesel"], []]
 
 
 def test_hibp_and_reported_need_no_ai_and_claims_get_no_tags():

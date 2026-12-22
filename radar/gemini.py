@@ -1,7 +1,7 @@
 """Zapas dla Cloudflare Workers AI: Google Gemini (sekret GEMINI_API_KEY, darmowy plan).
 
 Radar pyta Gemini tylko wtedy, gdy Cloudflare nie odpowie (radar/ai.py → connect). Bez klucza nic się nie zmienia.
-Prompt, schemat i walidacja odpowiedzi są te same co dla Cloudflare, więc Gemini nie może zrobić nic więcej.
+Zasady, format i walidacja odpowiedzi są te same co dla Cloudflare, więc Gemini nie może zrobić nic więcej.
 
 Bezpieczeństwo:
 - stały adres Google; klucz tylko w nagłówku (nigdy w adresie, bo adresy trafiają do logów), bez przekierowań,
@@ -85,7 +85,7 @@ class Gemini:
             return None
         return cls(key, model, int(cfg.get("max_requests_per_run", 15)), int(cfg.get("per_minute", 8)))
 
-    def ask(self, session: requests.Session, journal: Journal, system: str, rows: list[dict],
+    def ask(self, session: requests.Session, journal: Journal, system: str, rows: list[dict] | str,
             json_schema: dict | None, max_tokens: int) -> str:
         if self.refused:
             raise self.refused
@@ -108,8 +108,10 @@ class Gemini:
         conf: dict = {"maxOutputTokens": max_tokens + THINKING_TOKENS}
         if json_schema:
             conf["responseFormat"] = {"text": {"mimeType": "APPLICATION_JSON", "schema": json_schema}}
-        body = {"systemInstruction": {"parts": [{"text": system}]},
-                "contents": [{"role": "user", "parts": [{"text": json.dumps(rows, ensure_ascii=False)}]}],
+        # radar/prompt.py ma osobny układ dla Gemini (znaczniki XML, dane przed zadaniem)
+        text = getattr(rows, "gemini", rows) if isinstance(rows, str) else json.dumps(rows, ensure_ascii=False)
+        body = {"systemInstruction": {"parts": [{"text": getattr(system, "gemini", system)}]},
+                "contents": [{"role": "user", "parts": [{"text": text}]}],
                 "generationConfig": conf}
         try:
             r = session.post(f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",

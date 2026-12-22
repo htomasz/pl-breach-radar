@@ -27,12 +27,12 @@ class Model:
     def __call__(self, system, rows, js, max_tokens):
         if self.fail:
             raise RuntimeError("HTTP 429")
-        if "firma" in rows[0]:
+        if not isinstance(rows, str):
             self.firms += [r["firma"] for r in rows]
             return {"wyniki": [{"id": r["id"], "branza": "energetyka"} for r in rows]}
-        self.titles += [r["t"] for r in rows]
-        return {"wyniki": [{"id": r["id"], "cat": "incydent", "firm": "Orlen" if "Orlen" in r["t"] else "", "date": "",
-                            "attack": "wyciek"} for r in rows]}
+        titles = [r[3:] for r in rows.splitlines() if r.startswith("T: ")]
+        self.titles += titles
+        return "\n".join(f"W{n} | WYCIEK | {'Orlen' if 'Orlen' in t else '-'}" for n, t in enumerate(titles, 1))
 
 
 def _run(tmp_path, monkeypatch, model, feed=(), **cfg):
@@ -56,12 +56,12 @@ def test_everything_goes_through_ai_once_then_only_new(tmp_path, monkeypatch):
     m = Model()
     _run(tmp_path, monkeypatch, m, [_i("Nowy A"), _i("Nowy B"), _i("Nowy C")])
     assert sorted(m.titles[:3]) == ["Nowy A", "Nowy B", "Nowy C"]             # nowe pierwsze, poza limitem zaległych
-    assert m.titles[3:] == ["Wpis 0", "Wpis 1"]
+    assert m.titles[3:] == ["Wpis 1", "Wpis 0"]     # dwa najnowsze, w kolejności zdarzeń
     st = _state(tmp_path)
     assert st["Wpis 0"]["firm"] == "Tauron" and st["Wpis 0"]["attack"] == "wyciek"   # nowa ocena, firma zostaje
     assert st["Wpis 2"]["v"] == 1                                              # czeka ze starą oceną
     _run(tmp_path, monkeypatch, m)
-    assert m.titles[5:] == ["Wpis 2", "Archiwalny Orlen"]
+    assert m.titles[5:] == ["Archiwalny Orlen", "Wpis 2"]
     arch = {i.title: i.extra.get("ai") for i in Archive(tmp_path / "archive").items()}
     assert arch["Archiwalny Orlen"]["firm"] == "Orlen" and arch["Ofiara — lockbit"] is None
     assert m.firms == ["Tauron", "Orlen"]
