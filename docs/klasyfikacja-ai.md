@@ -111,7 +111,8 @@ co się stało („wyciekły dane…”), albo gdy model sam podał przy nim rod
 **Porównanie modeli** dzieje się samo: gdy nie ma zaległych ocen i starcza limitu, radar sprawdza po jednym modelu
 z `ai.compare` na przebieg, raz na wersję promptu. Wynik (trafność, odpowiedzi w złym formacie, tokeny, neurony i lista
 pomyłek) jest w `data/ai-models.json`. Modelu radar sam nie zmienia: wpisz wybrany w `ai.model`. Zmiana modelu
-nie uruchamia ponownej oceny starych wpisów.
+nie uruchamia ponownej oceny starych wpisów. Model, który trzy razy zawiedzie, jest pomijany, ale odmowa z powodu limitu
+się nie liczy: radar ponawia pytanie w następnym przebiegu. Porównania nie ma w dzienniku AI (`data/ai-log.json`), jest tylko w logu Actions.
 
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 

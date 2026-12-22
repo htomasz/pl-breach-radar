@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Porównanie modeli AI nie traci prób, gdy Cloudflare odmówi z powodu limitu, i rusza od nowa. Dziennik AI pokazuje tylko pytania o artykuły i firmy.
 - „Skąd to wiemy?” to trzy krótkie kolumny zamiast bloku tekstu.
 - Gładkie tło bez poziomych pasków.
 - Formularz „Zgłoś wyciek” (`zglos.html`): guzik na górnym pasku, kilka pól i gotowe zgłoszenie (issue) na GitHubie, bez forka i pull requesta. Po etykiecie „przyjęte” od właściciela repo automat sprawdza treść, dodaje wpis i od razu publikuje stronę. Dane osobowe wychwytuje jeszcze przed wysłaniem.

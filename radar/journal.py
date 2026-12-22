@@ -2,6 +2,7 @@
 
 1 = AI dało w tym przebiegu choć jeden poprawny wynik, 0 = było pytane i nie dało żadnego, null = nie było pytane
 (Gemini to zapas: gdy Cloudflare działa, radar go nie pyta). „Pytane” znaczy, że zapytanie naprawdę wyszło.
+Liczą się tylko pytania o artykuły i firmy; porównanie modeli (radar/compare.py) nie trafia do dziennika.
 Podsumowanie przebiegu w GitHub Actions ma tę samą tabelę, a pod nią zwinięte szczegóły: paczki, powody i tytuły.
 
 Repo jest publiczne: w dzienniku są tylko publiczne tytuły, liczby i powody z naszej listy (radar/ai.py → reason).
@@ -54,7 +55,7 @@ class Journal:
     def cost(self, neurons: float) -> None:
         self._neurons += neurons
 
-    def record(self, stage: str, titles: list[str], ok: list[bool], why: str = "", list_titles: bool = True) -> None:
+    def record(self, stage: str, titles: list[str], ok: list[bool], why: str = "") -> None:
         """Zamyka paczkę: wszystkie zapytania od poprzedniego record() dotyczyły właśnie jej."""
         http, neurons, asked = self._http, self._neurons, " → ".join(dict.fromkeys(self._asked))
         done = sum(ok)
@@ -65,7 +66,7 @@ class Journal:
                   "częściowo" if done else "nieprzetworzone")
         self.batches.append({"etap": stage, "ai": asked, "wynik": result, "powod": why if done < len(ok) else "",
                              "pozycje": len(ok), "przetworzone": done, "zapytania": http, "neurony": round(neurons, 1),
-                             **({"lista": [_line(t, k) for t, k in zip(titles, ok)]} if list_titles else {})})
+                             "lista": [_line(t, k) for t, k in zip(titles, ok)]})
 
     def run(self, waiting: int = 0) -> dict:
         sent = [b for b in self.batches if b["zapytania"]]
@@ -125,6 +126,6 @@ def markdown(now: dict, rows: list[dict]) -> str:
                 "| Etap | AI | Wynik | Pozycje | Przetworzone | Zapytania | Neurony | Powód |", "|---|---|---|--:|--:|--:|--:|---|"]
         out += [f"| {b['etap']} | {b['ai'] or '–'} | {b['wynik']} | {b['pozycje']} | {b['przetworzone']} | {b['zapytania']} "
                 f"| {b['neurony']} | {b['powod'] or '–'} |" for b in now["paczki"]]
-        lines = [f"[{b['etap']}: {b['wynik']}]\n" + "\n".join(b["lista"]) for b in now["paczki"] if b.get("lista")]
+        lines = [f"[{b['etap']}: {b['wynik']}]\n" + "\n".join(b["lista"]) for b in now["paczki"]]
         out += ["", "```text", *lines, "```", ""]
     return "\n".join([*out, "</details>"]) + "\n\n"

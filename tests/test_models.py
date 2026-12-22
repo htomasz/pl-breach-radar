@@ -1,4 +1,5 @@
 """Dzienny bezpiecznik neuronów i samoczynne porównanie modeli AI."""
+import hashlib
 import json
 
 import pytest
@@ -7,6 +8,7 @@ import requests
 from radar import ai, compare, evaluate
 from radar.budget import PRICES, UNKNOWN_PRICE, Budget, neurons
 from radar.firms import Firms
+from radar.journal import Journal
 from radar.models import Item
 from radar.sector import sector_names
 
@@ -139,6 +141,25 @@ def test_compare_waits_for_budget_and_gives_up_after_three_errors(tmp_path):
         assert compare.run(one, b, p, api, 0) is None
     assert len(api.sent) == compare.MAX_TRIES
     assert json.loads(p.read_text())["modele"][LLAMA]["proby"] == 3
+
+
+@pytest.mark.parametrize("before", [0, 2])       # odmowa od razu albo w połowie wzorca
+def test_limit_costs_no_try_and_stays_out_of_the_journal(tmp_path, before):
+    p, b, j = tmp_path / "m.json", Budget(None, {"daily_neurons": 9000}), Journal()
+    one = {**CFG, "compare": [LLAMA], "_journal": j}
+    for _ in range(compare.MAX_TRIES + 1):
+        api = Api(lambda m, body: 200 if len(api.sent) <= before else 429)
+        assert compare.run(one, b, p, api, 0) is None
+        assert len(api.sent) == before + 1 and not p.exists()       # po odmowie koniec, bez dalszych pytań
+    assert compare.run(one, b, p, Api(), 0) == LLAMA                # limit wrócił
+    assert not j.batches and j.row()["cloudflare"] is None
+
+
+def test_old_used_up_tries_start_again(tmp_path):
+    p, b = tmp_path / "m.json", Budget(None, {"daily_neurons": 9000})
+    key = f"{ai.VERSION}-{hashlib.sha256(evaluate.GOLD.read_bytes()).hexdigest()[:12]}"     # klucz sprzed ROUND
+    p.write_text(json.dumps({"wersja": key, "modele": {LLAMA: {"proby": 3, "blad": "przerwane po 0 z 90 wpisów"}}}))
+    assert compare.run(CFG, b, p, Api(), 0) == LLAMA
 
 
 def test_compare_is_off_without_secrets_list_or_with_bad_name(tmp_path, monkeypatch):

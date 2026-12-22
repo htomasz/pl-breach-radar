@@ -58,7 +58,6 @@ ATTACKS = ("wyciek", "ransomware", "ddos", "wlamanie", "phishing", "inne")
 DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 MAX_TRIES = 3            # tyle przebiegów próbujemy z wpisem, którego model nie oddał poprawnie
 TEXT_LIMIT = 300
-COMPARE = "porównanie modeli"   # etap w dzienniku: wpisy ze wzorca, więc bez listy tytułów
 
 _ACCOUNT = re.compile(r"^[0-9a-f]{32}$")
 _MODEL = re.compile(r"^@(cf|hf)/[A-Za-z0-9._\-]+/[A-Za-z0-9._\-]+$")
@@ -498,7 +497,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     leads_of = cfg.get("_leads") if call or ask else None       # początki artykułów: tylko gdy jest kogo pytać
 
     def note(batch: list[Item], ok, why: str) -> None:
-        journal.record(stage, [i.title for i in batch], [i.id in ok for i in batch], why, stage != COMPARE)
+        journal.record(stage, [i.title for i in batch], [i.id in ok for i in batch], why)
 
     def save(i: Item, verdict: dict) -> None:
         i.extra["ai"] = _keep_firm(verdict, i.extra.get("ai"))
@@ -517,6 +516,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
             raw = call(q)
         except Exception as e:      # sieć, limit dzienny (429), zły token
             stats["przerwane"] += 1
+            stats["limit"] += int(isinstance(e, LimitReached) or getattr(e, "status", 0) == 429)
             log.warning("AI: zapytanie nieudane (%s), reszta poczeka do następnego przebiegu",
                         str(e)[:200] if isinstance(e, RuntimeError) else type(e).__name__)
             note(batch, (), reason(e))
