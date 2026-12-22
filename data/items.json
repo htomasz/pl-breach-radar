@@ -1,5 +1,29 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "600 tys. podatników, 27 tys. kont. Co wyciekło z belgijskiego fiskusa?",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbUhsaWxUbERJdkVJTmlGZEpCWDZQVmhhSWhTaXlfaWhSWGJvcFBXVm80U3ZmMEVsOE9JajQ4WEFrWUt5TnJ5N2pNcnZzSGxYUzQ2U0hNaG1jcjE1Wmo2RHpsWHo2czUzVlNvMjAxQWJVR3hBZU83R1VPcXh1Q0VjZ0lwRk1QMk9pcmNETFhjXzNRNGU1Z3hNeHlLTWlST3FYb2FQclVR?oc=5",
+  "published": "2026-12-22T15:20:15+00:00",
+  "summary": "via satkurier.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "37ed5b47a5bba99a",
+  "first_seen": "2026-12-22T15:34:32+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Cyberatak na polską energetykę. Nie wierzę, że możemy spać spokojnie",
+  "url": "https://spidersweb.pl/2026/12/pse-cyberatak-polska-energetyka.html",
+  "published": "2026-12-22T15:10:00+00:00",
+  "summary": "Cyberatak na polską energetykę. Nie wierzę, że możemy spać spokojnie",
+  "kind": "news",
+  "extra": {},
+  "id": "87b7c15e77a13024",
+  "first_seen": "2026-12-22T15:34:25+00:00"
+ },
+ {
   "source": "brandsit",
   "source_name": "Brandsit",
   "title": "Cyberatak na Orlen i Tauron. Ile kosztuje utrata ciągłości działania?",
