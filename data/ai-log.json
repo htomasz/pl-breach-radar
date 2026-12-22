@@ -3,6 +3,228 @@
   {
    "czeka": 0,
    "neurony": 0.0,
+   "nieprzetworzone": 35,
+   "paczki": [
+    {
+     "ai": "Cloudflare → Gemini",
+     "etap": "nowe wpisy",
+     "lista": [
+      "✓ Polska energetyka po fali cyberataków. Nie wszystkie systemy już działają"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 2
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Polska energetyka po fali cyberataków. Nie wszystkie systemy już działają"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ „Drastyczny wzrost cyberataków”. Są nowe rekomendacje dla spółek Skarbu Państwa"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Nowe wytyczne dla spółek po cyberatakach. Minister mówi o 19 punktach"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Rząd reaguje na cyberataki. 19 rekomendacji dla państwowych spółek"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Rekomendacje dla spółek Skarbu Państwa po cyberatakach. \"System się zmienia, musimy reagować\""
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberataki na Orlen i Tauron. Rząd wezwał prezesów spółek"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Po cyberatakach na Orlen i Tauron dziś narada z szefami spółek Skarbu Państwa [HIRSCH O GOSPODARCE]"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ PAP Biznes: MAP planuje spotkanie z firmami SP w sprawie cyberataków"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Rząd reaguje na cyberataki na Orlen i Tauron. Tusk zapowiada pilne zmiany ustawowe"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberataki na Orlen i Tauron. Donald Tusk zapowiada zmiany w prawie"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Hakerzy uderzyli w dostawcę baz danych. Zagrożone bezpieczeństwo klientów"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Hakerzy wzięli na celownik Orlen. Występują problemy z płatnościami"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "branże firm",
+     "lista": [
+      "✗ Krajowa Izba Gospodarcza",
+      "✗ Vimm's Lair",
+      "✗ MyDr",
+      "✗ Starostwo Powiatowe w Wałczu",
+      "✗ adwokatura.info",
+      "✗ Medyc",
+      "✗ SPZOZ Warszawa-Ursynów",
+      "✗ Zdrowit",
+      "✗ Żabka",
+      "✗ PaKK-MED",
+      "✗ Urząd Miejski w Nowej Rudzie",
+      "✗ Ministerstwo Sprawiedliwości",
+      "✗ Szpital Wojewódzki w Szczecinie",
+      "✗ Uniwersytet Warszawski",
+      "✗ Smyk",
+      "✗ POLSA",
+      "✗ Big Cheese Studio",
+      "✗ Agata",
+      "✗ ZDZiT Olsztyn",
+      "✗ Szpital MSWiA w Złocieńcu"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 20,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Cloudflare",
+     "etap": "porównanie modeli",
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany",
+     "pozycje": 15,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    }
+   ],
+   "przebieg": "2026-12-22T17:40:51+00:00",
+   "przetworzone": 13,
+   "wyslane": 48,
+   "zapytania": 16
+  },
+  {
+   "czeka": 0,
+   "neurony": 0.0,
    "nieprzetworzone": 16,
    "paczki": [
     {

@@ -1,5 +1,63 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na serwis KIR. Wyciek danych i ryzyko wyłudzenia kredytów",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcWFuVEN1eHdNc1J6Vm5ncTh5dHVvbjM1VFJudHNlaFBQLURjcFJKTGlyYmJwd3FXOHMwRDY0R3NhcDdOekJsMUNSUWQ5MFdieTV4aEhTeWZodXhVcDZiNDZFdExlN042cjg3T19Jc0cwMnVucW8tNkRnZlppcmRfTU5mRWFjSkcwV0NYblFRbVZtaWtFN2RCTm12MVY4X3pTTUFfUUJlblE5Rms5bmg0ejNVMEdqWlFyZGhaU3hKNA?oc=5",
+  "published": "2026-12-22T17:28:00+00:00",
+  "summary": "via Super Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   }
+  },
+  "id": "20f0948c53c21d74",
+  "first_seen": "2026-12-22T17:40:21+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Polska energetyka po fali cyberataków. Nie wszystkie systemy już działają",
+  "url": "https://www.rp.pl/bezpieczenstwo/art45673551-polska-energetyka-po-fali-cyberatakow-nie-wszystkie-systemy-juz-dzialaja",
+  "published": "2026-12-22T17:23:00+00:00",
+  "summary": "Orlen wciąż usuwa skutki cyberataku, Tauron apeluje do klientów o zastrzeżenie numerów PESEL, a celem hakerów stała się również strona Polskich Sieci Elektroenergetycznych. Rząd przedstawił spółkom 19 rekomendacji i ostrzega przed nasileniem cyberataków.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron, Polskie Sieci Elektroenergetyczne",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258",
+     "990c215b696ad936"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "123ad820bc8e15b4",
+  "first_seen": "2026-12-22T17:40:39+00:00"
+ },
+ {
   "source": "spidersweb",
   "source_name": "Spider's Web",
   "title": "Miał zlecić zabójstwo badacza Google, który tropił jego grupę. Proces hakera z ShinyHunters, w tle ChatGPT",
@@ -3072,6 +3130,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "76eb90ce4e1e4bd7",
@@ -3099,6 +3161,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "bd234ea09f4dc56e",
@@ -3126,6 +3192,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "da227130d1a59563",
@@ -3205,6 +3275,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "ee9be64cbb7d963e",
@@ -3288,6 +3362,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "f309373488da13b6",
@@ -3617,6 +3695,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "be0ea72319c98b9d",
@@ -4722,6 +4804,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "f423d446781670d9",
@@ -5236,6 +5322,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "4f4b50c3d7a6370b",
@@ -5912,6 +6002,10 @@
      "b8f47f2ba13de9d5",
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "20c4db52ac5eeecb",
@@ -7856,6 +7950,10 @@
     "cases": [
      "5c9c7ae3833e6d09"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "5c9c7ae3833e6d09",
@@ -7908,6 +8006,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "a764a0c9311eac03",
