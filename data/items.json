@@ -1,5 +1,17 @@
 [
  {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberatak na PSE. Czy polska sieć była zagrożona?",
+  "url": "https://energetyka24.com/gospodarka/spolki/cyberatak-na-pse-czy-polska-siec-byla-zagrozona",
+  "published": "2026-12-22T08:19:55+00:00",
+  "summary": "W poniedziałek doszło do ataku na stronę internetową Polskich Sieci Elektroenergetycznych (PSE). W wyniku zdarzenia portal był tymczasowo niedostępny. Strona została już ponownie uruchomiona a PSE przekazały, że wewnętrzne systemy pracują poprawnie, a system elektroenergetyczny funkcjonuje bez zakłóceń.",
+  "kind": "news",
+  "extra": {},
+  "id": "58566cfd43f1fc0a",
+  "first_seen": "2026-12-22T08:26:41+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "IKEA potwierdza wyciek danych. Chodzi o polskich klientów",
