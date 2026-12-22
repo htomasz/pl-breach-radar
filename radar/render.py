@@ -554,12 +554,13 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     # informacja o AI tylko wtedy, gdy AI faktycznie coś oceniło (bez sekretów CF nic się nie zmienia)
     filtered = ctx.get("filtered") or []
     ai_name = "Cloudflare, zapasowo Google Gemini" if ctx.get("ai_backup") else "Cloudflare"
-    ai_note = (f" Wpisy wybiera model AI ({ai_name}) i może się mylić. Poradniki, reklamy i wpisy nie na temat są "
-               f'w części <a href="#p-ai">„pominięte wpisy”</a> ({len(filtered)}).'
-               if filtered or any(i.extra.get("ai") for i in items) else "")
-    if ai_note and (wait := int(ctx.get("ai_waiting") or 0)):
-        ai_note += (f" <b>Ocena AI ma teraz przerwę ({wait} {_pl(wait, 'wpis czeka', 'wpisy czekają', 'wpisów czeka')})</b>, "
-                    "więc na liście może być więcej wpisów nie na temat.")
+    ai_note = ""
+    if filtered or any(i.extra.get("ai") for i in items):
+        wait = int(ctx.get("ai_waiting") or 0)
+        pause = (f" <b>Teraz ma przerwę ({wait} {_pl(wait, 'wpis czeka', 'wpisy czekają', 'wpisów czeka')})</b>, "
+                 "więc na liście może być coś nie na temat.") if wait else ""
+        ai_note = (f'<div><h3>Kto wybiera</h3><p>Model AI ({ai_name}). Może się mylić, dlatego zostają '
+                   f'<a href="#p-ai">pominięte wpisy</a> ({len(filtered)}).{pause}</p></div>')
     boot_info = json.dumps({"items": len(items), "threads": len(members), "rw": n_rw,
                             "sources": len(sources_cfg), "ok": okc, "world": n_world, "kev": n_kev,
                             "retention": ctx.get("retention", 30),
@@ -622,8 +623,11 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 </section>
 
 <section class="about" id="about"><h2 class="fh2">Skąd to wiemy?</h2>
-<p>Co godzinę sprawdzamy polskie serwisy o bezpieczeństwie, media i komunikaty firm. Każdy wpis prowadzi do artykułu, z którego pochodzi.{ai_note}</p>
-<p>Wpisy oznaczone <span class="rwtxt">„tak twierdzą przestępcy”</span> pochodzą ze stron, na których przestępcy chwalą się atakami (ransomware). Nikt ich nie potwierdził i mogą być nieprawdziwe.</p>
+<div class="facts">
+<div><h3>Skąd wpisy</h3><p>Co godzinę z polskich serwisów, mediów i komunikatów firm. Każdy ma link do źródła.</p></div>
+{ai_note}
+<div><h3 class="rwtxt">Tak twierdzą przestępcy</h3><p>To wpisy z ich stron. Nikt ich nie potwierdził, mogą być nieprawdą.</p></div>
+</div>
 </section>
 
 <footer><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a href="zglos.html">Zgłoś wyciek</a><a href="weekly.html">Tydzień po tygodniu</a><a href="archive.html">Archiwum</a>

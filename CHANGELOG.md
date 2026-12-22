@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- „Skąd to wiemy?” to trzy krótkie kolumny zamiast bloku tekstu.
 - Gładkie tło bez poziomych pasków.
 - Formularz „Zgłoś wyciek” (`zglos.html`): guzik na górnym pasku, kilka pól i gotowy pull request na GitHubie, bez ręcznego pisania pliku. Dane osobowe wychwytuje jeszcze przed wysłaniem.
 - Strona dla kogoś, kto nie zna się na IT: zwykłe słowa zamiast żargonu, polski czas, na górze tylko wyszukiwarka firm i ostatnie sprawy, wykresy pod listą, a komendy, skróty klawiszowe i pliki pod „Dla zaawansowanych”. Najnowszy dzień jest od razu rozwinięty.
