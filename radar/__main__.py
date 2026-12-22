@@ -175,6 +175,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     groups = assign_groups(shown, {**(cfg.get("grouping") or {}), "_keywords": kw})
     render_all(shown, out, os.getenv("SITE_URL", ""), groups,
                ctx={"status": status.data, "stats": stats.data, "filtered": filtered,
+                    "ai_waiting": sum(needs(i) and not i.extra.get("ai") and not i.extra.get("ai_fail") for i in recent) if ai_cfg.get("enabled") else 0,
                     "severity": cfg.get("severity") or {}, "sources": active,
                     "retention": cfg.get("retention_days", 30), "state": state_all, "hide": hide,
                     "sectors": cfg.get("sectors"), "firms": firms, "cfg": cfg, "archive": archive,

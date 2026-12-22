@@ -154,3 +154,49 @@ def test_changing_model_does_not_reopen_rated_items():
     it.extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": None}
     api = Api()
     assert ai.recheck_items([it], {"enabled": True, "model": GEMMA}, api) == [] and not api.sent
+
+
+# ── przerwa w działaniu AI ───────────────────────────
+
+def _answer(status, body):
+    class R:
+        status_code = status
+
+        def json(self):
+            if isinstance(body, Exception):
+                raise body
+            return body
+
+    class Session:
+        def post(self, *a, **k):
+            return R()
+    return Session()
+
+
+@pytest.mark.parametrize("body,code", [
+    ({"errors": [{"code": 4006, "message": "tajne <script>"}]}, 4006),
+    ({"errors": [{"code": "4006\n::error::x"}]}, None), ({"errors": [{"code": True}]}, None),
+    ({"errors": []}, None), ({"errors": None}, None), ([], None), (None, None), (ValueError("x"), None),
+])
+def test_error_log_has_the_number_but_never_the_text(body, code, caplog):
+    items = _items(2)
+    assert ai.classify_items(items, {"enabled": True}, _answer(429, body)) == 0
+    assert "HTTP 429" in caplog.text and ("kod 4006, Cloudflare: dzienny przydział wyczerpany" in caplog.text) == (code == 4006)
+    assert "tajne" not in caplog.text and "::error" not in caplog.text
+
+
+def test_items_from_the_outage_are_rated_when_ai_is_back():
+    items = _items(20)
+    for _ in range(5):          # więcej przebiegów niż MAX_TRIES: odrzucone zapytanie nie jest karą dla wpisu
+        assert ai.classify_items(items, {"enabled": True}, _answer(429, {"errors": [{"code": 4006}]})) == 0
+    assert all(ai.needs(i) and not i.extra.get("ai_fail") for i in items)
+    assert ai.classify_items(items, {"enabled": True}, Api()) == 20
+
+
+def test_page_says_that_ai_has_a_break(tmp_path):
+    from radar.render import render_all
+    rated, new = _items(2)
+    rated.extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": None, "attack": "wyciek"}
+    for wait in (0, 3):
+        render_all([rated, new], tmp_path, ctx={"ai_waiting": wait})
+        assert ("przerwę (3 wpisy czekają)" in (tmp_path / "index.html").read_text(encoding="utf-8")) == (wait == 3)

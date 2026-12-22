@@ -19,6 +19,7 @@ Bezpieczeństwo (treść feedów jest niezaufana):
   ani „podrzucić” z cudzego wpisu), data tylko RRRR-MM-DD w rozsądnym zakresie,
 - z odpowiedzi modelu nie bierzemy żadnych linków ani HTML-a; wszystko jest i tak escapowane,
 - wpis, który wygląda na polecenie dla modelu, jest oceniany sam (batches), więc nie wpływa na inne,
+- z odpowiedzi z błędem bierzemy tylko numer (ApiError), nigdy tekst,
 - najgorszy skutek prompt injection: źle zaklasyfikowany wpis — ukryte wpisy da się podejrzeć.
 """
 from __future__ import annotations
@@ -278,10 +279,32 @@ def _payload(batch: list[Item]) -> list[dict]:
     return rows
 
 
+# developers.cloudflare.com/workers-ai/platform/errors; 4006 nie ma w tabeli, ale API oddaje go przy wyczerpanym przydziale
+MEANING = {
+    3036: "Cloudflare: dzienny przydział wyczerpany",
+    4006: "Cloudflare: dzienny przydział wyczerpany",
+    3040: "Cloudflare: brak wolnych mocy",
+    3023: "Cloudflare: konto zablokowane",
+    5028: "Cloudflare: model wycofany",
+    5035: "Cloudflare: model tylko w płatnym planie",
+}
+
+
 class ApiError(RuntimeError):
-    def __init__(self, status: int):
-        super().__init__(f"HTTP {status}")
-        self.status = status
+    """Kod HTTP i numer błędu Cloudflare. Tylko liczby i nasz opis, nigdy tekst z odpowiedzi."""
+    def __init__(self, status: int, code: int | None = None):
+        super().__init__(f"HTTP {status}" + (f", kod {code}" if code is not None else "")
+                         + (f", {MEANING[code]}" if code in MEANING else ""))
+        self.status, self.code = status, code
+
+
+def _error_code(r) -> int | None:
+    """errors[0].code z odpowiedzi Cloudflare: sam numer; cokolwiek innego pomijamy."""
+    try:
+        code = r.json()["errors"][0]["code"]
+    except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+        return None
+    return code if type(code) is int and 0 <= code <= 99_999 else None
 
 
 # Modele z rozumowaniem: prosimy o krótkie i zostawiamy na nie miejsce (tokeny rozumowania liczą się do limitu
@@ -311,7 +334,7 @@ def _post(session: requests.Session, account: str, token: str, model: str,
         timeout=timeout, allow_redirects=False)
     if r.status_code != 200:
         # bez treści odpowiedzi w logu — mogłaby zawierać echo zapytania
-        raise ApiError(r.status_code)
+        raise ApiError(r.status_code, _error_code(r))
     body = r.json()
     if not body.get("success", False):
         raise RuntimeError("success=false")
@@ -493,7 +516,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
                     continue
                 stats["przerwane"] += 1
                 log.warning("AI: zapytanie nieudane (%s) — reszta poczeka do następnego przebiegu",
-                            type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:60])
+                            type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:90])
                 log.info("AI: sklasyfikowano %d z %d wpisów", done, len(todo))
                 return done
             try:
@@ -552,6 +575,8 @@ def hidden(i: Item, hide: Hide | list[str] | tuple[str, ...]) -> bool:
     """Wpis, który AI uznało za poradnik, reklamę albo rzecz nie na temat (kategorie z config.yaml → ai.hide).
     W razie wątpliwości pokazujemy: zbędny wpis przeszkadza mniej niż przegapiona sprawa."""
     a = i.extra.get("ai") or {}
+    if not a:       # AI jeszcze nie oceniło (np. Cloudflare odrzuca zapytania): tylko oczywiste przypadki
+        return i.kind == "news" and bool(hide) and _noise(i, getattr(hide, "victims", ()))
     return (i.kind == "news" and a.get("cat") in set(hide or ())
             and not _doubtful(i, a, getattr(hide, "victims", ())))
 
@@ -576,8 +601,33 @@ def _doubtful(i: Item, a: dict, victims: tuple = ()) -> bool:
         return False
     if a.get("attack") not in (None, "inne") or _HAPPENED.search(i.title):
         return True
-    caps = {fold(w) for w in _WORDS.findall(i.title) if w[0].isupper() or w[0].isdigit()}
+    return _names_victim(i.title, victims)
+
+
+def _names_victim(title: str, victims: tuple) -> bool:
+    caps = {fold(w) for w in _WORDS.findall(title) if w[0].isupper() or w[0].isdigit()}
     return any(all(any(same_word(w, t) for t in caps) for w in v) for v in victims)
+
+
+# statystyki zgłoszeń i dyskusja o przepisach: „Rekordowa liczba zgłoszeń do UODO”, „Trzeba zmienić RODO”
+_STATISTICS = re.compile(r"(rekord|lawin|zalan|zalew|powód[źz])\w*\W+(\w+\W+){0,4}(zgłosze|wycieków)"
+                         r"|(zgłosze\w*|wycieków)\W+(\w+\W+){0,6}rekord|\btys\w*\W+zgłosze"
+                         r"|\b(rośnie|wzrosła|rekordowa) liczba (cyberatak|wyciek|atak|zgłosze)|zmieni\w+ RODO", re.I)
+# przeciek o sprzęcie albo grze: „Nowy pad Xbox Elite wyciekł”
+_GADGET = re.compile(r"\b(pad|kontroler|smartfon|telefon|konsol|xbox|playstation|iphone|galaxy|pixel|zwiastun|gameplay"
+                     r"|specyfikacj|render)\w*\b", re.I)
+_LEAKED = re.compile(r"\bwyciek(ł[aoy]?|ły)?\b", re.I)
+_PEOPLE = re.compile(r"\bdan(e|ych|ymi)\b|haker|atak|włama|hase?ł|klient|użytkowni|kont[ao]?\b|kradzie|ransom|\bkar[ayęą]\b", re.I)
+
+
+def _noise(i: Item, victims: tuple = ()) -> bool:
+    """Zastępczo, do czasu oceny AI: oczywiście nie na temat. Trafia do panelu „odfiltrowane”, a gdy AI wróci,
+    decyduje jego ocena. Tytuł z nazwą znanej ofiary, karą albo faktem („wyciekły dane z…”) zostaje na liście."""
+    t = i.title[:TEXT_LIMIT]        # wzorce są wolne na sztucznie długim tytule
+    if _GADGET.search(t) and _LEAKED.search(t) and not _PEOPLE.search(t):
+        return True
+    return bool(_STATISTICS.search(t)) and not (
+        re.search(r"\bkar[ayęą]\b|\bukara", t, re.I) or _HAPPENED.search(t) or _names_victim(t, victims))
 
 
 if __name__ == "__main__":

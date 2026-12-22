@@ -214,3 +214,35 @@ def test_evaluate_without_secrets(monkeypatch, capsys):
     monkeypatch.delenv("CF_AI_TOKEN", raising=False)
     monkeypatch.setattr("sys.argv", ["evaluate"])
     assert evaluate.main() == 2
+
+
+@pytest.mark.parametrize("title", [
+    "Rekordowa liczba zgłoszeń do UODO. Tak źle jeszcze nie było", "Lawina wycieków danych w Polsce. UODO bije absolutny rekord",
+    "UODO zalany zgłoszeniami o wyciekach danych. Listonosze przynoszą ich całe worki",
+    "„Rz”: w tym roku do UODO wpłynęło już 90 tys. zgłoszeń o wyciekach danych",
+    "Nowy pad Xbox Elite wyciekł. Microsoft wreszcie odrobił lekcję?",
+])
+def test_obvious_noise_waits_in_the_panel_until_ai_rates_it(title):
+    it, hide = _i(title), ai.Hide.build(["poradnik", "reklama", "inne"], [])
+    assert ai.hidden(it, hide)
+    assert not ai.hidden(it, ())                                    # wyłączone AI albo puste ai.hide
+    it.extra["ai"] = {"v": ai.VERSION, "cat": "incydent", "firm": None, "attack": "wyciek"}
+    assert not ai.hidden(it, hide)                                  # ocena AI ma pierwszeństwo
+
+
+@pytest.mark.parametrize("title", [
+    "Spodziewaj się maila od Ikei. Wycieków jest tak dużo, że polski urząd nie wyrabia",
+    "IKEA: rekordowa liczba zgłoszeń po wycieku", "Atak na ukochany sklep Polaków. Znów wyciekły dane",
+    "Rekordowa kara UODO za wyciek danych", "Pełne ręce roboty w UODO. Rekordowy wzrost naruszeń i kar",
+    "Wyciekły dane użytkowników Xbox", "Kod źródłowy i hasła z telefonów wyciekły", "Orlen po cyberataku. Są nowe informacje",
+])
+def test_unrated_case_stays_on_the_list(title):
+    hide = ai.Hide.build(["poradnik", "reklama", "inne"], [_i("Wyciek w Ikei", firm="IKEA")])
+    assert not ai.hidden(_i(title), hide)
+
+
+def test_hostile_title_does_not_slow_down_the_noise_rule():
+    import time
+    start = time.monotonic()
+    ai._noise(_i("zgłosze" * 20_000))
+    assert time.monotonic() - start < 1

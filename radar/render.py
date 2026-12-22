@@ -365,7 +365,7 @@ def _filtered_panel(items: list[Item], sev_cfg: dict) -> str:
     """Wpisy, które AI uznało za poradnik, reklamę albo rzecz nie na temat — ukryte z listy, ale do podejrzenia (AI się myli)."""
     if not items:
         return ""
-    cats = Counter((i.extra.get("ai") or {}).get("cat", "") for i in items)
+    cats = Counter((i.extra.get("ai") or {}).get("cat") or "bez oceny" for i in items)
     what = " · ".join(f"{escape(c)} {n}" for c, n in cats.most_common())
     rows = "".join(_article(i, item_severity(i, sev_cfg), show_date=True) for i in items)
     return (f'<div class="panels"><details class="panel" id="p-ai"><summary class="nav"><span class="dchev">▶</span>'
@@ -497,6 +497,9 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     ai_note = (" Wpisy ocenia model AI (Cloudflare) i może się mylić; poradniki, reklamy i wpisy nie na temat są "
                f'<a href="#p-ai">w panelu „odfiltrowane”</a> ({len(filtered)}).'
                if filtered or any(i.extra.get("ai") for i in items) else "")
+    if ai_note and (wait := int(ctx.get("ai_waiting") or 0)):
+        ai_note += (f" <b>Ocena AI ma teraz przerwę ({wait} {_pl(wait, 'wpis czeka', 'wpisy czekają', 'wpisów czeka')})</b>, "
+                    "więc na liście może być więcej wpisów nie na temat.")
     boot_info = json.dumps({"items": len(items), "threads": len(members), "rw": n_rw,
                             "sources": len(sources_cfg), "ok": okc, "world": n_world, "kev": n_kev,
                             "retention": ctx.get("retention", 30),

@@ -88,3 +88,13 @@ Co trafia do AI, a co nie:
 - strona mówi o tym wprost: gdy AI cokolwiek oceniło, w nagłówku jest informacja z linkiem do panelu
   „odfiltrowane”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (kategoria, firma, data, typ ataku).
 - test połączenia z własnym tokenem: `python -m radar.ai` (3 przykładowe wpisy, wynik na ekranie).
+
+## Gdy AI nie odpowiada
+
+Radar zbiera wpisy dalej, a ocena czeka: gdy AI wróci, zaległe wpisy ocenią się same (najpierw nowe, do 60 na przebieg).
+Do tego czasu lista pokazuje je bez oceny, z wyjątkiem oczywistych rzeczy nie na temat (statystyki zgłoszeń do UODO,
+przecieki o sprzęcie), które reguła odkłada do panelu „odfiltrowane”. Strona mówi wtedy, że ocena AI ma przerwę.
+
+Powód jest w logu: Actions → radar → job `run` → „Zbierz źródła” → linia `AI: zapytanie nieudane (HTTP 429, kod …)`.
+Kody `4006` i `3036` to wyczerpany dzienny przydział, a `3040` to chwilowy brak mocy po stronie Cloudflare. Gdy panel
+Cloudflare pokazuje wolny przydział, a kod to nadal `4006`, licznik po stronie Cloudflare się nie wyzerował.
