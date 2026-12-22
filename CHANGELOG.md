@@ -6,7 +6,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 - „Skąd to wiemy?” to trzy krótkie kolumny zamiast bloku tekstu.
 - Gładkie tło bez poziomych pasków.
-- Formularz „Zgłoś wyciek” (`zglos.html`): guzik na górnym pasku, kilka pól i gotowe zgłoszenie (issue) na GitHubie, bez forka i pull requesta. Po etykiecie „przyjęte” od właściciela repo automat sprawdza treść i dodaje wpis. Dane osobowe wychwytuje jeszcze przed wysłaniem.
+- Formularz „Zgłoś wyciek” (`zglos.html`): guzik na górnym pasku, kilka pól i gotowe zgłoszenie (issue) na GitHubie, bez forka i pull requesta. Po etykiecie „przyjęte” od właściciela repo automat sprawdza treść, dodaje wpis i od razu publikuje stronę. Dane osobowe wychwytuje jeszcze przed wysłaniem.
 - Strona dla kogoś, kto nie zna się na IT: zwykłe słowa zamiast żargonu, polski czas, na górze tylko wyszukiwarka firm i ostatnie sprawy, wykresy pod listą, a komendy, skróty klawiszowe i pliki pod „Dla zaawansowanych”. Najnowszy dzień jest od razu rozwinięty.
 - Przy dniu jest liczba spraw, a nie wszystkich artykułów z tych spraw.
 - Nowe wycieki osobno od dalszego ciągu znanych spraw. W każdym dniu na górze są nowe sprawy, a kolejne artykuły o znanych sprawach i kary są zwinięte pod spodem. „Nowe” oznacza tylko to, co doszło od poprzedniego wejścia, i znika po odświeżeniu strony.

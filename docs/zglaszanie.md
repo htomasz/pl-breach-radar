@@ -10,7 +10,7 @@ Formularz tworzy issue. Dopóki nic z nim nie zrobisz, nie trafi na stronę.
 
 1. Przeczytaj treść i sprawdź, czy to prawda (link, komunikat firmy).
 2. W porządku: po prawej **Labels** → **przyjęte**. Za pierwszym razem wpisz tę nazwę i wybierz „Create new label”.
-3. Automat sprawdzi treść, doda plik do `reported/`, podziękuje i zamknie issue. Wpis pojawi się po najbliższym przebiegu radaru.
+3. Automat sprawdzi treść, doda plik do `reported/`, podziękuje i zamknie issue. Radar rusza od razu, więc wpis jest na stronie po kilku minutach.
 4. Nie w porządku: zamknij issue. Jeśli są w nim dane osobowe, usuń je całkiem (**Delete issue**), bo po edycji stara treść zostaje w historii.
 
 Etykieta działa tylko z konta właściciela repo. Jeśli autor zmienił treść po wysłaniu, automat ją odrzuci i napisze, co zrobić. Kod: `.github/workflows/zgloszenie.yml` i `radar/intake.py`.

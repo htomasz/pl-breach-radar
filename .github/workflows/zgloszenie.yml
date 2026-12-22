@@ -1,8 +1,8 @@
 name: zgloszenie
 
 # Zgłoszenie wycieku przysłane jako issue (formularz zglos.html). Nic się nie dzieje, dopóki właściciel repo
-# nie doda etykiety „przyjęte”. Wtedy treść jest sprawdzana, trafia do reported/ i wchodzi na stronę
-# przy najbliższym przebiegu radaru. Treść issue to zawsze dane: nie wchodzi do poleceń ani do ${{ }}.
+# nie doda etykiety „przyjęte”. Wtedy treść jest sprawdzana, trafia do reported/ i od razu rusza radar,
+# który publikuje stronę. Treść issue to zawsze dane: nie wchodzi do poleceń ani do ${{ }}.
 on:
   issues:
     types: [labeled]
@@ -90,9 +90,22 @@ jobs:
           done
           exit 1
 
+  # Uruchamia radar, żeby wpis nie czekał na zegar. Push zrobiony przez GITHUB_TOKEN tego nie robi, a workflow_dispatch
+  # tak. Osobny job, bo actions: write to dodatkowe uprawnienie: nie widzi treści zgłoszenia i nie zapisuje do repo.
+  publish:
+    needs: save
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/radar.yml/dispatches" -f ref=main
+
   # Odpowiedź w issue: sukces zamyka zgłoszenie, problem zdejmuje etykietę, żeby można było dodać ją ponownie.
   reply:
-    needs: [check, save]
+    needs: [check, save, publish]
     if: always() && needs.check.result != 'skipped' && needs.check.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -104,10 +117,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.issue.number }}
           SAVED: ${{ needs.save.result }}
+          STARTED: ${{ needs.publish.result }}
           PROBLEM: ${{ needs.check.outputs.problem }}
         run: |
           if [ "$SAVED" = "success" ]; then
-            gh issue comment "$NUMBER" --body "Dziękujemy! Zgłoszenie przyjęte. Pojawi się na stronie zwykle w ciągu godziny."
+            when="za kilka minut"
+            [ "$STARTED" = "success" ] || when="w ciągu godziny"      # radar i tak rusza co godzinę
+            gh issue comment "$NUMBER" --body "Dziękujemy! Zgłoszenie przyjęte. Pojawi się na stronie $when."
             gh issue close "$NUMBER" --reason completed
           else
             gh issue comment "$NUMBER" --body "Nie dodano na stronę: ${PROBLEM:-coś poszło nie tak, szczegóły są w zakładce Actions}."

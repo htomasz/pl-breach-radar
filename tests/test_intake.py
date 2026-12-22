@@ -93,9 +93,12 @@ def test_workflow_permissions_and_no_foreign_text_in_shell():
     assert w["permissions"] == {} and "secrets." not in text
     assert "github.event.sender.id == github.event.repository.owner.id" in jobs["check"]["if"]
     assert {n: j["permissions"] for n, j in jobs.items()} == {
-        "check": {"contents": "read", "issues": "read"}, "save": {"contents": "write"}, "reply": {"issues": "write"}}
+        "check": {"contents": "read", "issues": "read"}, "save": {"contents": "write"},
+        "publish": {"actions": "write"}, "reply": {"issues": "write"}}
     assert "python" not in str(jobs["save"])
     assert not any("${{" in s.get("run", "") for j in jobs.values() for s in j["steps"])
+    assert jobs["publish"]["needs"] == "save" and "github.event" not in str(jobs["publish"])
+    assert "workflow_dispatch" in (ROOT / ".github/workflows/radar.yml").read_text(encoding="utf-8")
     assert "issue.body" not in text and "issue.title" not in text
 
 
