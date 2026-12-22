@@ -24,10 +24,11 @@
   const rel = (ts) => {
     const d = NOW - ts;
     if (d < 0) return "za chwilę";
-    if (d < 60) return "teraz";
-    if (d < 3600) return Math.floor(d / 60) + "m temu";
-    if (d < 86400) return Math.floor(d / 3600) + "h temu";
-    return Math.floor(d / 86400) + "d temu";
+    if (d < 60) return "przed chwilą";
+    if (d < 3600) return Math.floor(d / 60) + " min temu";
+    if (d < 86400) return Math.floor(d / 3600) + " godz. temu";
+    const n = Math.floor(d / 86400);
+    return n === 1 ? "1 dzień temu" : n + " dni temu";
   };
   const fullDate = new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "medium" });   // jeden na stronę: tworzenie jest drogie
   $$(".t[data-ts]").forEach((el) => {
@@ -36,6 +37,13 @@
     if (NOW - ts < 7 * 86400 && !el.closest("table")) {
       const r = document.createElement("span"); r.className = "rel"; r.textContent = rel(ts); el.appendChild(r);
     }
+  });
+  // „dzisiaj” i „wczoraj” zamiast dnia tygodnia; dni liczymy w czasie polskim, jak serwer
+  const isoDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" });
+  const today = isoDay.format(NOW * 1000), yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
+  $$(".dname[data-day]").forEach((el) => {
+    const word = el.dataset.day === today ? "dzisiaj" : el.dataset.day === yesterday ? "wczoraj" : "";
+    if (word) el.textContent = el.textContent.replace(/^[^,]+/, word);
   });
   $$("table .t[data-ts]").forEach((el) => { el.textContent = rel(+el.dataset.ts); });
 
@@ -71,7 +79,7 @@
     const n = $$("article.is-new", g).filter((a) => !later || (!a.hasAttribute("data-dup") && a.dataset.region === "pl")).length;
     if (!n) return;
     const b = document.createElement("span"); b.className = "gnew"; b.textContent = nowe(n).split(" ")[0]; b.prepend(n + " ");
-    b.title = n + " od Twojego poprzedniego wejścia"; const gn = $(later ? ".lcnt" : ".gname", g); if (gn) gn.after(b);
+    b.title = n + " od Twojej poprzedniej wizyty"; const gn = $(later ? ".lcnt" : ".gname", g); if (gn) gn.after(b);
   });
 
   /* ── stan filtrów (↔ URL hash) ───────────────────────── */
@@ -124,6 +132,7 @@
     return true;
   }
 
+  const cases = (n) => n === 1 ? "sprawa" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "sprawy" : "spraw";
   const plural = (n) => n === 1 ? "wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "wpisy" : "wpisów";
 
   function apply() {
@@ -133,7 +142,7 @@
     $$("#feed details.grp").forEach((d) => {
       const vis = $$("article:not([hidden])", d).length;
       d.hidden = !vis; if (vis) any++;
-      $(".cnt", d).textContent = "×" + vis;
+      $(".cnt", d).textContent = vis + " " + plural(vis);
       if (act && vis && (st.q || st.day)) d.open = true;   // w trybie "tylko wątki" zostają zwinięte — lista spraw
     });
     // dalszy ciąg znanych spraw: zwinięty, chyba że ktoś czegoś szuka (sam zakres czasu to za mało)
@@ -144,12 +153,15 @@
       $(".lcnt", d).textContent = "(" + vis + ")";
     });
     $$("#feed details.dayg").forEach((d) => {
-      const shown = $$("article:not([hidden])", d), vis = single(shown) || shown.length;
-      d.hidden = !vis;
+      const shown = $$("article:not([hidden])", d);
+      d.hidden = !shown.length;
       d.classList.toggle("has-new", shown.some((a) => a.classList.contains("is-new")));
-      $(".dcnt", d).textContent = vis + " " + plural(vis);
-      // bez filtrów: dni z nowymi od poprzedniego wejścia są rozwinięte, reszta zwinięta
-      if (act) { if (vis) d.open = true; } else { d.open = d.classList.contains("has-new"); $$("details.grp", d).forEach((g) => (g.open = false)); }
+      // sprawy, czyli wiersze widoczne pod dniem; zwinięta część ma własną liczbę i dolicza się dopiero otwarta przez filtr
+      const rows = ":scope>.dbody>article:not([hidden]),:scope>.dbody>details.grp:not([hidden])";
+      const n = $$(looking ? rows + ",:scope>.dbody>.later>article:not([hidden]),:scope>.dbody>.later>details.grp:not([hidden])" : rows, d).length;
+      $(".dcnt", d).textContent = n ? n + " " + cases(n) : "tylko wcześniejsze sprawy";
+      // bez filtrów: rozwinięty jest najnowszy dzień i dni z nowymi od poprzedniego wejścia, reszta zwinięta
+      if (act) { if (shown.length) d.open = true; } else { d.open = d.classList.contains("has-new") || d === $("#feed details.dayg:not([hidden])"); $$("details.grp", d).forEach((g) => (g.open = false)); }
     });
     $$(".hm[data-day]").forEach((c) => c.classList.toggle("sel", c.dataset.day === st.day));
     $$(".sb[data-sector], .sect[data-sector]").forEach((c) => c.classList.toggle("sel", c.dataset.sector === st.sector));
@@ -166,10 +178,10 @@
     const add = (label, clear) => out.push([label, clear]);
     if (st.q) add(`szukaj: ${st.q}`, () => { st.q = ""; q.value = ""; });
     if (st.src) add(`źródło: ${sel.options[sel.selectedIndex]?.text || st.src}`, () => { st.src = ""; sel.value = ""; });
-    if (st.since) add(st.since === 86400 ? "ostatnia doba" : `ostatnie ${fmtSince(st.since)}`, () => (st.since = 0));
-    if (st.rw) add("ransomware", () => (st.rw = false));
+    if (st.since) add(st.since === 86400 ? "ostatnia doba" : `ostatnie ${st.since % 86400 ? st.since / 3600 + " godz." : st.since / 86400 + " dni"}`, () => (st.since = 0));
+    if (st.rw) add("niepotwierdzone, od przestępców", () => (st.rw = false));
     if (st.sev) add(`waga od ${st.sev}`, () => (st.sev = 0));
-    if (st.day) add(`dzień: ${st.day}`, () => (st.day = ""));
+    if (st.day) add(`dzień: ${/^\d{4}-\d{2}-\d{2}$/.test(st.day) ? st.day.split("-").reverse().join(".") : st.day}`, () => (st.day = ""));
     if (st.threads) add("tylko głośne sprawy", () => (st.threads = false));
     if (st.sector) add(`branża: ${SECT[st.sector] || st.sector}`, () => (st.sector = ""));
     if (st.attack) add(`rodzaj ataku: ${ATK[st.attack] || st.attack}`, () => (st.attack = ""));
@@ -188,7 +200,7 @@
     p.textContent = ""; p.hidden = !(n + k) || (!world && !!(st.q || st.src || st.day));
     if (p.hidden) return;
     const what = [n && `${n} ${plural(n)} z zagranicy`, k && `${k} ${k === 1 ? "luka" : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? "luki" : "luk"} w programach`].filter(Boolean).join(" i ");
-    p.append(world ? `// widać wszystko, także ${what} · ` : `// sprawy ważne dla Polski; ukryte: ${what} · `);
+    p.append(world ? `Widać wszystko, także ${what}. ` : `Pokazujemy sprawy ważne dla Polski. Ukryte: ${what}. `);
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn"; btn.id = "world";
     btn.textContent = world ? "tylko Polska" : "pokaż wszystko";
     btn.onclick = () => { setWorld(!world); $("#world")?.focus(); };
@@ -200,12 +212,12 @@
   function seenLine() {
     const p = $("#seen"); if (!p) return;
     p.textContent = ""; p.hidden = false;
-    if (!seenBase) { p.textContent = "// nowe wpisy zaznaczymy przy Twoim następnym wejściu"; return; }
+    if (!seenBase) { p.textContent = "Przy następnej wizycie zaznaczymy, co doszło."; return; }
     const ago = rel(seenAt || seenBase);
     const n = freshCount();
-    if (!n) { p.textContent = `// od poprzedniego wejścia (${ago}): nic nowego`; return; }
-    p.append(`// od poprzedniego wejścia (${ago}): `);
-    const b = document.createElement("b"); b.textContent = `${n} ${nowe(n)}`; p.append(b, " · ");
+    if (!n) { p.textContent = `Od Twojej poprzedniej wizyty (${ago}) nie doszło nic nowego.`; return; }
+    p.append(`Od Twojej poprzedniej wizyty (${ago}): `);
+    const b = document.createElement("b"); b.textContent = `${n} ${nowe(n)}`; p.append(b, ". ");
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn";
     btn.textContent = st.fresh ? "pokaż wszystko" : "pokaż tylko nowe";
     btn.onclick = () => { st.fresh = !st.fresh; apply(); };
@@ -219,13 +231,16 @@
   $("#xa").onclick = () => $$("details.dayg:not([hidden])").forEach((d) => (d.open = true));
   $("#xc").onclick = () => $$("#feed details").forEach((d) => (d.open = false));
   $("#clr").onclick = (e) => { e.preventDefault(); clearAll(); };
-  $$(".hm[data-day]").forEach((c) => (c.onclick = () => { st.day = st.day === c.dataset.day ? "" : c.dataset.day; apply(); }));
+  $$(".hm[data-day]").forEach((c) => (c.onclick = () => { st.day = st.day === c.dataset.day ? "" : c.dataset.day; apply(); toFeed(); }));
+  // wykresy są pod listą: po kliknięciu wracamy do niej, żeby było widać wynik
+  const toFeed = () => $("#feed").scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
   // znaczniki przy wpisach i wiersze w panelach: klik = filtr, drugi klik = wyłącz
   document.addEventListener("click", (e) => {
     const c = e.target.closest(".sb[data-sector], .sect[data-sector], .sb[data-attack], .sect[data-attack]"); if (!c) return;
     e.preventDefault();                               // znacznik w nagłówku wątku go nie rozwija
     const k = c.dataset.attack ? "attack" : "sector";
     st[k] = st[k] === c.dataset[k] ? "" : c.dataset[k]; apply();
+    if (c.classList.contains("sb")) toFeed();
   });
   addEventListener("hashchange", () => { readHash(); apply(); });
 
@@ -298,7 +313,6 @@
     "24h": () => { st.since = st.since === 86400 ? 0 : 86400; apply(); },
     threads: () => { st.threads = !st.threads; apply(); },
     rw: () => { st.rw = !st.rw; apply(); },
-    status: () => { const p = $("#p-status"); p.open = !p.open; if (p.open) p.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); },
   };
   $$(".tile[data-act]").forEach((t) => t.addEventListener("click", () => TILE[t.dataset.act] && TILE[t.dataset.act]()));
 
@@ -355,7 +369,7 @@
 
   const HELP = [
     ["src <id|all>", "filtr źródła"], ["since 24h|7d|2w|all", "okno czasu"], ["sev 1-5", "minimalna waga"],
-    ["rw", "tylko ransomware"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")], ["attack <typ|all>", "typ ataku: " + Object.values(ATK).join(", ")],
+    ["rw", "tylko deklaracje przestępców"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")], ["attack <typ|all>", "typ ataku: " + Object.values(ATK).join(", ")],
     ["grep <tekst>", "szukaj"], ["theme green|amber|blue", "motyw"], ["check <domena>", "czy domena jest w danych"],
     ["open · close", "rozwiń / zwiń"], ["export csv|json", "pobierz dane"], ["status", "panel źródeł"],
     ["world", "pokaż / ukryj zagranicę i luki"], ["threads", "tylko sprawy z wielu artykułów"], ["new", "tylko nowe od poprzedniego wejścia"], ["forget", "zapomnij, co widziałeś (localStorage)"],
@@ -418,7 +432,7 @@
     clear: () => { clearAll(); ok("filtry wyczyszczone"); },
     export: (a) => { const f = a === "json" ? "items.json" : "items.csv"; location.href = f; ok("pobieram " + f); },
     status: () => { const p = $("#p-status"); p.open = true; closePal(); p.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); },
-    boot: () => { closePal(); boot(true); },
+    boot: () => { closePal(); boot(); },
   };
   CMDS.g = CMDS.grep; CMDS.s = CMDS.src; CMDS.h = CMDS.help; CMDS["?"] = CMDS.help;
 
@@ -498,7 +512,7 @@
       j: () => move(1), ArrowDown: () => move(1), k: () => move(-1), ArrowUp: () => move(-1),
       o: activate, Enter: activate, x: toggle, " ": toggle, h: goOut, ArrowLeft: goOut, l: goIn, ArrowRight: goIn,
       G: () => { const t = visibleNav(); setCur(t[t.length - 1]); },
-      "/": () => q.focus(), ":": () => openPal(), "?": () => showHelp(true),
+      "/": () => { $("#p-find").open = true; q.focus(); }, ":": () => openPal(), "?": () => showHelp(true),
       r: () => CMDS.rw(), t: () => CMDS.theme(),
       Escape: () => { if (isActive()) clearAll(); else setCur(null); },
     }[k];
@@ -512,10 +526,7 @@
     bootTimers.forEach(clearTimeout); bootTimers = [];
     bootEl.classList.add("out"); setTimeout(() => { bootEl.hidden = true; bootEl.classList.remove("out"); }, reduced ? 0 : 350);
   }
-  function boot(force) {
-    if (reduced && !force) return;
-    if (!force && LS.get("booted", false)) return;
-    LS.set("booted", true);
+  function boot() {      // tylko na życzenie, komendą :boot
     const lines = [
       ["ok", "[  OK  ]", "mounting /dev/feeds"],
       ["ok", "[  OK  ]", `probing ${R.sources || "?"} sources … ${R.ok ?? "?"} up`],
@@ -553,8 +564,8 @@
     const age = Date.now() / 1000 - R.generated;
     old = !fresh && age > STALE;
     liveEl.classList.toggle("old", old);
-    const h = Math.floor(age / 3600), since = h < 48 ? `${h} h` : `${Math.floor(h / 24)} dni`;
-    const text = old ? `⚠ brak nowych danych od ${since} (ostatnie: ${stamp.format(R.generated * 1000)})` : `aktualizacja: ${stamp.format(R.generated * 1000)}`;
+    const h = Math.floor(age / 3600), since = h < 48 ? `${h} godz.` : `${Math.floor(h / 24)} dni`;
+    const text = old ? `⚠ brak nowych danych od ${since} (ostatnia aktualizacja: ${stamp.format(R.generated * 1000)})` : `aktualizacja: ${stamp.format(R.generated * 1000)}`;
     if (liveEl.textContent !== text) liveEl.textContent = text;
     if (old && nextEl) nextEl.hidden = true;
   }
@@ -569,7 +580,6 @@
     }
     return ts + 1800;
   }
-  const mmss = (s) => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + ":" + String(s % 60).padStart(2, "0"); };
   const hhmm = (ts) => new Date(ts * 1000).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
   function tick() {
     checkAge();
@@ -581,10 +591,10 @@
     nextEl.hidden = false;
     if (now < slot) {
       nextEl.className = "next"; nextEl.title = "Kiedy radar znowu sprawdzi źródła";
-      nextEl.innerHTML = `następna <b>${esc(mmss(slot - now))}</b> · ${esc(hhmm(slot))}`;
+      nextEl.innerHTML = `następna o <b>${esc(hhmm(slot))}</b>`;
     } else {
       nextEl.className = "next q"; nextEl.title = "Aktualizacja bywa opóźniona o kilka–kilkanaście minut";
-      nextEl.innerHTML = `aktualizacja <b>w kolejce</b> +${esc(mmss(now - slot))}`;
+      nextEl.innerHTML = "następna <b>lada chwila</b>";
     }
   }
   // co 60 s sprawdzamy malutki meta.json — gdy są nowsze dane, proponujemy odświeżenie
@@ -598,8 +608,7 @@
       if (m.generated > R.generated) {
         fresh = true; checkAge();
         nextEl.hidden = false; nextEl.className = "next";
-        const diff = m.count - (R.items || 0);
-        nextEl.innerHTML = `<b>nowe dane</b>${diff > 0 ? " · +" + diff : ""}<button type="button" id="reload">odśwież ⟳</button>`;
+        nextEl.innerHTML = `<b>są nowe wpisy</b><button type="button" id="reload">pokaż</button>`;
         $("#reload").onclick = () => location.reload();
       }
     } catch (e) { /* offline / plik jeszcze nie istnieje */ }
@@ -610,6 +619,5 @@
 
   /* ── start ───────────────────────────────────────────── */
   readHash();
-  apply();       // też bez filtrów: chowa zagranicę i luki, rozwija dni z nowymi
-  boot(false);
+  apply();       // też bez filtrów: chowa zagranicę i luki, rozwija najnowszy dzień
 })();

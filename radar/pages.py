@@ -79,9 +79,9 @@ def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = No
     week = (f'<h2 class="wk">Najważniejsze w ostatnich 7 dniach</h2><ol class="cards">{"".join(cards)}</ol>' if cards else "")
     return f"""<section class="start" id="start">
 <h2 id="fh">Sprawdź firmę, sklep lub urząd</h2>
-<div class="inp find"><input id="fq" type="search" maxlength="60" aria-labelledby="fh" aria-describedby="fnote" placeholder="np. Tauron, ALAB, Booking" autocomplete="off" spellcheck="false"></div>
+<div class="inp find"><input id="fq" type="search" maxlength="60" aria-labelledby="fh" aria-describedby="fnote" placeholder="Wpisz nazwę firmy, np. Tauron" autocomplete="off" spellcheck="false"></div>
 <div id="fres" role="status"></div>
-<p class="fnote" id="fnote">Wpisz nazwę firmy, a nie swoje dane. Szukanie działa w Twojej przeglądarce i niczego nie wysyła.</p>
+<p class="fnote" id="fnote">Nie wpisuj swoich danych, wystarczy nazwa firmy. Tego, co wpiszesz, nigdzie nie wysyłamy.</p>
 {week}
 </section>"""
 
@@ -145,7 +145,7 @@ def company_page(c: Company, path: Path, site: str, attacks: dict[str, str], att
 To przegląd doniesień, a nie ustalenia radaru. Obecność na liście nie znaczy, że firma zawiniła ani że wyciekły akurat Twoje dane. Szczegóły sprawdź w źródle i w komunikacie firmy.
 <a href="https://github.com/htomasz/pl-breach-radar/issues/new/choose" target="_blank" rel="noopener noreferrer">Zgłoś błąd lub sprostowanie</a> · <a href="../firmy.html">Wszystkie firmy</a></p></div>"""
     loc = f"firma/{c.slug}.html"
-    subpage(path, f"{c.name}: doniesienia o wyciekach i atakach", body, heading=c.name, crumb=f"firma/{c.slug}", desc=desc,
+    subpage(path, f"{c.name}: doniesienia o wyciekach i atakach", body, heading=c.name, crumb=c.name, desc=desc,
             site=site, loc=loc, root="../", noindex=c.claims_only, schema=[
                 {"@type": "WebPage", "name": f"{c.name}: doniesienia o wyciekach i atakach", "url": site + loc, "inLanguage": "pl",
                  "dateModified": c.items[0].published_dt.isoformat(), "publisher": publisher(site)},
@@ -185,7 +185,7 @@ def write_pages(companies: Companies, out: Path, site_url: str, attacks: dict[st
             desc="Lista firm, sklepów i urzędów, o których wyciekach danych i cyberatakach pisały media. "
                  "Sprawdź, co mogło wyciec i co zrobić.",
             site=site, loc="firmy.html", schema=[breadcrumbs(site, ("Wszystkie firmy", "firmy.html"))])
-    subpage(out / "co-zrobic.html", guide.TITLE, guide.body(), crumb="co-zrobic", desc=guide.DESC,
+    subpage(out / "co-zrobic.html", guide.TITLE, guide.body(), crumb="poradnik", desc=guide.DESC,
             site=site, loc="co-zrobic.html", kind="article", schema=[
                 {"@type": "Article", "headline": guide.TITLE, "description": guide.DESC, "inLanguage": "pl",
                  "mainEntityOfPage": site + "co-zrobic.html", "image": site + "og.png",

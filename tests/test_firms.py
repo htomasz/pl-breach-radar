@@ -154,8 +154,8 @@ def test_thread_header_shows_sector_and_attack_once(tmp_path):
     html = (tmp_path / "index.html").read_text()
     head, inner = html.split('<span class="gh">')[1].split('<div class="inner">')
     inner = inner.split("</details>")[0]
-    assert ">włamanie</button>" in head and ">#energetyka</button>" in head
-    assert "#energetyka" not in inner and ">włamanie<" not in inner and ">wyciek</button>" in inner
+    assert ">włamanie</button>" in head and ">energetyka</button>" in head
+    assert ">energetyka<" not in inner and ">włamanie<" not in inner and ">wyciek danych</button>" in inner
     assert inner.count('data-sector="energetyka"') == 3                    # filtr działa mimo braku znacznika
     assert 'id="p-atk"' in html and '"><script>' not in html
     by = {i["title"]: i for i in json.loads((tmp_path / "items.json").read_text())["items"]}

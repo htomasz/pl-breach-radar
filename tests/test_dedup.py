@@ -111,7 +111,7 @@ def test_single_article_seen_twice_keeps_its_row_and_feed(tmp_path, monkeypatch)
     (tmp_path / "items.json").write_text(json.dumps([i.to_dict() for i in stored]))
     M.run_once({"sources": [], "keywords": []}, tmp_path / "items.json", tmp_path / "out", False)
     html = (tmp_path / "out/index.html").read_text()
-    assert 'class="grp solo" data-name="OLX"' in html and '<span class="cnt">×1</span>' in html
+    assert 'class="grp solo" data-name="OLX"' in html and '<span class="cnt">1 wpis</span>' in html
     assert html.count(f'data-id="{stored[1].id}"') == 1 and stored[0].id not in html
     assert (tmp_path / "out/feeds/group-olx.xml").read_text().count("<item>") == 1
     assert 'data-name="Rolex"' not in html                        # jeden wpis bez powtórek: zwykły wiersz

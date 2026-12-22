@@ -76,17 +76,17 @@ def _link(i: Item) -> str:
 
 def week_html(w: dict) -> str:
     """Fragment HTML jednego tygodnia — wszystko z internetu przechodzi przez escape()."""
-    parts = [f'<p><b>{w["total"]}</b> wpisów · <b>{w["rw"]}</b> ransomware'
+    parts = [f'<p><b>{w["total"]}</b> wpisów · <b>{w["rw"]}</b> niepotwierdzonych, od przestępców'
              + (f' · <b>{w["reported"]}</b> zgłoszonych' if w["reported"] else "") + "</p>"]
     if w["threads"]:
         parts.append("<h3>Największe sprawy</h3><ol>" + "".join(
-            f'<li><b>{escape(g)}</b> ×{n} ({src} źr.) — {_link(last)}</li>'
-            for g, n, src, last in w["threads"]) + "</ol>")
+            f'<li><b>{escape(g)}</b> ({n} {"wpis" if n == 1 else "wpisy" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "wpisów"}): {_link(last)}</li>'
+            for g, n, _, last in w["threads"]) + "</ol>")
     if w["top"]:
         parts.append("<h3>Pojedyncze wpisy</h3><ul>" + "".join(
-            f'<li>[{escape(i.source_name)}] {_link(i)}</li>' for i in w["top"]) + "</ul>")
+            f'<li>{_link(i)} <span class="dim">{escape(i.source_name)}</span></li>' for i in w["top"]) + "</ul>")
     if w["sectors"]:
-        parts.append("<p>Sektory: " + ", ".join(f"{escape(s)} {n}" for s, n in w["sectors"]) + "</p>")
+        parts.append("<p>Branże: " + ", ".join(f"{escape(s)} {n}" for s, n in w["sectors"]) + "</p>")
     return "".join(parts)
 
 
@@ -95,13 +95,13 @@ def write_weekly_rss(ws: list[dict], path: Path, site_url: str = "") -> None:
     ch = ET.SubElement(rss, "channel")
     ET.SubElement(ch, "title").text = "PL Breach Radar — tydzień w wyciekach"
     ET.SubElement(ch, "link").text = (site_url or "https://github.com/") + ("weekly.html" if site_url else "")
-    ET.SubElement(ch, "description").text = "Cotygodniowe podsumowanie: największe sprawy, ransomware, sektory"
+    ET.SubElement(ch, "description").text = "Cotygodniowe podsumowanie: największe sprawy, ataki z żądaniem okupu, branże"
     ET.SubElement(ch, "language").text = "pl"
     for w in ws[1:]:   # tylko zamknięte tygodnie
         if not w["total"]:
             continue
         e = ET.SubElement(ch, "item")
-        ET.SubElement(e, "title").text = f'Tydzień {_fmt(w)}: {w["total"]} wpisów, {w["rw"]} ransomware'
+        ET.SubElement(e, "title").text = f'Tydzień {_fmt(w)}: {w["total"]} wpisów, w tym {w["rw"]} niepotwierdzonych, od przestępców'
         ET.SubElement(e, "link").text = (site_url or "") + f'weekly.html#{w["id"]}'
         ET.SubElement(e, "guid", isPermaLink="false").text = f'weekly-{w["id"]}'
         ET.SubElement(e, "pubDate").text = format_datetime((w["end"] + timedelta(days=1)).astimezone(timezone.utc))
@@ -115,6 +115,6 @@ def weekly_body(ws: list[dict]) -> str:
     for k, w in enumerate(ws):
         if not w["total"] and k:
             continue
-        badge = ' <span class="dim">// w toku</span>' if k == 0 else ""
+        badge = ' <span class="dim">jeszcze trwa</span>' if k == 0 else ""
         out.append(f'<section class="week" id="{w["id"]}"><h2>{_fmt(w)}{badge}</h2>{week_html(w)}</section>')
     return "".join(out)

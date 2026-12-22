@@ -98,8 +98,8 @@ def subpage(path: Path, title: str, body: str, script: str = "page.js", *, headi
 <link rel="stylesheet" href="{root}app.css?v={ver("app.css")}">
 </head><body class="subpage">
 <main>
-<section class="term"><div class="tbar"><i></i><i></i><i></i><span>radar@pl-breach: ~/{escape(crumb or title)}</span></div>
-<div class="thead"><div class="prompt"><a href="{root or "./"}">← radar</a></div><h1>{escape(heading or title)}</h1></div></section>
+<section class="term"><div class="tbar"><i></i><i></i><i></i><span>{TITLE}: {escape(crumb or title)}</span></div>
+<div class="thead"><div class="prompt"><a href="{root or "./"}">← strona główna</a></div><h1>{escape(heading or title)}</h1></div></section>
 {body}
 </main><script src="{root}{script}?v={ver(script)}" defer></script>
 </body></html>""", encoding="utf-8")

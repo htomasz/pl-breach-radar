@@ -82,7 +82,7 @@ def test_item_about_two_firms_is_in_both_threads(tmp_path):
     render_all(items, tmp_path, groups=g)
     page = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert page.count(f'data-id="{both.id}"') == 2 and page.count(" data-dup>") == 1
-    assert '<span class="dcnt">4 wpisy' in page or page.count('class="dcnt"') > 1      # raz w sumie dnia
+    assert '<span class="dcnt">2 sprawy' in page or page.count('class="dcnt"') > 1     # przy dniu sprawy, nie artykuły
     assert "Cyberataki na Orlen i Tauron" in (tmp_path / "feeds/group-tauron.xml").read_text(encoding="utf-8")
 
 

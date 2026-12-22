@@ -106,7 +106,7 @@ test("stare dane: ostrzeżenie zamiast zielonej aktualizacji", () => {
   assert.ok(!$("#live").classList.contains("old"));
   w.close();
   page({ body: (b) => { const r = JSON.parse(b.dataset.radar); r.generated -= 5 * 3600; b.dataset.radar = JSON.stringify(r); } });
-  assert.match($("#live").textContent, /brak nowych danych od 5 h/);
+  assert.match($("#live").textContent, /brak nowych danych od 5 godz/);
   assert.ok($("#live").classList.contains("old"));
   assert.equal($("#next").hidden, true);
 });
@@ -152,4 +152,46 @@ test("znaczniki nowych, także na zwiniętej części, znikają po odświeżeniu
   w.close();
   page({ body: fold, storage: { "radar.seenGen": seen, "radar.seenAt": seen } });       // F5
   assert.equal(w.document.querySelectorAll(".is-new, .gnew").length, 0);
+});
+
+test("przy dniu liczba spraw, czyli wierszy, a nie artykułów; filtr ją zmienia", () => {
+  page();
+  const day = () => [...w.document.querySelectorAll("#feed details.dayg")].find((d) => !d.hidden && d.querySelector("details.grp"));
+  const rows = () => day().querySelectorAll(":scope>.dbody>article:not([hidden]),:scope>.dbody>details.grp:not([hidden])").length;
+  assert.match(day().querySelector(".dcnt").textContent, new RegExp(`^${rows()} spraw`));
+  assert.ok(rows() < day().querySelectorAll("article:not([hidden])").length);
+  cmd("grep orlen");
+  assert.equal(day().querySelector(".dcnt").textContent, "1 sprawa");
+});
+
+test("same wcześniejsze sprawy: dzień to mówi, a nie pokazuje zera", () => {
+  page({ body: (b) => b.querySelectorAll("#feed .dbody").forEach((box) => {
+    const d = b.ownerDocument.createElement("details");
+    d.className = "later"; d.innerHTML = '<summary class="nav"><span class="lcnt"></span></summary>';
+    d.append(...box.childNodes); box.append(d);
+  }) });
+  assert.equal($("#feed details.dayg:not([hidden]) .dcnt").textContent, "tylko wcześniejsze sprawy");
+  cmd("grep orlen");
+  assert.equal($("#feed details.dayg:not([hidden]) .dcnt").textContent, "1 sprawa");
+});
+
+test("pierwsze wejście: bez animacji startowej, narzędzia dla zaawansowanych schowane, klawisz / otwiera szukanie", () => {
+  page();
+  assert.equal($("#boot").hidden, true);
+  assert.ok($("#adv #bcmd") && $("#adv #bhelp") && !$("#adv").open && !$("#p-find").open);
+  assert.equal($("#feed .dname").textContent.split(",")[0], "dzisiaj");
+  w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "/", bubbles: true }));
+  assert.equal($("#p-find").open, true);
+  assert.equal(w.document.activeElement.id, "q");
+});
+
+test("najnowszy dzień jest rozwinięty także przy pierwszym wejściu i po F5, starsze zwinięte", () => {
+  const now = Math.floor(Date.now() / 1000);
+  for (const storage of [{}, { "radar.seenGen": now + 60, "radar.seenAt": now }]) {
+    page({ storage });
+    const days = [...w.document.querySelectorAll("#feed details.dayg:not([hidden])")].map((d) => d.open);
+    assert.deepEqual(days, days.map((_, k) => k === 0));
+    w.close();
+  }
+  w = null;
 });

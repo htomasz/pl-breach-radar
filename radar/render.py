@@ -21,17 +21,22 @@ from .leak import leaked
 from .meta import quiet
 from .models import Item, parse_iso
 from .page import CSP, ROBOTS, STATIC, TITLE, base_url, breadcrumbs, icons, json_ld, publisher, social, subpage, ver
+from .pages import day as day_name
 from .pages import group_line, item_line, start_section, write_pages
 from .region import KEV, PL, assign_regions
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
+from .weekly import PL as WARSAW
 from .weekly import weekly_body, weeks, write_weekly_rss
 
 DESC = "Agregator polskich doniesień o wyciekach, włamaniach i ofiarach ransomware"
 META_DESC = ("Sprawdź, z jakiej firmy, sklepu lub urzędu wyciekły dane i co z tym zrobić. "
              "Polskie wycieki danych, włamania i ataki ransomware w jednym miejscu.")
-ATTACKS = {"wyciek": "wyciek", "wlamanie": "włamanie", "ransomware": "ransomware", "ddos": "DDoS",
-           "phishing": "phishing"}
+# nazwy dla każdego; fachowa jest w dymku znacznika
+ATTACKS = {"wyciek": "wyciek danych", "wlamanie": "włamanie", "ransomware": "atak z żądaniem okupu",
+           "ddos": "zablokowanie strony", "phishing": "podszywanie się"}
+JARGON = {"ransomware": "ransomware", "ddos": "DDoS", "phishing": "phishing"}
+WEEKDAYS = ("poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela")
 ASSETS = ("app.css", "app.js", "archive.js", "page.js", "favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png",
           "icon-512.png", "og.png")
 SPARK = "▁▂▃▄▅▆▇█"
@@ -220,16 +225,28 @@ def write_sub_feeds(items: list[Item], out: Path, site_url: str, groups: dict[st
 # ───────────────────────────── HTML pieces ─────────────────────────────
 
 def _sev_badge(n: int) -> str:
-    return f'<span class="sev s{n}" title="severity {n}/5">S{n}</span>' if n >= 3 else ""
+    word = "bardzo poważne" if n >= 5 else "poważne"
+    return f'<span class="sev s{n}" title="Ocena automatyczna: {n} na 5">{word}</span>' if n >= 4 else ""
+
+
+def local(dt: datetime) -> datetime:
+    """Czas polski: strona jest dla ludzi w Polsce. W plikach (JSON, CSV) zostaje UTC."""
+    return dt.astimezone(WARSAW)
+
+
+def _title(i: Item) -> str:
+    """Deklaracja przestępców: sama nazwa firmy, bo nazwa grupy jest w opisie pod spodem."""
+    return i.title.split(" — ")[0] if i.kind == "ransomware" else i.title
 
 
 def _tags(attack: str, sect: list[str], names: dict[str, str]) -> str:
     """Znaczniki typu ataku i branży; klik = filtr (tabindex=-1: z klawiatury są panele i paleta)."""
     out = (f'<button type="button" tabindex="-1" class="sect atk" data-attack="{escape(attack)}" '
-           f'title="Pokaż tylko: {escape(ATTACKS[attack])}">{escape(ATTACKS[attack])}</button>') if attack else ""
+           f'title="Pokaż tylko: {escape(ATTACKS[attack])}{f" ({JARGON[attack]})" if attack in JARGON else ""}">'
+           f'{escape(ATTACKS[attack])}</button>') if attack else ""
     return out + "".join(
         f'<button type="button" tabindex="-1" class="sect" data-sector="{escape(s)}" '
-        f'title="Pokaż tylko: {escape(names.get(s, s))}">#{escape(names.get(s, s))}</button>' for s in sect[:2])
+        f'title="Pokaż tylko: {escape(names.get(s, s))}">{escape(names.get(s, s))}</button>' for s in sect[:2])
 
 
 def in_scope(region: str) -> bool:
@@ -246,8 +263,8 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     attack = attack_of(i)
     # przy ofiarach z leak site'ów „RANSOMWARE” jest już przy źródle
     shown_attack = "" if i.kind == "ransomware" or attack in skip else attack
-    dt = i.published_dt
-    when = dt.strftime("%m-%d %H:%M" if show_date else "%H:%M")
+    dt = local(i.published_dt)
+    when = dt.strftime("%d.%m %H:%M" if show_date else "%H:%M")
     kind_cls = {"ransomware": " rw", "kev": " kev", "reported": " reported"}.get(i.kind, "")
     text = "" if i.summary.startswith("Article URL:") else i.summary  # stare wpisy z hnrss
     summary = f'<div class="sum">{escape(text)}</div>' if text else ""
@@ -261,34 +278,34 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
         f'data-domain="{escape(domain)}" data-sector="{escape(" ".join(sect))}" data-attack="{attack}" data-region="{region}"'
         + (" data-dup" if dup else "") + ">"
         f'<div class="t" data-ts="{_ts(i.published)}">{when}</div><div class="c">'
-        f'<span class="tag">[{escape(i.source_name)}]</span>{_sev_badge(sev)}'
-        + ("" if in_scope(region) else f'<span class="reg">{"luka" if region == KEV else "zagranica"}</span>')
+        f'<span class="tag">{escape(i.source_name)}</span>{_sev_badge(sev)}'
+        + ("" if in_scope(region) else f'<span class="reg">{"luka w programie" if region == KEV else "zagranica"}</span>')
         + _stage_badge(badge) + _tags(shown_attack, [s for s in sect if s not in skip], names)
-        + '<h3 class="ti">' + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(i.title)}</a>'
-                               if i.url else f'<a>{escape(i.title)}</a>') + "</h3>" +
+        + '<h3 class="ti">' + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(_title(i))}</a>'
+                               if i.url else f'<a>{escape(_title(i))}</a>') + "</h3>" +
         f"{line}{summary}</div></article>"
     )
 
 
 def _heatmap(items: list[Item], days: int = 30) -> str:
-    today = datetime.now(timezone.utc).date()
-    cnt = Counter(i.published_dt.date() for i in items)
+    today = local(datetime.now(timezone.utc)).date()
+    cnt = Counter(local(i.published_dt).date() for i in items)
     top = max([cnt.get(today - timedelta(d), 0) for d in range(days)] + [1])
     cells = []
     for d in range(days - 1, -1, -1):
         day = today - timedelta(d)
         n = cnt.get(day, 0)
         lvl = 0 if n == 0 else min(4, 1 + int(n / top * 3.999))
-        cells.append(f'<button class="hm l{lvl}" data-day="{day}" title="{day}: {n} {_pl(n)}"></button>')
+        cells.append(f'<button class="hm l{lvl}" data-day="{day}" title="{day:%d.%m}: {n} {_pl(n)}"></button>')
     return (f'<div class="heat">{"".join(cells)}</div>'
-            f'<div class="heatlg"><span>{today - timedelta(days - 1)}</span><span>mniej '
+            f'<div class="heatlg"><span>{today - timedelta(days - 1):%d.%m}</span><span>mniej '
             f'<i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i>'
-            f'<i class="hm l4"></i> więcej</span><span>{today}</span></div>')
+            f'<i class="hm l4"></i> więcej</span><span>{today:%d.%m}</span></div>')
 
 
 def _bars(counter: Counter, n: int = 6) -> str:
     if not counter:
-        return '<div class="dim">// brak danych</div>'
+        return '<div class="dim">Brak danych</div>'
     top = counter.most_common(1)[0][1]
     return "".join(f'<div class="brow"><span class="bl">{escape(k or "?")}</span>'
                    f'<span class="bb">{bar(v, top)}</span><span class="bv">{v}</span></div>'
@@ -299,10 +316,10 @@ def _rw_panel(items: list[Item]) -> str:
     rw = [i for i in items if i.kind == "ransomware"]
     groups = Counter(i.extra.get("group", "") for i in rw)
     sectors = Counter(i.extra.get("sector", "") for i in rw if i.extra.get("sector"))
-    return (f'<div class="cols"><div><div class="ph">top grupy</div>{_bars(groups)}</div>'
-            f'<div><div class="ph">branże</div>{_bars(sectors)}</div></div>'
-            f'<div class="dim">// {len(rw)} {_pl(len(rw), "deklaracja", "deklaracje", "deklaracji")} '
-            f'z leak site\'ów, ostatnie 30 dni · źródło: ransomware.live</div>')
+    return (f'<div class="cols"><div><div class="ph">kto atakuje (nazwy grup przestępczych)</div>{_bars(groups)}</div>'
+            f'<div><div class="ph">kogo atakują</div>{_bars(sectors)}</div></div>'
+            f'<div class="dim">{len(rw)} {_pl(len(rw), "firma, którą", "firmy, które", "firm, które")} przestępcy wpisali na swoje strony '
+            f'w ostatnich 30 dniach. To ich słowa, a nie potwierdzone ataki. Źródło: ransomware.live</div>')
 
 
 def _status_panel(status: dict, sources: list[dict]) -> str:
@@ -330,37 +347,37 @@ def _status_panel(status: dict, sources: list[dict]) -> str:
     silent = sum(1 for src in sources if quiet(status.get(src["id"], {})))
     return (f'<table class="st"><thead><tr><th></th><th>źródło</th><th>typ</th><th>ostatnio ok</th>'
             f'<th>wynik</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
-            f'<div class="dim">// {okc}/{len(sources)} źródeł odpowiada'
+            f'<div class="dim">Działa {okc} z {len(sources)} źródeł'
             + (f', w tym {silent} {_pl(silent, "milczy", "milczą", "milczy")} (pusty kanał albo dawno nic nowego)' if silent else "")
-            + ' · „pobr.” = wpisy pasujące do filtra</div>'), okc
+            + '. „Pobr.” to liczba wpisów na temat.</div>'), okc
 
 
 def _sector_panel(items: list[Item], sectors: dict[str, list[str]], names: dict[str, str]) -> str:
     cnt = Counter(s for i in items for s in sectors.get(i.id, []))
     if not cnt:
-        return '<div class="dim">// brak danych</div>'
+        return '<div class="dim">Brak danych</div>'
     top = max(cnt.values())
     rows = "".join(
         f'<button type="button" class="brow sb" data-sector="{escape(sid)}" title="Pokaż tylko: {escape(name)}">'
         f'<span class="bl">{escape(name)}</span><span class="bb">{bar(cnt[sid], top)}</span>'
         f'<span class="bv">{cnt[sid]}</span></button>'
         for sid, name in names.items() if cnt.get(sid))
-    return (f'<div class="sects">{rows}</div><div class="dim">// klik = filtr · :sector &lt;nazwa&gt; · '
-            f'branżę firmy określa AI, resztę słowa kluczowe; może się mylić (poprawki: config.yaml → firm_sectors)</div>')
+    return (f'<div class="sects">{rows}</div><div class="dim">Kliknij, żeby zobaczyć tylko te sprawy. '
+            f'Branżę rozpoznaje AI, więc może się pomylić.</div>')
 
 
 def _attack_panel(items: list[Item]) -> str:
     cnt = Counter(a for i in items if (a := attack_of(i)))
     if not cnt:
-        return '<div class="dim">// brak danych (typ ataku określa AI)</div>'
+        return '<div class="dim">Brak danych</div>'
     top = max(cnt.values())
     rows = "".join(
         f'<button type="button" class="brow sb" data-attack="{a}" title="Pokaż tylko: {name}">'
         f'<span class="bl">{name}</span><span class="bb">{bar(cnt[a], top)}</span>'
         f'<span class="bv">{cnt[a]}</span></button>'
         for a, name in ATTACKS.items() if cnt.get(a))
-    return (f'<div class="sects">{rows}</div><div class="dim">// klik = filtr · :attack &lt;typ&gt; · określa AI, '
-            f'może się mylić · ransomware obejmuje też niepotwierdzone deklaracje z leak site\'ów</div>')
+    return (f'<div class="sects">{rows}</div><div class="dim">Kliknij, żeby zobaczyć tylko te sprawy. Rodzaj ataku rozpoznaje AI, więc może się pomylić. '
+            f'Ataki z żądaniem okupu to także niepotwierdzone wpisy ze stron przestępców.</div>')
 
 
 def _filtered_panel(items: list[Item], sev_cfg: dict, backup: bool = False) -> str:
@@ -371,9 +388,9 @@ def _filtered_panel(items: list[Item], sev_cfg: dict, backup: bool = False) -> s
     what = " · ".join(f"{escape(c)} {n}" for c, n in cats.most_common())
     rows = "".join(_article(i, item_severity(i, sev_cfg), show_date=True) for i in items)
     return (f'<div class="panels"><details class="panel" id="p-ai"><summary class="nav"><span class="dchev">▶</span>'
-            f'odfiltrowane <span class="dim">// AI: {what} — nie wyciek? kliknij, żeby sprawdzić</span></summary>'
-            f'<div class="pbody">{rows}<div class="dim">// klasyfikacja modelem językowym (Cloudflare Workers AI{", zapasowo Google Gemini" if backup else ""}), '
-            f'może się mylić · config.yaml → ai.hide</div></div></details></div>')
+            f'pominięte wpisy <span class="dim">AI uznała, że to nie wycieki: {what}</span></summary>'
+            f'<div class="pbody">{rows}<div class="dim">Ocenia model AI (Cloudflare Workers AI{", zapasowo Google Gemini" if backup else ""}) '
+            f'i może się mylić.</div></div></details></div>')
 
 
 def _phish_tile(stats: dict) -> str:
@@ -385,7 +402,7 @@ def _phish_tile(stats: dict) -> str:
     return (f'<a class="tile p" href="https://cert.pl/lista-ostrzezen/" target="_blank" rel="noopener" '
             f'title="Lista Ostrzeżeń CERT Polska — liczba domen phishingowych (otwiera cert.pl)">'
             f'<b>{series[-1]:,}</b>'.replace(",", " ") +
-            f'phishing CERT.PL <span class="spark">{sparkline(series)}</span> '
+            f'fałszywych stron na liście CERT Polska <span class="spark">{sparkline(series)}</span> '
             f'<span class="dl">{sign}{abs(delta)}</span></a>')
 
 
@@ -427,9 +444,9 @@ def stage(grp: list[Item], day: str) -> tuple[bool, str]:
         return False, "dalszy ciąg"
     if typ not in ("wyciek", "atak"):       # AI nie umiało wskazać sprawy
         return True, ""
-    if (datetime.strptime(day, "%Y-%m-%d").date() - root.published_dt.date()).days <= 1:
+    if (datetime.strptime(day, "%Y-%m-%d").date() - local(root.published_dt).date()).days <= 1:
         return True, ""
-    return False, f"od {root.published_dt:%d.%m}"
+    return False, f"od {local(root.published_dt):%d.%m}"
 
 
 def _stage_badge(text: str) -> str:
@@ -450,7 +467,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     names = sector_names(ctx.get("sectors"))
     sectors = assign_sectors(items, ctx.get("sectors"), ctx.get("firms"), groups)
     regions = ctx.get("regions") or assign_regions(items, groups, ctx.get("firms"))
-    local = [i for i in items if in_scope(regions[i.id])]
+    home = [i for i in items if in_scope(regions[i.id])]
     companies = ctx.get("companies") or Companies().build(state, ctx.get("cfg"))
     art = lambda x, show_date=False, skip=(), in_group=False, dup=False, badge="": _article(  # noqa: E731
         x, sev[x.id], show_date, sectors.get(x.id), names, skip, item_line(x, companies, in_group), regions[x.id], dup, badge)
@@ -474,68 +491,71 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                             badge=in_thread(x)) for x in grp)
         return (
             f'<details class="grp{"" if len(grp) > 1 else " solo"}" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
-            f'<span class="t" data-ts="{_ts(grp[0].published)}">{grp[0].published_dt:%H:%M}</span><span class="c">'
+            f'<span class="t" data-ts="{_ts(grp[0].published)}">{local(grp[0].published_dt):%H:%M}</span><span class="c">'
             f'<span class="gh"><span class="chev">▶</span><span class="gname">{escape(g)}</span>'
-            f'<span class="cnt">×{len(grp)}</span>{_sev_badge(gsev)}'
+            f'<span class="cnt">{len(grp)} {_pl(len(grp))}</span>{_sev_badge(gsev)}'
             f'{_stage_badge(badge)}{_tags(gatk, gsect, names)}'
             f'<span class="gsrc">{nsrc} {_pl(nsrc, "źródło", "źródła", "źródeł")}</span>'
-            f'<a class="grss" href="feeds/group-{slug(g)}.xml" title="Kanał RSS tylko o tej sprawie">rss</a></span>'
-            f'<span class="last">{escape(headline(grp, g).title)}</span>{group_line(grp, companies, gatk)}</span></summary>'
+            f'<a class="grss" href="feeds/group-{slug(g)}.xml" title="Kanał RSS tylko o tej sprawie">RSS</a></span>'
+            f'<span class="last">{escape(_title(headline(grp, g)))}</span>{group_line(grp, companies, gatk)}</span></summary>'
             f'<div class="inner">{inner}</div></details>'
         )
 
     days: dict[str, tuple[list[str], list[str]]] = {}       # dzień → (na wierzchu, dalszy ciąg i kary)
-    day_count: Counter = Counter()
     done: set = set()
     for i in items:
-        day = i.published_dt.strftime("%Y-%m-%d")
+        day = local(i.published_dt).strftime("%Y-%m-%d")
         rows = days.setdefault(day, ([], []))
         mine = threads_of(i, groups)
         if not mine:
             top, badge = stage([i], day)
             rows[not top].append(art(i, badge=badge))
-            day_count[day] += 1
         for g in mine:
             if g not in done:
                 done.add(g)
                 top, badge = stage(members[g], day)
                 rows[not top].append(thread(g, badge))
-                day_count[day] += sum(groups[x.id] == g for x in members[g])
     days = {d: r for d, r in days.items() if any(r)}
 
     def later(rows: list[str]) -> str:
         return (f'<details class="later"><summary class="nav"><span class="dchev">▶</span>wcześniejsze sprawy i kary '
                 f'<span class="lcnt">({len(rows)})</span></summary>{"".join(rows)}</details>') if rows else ""
 
+    def day_head(d: str) -> str:
+        dt = datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=WARSAW)
+        return f'<span class="dname" data-day="{d}">{WEEKDAYS[dt.weekday()]}, {day_name(dt, False)}</span>'
+
+    def day_cases(n: int) -> str:
+        """Tyle, ile wierszy widać pod dniem; wcześniejsze sprawy mają własną liczbę."""
+        return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy"
+
     feed = "".join(
-        f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{d}'
-        f'<span class="dcnt">{day_count[d]} {_pl(day_count[d])}</span></summary>'
+        f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{day_head(d)}'
+        f'<span class="dcnt">{day_cases(len(top))}</span></summary>'
         f'<div class="dbody">{"".join(top)}{later(rest)}</div></details>'
         for d, (top, rest) in days.items()
     )
 
     now = datetime.now(timezone.utc)
-    generated = now.strftime("%Y-%m-%d %H:%M UTC")
-    last24 = sum(1 for i in local if (now - i.published_dt).total_seconds() < 86400)
+    generated = f"{day_name(now, False)}, {local(now):%H:%M}"
+    last24 = sum(1 for i in home if (now - i.published_dt).total_seconds() < 86400)
     n_rw = sum(1 for i in items if i.kind == "ransomware")
     status_html, okc = _status_panel(status, sources_cfg)
-    ok_all = okc == len(sources_cfg)
     n_threads = sum(len(m) > 1 and any(in_scope(regions[x.id]) for x in m) for m in members.values())
     n_kev = sum(regions[i.id] == KEV for i in items)
-    n_world = len(items) - len(local) - n_kev
+    n_world = len(items) - len(home) - n_kev
     stats_tiles = (
-        f'<button class="tile" data-act="all" title="Sprawy, które mogą dotyczyć ludzi w Polsce, z ostatnich 30 dni (czyści filtry)"><b>{len(local)}</b>{_pl(len(local))}</button>'
+        f'<button class="tile" data-act="all" title="Sprawy, które mogą dotyczyć ludzi w Polsce, z ostatnich 30 dni (czyści filtry)"><b>{len(home)}</b>{_pl(len(home))}</button>'
         f'<button class="tile g" data-act="24h" title="Tylko ostatnie 24 godziny"><b>{last24}</b>ostatnia doba</button>'
         f'<button class="tile a" data-act="threads" title="Tylko sprawy opisane w co najmniej dwóch artykułach"><b>{n_threads}</b>{_pl(n_threads, "głośna sprawa", "głośne sprawy", "głośnych spraw")}</button>'
-        f'<button class="tile r" data-act="rw" title="Tylko firmy, które przestępcy wpisali na swoje strony"><b>{n_rw}</b>ransomware PL</button>'
-        f'<button class="tile {"g" if ok_all else "r"}" data-act="status" title="Które źródła działają"><b>{okc}/{len(sources_cfg)}</b>źródeł działa</button>'
-        + _phish_tile(ctx.get("stats") or {})
+        f'<button class="tile r" data-act="rw" title="Tylko firmy, które przestępcy wpisali na swoje strony"><b>{n_rw}</b>niepotwierdzone, od przestępców</button>'
     )
+    phish = _phish_tile(ctx.get("stats") or {})
     # informacja o AI tylko wtedy, gdy AI faktycznie coś oceniło (bez sekretów CF nic się nie zmienia)
     filtered = ctx.get("filtered") or []
     ai_name = "Cloudflare, zapasowo Google Gemini" if ctx.get("ai_backup") else "Cloudflare"
-    ai_note = (f" Wpisy ocenia model AI ({ai_name}) i może się mylić; poradniki, reklamy i wpisy nie na temat są "
-               f'<a href="#p-ai">w panelu „odfiltrowane”</a> ({len(filtered)}).'
+    ai_note = (f" Wpisy wybiera model AI ({ai_name}) i może się mylić. Poradniki, reklamy i wpisy nie na temat są "
+               f'w części <a href="#p-ai">„pominięte wpisy”</a> ({len(filtered)}).'
                if filtered or any(i.extra.get("ai") for i in items) else "")
     if ai_note and (wait := int(ctx.get("ai_waiting") or 0)):
         ai_note += (f" <b>Ocena AI ma teraz przerwę ({wait} {_pl(wait, 'wpis czeka', 'wpisy czekają', 'wpisów czeka')})</b>, "
@@ -566,41 +586,51 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div id="boot" hidden><pre id="bootlog"></pre></div>
 <main>
 <section class="term">
-<div class="tbar"><i></i><i></i><i></i><span class="prompt"><b>radar@pl-breach</b>:<em>~</em>$ tail -f /var/log/incidents.pl<span class="cur"></span></span><nav class="tnav" aria-label="Na skróty"><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav><span class="kb">skróty: <kbd>?</kbd></span></div>
+<div class="tbar"><i></i><i></i><i></i><span class="motto">Sprawdź, czyje dane ostatnio wyciekły w Polsce</span><nav class="tnav" aria-label="Na skróty"><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav></div>
 <div class="thead">
 <div class="hl"><h1>PL<span>_</span>BREACH<span>_</span>RADAR <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
-<p class="sub">{DESC}. Wpisy <span class="rwtxt">ransomware</span> to deklaracje przestępców z leak site'ów, nie potwierdzone incydenty.{ai_note}</p>
+<p class="sub">Zbieramy w jednym miejscu to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić. <a href="#about">Skąd to wiemy?</a></p>
 </div>
 </section>
 {start_section(companies, now, sev_cfg, regions)}
-<div class="term"><div class="stats">{stats_tiles}</div></div>
-
-<div class="bar">
-<div class="inp"><label for="q">Szukaj</label><input id="q" type="search" placeholder="tauron, pesel, ransomware…" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
-<select id="s" aria-label="Źródło"><option value="">wszystkie źródła</option>{opts}</select>
-<button id="bcmd" type="button" title="Komendy dla zaawansowanych (:)">komendy</button>
-<button id="xa" type="button" title="Rozwiń wszystkie dni">rozwiń</button>
-<button id="xc" type="button" title="Zwiń wszystko">zwiń</button>
-<button id="bhelp" type="button" title="Skróty klawiszowe (?)">?</button>
-</div>
-<div id="chips"></div>
-<p id="scope" class="seen" hidden></p>
+<section id="feed"><h2 class="fh2">Co się działo dzień po dniu</h2>
 <p id="seen" class="seen" hidden></p>
-
-<div class="panels">
-<details class="panel" id="p-heat"><summary class="nav"><span class="dchev">▶</span>ile się dzieje <span class="dim">// wpisy dzień po dniu, 30 dni</span></summary><div class="pbody">{_heatmap(state)}</div></details>
-<details class="panel" id="p-rw"><summary class="nav"><span class="dchev">▶</span>ransomware w Polsce <span class="dim">// kto atakuje i jakie branże</span></summary><div class="pbody">{_rw_panel(state)}</div></details>
-<details class="panel" id="p-sect"><summary class="nav"><span class="dchev">▶</span>branże <span class="dim">// kogo dotyczą sprawy</span></summary><div class="pbody">{_sector_panel(local, sectors, names)}</div></details>
-<details class="panel" id="p-atk"><summary class="nav"><span class="dchev">▶</span>rodzaje ataków <span class="dim">// wyciek, włamanie, ransomware…</span></summary><div class="pbody">{_attack_panel(local)}</div></details>
-<details class="panel" id="p-status"><summary class="nav"><span class="dchev">▶</span>źródła <span class="dim">// skąd są wpisy i czy działają</span><i class="dot {"ok" if okc == len(sources_cfg) else "bad"}"></i></summary><div class="pbody">{status_html}</div></details>
+<p id="scope" class="seen" hidden></p>
+<details class="panel" id="p-find"><summary><span class="dchev">▶</span>Szukaj i wybieraj wpisy</summary><div class="pbody">
+<div class="bar">
+<div class="inp"><label for="q">Szukaj</label><input id="q" type="search" placeholder="np. Tauron, szpital, PESEL" autocomplete="off" spellcheck="false"></div>
+<select id="s" aria-label="Źródło"><option value="">wszystkie źródła</option>{opts}</select>
+<button id="xa" type="button">rozwiń wszystkie dni</button>
+<button id="xc" type="button">zwiń wszystko</button>
 </div>
+<div class="stats">{stats_tiles}</div>
+</div></details>
+<div id="chips"></div>
+{feed or '<p class="empty">Brak wpisów.</p>'}</section>
+<p class="nores" id="nores" hidden>Nic nie znaleziono. <a href="#" id="clr">Pokaż wszystkie wpisy</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a>.</p>
 
-<section id="feed"><h2 class="vh">Wszystkie wpisy z ostatnich dni</h2>{feed or '<p class="empty">// brak wpisów</p>'}</section>
-{_filtered_panel(ctx.get("filtered") or [], sev_cfg, bool(ctx.get("ai_backup")))}
-<p class="nores" id="nores" hidden>// nic nie znaleziono: <a href="#" id="clr">wyczyść filtry</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a></p>
+<section class="more"><h2 class="fh2">Liczby i wykresy</h2>
+<div class="panels">
+<details class="panel" id="p-heat"><summary class="nav"><span class="dchev">▶</span>ile się dzieje <span class="dim">liczba wpisów każdego dnia</span></summary><div class="pbody">{_heatmap(state)}</div></details>
+<details class="panel" id="p-atk"><summary class="nav"><span class="dchev">▶</span>rodzaje ataków <span class="dim">wyciek, włamanie, żądanie okupu…</span></summary><div class="pbody">{_attack_panel(home)}</div></details>
+<details class="panel" id="p-sect"><summary class="nav"><span class="dchev">▶</span>branże <span class="dim">kogo dotyczą sprawy</span></summary><div class="pbody">{_sector_panel(home, sectors, names)}</div></details>
+<details class="panel" id="p-rw"><summary class="nav"><span class="dchev">▶</span>ataki z żądaniem okupu <span class="dim">co o polskich firmach piszą przestępcy</span></summary><div class="pbody">{_rw_panel(state)}</div></details>
+<details class="panel" id="p-status"><summary class="nav"><span class="dchev">▶</span>źródła <span class="dim">skąd są wpisy i czy wszystko działa</span><i class="dot {"ok" if okc == len(sources_cfg) else "bad"}"></i></summary><div class="pbody">{status_html}</div></details>
+</div>
+{_filtered_panel(filtered, sev_cfg, bool(ctx.get("ai_backup")))}
+{f'<div class="term"><div class="stats">{phish}</div></div>' if phish else ""}
+</section>
 
-<footer><span>aktualizacja: {generated}</span><a href="co-zrobic.html">co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">firmy</a><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>
-<a href="https://github.com/htomasz/pl-breach-radar">kod źródłowy</a><span>dane: ZTS · Niebezpiecznik · Sekurak · CyberDefence24 · ransomware.live · HIBP · CISA KEV · CERT Polska i inne</span></footer>
+<section class="about" id="about"><h2 class="fh2">Skąd to wiemy?</h2>
+<p>Co godzinę sprawdzamy polskie serwisy o bezpieczeństwie, media i komunikaty firm. Każdy wpis prowadzi do artykułu, z którego pochodzi.{ai_note}</p>
+<p>Wpisy oznaczone <span class="rwtxt">„tak twierdzą przestępcy”</span> pochodzą ze stron, na których przestępcy chwalą się atakami (ransomware). Nikt ich nie potwierdził i mogą być nieprawdziwe.</p>
+</section>
+
+<footer><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a href="weekly.html">Tydzień po tygodniu</a><a href="archive.html">Archiwum</a>
+<details class="adv" id="adv"><summary>Dla zaawansowanych</summary><div>
+<button id="bcmd" type="button" title="Klawisz :">komendy</button><button id="bhelp" type="button" title="Klawisz ?">skróty klawiszowe</button>
+<a href="feed.xml">RSS</a><a href="weekly.xml">RSS tygodniowy</a><a href="items.json">JSON</a><a href="items.csv">CSV</a><a href="https://github.com/htomasz/pl-breach-radar">kod źródłowy</a>
+<span>dane: ZTS · Niebezpiecznik · Sekurak · CyberDefence24 · ransomware.live · HIBP · CISA KEV · CERT Polska i inne</span></div></details></footer>
 </main>
 
 <div id="palette" hidden><div class="pbox"><div class="prow"><span>:</span><input id="pin" autocomplete="off" spellcheck="false" placeholder="help · src sekurak · since 24h · rw · sev 4 · sector zdrowie · attack wyciek · theme amber · check domena.pl"></div><div id="pout"></div></div></div>
@@ -611,10 +641,10 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <dt>j / k</dt><dd>następny / poprzedni</dd><dt>o, Enter</dt><dd>otwórz link · rozwiń</dd>
 <dt>x, Space</dt><dd>zwiń / rozwiń</dd><dt>h / l</dt><dd>wyjdź poziom wyżej / wejdź</dd>
 <dt>g g / G</dt><dd>początek / koniec</dd><dt>/</dt><dd>szukaj</dd><dt>:</dt><dd>paleta komend</dd>
-<dt>r</dt><dd>tylko ransomware</dd><dt>t</dt><dd>zmień motyw</dd>
+<dt>r</dt><dd>tylko deklaracje przestępców</dd><dt>t</dt><dd>zmień motyw</dd>
 <dt>Esc</dt><dd>wyczyść filtry</dd></dl>
 <dl><dt>:src &lt;id&gt;</dt><dd>źródło (all = wszystkie)</dd><dt>:since 24h</dt><dd>okno czasu (h/d/w, all)</dd>
-<dt>:sev 4</dt><dd>minimalna waga 1–5</dd><dt>:rw</dt><dd>tylko ransomware</dd>
+<dt>:sev 4</dt><dd>minimalna waga 1–5</dd><dt>:rw</dt><dd>tylko deklaracje przestępców</dd>
 <dt>:day 2026-12-18</dt><dd>jeden dzień</dd><dt>:sector zdrowie</dt><dd>branża (all = wszystkie)</dd><dt>:attack wyciek</dt><dd>typ ataku (all = wszystkie)</dd><dt>:theme amber</dt><dd>green · amber · blue</dd>
 <dt>:world</dt><dd>pokaż / ukryj zagranicę i luki</dd><dt>:new</dt><dd>tylko nowe od poprzedniego wejścia</dd><dt>:forget</dt><dd>zapomnij, co widziałeś</dd>
 <dt>:check domena.pl</dt><dd>czy domena jest w danych</dd><dt>:export csv</dt><dd>csv · json</dd>
@@ -638,7 +668,7 @@ def write_archive(archive, out_dir: Path, state: list[Item] | None = None, site:
     rows.update({i.id: i for i in state or []})
     by_month: dict[str, list[Item]] = {}
     for i in sorted(rows.values(), key=lambda i: i.published_dt, reverse=True):
-        by_month.setdefault(i.published_dt.strftime("%Y-%m"), []).append(i)
+        by_month.setdefault(local(i.published_dt).strftime("%Y-%m"), []).append(i)
     index = []
     for m, its in by_month.items():
         (d / f"{m}.json").write_text(json.dumps([public_row(i) for i in its], ensure_ascii=False,
@@ -646,10 +676,9 @@ def write_archive(archive, out_dir: Path, state: list[Item] | None = None, site:
         index.append({"month": m, "count": len(its)})
     (d / "index.json").write_text(json.dumps({"months": index}), encoding="utf-8")
     body = ("""<div class="bar"><div class="inp"><label for="aq">Szukaj</label>"""
-            """<input id="aq" type="search" placeholder="firma, domena, pesel…" autocomplete="off" spellcheck="false"></div></div>"""
-            """<p class="dim">// wszystkie zebrane wpisy, rok → miesiąc → dzień (UTC) · szukać można też po dacie, np. 2026-12-05 · """
-            """<a href="archive/index.json">json</a></p>"""
-            """<p class="dim" id="ainfo">// ładuję archiwum…</p><div id="ares"></div><div id="atree"></div>""")
+            """<input id="aq" type="search" placeholder="np. Tauron, szpital, PESEL" autocomplete="off" spellcheck="false"></div></div>"""
+            """<p class="dim">Wszystko, co zebraliśmy. Szukać można też po dacie, np. 5 grudnia 2026 albo 2026-12-05.</p>"""
+            """<p class="dim" id="ainfo">Wczytuję archiwum…</p><div id="ares"></div><div id="atree"></div>""")
     subpage(out_dir / "archive.html", "Archiwum wycieków danych i cyberataków", body, "archive.js",
             heading="Archiwum", crumb="archiwum", site=site, loc="archive.html",
             desc="Archiwum polskich wycieków danych, włamań i ataków ransomware. Szukaj po firmie, domenie lub dacie, "
@@ -694,7 +723,7 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
                                                        "severity": ctx.get("severity")})
     write_weekly_rss(ws, out_dir / "weekly.xml", site_url)
     subpage(out_dir / "weekly.html", "Wycieki danych w Polsce tydzień po tygodniu",
-            f'<p class="dim">// poniedziałek–niedziela · <a href="weekly.xml">rss</a></p>{weekly_body(ws)}',
+            f'<p class="dim">Każdy tydzień liczymy od poniedziałku do niedzieli. <a href="weekly.xml">RSS</a></p>{weekly_body(ws)}',
             heading="Tydzień w wyciekach", crumb="tydzień", site=site, loc="weekly.html",
             desc="Podsumowanie ostatnich tygodni: największe wycieki danych i cyberataki w Polsce, ofiary ransomware "
                  "i najczęściej atakowane branże.", schema=[breadcrumbs(site, ("Tydzień w wyciekach", "weekly.html"))])

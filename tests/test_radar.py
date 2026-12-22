@@ -141,7 +141,7 @@ def test_render_groups(tmp_path):
     g = assign_groups(items, {})
     render_all(items, tmp_path, groups=g)
     html = (tmp_path / "index.html").read_text()
-    assert html.count('<details class="grp"') == 1 and html.count('class="dayg"') == 1 and 'class="cnt">×2<' in html
+    assert html.count('<details class="grp"') == 1 and html.count('class="dayg"') == 1 and 'class="cnt">2 wpisy<' in html
 
 
 class _Resp:
@@ -275,7 +275,7 @@ def test_full_render(tmp_path):
               "feeds/group-orlen.xml", "feeds/source-s.xml"]:
         assert (tmp_path / f).exists(), f
     html = (tmp_path / "index.html").read_text()
-    assert "+30" in html and "1/1" in html and 'id="palette"' in html
+    assert "+30" in html and "Działa 1 z 1 źródeł" in html and 'id="palette"' in html
 
 
 def test_security_hostile_feed(tmp_path):

@@ -45,10 +45,19 @@ test("bez szukania pobierany jest tylko spis miesięcy", async () => {
   page();
   await until(() => w.document.querySelector("#atree details"));
   assert.deepEqual(asked, ["archive/index.json"]);
-  assert.match(w.document.querySelector("#ainfo").textContent, /2 wpisy od 2026-12/);
+  assert.match(w.document.querySelector("#ainfo").textContent, /2 wpisy od grudnia 2026/);
 });
 
 test("błąd serwera daje komunikat zamiast pustej strony", async () => {
   page("#q=orlen", true);
-  await until(() => /nie udało się/.test(w.document.querySelector("#ares").textContent));
+  await until(() => /nie udało się/i.test(w.document.querySelector("#ares").textContent));
+});
+
+test("dzień i godzina w czasie polskim, szukanie także po polskiej dacie", async () => {
+  ROWS.push({ title: "Późny wyciek", source_name: "ZTS", url: "https://example.pl/3", published: "2026-12-09T23:30:00+00:00" });
+  try {
+    page("#q=" + encodeURIComponent("10 grudnia 2026"));
+    await until(() => results().length === 1);
+    assert.equal(results()[0].querySelector(".t").textContent, "10 grudnia 2026");
+  } finally { ROWS.pop(); }
 });
