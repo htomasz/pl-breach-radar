@@ -1,5 +1,53 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych wrażliwych w starostwie powiatowym",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc0o3djNsYldUSGpyNGhPeFBmUGlMcmFfZmtaMWw4ZVJROXdENGp3MmVSTkpQVzlWY3ZnQ1ZJZHlTMUFMSzZ2R2tjWjgzbDl2QjE2eGJyQkx1WlVpT1BVWVU1TnlLNXdUWVZlMzBuQTljS1FDOFBJdmRYa2Q1UWNrYkZvNFpuZEE0?oc=5",
+  "published": "2026-12-22T09:57:36+00:00",
+  "summary": "via Portal asta24.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "6fffa3de6aaf776f",
+  "first_seen": "2026-12-22T10:00:50+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek z KIR objął PESEL i numery dowodów. Spółka powiedziała o nim po 7 dniach",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5KTFU3SHpHY1NNOVdZWWxHUGFVVDVvNE1qUTNqRmJId0F2Sm5KLUhGbW10Q0N3YkNuNFdmOHF1eFp2cGFHaldhaTZQd0dqN2lpQUVMQngwZDlzMHpPX1o4WmRjajFwSHFv?oc=5",
+  "published": "2026-12-22T09:24:49+00:00",
+  "summary": "via Bitcoin.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "becf7a64357b8816",
+  "first_seen": "2026-12-22T10:00:50+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wycieki danych na ogromną skalę. Urząd zasypany zgłoszeniami",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQVFwRzRGNV85Y0xSTURoREFHZ2ZjTC1GY0dnZFZ2V2YwRnJkN01EenlBTDN3MkhDekNuam5VdHplTnIxdWlUd0FfTEFuWEN1alFYcWFIVVlVWi1fWWkzcWZSRmgyc3gwalpOeTNzc1lkUUVoUUNRUU9TT0s0aUpsUnVUcW5Fc2djNlI3Wml1TUFTazNJLThDa216S1N2SDNUTUE5UGNDelBGVTljc1Q4R0RadktMdw?oc=5",
+  "published": "2026-12-22T09:10:00+00:00",
+  "summary": "via Portal Samorządowy",
+  "kind": "news",
+  "extra": {},
+  "id": "e8602797ffe3c773",
+  "first_seen": "2026-12-22T10:00:50+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Popularna sieć handlowa potwierdza wyciek danych klientów",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNUZxOFJEU2lDaFJUWEx4WlpDSHBUTlJTV25ZdnlfY1JBYkktZEVpMVNpWnlpMXlCenpZaW5GVmdkNlZXTkIyNld3RmZXZFFqWDdPQ1UxWWMwSW9zTFc4Z1RDb1RSZmlxci1VZUJfMERQV2dnQXluTG9SRUlxLU1sS0ZEc2N4aE0yejJTZXdrVDk?oc=5",
+  "published": "2026-12-22T09:08:38+00:00",
+  "summary": "via GSMonLine",
+  "kind": "news",
+  "extra": {},
+  "id": "4e79ed518ef7a00c",
+  "first_seen": "2026-12-22T10:00:50+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Zhakowano Krajową Izbę Rozliczeniową. Wyciekły dane klientów, w tym dowodów osobistych",
@@ -22,6 +70,30 @@
   "extra": {},
   "id": "dd0cf2ddf6db970c",
   "first_seen": "2026-12-22T09:01:04+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na dostawcę IKEA. Ważna informacja dla polskich klientów",
+  "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KMWt1N3BQYnU3VF9aWHAyWWpCalViQmdvY0FpVElWdVRDV0t2RXB5NE1vYlNkRjhmQ1k1ckhZTjZ1OG9KYjhvUFp6YWQyUkc4Rk1QVVZmdUU3b0xqakdWY2dB?oc=5",
+  "published": "2026-12-22T08:39:43+00:00",
+  "summary": "via wm.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "a6a407d71fc5d86a",
+  "first_seen": "2026-12-22T10:00:50+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "90 tys. zgłoszeń o wyciekach danych w 2026 roku. UODO zmaga się z historyczną falą cyberataków",
+  "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPV0ltWGE1MWNnVHMzMWN4N2NPSG1GdlFiNVNCVUxFbnVoZFdQcEk3SGVYX0FtanJBaDZoZXdTaHZvZDZSRFhXWDRsbERIMmFlSkxHU3RwY0xvTDZQMWI0UmtlV3o4cUUyTV9TT1lUWlRfdGhSQWpyN29XbDFtaHVCQUtfajlGUQ?oc=5",
+  "published": "2026-12-22T08:32:00+00:00",
+  "summary": "via TV Republika",
+  "kind": "news",
+  "extra": {},
+  "id": "46c6e757255fdde7",
+  "first_seen": "2026-12-22T10:00:51+00:00"
  },
  {
   "source": "energetyka24",
