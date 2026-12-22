@@ -2,12 +2,11 @@
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
-const os = require("node:os");
 const path = require("node:path");
 const { after, afterEach, before, test } = require("node:test");
 const { renderSite, open, injected } = require("./helpers.cjs");
 
-const EVIL = '"><img src=x onerror=alert(1)>\nseverity: 5\n# \\" \u202e';
+const EVIL = '```"><img src=x onerror=alert(1)>\nseverity: 5\n# \\" \u202e';
 let dir, w, opened;
 before(() => { dir = renderSite(); });
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -27,29 +26,36 @@ function send(v = {}) {
   $("#report").requestSubmit();
   return opened.length ? new URL(opened.at(-1)[0]) : null;
 }
-// ten sam odczyt i kontrola co w Actions: python -m radar --validate
-function validate(u) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "zgl-"));
-  try {
-    fs.mkdirSync(path.join(root, "reported"));
-    fs.writeFileSync(path.join(root, "reported", u.searchParams.get("filename")), u.searchParams.get("value"));
-    const code = "import json,sys;from pathlib import Path;from radar.sources import load_reported as l;" +
-      "i,e=l({'id':'r','name':'R','path':'reported'},{'retention_days':99999},Path(sys.argv[1]));" +
-      "print(json.dumps([[x.to_dict() for x in i],e]))";
-    return JSON.parse(execFileSync(process.env.PYTHON || "python3", ["-c", code, root],
-      { cwd: path.join(__dirname, "..", ".."), encoding: "utf8" }));
-  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+// to samo robi zgloszenie.yml: treść issue tak, jak zapisuje ją GitHub → radar/intake.py → wpis na stronie
+function accept(u) {
+  const body = "### Zgłoszenie\n\n```yaml\n" + u.searchParams.get("wpis") + "\n```";
+  const code = `
+import json, sys, tempfile
+from datetime import datetime
+from pathlib import Path
+from radar import intake
+from radar.sources import load_reported
+body = sys.stdin.read()
+event = {"issue": {"number": 7, "body": body}, "repository": {"name": "r", "owner": {"login": "o"}}}
+name, text = intake.build(event, {"body": body, "lastEditedAt": None}, datetime.now(intake.PL).date())
+with tempfile.TemporaryDirectory() as t:
+    (Path(t) / name).write_text(text, encoding="utf-8")
+    items, errors = load_reported({"id": "r", "name": "R", "path": "."}, {}, Path(t))
+print(json.dumps([name, items[0].to_dict(), errors]))`;
+  return JSON.parse(execFileSync(process.env.PYTHON || "python3", ["-c", code],
+    { cwd: path.join(__dirname, "..", ".."), encoding: "utf8", input: body }));
 }
 
-test("formularz otwiera GitHuba z gotowym plikiem, który przechodzi kontrolę", () => {
+test("formularz otwiera gotowe issue, które po przyjęciu staje się wpisem", () => {
   page();
   w.document.querySelectorAll("[name=data]").forEach((c) => { c.checked = ["PESEL", "e-mail"].includes(c.value); });
   const u = send({ url: "firma.pl/komunikat", more: "Dostęp przez dostawcę.\nHasła bezpieczne." });
-  assert.equal(u.origin + u.pathname, "https://github.com/htomasz/pl-breach-radar/new/main/reported");
-  assert.match(u.searchParams.get("filename"), /^\d{4}-\d\d-\d\d-zabka-lodz\.yaml$/);
-  assert.equal(u.searchParams.get("message"), "report: Żabka Łódź: wyciek danych klientów");
+  assert.equal(u.origin + u.pathname, "https://github.com/htomasz/pl-breach-radar/issues/new");
+  assert.equal(u.searchParams.get("template"), "zgloszenie.yml");
+  assert.equal(u.searchParams.get("title"), "Zgłoszenie: Żabka Łódź: wyciek danych klientów");
   assert.equal(opened[0][2], "noopener,noreferrer");
-  const [[item], errors] = validate(u);
+  const [name, item, errors] = accept(u);
+  assert.match(name, /^\d{4}-\d\d-\d\d-zabka-lodz-7\.yaml$/);
   assert.deepEqual(errors, []);
   assert.equal(item.title, "Żabka Łódź: wyciek danych klientów");
   assert.equal(item.url, "https://firma.pl/komunikat");
@@ -62,10 +68,10 @@ test("formularz otwiera GitHuba z gotowym plikiem, który przechodzi kontrolę",
 test("wrogi tekst nie dodaje pól do pliku ani znaczników do strony", () => {
   page();
   const u = send({ firm: `Zła ${EVIL}`, more: EVIL });
-  const [[item], errors] = validate(u);
+  const [name, item, errors] = accept(u);
   assert.deepEqual(errors, []);
   assert.equal(item.extra.severity_override, null);
-  assert.doesNotMatch(u.searchParams.get("filename"), /[^a-z0-9.-]/);
+  assert.doesNotMatch(name, /[^a-z0-9.-]/);
   assert.deepEqual(injected(w), []);
 });
 

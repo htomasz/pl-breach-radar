@@ -115,12 +115,12 @@ i CERT Polska. Pełna lista z filtrami: **[docs/zrodla.md](docs/zrodla.md)**.
 ## `0x03` // zgłoś incydent
 
 Zgłoszenia od innych są mile widziane — **[CONTRIBUTING.md](CONTRIBUTING.md)** opisuje wszystko krok po kroku.
-Najszybciej przez **[formularz](https://htomasz.github.io/pl-breach-radar/zglos.html)**, który układa gotowy pull request. Potem sprawdza go automat i akceptuje opiekun.
+Najszybciej przez **[formularz](https://htomasz.github.io/pl-breach-radar/zglos.html)**, który otwiera na GitHubie gotowe zgłoszenie. Opiekun je czyta i dodaje etykietę „przyjęte”, a automat sprawdza treść i dodaje wpis.
 
 > [!IMPORTANT]
-> **PR nie jest anonimowy** — widać Twoje konto GitHub (i e-mail z commita, jeśli nie używasz adresu *noreply*).
+> **Zgłoszenie nie jest anonimowe** — widać Twoje konto GitHub (i e-mail z commita, jeśli nie używasz adresu *noreply*).
 > Anonimowa ma być **treść**: zero danych Twoich i innych osób. Automat odrzuci m.in. e-maile, telefony,
-> PESEL, numery kont i kart, tokeny w linkach, nagłówki maili i powitania z imieniem, a także PR,
+> PESEL, numery kont i kart, tokeny w linkach, nagłówki maili i powitania z imieniem, a także PR ze zgłoszeniem,
 > który zmienia cokolwiek poza `reported/`. Chcesz zostać niewidoczny? Wyślij zgłoszenie opiekunowi prywatnie.
 
 ## `0x04` // dokumentacja

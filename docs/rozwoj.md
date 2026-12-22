@@ -49,6 +49,7 @@ Po każdym pushu i w każdym PR testy i skany uruchamia GitHub Actions, a wynik 
 
 | Workflow | Co sprawdza |
 |---|---|
+| `zgloszenie.yml` | issue z formularza po etykiecie „przyjęte”: kontrola treści i plik w `reported/` |
 | `tests.yml` | testy Pythona (3.12 i 3.13), testy strony, pliki w `reported/` |
 | `codeql.yml` | CodeQL: Python, JavaScript i same workflowy |
 | `python-security.yml` | Ruff, Bandit i pip-audit (znane CVE w `requirements.lock`), także co tydzień |

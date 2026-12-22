@@ -5,4 +5,4 @@ contact_links:
     about: Zgłoś prywatnie, nie w publicznym issue.
   - name: Zgłoszenie incydentu w firmie
     url: https://htomasz.github.io/pl-breach-radar/zglos.html
-    about: Krótki formularz, który przygotuje gotowe zgłoszenie (pull request). Bez danych osobowych.
+    about: Krótki formularz, który przygotuje gotowe zgłoszenie. Bez danych osobowych.

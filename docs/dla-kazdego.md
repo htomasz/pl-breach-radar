@@ -7,7 +7,7 @@ Strona ma odpowiadać na dwa pytania: „czy to dotyczy mnie?” i „co mam zro
 | Wyszukiwarka firm i sprawy z ostatnich 7 dni | początek `index.html` | `firmy.json`, liczone przy każdym przebiegu |
 | Poradnik | `co-zrobic.html` | `radar/guide.py`, tekst pisany ręcznie |
 | Strona firmy | `firma/<nazwa>.html` | bieżące wpisy i całe archiwum |
-| Formularz „Zgłoś wyciek” | `zglos.html` | `radar/report.py`; układa plik do `reported/` i otwiera go na GitHubie |
+| Formularz „Zgłoś wyciek” | `zglos.html` | `radar/report.py`; otwiera na GitHubie gotowe zgłoszenie (issue) |
 | Spis firm | `firmy.html` | jak wyżej |
 | Rodzaje danych (PESEL, hasło…) | przy wpisach, wątkach i firmach | `radar/leak.py` |
 

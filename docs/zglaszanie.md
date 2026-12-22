@@ -4,6 +4,19 @@
 
 Zgłaszasz jako osoba z zewnątrz? Wypełnij [formularz](https://htomasz.github.io/pl-breach-radar/zglos.html) (`radar/report.py`, `radar/static/report.js`); zasady są w [CONTRIBUTING.md](../CONTRIBUTING.md). Poniżej: dodawanie wpisów we własnym repo.
 
+## Zgłoszenia od innych
+
+Formularz tworzy issue. Dopóki nic z nim nie zrobisz, nie trafi na stronę.
+
+1. Przeczytaj treść i sprawdź, czy to prawda (link, komunikat firmy).
+2. W porządku: po prawej **Labels** → **przyjęte**. Za pierwszym razem wpisz tę nazwę i wybierz „Create new label”.
+3. Automat sprawdzi treść, doda plik do `reported/`, podziękuje i zamknie issue. Wpis pojawi się po najbliższym przebiegu radaru.
+4. Nie w porządku: zamknij issue. Jeśli są w nim dane osobowe, usuń je całkiem (**Delete issue**), bo po edycji stara treść zostaje w historii.
+
+Etykieta działa tylko z konta właściciela repo. Jeśli autor zmienił treść po wysłaniu, automat ją odrzuci i napisze, co zrobić. Kod: `.github/workflows/zgloszenie.yml` i `radar/intake.py`.
+
+## Własny plik
+
 Dostałeś maila „wykryliśmy incydent”, zanim napisały o nim media? Dodaj go sam — jeden plik = jedno zgłoszenie.
 
 ```bash

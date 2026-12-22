@@ -1,4 +1,4 @@
-/* PL Breach Radar — formularz „Zgłoś wyciek”: układa plik do reported/ i otwiera go na GitHubie.
+/* PL Breach Radar — formularz „Zgłoś wyciek”: układa treść i otwiera gotowe zgłoszenie (issue) na GitHubie.
    Sam niczego nie wysyła ani nie zapisuje. Wszystko z formularza trafia na stronę tylko przez textContent. */
 (() => {
   "use strict";
@@ -26,9 +26,7 @@
 
   // jedna linia, bez znaków sterujących i zmieniających kierunek pisma
   const line = (s) => s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, " ")
-    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/\s+/g, " ").trim();
-  const slug = (s) => s.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-+|-+$/g, "") || "firma";
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/`/g, "'").replace(/\s+/g, " ").trim();
   const personal = (s) => (PII.find(([, rx]) => rx.test(s)) || [])[0];
 
   function link(s) {                                    // poprawny adres https, "" albo null (zły adres)
@@ -55,7 +53,7 @@
     const [today, now] = warsaw(new Date());
     const title = `${name}: ${what.value}`;
     const data = [...form.querySelectorAll("[name=data]:checked")].map((c) => c.value);
-    // JSON.stringify daje poprawny napis YAML w cudzysłowie, więc wpisany tekst nie doda własnych pól
+    // JSON.stringify daje poprawny napis w cudzysłowie, więc wpisany tekst nie doda własnych pól (odczyt: radar/intake.py)
     const q = JSON.stringify;
     const text = [
       `title: ${q(title)}`,
@@ -64,10 +62,10 @@
       `source: ${q(src.value)}`,
       `url: ${q(addr)}`,
       `summary: ${q(extra)}`,
-      `data_leaked: [${data.map(q).join(", ")}]`, ""].join("\n");
+      `data_leaked: [${data.map(q).join(", ")}]`].join("\n");
     const to = new URL(form.dataset.new);
     // encodeURIComponent zamiast searchParams: spacja jako %20, nie „+”
-    to.search = Object.entries({ filename: `${date.value}-${slug(name)}.yaml`, value: text, message: `report: ${title}` })
+    to.search += "&" + Object.entries({ title: `Zgłoszenie: ${title}`, wpis: text })
       .map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
     $("#r-link").href = to.href;
     $("#r-text").textContent = text;
