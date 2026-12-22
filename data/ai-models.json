@@ -1,5 +1,9 @@
 {
  "modele": {
+  "@cf/google/gemma-4-26b-a4b-it": {
+   "blad": "przerwane po 0 z 90 wpisów",
+   "proby": 1
+  },
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "blad": "przerwane po 0 z 90 wpisów",
    "proby": 3
