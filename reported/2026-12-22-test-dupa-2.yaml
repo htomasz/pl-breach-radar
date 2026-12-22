@@ -1,0 +1,7 @@
+title: "test.dupa: wyciek danych klientów"
+date: 2026-12-22
+time: "19:42"
+source: "e-mail od firmy"
+url: "https://test.dupa.link/"
+summary: "test.dupa.tresc"
+data_leaked: ["PESEL", "dowód lub paszport", "dane medyczne"]
