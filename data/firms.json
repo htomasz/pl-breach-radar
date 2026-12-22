@@ -11,6 +11,18 @@
    "sector": "energetyka",
    "v": 2
   },
+  "adwokatur info": {
+   "name": "adwokatura.info",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3
+  },
+  "agat": {
+   "name": "Agata",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "alab": {
    "name": "ALAB",
    "sector": "zdrowie",
@@ -62,6 +74,12 @@
    "name": "bank Portugalii",
    "sector": "finanse",
    "region": "swiat",
+   "v": 3
+  },
+  "big cheese studio": {
+   "name": "Big Cheese Studio",
+   "sector": "media",
+   "region": "pl",
    "v": 3
   },
   "biznes": {
@@ -280,6 +298,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "krajow izba gospodarcz": {
+   "name": "Krajowa Izba Gospodarcza",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3
+  },
   "krajow izba rozliczeniow": {
    "name": "Krajowa Izba Rozliczeniowa",
    "sector": "finanse",
@@ -304,11 +328,29 @@
    "v": 3,
    "region": "pl"
   },
+  "medyc": {
+   "name": "Medyc",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "ministerstwo sprawiedliwosci": {
+   "name": "Ministerstwo Sprawiedliwości",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
   "mrit": {
    "name": "MRiT",
    "sector": "administracja",
    "v": 3,
    "region": "pl"
+  },
+  "mydr": {
+   "name": "MyDr",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
   },
   "nestle": {
    "name": "Nestlé",
@@ -352,6 +394,12 @@
    "region": "pl",
    "v": 3
   },
+  "pakk med": {
+   "name": "PaKK-MED",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
   "payoneer": {
    "name": "Payoneer",
    "sector": "finanse",
@@ -375,6 +423,12 @@
    "sector": "transport",
    "v": 3,
    "region": "pl"
+  },
+  "pols": {
+   "name": "POLSA",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
   },
   "polsk sieci elektroenergetyczne": {
    "name": "Polskie Sieci Elektroenergetyczne",
@@ -441,11 +495,41 @@
    "v": 3,
    "region": "pl"
   },
+  "smyk": {
+   "name": "Smyk",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
+  "spzoz warszaw ursynow": {
+   "name": "SPZOZ Warszawa-Ursynów",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "starostwo powiatowe w walcz": {
+   "name": "Starostwo Powiatowe w Wałczu",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
+  "szpital mswi w zlocienc": {
+   "name": "Szpital MSWiA w Złocieńcu",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
   "szpital na brochow": {
    "name": "szpital na Brochowie",
    "sector": "zdrowie",
    "v": 3,
    "region": "pl"
+  },
+  "szpital wojewodzki w szczecin": {
+   "name": "Szpital Wojewódzki w Szczecinie",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
   },
   "tauron": {
    "name": "Tauron",
@@ -477,11 +561,23 @@
    "v": 3,
    "region": "pl"
   },
+  "uniwersytet warszawski": {
+   "name": "Uniwersytet Warszawski",
+   "sector": "edukacja",
+   "region": "pl",
+   "v": 3
+  },
   "uodo": {
    "name": "UODO",
    "sector": "administracja",
    "v": 3,
    "region": "pl"
+  },
+  "urzad miejski w nowej rudz": {
+   "name": "Urząd Miejski w Nowej Rudzie",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
   },
   "urzad skarbow": {
    "name": "urząd skarbowy",
@@ -500,6 +596,12 @@
    "v": 3,
    "region": "pl"
   },
+  "vimm lair": {
+   "name": "Vimm's Lair",
+   "sector": "media",
+   "region": "pl",
+   "v": 3
+  },
   "wielun": {
    "name": "Wieluń",
    "sector": "administracja",
@@ -511,6 +613,24 @@
    "sector": "transport",
    "v": 3,
    "region": "pl"
+  },
+  "zabk": {
+   "name": "Żabka",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
+  "zdrowit": {
+   "name": "Zdrowit",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "zdzit olsztyn": {
+   "name": "ZDZiT Olsztyn",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
   }
  }
 }
