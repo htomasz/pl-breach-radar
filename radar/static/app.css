@@ -26,8 +26,7 @@
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body{margin:0;color:var(--fg);font:15px/1.55 var(--sans);
-background:radial-gradient(1200px 500px at 50% -200px,rgba(var(--acc-rgb),.08),transparent 70%),
-linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/100% 28px,var(--bg)}
+background:radial-gradient(1200px 500px at 50% -200px,rgba(var(--acc-rgb),.08),transparent 70%),var(--bg)}
 a{color:inherit}::selection{background:rgba(var(--acc-rgb),.35)}
 main{max-width:1000px;margin:0 auto;padding:28px 18px 40px}
 kbd{font:11px var(--mono);color:var(--mut);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--panel2)}
