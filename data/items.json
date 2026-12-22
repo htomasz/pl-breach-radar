@@ -1,5 +1,17 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak na ukochany sklep Polaków. Znów wyciekły dane",
+  "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE4zcGZHbjI3dnJpb1Y1WG9seU5pb2VINDlQLU5POVE3dVRQbGdkMFdKTktrY1RzWDJoNTFQM1BFdXp2UVRwbTlaSUtDVHhlN2g2cmhUMDJMa0NOR2RTNS1wMGgtRHdYMVN3U3NEX19ubXFhb0tCLUJtajd3?oc=5",
+  "published": "2026-12-22T06:44:09+00:00",
+  "summary": "via Tabletowo.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "df9b768178d7ae5f",
+  "first_seen": "2026-12-22T07:00:54+00:00"
+ },
+ {
   "source": "kapitanhack",
   "source_name": "Kapitan Hack",
   "title": "Atak na 1Password rozpoczął się od fałszywej rekrutacji. Hakerzy przejęli konto dewelopera i wdrożyli złośliwy kod na produkcję",
@@ -10,6 +22,18 @@
   "extra": {},
   "id": "975deebd39403e02",
   "first_seen": "2026-12-22T06:31:12+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych w Polsce",
+  "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcGJROXNQZWtkbEk4S0FBM242NTUwRnJXQ0NyWXlaZmlkTFZoNkdmUXdFbzFERXo5cEs0OTJ6bDhFNENKdzFaNHp1ZFNGWEo1elV1VWdnYnZFdV9Yd0FyWVpwUFJjcEJDQWdwbDIzdXpVbXQ1bS1KOUIxN1k4TXNaVW13TzZUd9IBf0FVX3lxTE5sMENieWwzNFV5YzBHS2YwSzFJU1RsSm9wb0cxVlZBcmpHODlPSVZRb1pPd01ZMU1Bb1hIZ3NGU2EzbTY4M3pTVXowWllFaXJwNDB0SnZpdVd5WG9jVW5DenFlR2RyUno2VnN3dEJZZlJvOUZEMS1rSktOZmdSdXc?oc=5",
+  "published": "2026-12-22T06:09:00+00:00",
+  "summary": "via Do Rzeczy",
+  "kind": "news",
+  "extra": {},
+  "id": "696825cf7a75618f",
+  "first_seen": "2026-12-22T07:00:54+00:00"
  },
  {
   "source": "businessinsider-pl",
