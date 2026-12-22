@@ -1,5 +1,49 @@
 [
  {
+  "source": "itwiz",
+  "source_name": "ITwiz",
+  "title": "Cyberatak na KIR. Wyciekły dane klientów, w tym PESEL",
+  "url": "https://itwiz.pl/cyberatak-na-kir-wyciekly-dane-klientow-w-tym-pesel/",
+  "published": "2026-12-22T10:27:58+00:00",
+  "summary": "Krajowa Izba Rozliczeniowa poinformowała dziś (22 grudnia) o cyberataku, do którego doszło 15 grudnia 2026 roku. Hakerzy uzyskali dostęp do danych osobowych części klientów korzystających z serwisu elektronicznypodpis.pl. KIR zapewnia, że nie przejęto certyfikatów i nie ma potrzeby ich unieważniania. Spółka nie podała jednak, ilu klientów objął incydent. Incydent dotyczył fragmentu serwisu obsług…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": "2026-12-15",
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ]
+   }
+  },
+  "id": "1ee3a4f5fde37fc5",
+  "first_seen": "2026-12-22T10:41:57+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Prezes UODO zgłasza propozycje do projektu Krajowej Strategii Odporności Podmiotów Krytycznych",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBJVXRtT0hmcS0wd0RjTHBHMmpTRkNyNi1BMW44bWVIY2JueEFORzJfc3c5SGxkZmJvUmZlMGRNUGpaMnJSNmc?oc=5",
+  "published": "2026-12-22T10:03:33+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
+  "id": "a702da43c98bff16",
+  "first_seen": "2026-12-22T10:41:58+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych wrażliwych w starostwie powiatowym",
@@ -7,7 +51,16 @@
   "published": "2026-12-22T09:57:36+00:00",
   "summary": "via Portal asta24.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "6fffa3de6aaf776f",
   "first_seen": "2026-12-22T10:00:50+00:00"
  },
@@ -19,7 +72,19 @@
   "published": "2026-12-22T09:24:49+00:00",
   "summary": "via Bitcoin.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ]
+   }
+  },
   "id": "becf7a64357b8816",
   "first_seen": "2026-12-22T10:00:50+00:00"
  },
@@ -31,7 +96,16 @@
   "published": "2026-12-22T09:10:00+00:00",
   "summary": "via Portal Samorządowy",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "e8602797ffe3c773",
   "first_seen": "2026-12-22T10:00:50+00:00"
  },
@@ -43,7 +117,16 @@
   "published": "2026-12-22T09:08:38+00:00",
   "summary": "via GSMonLine",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "4e79ed518ef7a00c",
   "first_seen": "2026-12-22T10:00:50+00:00"
  },
@@ -55,7 +138,19 @@
   "published": "2026-12-22T08:48:48+00:00",
   "summary": "Na skutek ataku hakerskiego doszło do wycieku danych klientów Krajowej Izby Rozliczeniowej. Zdarzenie obejmuje m.in. dane dowodów osobistych, numery PESEL czy certyfikatów. To stwarza duże ryzyko dla osób poszkodowanych.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Rozliczeniowa",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ]
+   }
+  },
   "id": "644b0e66ae6f928d",
   "first_seen": "2026-12-22T09:00:54+00:00"
  },
@@ -67,7 +162,19 @@
   "published": "2026-12-22T08:48:48+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Rozliczeniowa",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ]
+   }
+  },
   "id": "dd0cf2ddf6db970c",
   "first_seen": "2026-12-22T09:01:04+00:00"
  },
@@ -79,7 +186,16 @@
   "published": "2026-12-22T08:39:43+00:00",
   "summary": "via wm.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
+  },
   "id": "a6a407d71fc5d86a",
   "first_seen": "2026-12-22T10:00:50+00:00"
  },
@@ -91,7 +207,16 @@
   "published": "2026-12-22T08:32:00+00:00",
   "summary": "via TV Republika",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "46c6e757255fdde7",
   "first_seen": "2026-12-22T10:00:51+00:00"
  },
@@ -103,7 +228,20 @@
   "published": "2026-12-22T08:19:55+00:00",
   "summary": "W poniedziałek doszło do ataku na stronę internetową Polskich Sieci Elektroenergetycznych (PSE). W wyniku zdarzenia portal był tymczasowo niedostępny. Strona została już ponownie uruchomiona a PSE przekazały, że wewnętrzne systemy pracują poprawnie, a system elektroenergetyczny funkcjonuje bez zakłóceń.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "PSE",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
   "id": "58566cfd43f1fc0a",
   "first_seen": "2026-12-22T08:26:41+00:00"
  },
@@ -115,7 +253,23 @@
   "published": "2026-12-22T08:15:52+00:00",
   "summary": "IKEA potwierdziła, że doszło do wycieku danych polskich klientów. Polski oddział IKEA potwierdził w rozmowie z serwisem CyberDefence24 , że doszło do wycieku danych klientów. Atak został przeprowadzony na zewnętrznego dostawcę usług. Chodzi konkretnie o firmę Yotpo, która obsługuje dla sklepu system ocen i opinii klientów. Wyciek danych z IKEA Incydent dotknął w sumie klientów z aż 32 krajów, w t…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
   "id": "75fab18f208d98d6",
   "first_seen": "2026-12-22T08:19:38+00:00"
  },
@@ -127,7 +281,23 @@
   "published": "2026-12-22T08:15:52+00:00",
   "summary": "via Telepolis.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
   "id": "555c22ba6333f2b9",
   "first_seen": "2026-12-22T08:19:45+00:00"
  },
@@ -139,7 +309,18 @@
   "published": "2026-12-22T08:10:38+00:00",
   "summary": "Jak czytamy na stronie elektronicznypodpis.pl: Krajowa Izba Rozliczeniowa S.A. (KIR) informuje, że w dniu 15 grudnia 2026 r. doszło do ataku hakerskiego, na fragment serwisu sprzedażowego KIR do obsługi wniosków o odnowienia online certyfikatów na karcie, który to atak doprowadził do naruszenia poufności danych części klientów Mogło dojść do ujawnienia... Artykuł Incydent bezpieczeństwa w Krajowe…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Rozliczeniowa",
+    "date": "2026-12-15",
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
+   }
+  },
   "id": "d8ef341af587c31f",
   "first_seen": "2026-12-22T08:19:36+00:00"
  },
@@ -151,9 +332,41 @@
   "published": "2026-12-22T08:10:00+00:00",
   "summary": "via Sekurak",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Krajowa Izba Rozliczeniowa",
+    "date": "2026-12-15",
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ]
+   }
+  },
   "id": "71e7a3bd38909a71",
   "first_seen": "2026-12-22T08:19:45+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza globalny atak hakerski na partnera. Polscy klienci dostaną wiadomość",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNV3d6dmxRTXNab3B4a1RuLTQ0LUtmVnJLdzRINmNxaVVmczF0NHZnV25YOFZtZmdGems2bkx0VHJpVG1xRERIdUdIYWgtbWFHV3FoSktZV2lrT2l1c2ZJaWRnMU9DdHJnZ1hCelFpLTFwTTFvd2FKMU5xajZXUHVOM085cVhGRnlqZU91TElBQTlFdnpONHNqeUFkUDZzQUZkcEpUY25zMlljUlgtd1BEbWFoYVcybDFZZGRHTHF3?oc=5",
+  "published": "2026-12-22T08:03:44+00:00",
+  "summary": "via Radio Zet",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   }
+  },
+  "id": "01c845021f3a8f5a",
+  "first_seen": "2026-12-22T10:41:57+00:00"
  },
  {
   "source": "googlenews",
@@ -163,7 +376,16 @@
   "published": "2026-12-22T07:54:00+00:00",
   "summary": "via Biznes Wprost",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "b00bfc0eeaa72cfc",
   "first_seen": "2026-12-22T08:01:13+00:00"
  },
@@ -175,7 +397,16 @@
   "published": "2026-12-22T07:53:00+00:00",
   "summary": "Spodziewaj się maila od Ikei. Wycieków jest tak dużo, że polski urząd nie wyrabia",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "d89c2fef05afb32f",
   "first_seen": "2026-12-22T08:01:08+00:00"
  },
@@ -187,7 +418,20 @@
   "published": "2026-12-22T07:48:00+00:00",
   "summary": "Jak Orlen poradził sobie z zeszłotygodniowym cyberatakiem? Spółka przekazała nowe informacje. Cyberatak na Orlen Orlen poinformował, że udało się już usunąć utrudnienia spowodowane przez cyberatak z zeszłego tygodnia. Aktualnie utrudnienia mogą być odczuwalne jedynie przez klientów na Słowacji. Natomiast w Polsce i na Litwie wszystko działa już bez żadnych problemów. Do ataku na Orlen doszło w cz…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
   "id": "1cab2d77b2c16092",
   "first_seen": "2026-12-22T08:01:07+00:00"
  },
@@ -199,7 +443,16 @@
   "published": "2026-12-22T07:47:51+00:00",
   "summary": "via naTemat.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "4c300862ea7a737d",
   "first_seen": "2026-12-22T08:01:13+00:00"
  },
@@ -211,7 +464,18 @@
   "published": "2026-12-22T07:28:12+00:00",
   "summary": "via Computerworld.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Nestlé",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ]
+   }
+  },
   "id": "154c1414ceab5cd1",
   "first_seen": "2026-12-22T08:01:13+00:00"
  },
@@ -223,7 +487,16 @@
   "published": "2026-12-22T07:11:00+00:00",
   "summary": "via PulsHR.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "fdb4aa3119b224a6",
   "first_seen": "2026-12-22T07:31:11+00:00"
  },
@@ -235,7 +508,16 @@
   "published": "2026-12-22T07:08:58+00:00",
   "summary": "via Dzień Dobry TVN",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "294ea58f095a9ae1",
   "first_seen": "2026-12-22T08:01:13+00:00"
  },
@@ -247,7 +529,20 @@
   "published": "2026-12-22T06:53:04+00:00",
   "summary": "Orlen usunął już utrudnienia spowodowane ubiegłotygodniowym cyberatakiem wymierzonym w infrastrukturę informatyczną Orlenu - poinformowała w poniedziałek spółka. Skutki zdarzenia mogą być jednak nadal odczuwalne przez klientów na Słowacji.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
   "id": "2f9a13f3089d246e",
   "first_seen": "2026-12-22T07:31:30+00:00"
  },
@@ -259,7 +554,16 @@
   "published": "2026-12-22T06:44:09+00:00",
   "summary": "via Tabletowo.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "df9b768178d7ae5f",
   "first_seen": "2026-12-22T07:00:54+00:00"
  },
@@ -271,7 +575,16 @@
   "published": "2026-12-22T06:29:00+00:00",
   "summary": "via Newsmax Polska",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "c1a0c632e631a87f",
   "first_seen": "2026-12-22T07:31:11+00:00"
  },
@@ -283,7 +596,20 @@
   "published": "2026-12-22T06:28:11+00:00",
   "summary": "Incydent bezpieczeństwa w 1Password pokazuje, jak pozornie niewinne zadanie rekrutacyjne może stać się początkiem ataku na infrastrukturę dużej firmy technologicznej. Cyberprzestępcy wykorzystali fałszywą ofertę pracy, zainfekowali komputer dewelopera, przejęli token GitHub i wprowadzili niezatwierdzony kod do jednego z serwisów produkcyjnych. Z systemów firmy pobrano część danych klientów, ale –…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "1Password",
+    "date": null,
+    "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
   "id": "975deebd39403e02",
   "first_seen": "2026-12-22T06:31:12+00:00"
  },
@@ -295,7 +621,16 @@
   "published": "2026-12-22T06:09:00+00:00",
   "summary": "via Do Rzeczy",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "696825cf7a75618f",
   "first_seen": "2026-12-22T07:00:54+00:00"
  },
@@ -307,7 +642,16 @@
   "published": "2026-12-22T06:05:28+00:00",
   "summary": "— Przyzwyczailiśmy się do wygody, ale to nie jest niestety dane raz na zawsze — ostrzega przewodniczący Komisji Nadzoru Finansowego Jacek Jastrzębski, kreśląc nową rzeczywistość dla banków i ich klientów. Fala ataków wspieranych przez AI sprawia, że nadzór zaczyna przedkładać bezpieczeństwo nad ciągłość usług oraz mówi o domowym zapasie gotówki. Sięga też po bezprecedensowy budżet warty miliardy…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "cb976699724ae269",
   "first_seen": "2026-12-22T06:31:29+00:00"
  },
@@ -319,7 +663,16 @@
   "published": "2026-12-22T06:00:00+00:00",
   "summary": "via Bankier.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "7aa6f20a0b75206d",
   "first_seen": "2026-12-22T06:31:17+00:00"
  },
@@ -331,7 +684,16 @@
   "published": "2026-12-22T05:46:24+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "db5633d122278453",
   "first_seen": "2026-12-22T06:00:56+00:00"
  },
@@ -343,7 +705,16 @@
   "published": "2026-12-22T05:42:00+00:00",
   "summary": "via wnp.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "7a53060479224c6b",
   "first_seen": "2026-12-22T07:31:11+00:00"
  },
@@ -355,7 +726,20 @@
   "published": "2026-12-22T05:36:00+00:00",
   "summary": "Polski oddział IKEA potwierdził CyberDefence24 wyciek danych klientów, do którego doszło na skutek cyberataku na zewnętrznego dostawcę usług Yotpo. Sprawa dotyczy osób, które w dzieliły się w internecie opiniami na temat produktów.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
   "id": "a03a3d7620eb5cb7",
   "first_seen": "2026-12-22T06:00:46+00:00"
  },
@@ -367,7 +751,16 @@
   "published": "2026-12-22T05:36:00+00:00",
   "summary": "via CyberDefence24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   }
+  },
   "id": "21195c55c914bdeb",
   "first_seen": "2026-12-22T06:00:56+00:00"
  },
@@ -379,7 +772,22 @@
   "published": "2026-12-22T05:33:44+00:00",
   "summary": "Wyciekły dane członków programu lojalnościowego sieci Ikea. Jak przekazało biuro prasowe polskiego oddziału firmy dotyczy to także klientów sieci w Polsce.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Ikea",
+    "date": null,
+    "attack": "wyciek",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email"
+    ]
+   }
+  },
   "id": "716935d45b1f2bf4",
   "first_seen": "2026-12-22T06:31:32+00:00"
  },
@@ -391,7 +799,16 @@
   "published": "2026-12-22T05:18:00+00:00",
   "summary": "Rośnie liczba cyberataków na sektor medyczny. Ustalenia RMF FM",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "1c3e01079cf856e6",
   "first_seen": "2026-12-22T05:31:49+00:00"
  },
@@ -403,7 +820,16 @@
   "published": "2026-12-22T04:57:00+00:00",
   "summary": "Nowy pad Xbox Elite wyciekł. Microsoft wreszcie odrobił lekcję?",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "588aefd07abe7422",
   "first_seen": "2026-12-22T05:00:44+00:00"
  },
@@ -415,7 +841,16 @@
   "published": "2026-12-22T04:48:03+00:00",
   "summary": "via Wiadomości Onet",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "6fe55b77c20ae63d",
   "first_seen": "2026-12-22T05:30:52+00:00"
  },
@@ -427,7 +862,16 @@
   "published": "2026-12-22T04:24:00+00:00",
   "summary": "via TVP Info",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "9b779d72c2520b03",
   "first_seen": "2026-12-22T05:00:49+00:00"
  },
@@ -439,7 +883,16 @@
   "published": "2026-12-22T03:37:00+00:00",
   "summary": "via Rzeczpospolita",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "1df42e58fc386011",
   "first_seen": "2026-12-22T04:00:51+00:00"
  },
@@ -451,7 +904,16 @@
   "published": "2026-12-22T03:37:00+00:00",
   "summary": "Do UODO wpłynęło w tym roku ok. 90 tys. zgłoszeń o incydentach związanych z wyciekami danych, 12 razy więcej niż jeszcze przed sześcioma laty. Urząd nie nadąża nawet z ich rejestracją.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "daf2007bdc0a4307",
   "first_seen": "2026-12-22T04:01:02+00:00"
  },
@@ -463,7 +925,16 @@
   "published": "2026-12-22T03:35:00+00:00",
   "summary": "via wnp.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "1c518b943ca53921",
   "first_seen": "2026-12-22T04:00:51+00:00"
  },
@@ -475,7 +946,16 @@
   "published": "2026-12-22T03:10:00+00:00",
   "summary": "via Rzeczpospolita",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "poradnik",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": []
+   }
+  },
   "id": "c68f214e22d4ee6f",
   "first_seen": "2026-12-22T03:31:15+00:00"
  },
@@ -3936,6 +4416,10 @@
     "date": null,
     "attack": "ransomware",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "d5148fd21b8f1bc8",
@@ -3957,6 +4441,12 @@
     "date": null,
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email"
+    ]
    }
   },
   "id": "f79838c87af18780",
@@ -4042,6 +4532,10 @@
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
+    "data": []
+   },
+   "lead": {
+    "v": 1,
     "data": []
    }
   },
@@ -4417,6 +4911,10 @@
     "date": "2026-12-13",
     "attack": "wlamanie",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "ba66d6b70376f878",
@@ -4503,6 +5001,14 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email"
+    ]
    }
   },
   "id": "0e786d7b411e4ac0",
@@ -4524,6 +5030,14 @@
     "date": null,
     "attack": "wyciek",
     "data": []
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email"
+    ]
    }
   },
   "id": "0685b1edf21b16f8",
@@ -8406,11 +8920,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "aee504e32e4516cf",
@@ -8426,11 +8941,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "3191eed884256438",
@@ -8446,11 +8962,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Alab",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "72ef84909a3bcfe3",
@@ -8466,11 +8983,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "ALAB",
+    "firm": "ALAB Laboratoria",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "90146caab831fc53",
@@ -8486,11 +9004,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "klinika Bizet",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    }
   },
   "id": "70db1a77309ad495",
@@ -8570,11 +9089,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "incydent",
+    "v": 4,
+    "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "3fa39117bad22fe7",
@@ -8590,11 +9110,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "poradnik",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "a92ebf8ea36f7053",
@@ -8706,11 +9227,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "64917d1686f994d1",
@@ -8726,11 +9248,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "DoorDash",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "77ff65a4e8d8a199",
@@ -8748,11 +9271,17 @@
    "domain": "doordash.com",
    "pwn_count": 273905108,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "DoorDash",
     "date": "2026-10-22",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "f4fc4b05ff123ba4",
@@ -8768,11 +9297,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "fb28cf401812db6f",
@@ -8790,11 +9320,12 @@
    "domain": "viennalife.pl",
    "victim": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A.",
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wlamanie",
+    "data": []
    },
    "translated": "google",
    "orig_title": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A.: Vienna Lifeへのサイバー攻撃、ポーランド顧客のデータが不正な手に渡った可能性 — BigGo ファイナンス"
@@ -8829,11 +9360,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "780d22beb7b4ad7d",
@@ -8849,11 +9381,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "e7ce39c0bc978147",
@@ -8869,11 +9402,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "7421e0ec0fc238d8",
@@ -8889,11 +9423,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "9ef60cb80fae6013",
@@ -8909,11 +9444,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "79b57664924e010b",
@@ -8929,11 +9465,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "8d918bd0a07155c5",
@@ -8951,11 +9488,17 @@
    "domain": "lifestance.com",
    "pwn_count": 1683676,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "LifeStance",
     "date": "2026-12-01",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "zdrowie",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "91b8f15b2bbad530",
@@ -8971,11 +9514,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "f460b92a871434f7",
@@ -8991,11 +9535,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "8580783c8dde20e4",
@@ -9011,11 +9556,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "3335a48e5084737c",
@@ -9031,11 +9577,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "fc17421b531c02dd",
@@ -9051,11 +9598,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "2ec5c5768ef44fc6",
@@ -9073,11 +9621,15 @@
    "domain": "bf.st",
    "pwn_count": 711462,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
-    "firm": "BreachForums",
+    "firm": null,
     "date": "2026-12-01",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "haslo",
+     "email"
+    ]
    }
   },
   "id": "1e5c66d669dabf40",
@@ -9095,11 +9647,15 @@
    "domain": "arte.tv",
    "pwn_count": 576724,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ARTE",
     "date": "2026-11-11",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "email",
+     "nazwisko"
+    ]
    }
   },
   "id": "0896b9d6e5ecfb93",
@@ -9115,11 +9671,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "ad6981c3e0e1265b",
@@ -9135,11 +9692,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 2,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "a9f5cd99bc768cb0",
@@ -9155,11 +9713,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Smartspot",
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ]
    }
   },
   "id": "d3f59adddb827571",
@@ -9175,11 +9736,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
+    "v": 4,
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "65fceae174305ec3",
@@ -9193,7 +9755,18 @@
   "published": "2026-12-01T08:00:00+00:00",
   "summary": "via Biznes Wprost",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 4,
+    "cat": "incydent",
+    "firm": "Smartspot",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ]
+   }
+  },
   "id": "1aaca4e94fa9550d",
   "first_seen": "2026-12-22T05:00:49+00:00"
  },
@@ -9207,11 +9780,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ARiMR",
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "e16dbd27aa5dc594",
@@ -9227,11 +9801,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "ARiMR",
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "4ba0b215e9ca3585",
@@ -9247,11 +9822,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "9a69f2c4e826fa1e",
@@ -9267,11 +9843,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "poradnik",
-    "firm": "UODO",
+    "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "d634d63587383102",
@@ -9289,11 +9866,12 @@
    "domain": "pzh.gov.pl",
    "victim": "Institut National de Santé Publique de Pologne (PZH)",
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "PZH",
     "date": "2026-11-30",
-    "attack": "inne"
+    "attack": "wlamanie",
+    "data": []
    },
    "translated": "google",
    "orig_title": "Institut National de Santé Publique de Pologne (PZH): Cyber incident detected at Poland’s National Institute of Public Health"
@@ -9313,11 +9891,18 @@
    "domain": "decathlon.fr",
    "pwn_count": 137535,
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Decathlon",
     "date": "2026-11-22",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ]
    }
   },
   "id": "241dcbe4c5c69ea7",
@@ -9333,11 +9918,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "Autopay",
     "date": null,
-    "attack": "wlamanie"
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ]
    }
   },
   "id": "5c82c76bd61ce02c",
@@ -9353,11 +9941,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "OMZRiK",
     "date": null,
-    "attack": "inne"
+    "attack": "wyciek",
+    "data": []
    }
   },
   "id": "5f9c775b1f8706ae",
@@ -9373,11 +9962,12 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 1,
-    "cat": "poradnik",
-    "firm": "UODO",
+    "v": 4,
+    "cat": "reklama",
+    "firm": null,
     "date": null,
-    "attack": "inne"
+    "attack": "inne",
+    "data": []
    }
   },
   "id": "a93023cecdd04766",
@@ -9395,11 +9985,12 @@
    "domain": "utk.gov.pl",
    "victim": "Urząd Transportu Kolejowego (UTK)",
    "ai": {
-    "v": 1,
+    "v": 4,
     "cat": "incydent",
     "firm": "UTK",
     "date": "2026-11-26",
-    "attack": "wyciek"
+    "attack": "wyciek",
+    "data": []
    },
    "translated": "google",
    "orig_title": "Urząd Transportu Kolejowego (UTK): Autoritatea Feroviară din Polonia confirmă un atac cibernetic și scurgerea de date din sistemele UTK"

@@ -232,6 +232,12 @@
    "v": 3,
    "region": "pl"
   },
+  "kir": {
+   "name": "KIR",
+   "sector": "finanse",
+   "region": "pl",
+   "v": 3
+  },
   "klinik bizet": {
    "name": "klinika Bizet",
    "sector": "zdrowie",
@@ -249,6 +255,12 @@
    "sector": "energetyka",
    "v": 3,
    "region": "swiat"
+  },
+  "krajow izba rozliczeniow": {
+   "name": "Krajowa Izba Rozliczeniowa",
+   "sector": "finanse",
+   "region": "pl",
+   "v": 3
   },
   "lifestance": {
    "name": "LifeStance",
@@ -338,6 +350,12 @@
    "name": "polskie spółki energetyczne",
    "sector": "energetyka",
    "v": 1
+  },
+  "pse": {
+   "name": "PSE",
+   "sector": "energetyka",
+   "region": "pl",
+   "v": 3
   },
   "pzh": {
    "name": "PZH",
