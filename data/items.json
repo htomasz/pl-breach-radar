@@ -1,5 +1,77 @@
 [
  {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "Cyberatak na Orlen i Tauron. Ile kosztuje utrata ciągłości działania?",
+  "url": "https://brandsit.pl/cyberatak-na-orlen-i-tauron-ile-kosztuje-utrata-ciaglosci-dzialania/",
+  "published": "2026-12-22T14:21:28+00:00",
+  "summary": "Grudniowe cyberataki na Orlen i Tauron skłaniają do spojrzenia na cyberbezpieczeństwo przez pryzmat rentowności przedsiębiorstw, wartości zagrożonych przychodów oraz opłacalności inwestycji w ciągłość działania.",
+  "kind": "news",
+  "extra": {},
+  "id": "13b39d928deff44c",
+  "first_seen": "2026-12-22T15:01:27+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Ponad 20 tys. zł kary od UODO dla lekarza wystawiającego recepty na osobę, która nie była jego pacjentem",
+  "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQUF2dGt1UERkZVkwOWFMaEc2c080c1FSaWN4eTlrb3JPRnh0REh2MlpKZmlYZ2dmdHR6Yll6R2hrZTdSY2g4dmlqRDQ3b3RwSndZWm9BVVdsTTFMRzg4TnFRTllDc2NVTTNERkczQ3d3alRTSUpUeC1FZ0Vub1lOZERrMFdaMVA2ZDdJRk40OVlzQjJqTEVFQk11SXhrTWlUQldZc0ota1BEMnl6eUtTbHp3NHhXc1pzYm42VWNTR0JBZjI5LXZzNWV3c0NpdEZaT0JwM1VYNXo?oc=5",
+  "published": "2026-12-22T14:21:00+00:00",
+  "summary": "via Termedia",
+  "kind": "news",
+  "extra": {},
+  "id": "530dfa70e0bb2568",
+  "first_seen": "2026-12-22T15:01:02+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak w Krajowej Izbie Rozliczeniowej. Mogły wyciec dokumenty tożsamości i numery PESEL",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdDdHeUxZXzZWdXM3aTZwbXFoR1FrOGEzMks4dWVWWlBIMEZIM0RlV01UQm1ka3ZFMTlmUDB6MVotam1uVUJYdUVqaVF6bVVzX2owR0tWS1gtUnFvbUh5bW1MSVlFVGhjTWVVaHBBMm9zWmJKWW04LWJlaWRKU0x3eXFaYS1FVXB1UEpXajF0STd4M3U0eHp0UTFadlZCcjN6dVZJb2pLNkJJMFhWWVU1U0hrTS1HQQ?oc=5",
+  "published": "2026-12-22T14:00:48+00:00",
+  "summary": "via Interia Biznes",
+  "kind": "news",
+  "extra": {},
+  "id": "00e32f10950bb7c1",
+  "first_seen": "2026-12-22T15:01:01+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Kolejne wycieki danych Polaków. Co zrobić, żeby nikt nie ukradł nam tożsamości?",
+  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdXRxekV3dnZqZGQ1VXp6a3pHU0hSUkliaEYyenRvUDY4SHdXWUctZUlpX2Z1VWptX1FoUHBTUE5EblhmSzd4bHJPRE5RRkR0VkxUdEhIdXdPcU9Mb0tpVW1iLVdyNDlxRVN5NUVCZm0yb1RyVjRTcTJFU0VfT3FYcXFXU2s?oc=5",
+  "published": "2026-12-22T14:00:00+00:00",
+  "summary": "via DTS24",
+  "kind": "news",
+  "extra": {},
+  "id": "0ac2f5960cc9d134",
+  "first_seen": "2026-12-22T15:01:01+00:00"
+ },
+ {
+  "source": "gazetaprawna",
+  "source_name": "Gazeta Prawna",
+  "title": "Cyberatak na Krajową Izbę Rozliczeniową. Wyciekły numery PESEL, dane z dokumentów tożsamości i informacje o stanie zdrowia",
+  "url": "https://www.gazetaprawna.pl/nowe-technologie/cyberbezpieczenstwo/artykuly/11421630,cyberatak-kir-wyciek-danych-pesel-dokumenty-tozsamosci-zastrzezenie-komunikat.html",
+  "published": "2026-12-22T13:58:54+00:00",
+  "summary": "Do poważnego incydentu bezpieczeństwa doszło w Krajowej Izbie Rozliczeniowej – instytucji obsługującej infrastrukturę polskiego sektora bankowego. Wskutek ataku hakerskiego z 15 grudnia naruszona została poufność danych osobowych części klientów, w tym numerów PESEL, serii i numerów dokumentów tożsamości, a nawet informacji o stanie zdrowia. KIR uspokaja, że wydane certyfikaty pozostają bezpieczn…",
+  "kind": "news",
+  "extra": {},
+  "id": "f1448ff326065660",
+  "first_seen": "2026-12-22T15:01:18+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "UODO: 56,6 tys. zł kary za naruszenia związane z IOD",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVEVaTlJNT0lYU1lQM19JclVfamE0ejduRXlVN2RablBBN3lhVlktcXJFRjJ6WkhMMUlPZTljeENlUUVZUmg2QjY3TExpZEppNnlpTHlDaDhYeERJUm1JczVMNTFiN2FEa25pVlFCQzdnQTNGSk9FaDZpeFpsSE5oMjJTZW1fRDlmTkVVaFNB?oc=5",
+  "published": "2026-12-22T13:55:04+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {},
+  "id": "cd364f34b8cfa942",
+  "first_seen": "2026-12-22T15:01:02+00:00"
+ },
+ {
   "source": "spidersweb",
   "source_name": "Spider's Web",
   "title": "Zamiast starych gier pobierał się wirus. Jedna z najpopularniejszych stron z ROM-ami została zhakowana",
