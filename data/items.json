@@ -1,5 +1,17 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Rośnie liczba cyberataków na sektor medyczny. Ustalenia RMF FM",
+  "url": "https://www.rmf24.pl/fakty/polska/news-rosnie-liczba-cyberatakow-na-sektor-medyczny-ustalenia-rmf-f,nIdn,1031345",
+  "published": "2026-12-22T05:18:00+00:00",
+  "summary": "Rośnie liczba cyberataków na sektor medyczny. Ustalenia RMF FM",
+  "kind": "news",
+  "extra": {},
+  "id": "1c3e01079cf856e6",
+  "first_seen": "2026-12-22T05:31:49+00:00"
+ },
+ {
   "source": "spidersweb",
   "source_name": "Spider's Web",
   "title": "Nowy pad Xbox Elite wyciekł. Microsoft wreszcie odrobił lekcję?",
@@ -10,6 +22,18 @@
   "extra": {},
   "id": "588aefd07abe7422",
   "first_seen": "2026-12-22T05:00:44+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Rekordowa liczba zgłoszeń o wyciekach danych. \"Takiej sytuacji jeszcze nie było\"",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTUR4QTRjZUV6eERoQWtSdHJIczQycWdlSUJHdGZLZDBHcE5meU11ZkJnN21RclVSLUlXeXZRS2ZhSHNja1JnX0xXanhQeTdDS2ttVmIySnBJOGdRYzVzeWNZQ2lxWWhrTXNFNFR3LXd5Q1pXYTRtdmJscGdqeUdaRVV1UTJCNm5DMDFvRFZjZ05nUEF3TFlPYXJ0Yi1PU2hDenNQbTdyRDl0bHExTXJJTnlXdkJmaXoy?oc=5",
+  "published": "2026-12-22T04:48:03+00:00",
+  "summary": "via Wiadomości Onet",
+  "kind": "news",
+  "extra": {},
+  "id": "6fe55b77c20ae63d",
+  "first_seen": "2026-12-22T05:30:52+00:00"
  },
  {
   "source": "googlenews",
