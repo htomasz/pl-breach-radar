@@ -2,7 +2,7 @@
  {
   "source": "hackernews",
   "source_name": "Hacker News",
-  "title": "Cyberattack forces Japan's Suntory to halt alcohol, food shipments",
+  "title": "Cyberatak zmusza japońską firmę Suntory do wstrzymania dostaw alkoholu i żywności",
   "url": "https://japannews.yomiuri.co.jp/business/companies/20261211-363556/",
   "published": "2026-12-22T18:13:00+00:00",
   "summary": "",
@@ -20,7 +20,9 @@
     "cases": [
      "5c579212c816088d"
     ]
-   }
+   },
+   "translated": "google",
+   "orig_title": "Cyberattack forces Japan's Suntory to halt alcohol, food shipments"
   },
   "id": "5c579212c816088d",
   "first_seen": "2026-12-22T21:02:18+00:00"
