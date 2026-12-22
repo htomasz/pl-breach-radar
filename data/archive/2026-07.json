@@ -7,7 +7,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBGa3g4R2hIdUZhR2ZQWmJ4N1RWekpjdDRKNklqX3NzMTVLdWhsZFJlZUNKNXliQ25lV3lNMzloSkZVamZudGc?oc=5",
   "published": "2026-07-29T07:59:45+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "d590fa5bc161c3f1",
@@ -49,7 +51,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4tcVhWbkRsQlQ0alJzTW9sSDB5bU5JSDlPcWZ5MzF4ZVBySnlaQWVtZWx0TWtyaWtOZHU0aEVJa3NuOGZLU3c?oc=5",
   "published": "2026-07-16T08:12:02+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "b82710356f441580",
@@ -59,7 +63,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9IVldxdkNRc09JZ0I5QllqWDU3UUl1LUZPZE41TGtTS01TNG5Ka2Q0TlV4S1lWd3JuTV9sMkxwV3BrS1VpZkE?oc=5",
   "published": "2026-07-15T08:03:03+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "ce7563438281dc51",
@@ -86,6 +92,8 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9CNkYyQjFaNmkwcmJJODQtNGxHak83WmhPbGpSXzhhdDBYOEVqY3ZYYmxIX1JWZG5Ec3pCN3JvV3ZmalFtaVE?oc=5",
   "published": "2026-07-06T10:56:38+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  }
 ]

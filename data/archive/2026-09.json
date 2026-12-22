@@ -49,7 +49,9 @@
   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUjA2ZUZlMkU1LWVpa19SVEhSMW1rTThBeGtTVzBBWjItSy1tRk8ySzYzbldLVEN6bURLS3k4VVViQUpqSGh4NkFacTNJU0Zqcmd4c0Q0amNBZmJCZEk1NDFCNHlGTGU2V1dHR2xHVTdEM3JnYnFoQ0RUUjJkV2lGeEFsRGNTUUdBT3Nrd0lGenVmMW1nSXN6MS1lUjBiWTFmUmpOSlJTbDBPTFpQMnppV053OGFiS01WQjRCS2ZfZ05RWlB0ZVVHckJR?oc=5",
   "published": "2026-09-30T07:00:00+00:00",
   "kind": "news",
-  "summary": "via Prawo.pl"
+  "summary": "via Prawo.pl",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "5312d1ab8ea70c85",
@@ -100,7 +102,9 @@
   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc2tmSGFYOGx5UmkwbEYwZVNNT3lsazQ0QjFfUDBjZDdaUzU1dklvekcyN1Y5UFYxTWpZWnlNZERIOFR3NzJFTXN2R004b19sYzdudEdYZWZPaXJRMkRrYTVkbl9IMUd0eVdEU2xMM0Y0MjktX3dKSF83RmYyR3BaVjFQbzZvbTRvUjRLaFdxMEVIZTF4VC1vaTNOa252NFF2UHA4bXJR?oc=5",
   "published": "2026-09-28T07:00:00+00:00",
   "kind": "news",
-  "summary": "via Prawo.pl"
+  "summary": "via Prawo.pl",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "896837d477eec2aa",
@@ -122,7 +126,9 @@
   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYkc0QW9oNDdWOGNCVUd3blc5NlZHU0Q5emdJSlpEQUtOR2p6VkZqLWxwTzN5Q0wwb2pYTlM1aUhCNF9NczZNLU0xNDVTZTRXTW5OaFlmajhGVlJndWt6RHFydTNiUkxZXzlTOWExaF92Y25VLVYzbk5GbmdaRWxxNGFtMGhiZ2lWY0ZieTJhb29rSUts?oc=5",
   "published": "2026-09-25T07:00:00+00:00",
   "kind": "news",
-  "summary": "via Rzeczpospolita"
+  "summary": "via Rzeczpospolita",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "126c52bdb5ebed2a",
@@ -192,7 +198,9 @@
   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNXQ4YTk4VkZRUWJrZVNVVlpzVE5FV25QZW44dmVEN2F5OG5kQldZYTRkTHZacDhkckVJdENYVzdLV1NDVVBmQkl2RkF6bGxteGc3WWFqcGVfYVE5bzQzQzZoMHJ5c3FETHozUldFeXVhOXFESGN1V2kyWTMxSERpTEFpR2E3YjJIbFE?oc=5",
   "published": "2026-09-02T07:00:00+00:00",
   "kind": "news",
-  "summary": "via CyberDefence24"
+  "summary": "via CyberDefence24",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "7c37327d64901f0c",

@@ -2,6 +2,42 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych z KIR: numery PESEL i dokumenty w rękach atakujących",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMy1tUXJnbjFrRE5vMzBhcW03VjVWazd0MEVacTBkZWdhTlZmaTZPYW8wY2pBVElZTmYyTE9xQ3NwVXhfcmlBOXhNakJrOHhXTVg0M3ZsdUJfaXRHZ2dmSy16cmU2a2hMcWVieXRodktvSVVTZC0zSVEwRElwYnMtb2ZDcFppVWNodm1GOFBIYVhzdw?oc=5",
+  "published": "2026-12-22T11:26:38+00:00",
+  "summary": "via MamStartup",
+  "kind": "news",
+  "extra": {},
+  "id": "c456c36bc22d92f2",
+  "first_seen": "2026-12-22T11:29:05+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "UODO ostrzega przed cyberatakami na infrastrukturę krytyczną",
+  "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUjktQlBBT19aZFhwRGpHQ3ZHS0pnU25kSHBpbjYzU0VrTW80NVVCeWlLNDBCWjRGWUUwSElYTlc1WE5wYlBZSUtxR0VSUVUzSmZUUGRfVlJSS29EdTFKRmxxa0x1ZURuNEhOcU9ualhaUWNKM2VlZE9Va043MC01ZQ?oc=5",
+  "published": "2026-12-22T11:23:36+00:00",
+  "summary": "via CEO Magazyn",
+  "kind": "news",
+  "extra": {},
+  "id": "1edbfeb65631599c",
+  "first_seen": "2026-12-22T11:29:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych klientów",
+  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMGc1cVRkLVRMVXU2cFVJU0xLcHQ0QUZtNjZGZE9rdWJFVzZVUGVTeDZBLVhWa3oxRk1PbGJhTFNYN2dtLU1Eb3puZklLQ1pYdGVvY1RGMi1IalFKWDJaVmlwYkVpNFZxcUZzRWRLcDdnLVh5VklWR2RYT1dpQUhtQ3FpaDBDZ0MybmJjQVp2S3hkLVNGNGpRbkRXQnQwZi1sU20tR1FqX2VHMjZqSWxOMXg2T2Q2RGZ5dHpVaVFvNGJHdER3YkNn?oc=5",
+  "published": "2026-12-22T11:10:03+00:00",
+  "summary": "via Wiadomości handlowe",
+  "kind": "news",
+  "extra": {},
+  "id": "e05f40501404a663",
+  "first_seen": "2026-12-22T11:29:05+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych klientów Ikei. Sprawa dotyczy też Polski",
   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE85aUFxYU5qa3NZREQxRVRhZEp6NVc4TDN3anpJdW9ZSlZ3dThMR1gtX0RfSm5vS2Y4bk5ycVNZYkFsOUVHcUh2eGZ6Ykw2emFfLTNNQXlxbHc5LTZScDVwSlJYbXFYMXdVZ0l4Sk9fTXJ0RnRmQWJONS1Qcw?oc=5",
   "published": "2026-12-22T10:45:00+00:00",
@@ -42,6 +78,18 @@
   },
   "id": "1ee3a4f5fde37fc5",
   "first_seen": "2026-12-22T10:41:57+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Kolejny cyberatak na polską firmę. Wyciek wrażliwych danych klientów",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOamZ2TE1aWXg0ODNWeWl2b19aVGs4YnZLUDVHbnNxWWpDX1ZiOThRLXF0TmFJdThVVWtiM1NadjNqeEpIdnRjOVhJSHVOS3EzZi1XS1VOeHdkWTVhZDNILXd1NzVlVlc5S3NyRjFZbTV6MnBvT1JfVjdSRHR1Ni12TU0yVkNINU1hQ3FUY2tvbjJheG55MVhYemlXN3JETk5aQVNlUXJ3VQ?oc=5",
+  "published": "2026-12-22T10:18:00+00:00",
+  "summary": "via WNP.PL",
+  "kind": "news",
+  "extra": {},
+  "id": "7ee60b0010ebc225",
+  "first_seen": "2026-12-22T11:29:05+00:00"
  },
  {
   "source": "googlenews-uodo",
@@ -5527,7 +5575,8 @@
     "data": []
    },
    "lead": {
-    "tries": 1
+    "v": 1,
+    "data": []
    }
   },
   "id": "af5c79026b6ef35b",

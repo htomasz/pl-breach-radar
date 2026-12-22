@@ -22,7 +22,9 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5kSlVTdkpSSXlLVDQ0OFp1U09WRUJOdnlydF8wZFd5R0J1MEp5NkRXQ0k5eUM0cDRXVXUwd08zSGt5bThPZ2c?oc=5",
   "published": "2026-06-22T13:08:59+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
   "id": "b342856fb9c92ba9",
@@ -32,6 +34,8 @@
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE04dUlLeHRDem12alduOEg1dTZsczJBd1dLTG84QXI0TktfQUVOWUUwMEhESVpXZTFDbkUxZzBDbXVvR096NWc?oc=5",
   "published": "2026-06-02T05:58:38+00:00",
   "kind": "news",
-  "summary": "via UODO"
+  "summary": "via UODO",
+  "extra": {},
+  "first_seen": "2026-12-22T11:29:30+00:00"
  }
 ]
