@@ -1,5 +1,29 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Rekordowa liczba zgłoszeń do UODO. Tak źle jeszcze nie było",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU1M0Rk1CWEpiYkRsZXJCZldsbW9MZ0cwLTBWcXJwdDBZUWl0anYyZ2g3QXItWkhEZ0hIeG9mOFN0Q0JVT01GWjBkYVk1Y0xsdkF4MjQxT2VlUkh5WUJfYUVJMHNidHU5bDBfNHFpTURzbG43NGJNMmF0d3diYWhZSUxYZXRNLWd0eEEtTkgzYTFCbGIxYzNTb3FGdXV4N01XSEhFVkZlWQ?oc=5",
+  "published": "2026-12-22T07:11:00+00:00",
+  "summary": "via PulsHR.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "fdb4aa3119b224a6",
+  "first_seen": "2026-12-22T07:31:11+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Orlen po cyberataku. Są nowe informacje o sytuacji",
+  "url": "https://tvn24.pl/biznes/z-kraju/cyberatak-na-orlen-zazegnany-slowacy-wciaz-odczuwaja-skutki-st9400153",
+  "published": "2026-12-22T06:53:04+00:00",
+  "summary": "Orlen usunął już utrudnienia spowodowane ubiegłotygodniowym cyberatakiem wymierzonym w infrastrukturę informatyczną Orlenu - poinformowała w poniedziałek spółka. Skutki zdarzenia mogą być jednak nadal odczuwalne przez klientów na Słowacji.",
+  "kind": "news",
+  "extra": {},
+  "id": "2f9a13f3089d246e",
+  "first_seen": "2026-12-22T07:31:30+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Atak na ukochany sklep Polaków. Znów wyciekły dane",
@@ -10,6 +34,18 @@
   "extra": {},
   "id": "df9b768178d7ae5f",
   "first_seen": "2026-12-22T07:00:54+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Dane wyciekają na potęgę. Do UODO wpłynęła rekordowa liczba zgłoszeń",
+  "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNMUMtaE9GZEF4ck1SZmMyMHhBNTBCemdKTDFuY2ZEVWRnSkhvTXJsYm8yU1hzRjQ4aDNPU0dkVk1veENScHRVX1p5dVJxc3JKWHFZbUFWZmNia25XN01XaHplQ0pCZHhHMUJpUnNVcDlNWEZCOXUxTnNKaGpiTHpVcjVkdEdVY2ItdFN3XzVEQXlyY2NiNVpNVzVWLTRqMFhMLXdHV2NPMGVZSUw0LXlzVWpKckxlaHVOQ1JWYlFjbC14cGllMVE?oc=5",
+  "published": "2026-12-22T06:29:00+00:00",
+  "summary": "via Newsmax Polska",
+  "kind": "news",
+  "extra": {},
+  "id": "c1a0c632e631a87f",
+  "first_seen": "2026-12-22T07:31:11+00:00"
  },
  {
   "source": "kapitanhack",
@@ -70,6 +106,18 @@
   "extra": {},
   "id": "db5633d122278453",
   "first_seen": "2026-12-22T06:00:56+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "„Rz”: w tym roku do UODO wpłynęło już 90 tys. zgłoszeń o wyciekach danych",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObzdnNGl4LUJhaDFLdnBXbnVKaG81YVRQU3k1Wkp2NjFzVVh1RWZLeEN3U1BfRERKSlVaMHJJLWZuNTRKSUIyQ1kyeUVLZFd0bFpXMzF0UzJVXzJHN18zNGdYQWlmSjJLd1VyaWtxbUd6X1BzRUI2NDhFSTJRdEhyNlJvYldrTzAxdDI4OGJEVDMtcFJZVnJtNm9fYVFzNnVfNGQzYjQyRjFpQQ?oc=5",
+  "published": "2026-12-22T05:42:00+00:00",
+  "summary": "via wnp.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "7a53060479224c6b",
+  "first_seen": "2026-12-22T07:31:11+00:00"
  },
  {
   "source": "cyberdefence24",
