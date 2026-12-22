@@ -10,7 +10,7 @@ from .models import clean_chars, parse_iso, utcnow_iso
 
 
 SECRETS = ("NTFY_URL", "NTFY_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "WEBHOOK_URL", "DEEPL_API_KEY",
-           "ANTHROPIC_API_KEY", "RANSOMWARE_LIVE_API_KEY", "CF_ACCOUNT_ID", "CF_AI_TOKEN")
+           "ANTHROPIC_API_KEY", "RANSOMWARE_LIVE_API_KEY", "CF_ACCOUNT_ID", "CF_AI_TOKEN", "GEMINI_API_KEY")
 
 
 def safe_error(err: object) -> str:

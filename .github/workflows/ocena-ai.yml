@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: Model Workers AI do porównania (puste = model z config.yaml)
+        description: Model do porównania, np. gemini-3.5-flash-lite (puste = model z config.yaml)
         type: string
         default: ""
 
@@ -34,5 +34,6 @@ jobs:
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MODEL: ${{ inputs.model }}   # przez zmienną, nie wklejone w polecenie; nazwę sprawdza radar/ai.py
         run: python -m radar.evaluate --model "$MODEL"

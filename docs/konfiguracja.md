@@ -66,6 +66,7 @@ Wyjątek: usunięcie pliku z `reported/` usuwa zgłoszenie ze strony (treść zo
 | `DEEPL_API_KEY` | tłumaczenie przez DeepL (Free: klucz kończy się `:fx`) |
 | `ANTHROPIC_API_KEY` | tłumaczenie przez Claude (`TRANSLATE_MODEL`, domyślnie `claude-haiku-5-5`) |
 | `CF_ACCOUNT_ID` · `CF_AI_TOKEN` | klasyfikacja AI przez Cloudflare Workers AI ([instrukcja](klasyfikacja-ai.md)) |
+| `GEMINI_API_KEY` | zapas dla AI: Google Gemini, gdy Cloudflare nie odpowie ([instrukcja](klasyfikacja-ai.md#zapas-google-gemini)) |
 | `NTFY_URL` · `NTFY_TOKEN` | push przez ntfy |
 | `TELEGRAM_BOT_TOKEN` · `TELEGRAM_CHAT_ID` | wiadomości z bota |
 | `WEBHOOK_URL` | `POST {"items": [...]}`, np. webhook Home Assistanta |

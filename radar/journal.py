@@ -2,7 +2,8 @@
 
 Każdy przebieg to jeden wpis, a w nim paczki: etap, wynik, powód niepowodzenia, liczba zapytań HTTP, neurony i tytuły
 z ✓ (przetworzone) albo ✗ (nieprzetworzone). To samo w czytelnej tabeli pokazuje podsumowanie przebiegu w GitHub
-Actions. „Wysłane” znaczy, że zapytanie naprawdę wyszło do Cloudflare, a nie że radar miał taki zamiar.
+Actions. „Wysłane” znaczy, że zapytanie naprawdę wyszło (do Cloudflare albo do zapasu), a nie że radar miał taki zamiar.
+Pole „ai” mówi, kogo radar pytał: „Cloudflare → Gemini” to odmowa Cloudflare i pytanie do zapasu.
 
 Repo jest publiczne: w dzienniku są tylko publiczne tytuły, liczby i powody z naszej listy (radar/ai.py → reason).
 Nigdy token, ID konta ani treść odpowiedzi. Tytuły są niezaufane, więc w podsumowaniu stoją w bloku kodu.
@@ -37,22 +38,24 @@ class Journal:
         self.start = utcnow_iso()
         self.batches: list[dict] = []
         self._http, self._neurons = 0, 0.0
+        self._asked: list[str] = []
 
-    def request(self) -> None:
+    def request(self, who: str = "Cloudflare") -> None:
         """Tuż przed wysłaniem zapytania HTTP."""
         self._http += 1
+        self._asked.append(who)
 
     def cost(self, neurons: float) -> None:
         self._neurons += neurons
 
     def record(self, stage: str, titles: list[str], ok: list[bool], why: str = "", list_titles: bool = True) -> None:
         """Zamyka paczkę: wszystkie zapytania od poprzedniego record() dotyczyły właśnie jej."""
-        http, neurons = self._http, self._neurons
-        self._http, self._neurons = 0, 0.0
+        http, neurons, asked = self._http, self._neurons, " → ".join(dict.fromkeys(self._asked))
+        self._http, self._neurons, self._asked = 0, 0.0, []
         done = sum(ok)
         result = (NOT_SENT if not http else "przetworzone" if done == len(ok) else
                   "częściowo" if done else "nieprzetworzone")
-        self.batches.append({"etap": stage, "wynik": result, "powod": why if done < len(ok) else "",
+        self.batches.append({"etap": stage, "ai": asked, "wynik": result, "powod": why if done < len(ok) else "",
                              "pozycje": len(ok), "przetworzone": done, "zapytania": http, "neurony": round(neurons, 1),
                              **({"lista": [_line(t, k) for t, k in zip(titles, ok)]} if list_titles else {})})
 
@@ -109,8 +112,8 @@ def markdown(runs: list[dict]) -> str:
     else:
         out += [f"**Wysłane: {now['wyslane']}, przetworzone: {now['przetworzone']}, nieprzetworzone: "
                 f"{now['nieprzetworzone']}.** Na ocenę czeka jeszcze: {now['czeka']}.", "",
-                "| Etap | Wynik | Pozycje | Przetworzone | Zapytania | Neurony | Powód |", "|---|---|--:|--:|--:|--:|---|"]
-        out += [f"| {b['etap']} | {b['wynik']} | {b['pozycje']} | {b['przetworzone']} | {b['zapytania']} "
+                "| Etap | AI | Wynik | Pozycje | Przetworzone | Zapytania | Neurony | Powód |", "|---|---|---|--:|--:|--:|--:|---|"]
+        out += [f"| {b['etap']} | {b['ai'] or '–'} | {b['wynik']} | {b['pozycje']} | {b['przetworzone']} | {b['zapytania']} "
                 f"| {b['neurony']} | {b['powod'] or '–'} |" for b in now["paczki"]]
         lines = [f"[{b['etap']}: {b['wynik']}]\n" + "\n".join(b["lista"]) for b in now["paczki"] if b.get("lista")]
         out += ["", "<details><summary>Tytuły (✓ przetworzone, ✗ nieprzetworzone)</summary>", "",

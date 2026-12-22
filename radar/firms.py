@@ -27,7 +27,7 @@ from pathlib import Path
 
 import requests
 
-from .ai import MAX_TRIES, NO_ANSWER, _rows, cloudflare, no_schema, reason
+from .ai import MAX_TRIES, NO_ANSWER, _rows, connect, no_schema, reason
 from .group import GENERIC, best_form, canon_keys, firm_key, split_firms
 from .journal import NO_KEYS, Journal
 from .models import Item
@@ -229,7 +229,7 @@ class Firms:
         todo = self.pending(items)[: int(cfg.get("max_firms_per_run", 50))]
         if not todo:
             return 0
-        call = call or cloudflare(cfg, session)
+        call = call or connect(cfg, session)
         journal = cfg.get("_journal") or Journal()
         if call is None:
             journal.record("branże firm", [f["name"] for f in todo], [False] * len(todo), NO_KEYS)
@@ -251,7 +251,7 @@ class Firms:
                     if not plain and no_schema(e):
                         continue
                     log.warning("AI: branże — zapytanie nieudane (%s), reszta w następnym przebiegu",
-                                str(e)[:60] if isinstance(e, RuntimeError) else type(e).__name__)
+                                str(e)[:200] if isinstance(e, RuntimeError) else type(e).__name__)
                     journal.record("branże firm", labels, [False] * len(batch), reason(e))
                     return done
                 if res := parse_sectors(raw, len(batch), ids):

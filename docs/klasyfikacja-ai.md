@@ -79,6 +79,26 @@ nie uruchamia ponownej oceny starych wpisów.
 
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 
+## Zapas: Google Gemini
+
+Gdy Cloudflare nie odpowie (np. wyczerpany przydział, kod `4006`, awaria) albo zadziała dzienny bezpiecznik neuronów,
+radar zadaje to samo pytanie modelowi Gemini 3.5 Flash-Lite. Bez sekretu `GEMINI_API_KEY` ta część nie działa i nic się nie zmienia.
+
+1. [Google AI Studio → API keys](https://aistudio.google.com/apikey) → utwórz klucz. Nie podpinaj płatności: wtedy
+   po przekroczeniu limitu Google odmawia, zamiast naliczać opłaty.
+2. Repo → **Settings → Secrets and variables → Actions → New repository secret**: `GEMINI_API_KEY` = klucz.
+   Nie wklejaj go w czat, issue ani do repo.
+3. Trafność zmierzysz w **Actions → ocena AI → Run workflow**, model `gemini-3.5-flash-lite`.
+
+- Po odmowie Cloudflare radar nie pyta go już do końca przebiegu. W następnym przebiegu zaczyna znów od Cloudflare.
+- Bezpiecznik: `ai.fallback.max_requests_per_run` (15) i `per_minute` (8). Limity darmowego planu Google pokazuje
+  w AI Studio; w listopadzie 2026 było to ok. 500 zapytań na dobę (liczba z forum Google, a nie z dokumentacji).
+- Gemini dostaje dokładnie to samo co Cloudflare (lista niżej), a jego odpowiedź przechodzi tę samą walidację.
+  W darmowym planie Google może używać przesłanych treści do ulepszania swoich produktów; to publiczne nagłówki i początki artykułów.
+- Kto odpowiadał, widać w dzienniku wysyłki, w kolumnie „AI”: `Cloudflare → Gemini`.
+
+## Co trafia do AI
+
 Co trafia do AI, a co nie:
 - **trafia**: tylko publiczne nagłówki, data i początek opisu (do 300 znaków) newsów z feedów — te same,
   które są na stronie; prompt i format: [`radar/ai.py`](../radar/ai.py) (`SYSTEM`),
@@ -101,7 +121,7 @@ Po każdym przebiegu widać, co poszło do AI i czy zostało przetworzone:
 |---|---|
 | przetworzone | zapytanie wyszło i każda pozycja dostała poprawny wynik |
 | częściowo | zapytanie wyszło, ale model nie oddał poprawnego wyniku dla części pozycji |
-| nieprzetworzone | zapytanie wyszło, a wyniku nie ma: błąd Cloudflare, brak odpowiedzi albo zły format |
+| nieprzetworzone | zapytanie wyszło, a wyniku nie ma: błąd Cloudflare (i zapasu), brak odpowiedzi albo zły format |
 | niewysłane | radar nie wysłał zapytania: bezpiecznik neuronów, brak sekretów albo czasu |
 
 „Czeka” to newsy bez aktualnej oceny. Po odrzuconym zapytaniu etap się kończy, więc reszta wpisów nie jest wysyłana.

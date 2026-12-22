@@ -12,6 +12,7 @@
 │   ├── group.py        # wątki: po firmie od AI (okno czasowe) albo po nazwach własnych
 │   ├── dedup.py        # ten sam artykuł z serwisu i z Google News = jeden wpis na stronie
 │   ├── ai.py           # klasyfikacja AI: incydent/poradnik/reklama + firma (Cloudflare)
+│   ├── gemini.py       # zapas dla AI, gdy Cloudflare nie odpowie (Google Gemini)
 │   ├── journal.py      # dziennik wysyłki do AI (data/ai-log.json, podsumowanie w Actions)
 │   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)
 │   ├── sector.py       # lista branż; słowa kluczowe, gdy firma nieznana

@@ -2,8 +2,9 @@
 
     python -m radar.evaluate                        # model z config.yaml
     python -m radar.evaluate --model @cf/…/…        # inny model, bez zmiany ustawień radaru
+    python -m radar.evaluate --model gemini-3.5-flash-lite     # zapas (GEMINI_API_KEY, ok. 6 zapytań)
 
-Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów
+Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN (Gemini: GEMINI_API_KEY). Mierzy zawsze jeden model, bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów
 z dziennego limitu. We wzorcu lista oznacza kilka dopuszczalnych odpowiedzi (np. poradnik albo inne).
 """
 from __future__ import annotations
@@ -16,7 +17,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import ai
+from . import ai, gemini
 from .firms import split_firms
 from .group import firm_key
 from .models import Item
@@ -82,8 +83,11 @@ def main() -> int:
     cfg["enabled"] = True
     if a.model:
         cfg["model"] = a.model
-    if ai.cloudflare(cfg, requests.Session()) is None:
-        print("Brak CF_ACCOUNT_ID / CF_AI_TOKEN albo zła nazwa modelu.")
+    if gemini.MODEL.match(str(cfg.get("model") or "")):
+        cfg["_backup"] = gemini.Gemini.build({**(cfg.get("fallback") or {}), "enabled": True, "model": cfg["model"],
+                                              "max_requests_per_run": 50})
+    if ai.connect(cfg, requests.Session()) is None:
+        print("Brak CF_ACCOUNT_ID / CF_AI_TOKEN (dla Gemini: GEMINI_API_KEY) albo zła nazwa modelu.")
         return 2
     rows = load()
     cfg["max_per_run"] = len(rows)

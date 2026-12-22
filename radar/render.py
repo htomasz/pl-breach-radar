@@ -362,7 +362,7 @@ def _attack_panel(items: list[Item]) -> str:
             f'może się mylić · ransomware obejmuje też niepotwierdzone deklaracje z leak site\'ów</div>')
 
 
-def _filtered_panel(items: list[Item], sev_cfg: dict) -> str:
+def _filtered_panel(items: list[Item], sev_cfg: dict, backup: bool = False) -> str:
     """Wpisy, które AI uznało za poradnik, reklamę albo rzecz nie na temat — ukryte z listy, ale do podejrzenia (AI się myli)."""
     if not items:
         return ""
@@ -371,7 +371,7 @@ def _filtered_panel(items: list[Item], sev_cfg: dict) -> str:
     rows = "".join(_article(i, item_severity(i, sev_cfg), show_date=True) for i in items)
     return (f'<div class="panels"><details class="panel" id="p-ai"><summary class="nav"><span class="dchev">▶</span>'
             f'odfiltrowane <span class="dim">// AI: {what} — nie wyciek? kliknij, żeby sprawdzić</span></summary>'
-            f'<div class="pbody">{rows}<div class="dim">// klasyfikacja modelem językowym (Cloudflare Workers AI), '
+            f'<div class="pbody">{rows}<div class="dim">// klasyfikacja modelem językowym (Cloudflare Workers AI{", zapasowo Google Gemini" if backup else ""}), '
             f'może się mylić · config.yaml → ai.hide</div></div></details></div>')
 
 
@@ -495,7 +495,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     )
     # informacja o AI tylko wtedy, gdy AI faktycznie coś oceniło (bez sekretów CF nic się nie zmienia)
     filtered = ctx.get("filtered") or []
-    ai_note = (" Wpisy ocenia model AI (Cloudflare) i może się mylić; poradniki, reklamy i wpisy nie na temat są "
+    ai_name = "Cloudflare, zapasowo Google Gemini" if ctx.get("ai_backup") else "Cloudflare"
+    ai_note = (f" Wpisy ocenia model AI ({ai_name}) i może się mylić; poradniki, reklamy i wpisy nie na temat są "
                f'<a href="#p-ai">w panelu „odfiltrowane”</a> ({len(filtered)}).'
                if filtered or any(i.extra.get("ai") for i in items) else "")
     if ai_note and (wait := int(ctx.get("ai_waiting") or 0)):
@@ -557,7 +558,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 </div>
 
 <section id="feed"><h2 class="vh">Wszystkie wpisy z ostatnich dni</h2>{feed or '<p class="empty">// brak wpisów</p>'}</section>
-{_filtered_panel(ctx.get("filtered") or [], sev_cfg)}
+{_filtered_panel(ctx.get("filtered") or [], sev_cfg, bool(ctx.get("ai_backup")))}
 <p class="nores" id="nores" hidden>// nic nie znaleziono: <a href="#" id="clr">wyczyść filtry</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a></p>
 
 <footer><span>aktualizacja: {generated}</span><a href="co-zrobic.html">co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">firmy</a><a href="weekly.html">tydzień</a><a href="archive.html">archiwum</a><a href="feed.xml">rss</a><a href="weekly.xml">rss tygodniowy</a><a href="items.json">json</a><a href="items.csv">csv</a>

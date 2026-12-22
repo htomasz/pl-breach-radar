@@ -92,7 +92,7 @@ Własny cron, LXC i uruchamianie lokalne: **[docs/wdrozenie.md](docs/wdrozenie.m
   Have I Been Pwned API ────────▶│           exclude       │                    │
                                  │                         ▼                    │
                                  │   AI: incydent / poradnik / reklama + firma  │
-                                 │   (Cloudflare, opcjonalnie; raz na wpis)     │
+                                 │   (Cloudflare, zapas Gemini; opcjonalnie)    │
                                  │                         ▼                    │
                                  │       group (po firmie od AI albo regułami)  │
                                  │                         │                    │

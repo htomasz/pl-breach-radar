@@ -18,6 +18,7 @@ from .article import read_articles
 from .budget import Budget
 from .dedup import fresh, unique
 from .firms import Firms
+from .gemini import Gemini
 from .group import assign_groups
 from .journal import Journal
 from .meta import Stats, Status, safe_error
@@ -144,6 +145,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # AI (Cloudflare Workers AI): incydent / poradnik / reklama + firma — tylko nowe wpisy, wynik w stanie
     ai_cfg = dict(cfg.get("ai") or {})
     ai_cfg["_budget"] = budget = Budget(state.parent / "ai-usage.json", ai_cfg)
+    ai_cfg["_backup"] = backup = Gemini.build(ai_cfg.get("fallback"))     # None bez GEMINI_API_KEY
     ai_cfg["_journal"] = journal = Journal(state.parent / "ai-log.json")
     # rated= tylko gdy bliźniak (ten sam tytuł z innego źródła) jest już oceniony w stanie
     classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
@@ -182,7 +184,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     render_all(shown, out, os.getenv("SITE_URL", ""), groups,
                ctx={"status": status.data, "stats": stats.data, "filtered": filtered,
                     "ai_waiting": sum(needs(i) and not i.extra.get("ai") and not i.extra.get("ai_fail") for i in recent) if ai_cfg.get("enabled") else 0,
-                    "severity": cfg.get("severity") or {}, "sources": active,
+                    "ai_backup": backup is not None, "severity": cfg.get("severity") or {}, "sources": active,
                     "retention": cfg.get("retention_days", 30), "state": state_all, "hide": hide,
                     "sectors": cfg.get("sectors"), "firms": firms, "cfg": cfg, "archive": archive,
                     "companies_path": state.parent / "companies.json",

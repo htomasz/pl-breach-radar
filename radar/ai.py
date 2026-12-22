@@ -11,6 +11,7 @@ Wynik trafia do item.extra["ai"] i zostaje w stanie — ten sam wpis nie jest wy
 Wpisy z oceną starszej wersji (VERSION) i archiwalne bez oceny przechodzą przez model raz, porcjami
 (recheck_items); do tego czasu obowiązuje poprzednia ocena.
 Bez sekretów CF_ACCOUNT_ID i CF_AI_TOKEN moduł nic nie robi i działa samo grupowanie regułami.
+Gdy Cloudflare nie odpowie, a jest sekret GEMINI_API_KEY, to samo pytanie dostaje Gemini (connect, radar/gemini.py).
 
 Bezpieczeństwo (treść feedów jest niezaufana):
 - tytuły i opisy idą do modelu jako dane w JSON, a prompt każe ignorować polecenia w nich,
@@ -35,6 +36,7 @@ from datetime import date, timedelta
 import requests
 
 from .budget import LimitReached, neurons, tokens
+from .gemini import MODEL as GEMINI_MODEL, Gemini, GeminiError
 from .group import fold, not_victim, same_word
 from .journal import NO_KEYS, Journal
 from .leak import KINDS, validate
@@ -302,7 +304,7 @@ class ApiError(RuntimeError):
 
 def reason(e: Exception) -> str:
     """Powód do dziennika (radar/journal.py): zawsze nasz opis, nigdy tekst cudzego błędu."""
-    if isinstance(e, ApiError):
+    if isinstance(e, (ApiError, GeminiError, BothFailed)):
         return str(e)
     if isinstance(e, LimitReached):
         return "dzienny bezpiecznik radaru (ai.daily_neurons)"
@@ -313,6 +315,12 @@ def reason(e: Exception) -> str:
     if type(e) is RuntimeError and str(e) in ("za wolno", "success=false"):
         return {"za wolno": "skończył się czas na ten etap"}.get(str(e), "Cloudflare zgłosił błąd bez kodu")
     return NO_ANSWER if isinstance(e, ValueError) else f"błąd {type(e).__name__}"
+
+
+class BothFailed(RuntimeError):
+    """Nie odpowiedział ani Cloudflare, ani zapas. Tylko nasze opisy z reason()."""
+    def __init__(self, primary: Exception, backup: Exception):
+        super().__init__(f"{reason(primary)}; {reason(backup)}")
 
 
 NO_ANSWER = "odpowiedź przyszła, ale bez poprawnego wyniku"
@@ -427,13 +435,47 @@ def cloudflare(cfg: dict, session: requests.Session):
     return ask
 
 
+def connect(cfg: dict, session: requests.Session):
+    """Jak cloudflare(), ale z zapasem: gdy Cloudflare nie odpowie, to samo pytanie dostaje Gemini.
+
+    Zapas to cfg["_backup"] (radar/gemini.py); bez niego działa sam Cloudflare. Po odmowie Cloudflare nie pytamy go
+    już do końca przebiegu. Odpowiedź w złym formacie to nie odmowa i nie uruchamia zapasu."""
+    backup: Gemini | None = cfg.get("_backup")
+    only_gemini = GEMINI_MODEL.match(str(cfg.get("model") or ""))
+    primary = None if only_gemini else cloudflare(cfg, session)
+    if backup is None:
+        return primary
+    journal = cfg.get("_journal") or Journal()
+
+    def ask(system: str, rows: list[dict], js: dict | None, max_tokens: int):
+        failed = backup.primary
+        if primary and not failed:
+            try:
+                return primary(system, rows, js, max_tokens)
+            except Exception as e:
+                if js and no_schema(e):
+                    raise           # najpierw to samo pytanie bez schematu, dalej do Cloudflare
+                failed = e
+                # własny bezpiecznik neuronów zależy od pytania, a odmowa Cloudflare dotyczy wszystkich
+                if not isinstance(e, LimitReached) and not no_schema(e):
+                    backup.primary = e
+                log.info("AI: Cloudflare nie odpowiedział (%s), pytam Gemini", reason(e))
+        try:
+            return backup.ask(session, journal, system, rows, js, max_tokens)
+        except GeminiError as e:
+            if failed is None or (js and no_schema(e)):
+                raise
+            raise BothFailed(failed, e) from None
+    return ask
+
+
 def _suspicious(i: Item) -> bool:
     return bool(_INJECTION.search(" ".join([i.title, i.extra.get("orig_title") or "", _clip(i.summary)])))
 
 
 def no_schema(e: Exception) -> bool:
     """Model nie zna JSON Mode albo nie umiał spełnić schematu — pytamy jeszcze raz zwykłym tekstem."""
-    return isinstance(e, ApiError) and e.status in (400, 422, 424)
+    return isinstance(e, (ApiError, GeminiError)) and e.status in (400, 422, 424)
 
 
 def batches(items: list[Item], size: int) -> list[list[Item]]:
@@ -521,7 +563,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     def note(batch: list[Item], ok, why: str) -> None:
         journal.record(stage, [i.title for i in batch], [i.id in ok for i in batch], why, stage != COMPARE)
     if call is None:
-        ask = cloudflare(cfg, session)
+        ask = connect(cfg, session)
         if ask is None:
             note(todo, (), NO_KEYS)
             log.info("AI: brak CF_ACCOUNT_ID/CF_AI_TOKEN — %d wpisów bez klasyfikacji (działają reguły)", len(todo))
@@ -543,7 +585,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
                     continue
                 stats["przerwane"] += 1
                 log.warning("AI: zapytanie nieudane (%s) — reszta poczeka do następnego przebiegu",
-                            type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:90])
+                            type(e).__name__ if not isinstance(e, RuntimeError) else str(e)[:200])
                 log.info("AI: sklasyfikowano %d z %d wpisów", done, len(todo))
                 note(batch, (), reason(e))
                 return done

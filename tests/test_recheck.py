@@ -39,8 +39,8 @@ def _run(tmp_path, monkeypatch, model, feed=(), **cfg):
     monkeypatch.setattr(M, "fetch_source", lambda *a: [Item(**i.to_dict()) for i in feed])
     monkeypatch.setattr(M, "translate_items", lambda *a, **k: 0)
     monkeypatch.setattr(M, "notify", lambda *a: None)
-    monkeypatch.setattr(ai, "cloudflare", lambda *a: model)
-    monkeypatch.setattr(firms, "cloudflare", lambda *a: model)
+    monkeypatch.setattr(ai, "connect", lambda *a: model)
+    monkeypatch.setattr(firms, "connect", lambda *a: model)
     M.run_once({"sources": [{"id": "s", "name": "S", "type": "rss", "url": "https://x"}], "keywords": [],
                 "ai": {"enabled": True, "recheck_per_run": 2, **cfg}}, tmp_path / "items.json", tmp_path / "out", False)
 

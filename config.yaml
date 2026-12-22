@@ -219,6 +219,12 @@ ai:
     - "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
     - "@cf/openai/gpt-oss-120b"
     - "@cf/google/gemma-4-26b-a4b-it"
+  # Zapas: gdy Cloudflare nie odpowie, radar pyta Google Gemini. Działa tylko z sekretem GEMINI_API_KEY.
+  fallback:
+    enabled: true
+    model: gemini-3.5-flash-lite
+    max_requests_per_run: 15   # bezpiecznik; darmowy plan to ok. 500 zapytań na dobę
+    per_minute: 8
   sectors: true         # AI określa branżę: jedno pytanie na nową firmę, wynik w data/firms.json
   max_firms_per_run: 50
   hide: [poradnik, reklama, inne]   # te kategorie znikają z listy, RSS i powiadomień (panel „odfiltrowane”)

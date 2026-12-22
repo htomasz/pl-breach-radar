@@ -48,7 +48,7 @@ nano .env                       # np. odkomentuj CF_ACCOUNT_ID= i CF_AI_TOKEN= (
 docker compose up -d --build    # http://<host>:8088
 docker compose logs -f radar | grep "AI:"   # czy AI działa
 ```
-AI działa tak samo jak w Actions — kontener musi tylko mieć wyjście do `api.cloudflare.com:443`.
+AI działa tak samo jak w Actions — kontener musi tylko mieć wyjście do `api.cloudflare.com:443` (z zapasem też do `generativelanguage.googleapis.com:443`).
 Po zmianie `.env`: `docker compose up -d` (restart wczytuje zmienne).
 
 ## LXC (np. Proxmox) bez Dockera — systemd

@@ -28,7 +28,7 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 
-from .ai import _INJECTION, _rows, _twin_key, cloudflare, hidden, no_schema, reason
+from .ai import _INJECTION, _rows, _twin_key, connect, hidden, no_schema, reason
 from .budget import LimitReached
 from .journal import NO_KEYS, Journal
 from .leak import KINDS, leaked, validate
@@ -337,7 +337,7 @@ def read_articles(items: list[Item], cfg: dict, ai_cfg: dict, session: requests.
         return 0
     todo = [i for i in items if wants(i, doms, hide)]
     # _backlog: zostawia rezerwę neuronów na ocenę nowych wpisów
-    call = call or cloudflare({**ai_cfg, "_backlog": True}, session)
+    call = call or connect({**ai_cfg, "_backlog": True}, session)
     journal = ai_cfg.get("_journal") or Journal()
 
     def note(i: Item, ok: bool, why: str = "") -> None:
