@@ -2,6 +2,7 @@
 import json
 import re
 from html import unescape
+from html.parser import HTMLParser
 
 from radar import leak, report
 from radar.models import Item
@@ -9,10 +10,25 @@ from radar.render import render_all
 from radar.sources import _PII
 
 
+class _Scripts(HTMLParser):
+    """Znaczniki <script> odczytane parserem, a nie wyrażeniem regularnym: łapie też <SCRIPT>."""
+
+    def __init__(self, page: str):
+        super().__init__()
+        self.found: list[dict] = []
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.found.append(dict(attrs))
+
+
 def test_page_is_static_and_linked(tmp_path):
     render_all([], tmp_path)
     page = (tmp_path / "zglos.html").read_text(encoding="utf-8")
-    assert re.findall(r"<script[^>]*>", page) == [re.search(r'<script src="report\.js\?v=\w+" defer>', page).group()]
+    scripts = _Scripts(page).found
+    assert len(scripts) == 1 and set(scripts[0]) == {"src", "defer"}     # zero skryptów w treści strony
+    assert re.fullmatch(r"report\.js\?v=\w+", scripts[0]["src"])
     assert "form-action 'none'" in page and (tmp_path / "report.js").exists()
     assert "nie jest anonimowe" in page
     for p in ("index.html", "firmy.html"):
