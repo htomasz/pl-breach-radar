@@ -9,12 +9,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "9296fa1f19b3df82",
@@ -31,12 +33,14 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -52,12 +56,17 @@
   "summary": "via Prawo.pl",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": "adwokatura.info",
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b55344feb161578f"
+    ]
    }
   },
   "first_seen": "2026-12-22T11:29:30+00:00"
@@ -90,12 +99,17 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "6663a862d8c71f37"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -111,12 +125,17 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "724bde38a4e7d72a"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -132,12 +151,17 @@
   "summary": "via Prawo.pl",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "684d1a770e621167"
+    ]
    }
   },
   "first_seen": "2026-12-22T11:29:30+00:00"
@@ -153,12 +177,18 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "79298e8aea4fdd0c"
+    ],
+    "prob": true
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -174,13 +204,18 @@
   "summary": "via Rzeczpospolita",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Medyc",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "79298e8aea4fdd0c"
     ]
    }
   },
@@ -197,12 +232,14 @@
   "summary": "Opisujemy techniczne szczegóły łańcucha MikroTrick, złożonego z podatności CVE-2026-67279 i CVE-2026-86060, które w połączeniu pozwalały przejąć pełną kontrolę nad urządzeniem bez uwierzytelnienia. Wyjaśniamy mechanizm obserwowanych w internecie ataków, przebieg skoordynowanego ujawnienia obu podatności oraz praktyczną rolę agentów LLM w badaniach RouterOS.",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:20+00:00"
@@ -218,12 +255,14 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -238,12 +277,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "8f6e29c078f8159f",
@@ -260,12 +301,14 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "reklama",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -281,12 +324,14 @@
   "summary": "W CERT Polska stale rozwijamy dostępne narzędzia i tworzymy nowe rozwiązania, które pomagają zapobiegać incydentom, a kiedy już do nich dojdzie - skutecznie reagować. Dziś swoją premierę ma serwis wiedza.cert.pl, czyli kompendium wiedzy o zagrożeniach, incydentach i metodach prewencji. W moje.cert.pl również pojawia się nowa funkcjonalność związana z podatnościami.",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:20+00:00"
@@ -302,12 +347,14 @@
   "summary": "via CyberDefence24",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-22T11:29:30+00:00"
@@ -325,12 +372,17 @@
    "domain": "zozursynow.pl",
    "victim": "SPZOZ Warszawa-Ursynów",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "SPZOZ Warszawa-Ursynów",
     "date": null,
     "attack": "ransomware",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "7c37327d64901f0c"
+    ]
    }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
@@ -346,12 +398,14 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -369,12 +423,17 @@
    "domain": "zdrowit.pl",
    "victim": "Zdrowit S.A.",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
-    "firm": "Zdrowit S.A.",
+    "firm": "Zdrowit",
     "date": null,
     "attack": "ransomware",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "34f97d8f124a0c50"
+    ]
    }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"

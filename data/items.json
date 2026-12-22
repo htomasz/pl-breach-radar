@@ -1,5 +1,54 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Miał zlecić zabójstwo badacza Google, który tropił jego grupę. Proces hakera z ShinyHunters, w tle ChatGPT",
+  "url": "https://spidersweb.pl/2026/12/shinyhunters-zlecenie-zabojstwa.html",
+  "published": "2026-12-22T17:01:00+00:00",
+  "summary": "Miał zlecić zabójstwo badacza Google, który tropił jego grupę. Proces hakera z ShinyHunters, w tle ChatGPT",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "e050dd3324eb8b94",
+  "first_seen": "2026-12-22T17:04:19+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów po cyberataku na bank w Hiszpanii: uwaga na fałszywe SMS-y",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxON3BDTk1IYWdMYldoV3VZUU92UUlWZ2cxX0M4RDBBRkhjX2ZiOTlwS3pYWHhiRTlfYXhpeXc1TmhWOXVPdG9RWUZxaXpDLUtwT3Yzc1N1YURJRUEzY0VOQVl1cTV3NEtXT1ktUU5kNHdSaDVsOWdNZE0wN0lqZXE5SkFYb3ZkZ3FpSWpHcVR5Y1J3a0JGbVZHSXhSOFNlT0w1Qk1OSi1pVQ?oc=5",
+  "published": "2026-12-22T16:53:33+00:00",
+  "summary": "via Franknews.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "789cd016c4eee69b"
+    ]
+   }
+  },
+  "id": "789cd016c4eee69b",
+  "first_seen": "2026-12-22T17:04:25+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Włamanie na maila Krajowej Izby Gospodarczej. Zagrożone numery paszportów",
@@ -9,13 +58,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Krajowa Izba Gospodarcza",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "708817fe67d6ade0"
     ]
    }
   },
@@ -32,12 +86,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Polskie Sieci Energetyczne",
+    "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "990c215b696ad936"
+    ]
    }
   },
   "id": "6e0cf31b16285205",
@@ -53,12 +112,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Krajowa Izba Rozliczeniowa",
+    "firm": "KIR",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
    }
   },
   "id": "bbefab1deb5941ca",
@@ -74,7 +138,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "KIR",
     "date": null,
@@ -82,6 +147,10 @@
     "data": [
      "pesel",
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -98,12 +167,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "37ed5b47a5bba99a"
+    ]
    }
   },
   "id": "37ed5b47a5bba99a",
@@ -119,16 +193,48 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "990c215b696ad936"
+    ],
+    "prob": true
    }
   },
   "id": "87b7c15e77a13024",
   "first_seen": "2026-12-22T15:34:25+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z KIR: kogo dotyczy i co z podpisem Szafir",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVGZWSlZtSE85ZkhoM2dxWVl0VENCQ21TM3FmRGFsX3V1VG9rMnFHcXRJdmdSVXBfU0o5XzJwOUI2T2h0TjNoQVU0T3g1UHBtSDd6dVlzV0VWQTEzS1ZvaThSc2VUaDZrUVJPbUY3cUdIVHE0d3lrb1V6M1p2b2t0cnVrLUxySWN0cGxld3hkdm5YLVZ5VzRfTlRCTlJJTFc5aGFmZWZBXzlFelFicUJ2MmN3?oc=5",
+  "published": "2026-12-22T14:36:00+00:00",
+  "summary": "via Devstock Academy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   }
+  },
+  "id": "ae3721f4f8e9063f",
+  "first_seen": "2026-12-22T17:04:25+00:00"
  },
  {
   "source": "brandsit",
@@ -140,12 +246,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "13b39d928deff44c",
@@ -161,12 +273,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "862fc2c91b920f9b"
+    ]
    }
   },
   "id": "530dfa70e0bb2568",
@@ -182,14 +299,19 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Krajowa Izba Rozliczeniowa",
+    "firm": "KIR",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel",
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -206,12 +328,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "0ac2f5960cc9d134",
@@ -227,15 +351,20 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Krajowa Izba Rozliczeniowa",
+    "firm": "KIR",
     "date": "2026-12-15",
     "attack": "wyciek",
     "data": [
      "pesel",
      "dowod",
      "zdrowie"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -252,12 +381,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "cd364f34b8cfa942"
+    ]
    }
   },
   "id": "cd364f34b8cfa942",
@@ -273,12 +407,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vimm's Lair",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "0cdb3d480fa7958c"
+    ]
    }
   },
   "id": "0cdb3d480fa7958c",
@@ -294,12 +433,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": "MyDr, Qbusoft",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "MyDr",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "181c41190a1b4167"
+    ]
    }
   },
   "id": "1e64f326fe37f36b",
@@ -315,12 +459,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "b78410e747a9f4ee",
@@ -336,12 +485,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "a37a6afc8a756749",
@@ -357,12 +511,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ],
+    "prob": true
    }
   },
   "id": "3b3751dd5d4a3de6",
@@ -378,12 +538,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "KIR",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
    }
   },
   "id": "a0faeaed9f963ec6",
@@ -399,13 +564,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "KIR",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -422,12 +592,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "1edbfeb65631599c",
@@ -443,12 +615,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "e05f40501404a663",
@@ -464,12 +641,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "8378741b668cf2aa",
@@ -485,13 +667,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "KIR",
     "date": "2026-12-15",
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -508,12 +695,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "KIR",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
    }
   },
   "id": "7ee60b0010ebc225",
@@ -529,12 +721,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "a702da43c98bff16",
@@ -550,12 +744,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Starostwo Powiatowe w Wałczu",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "6fffa3de6aaf776f"
+    ]
    }
   },
   "id": "6fffa3de6aaf776f",
@@ -571,7 +770,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "KIR",
     "date": null,
@@ -579,6 +779,10 @@
     "data": [
      "pesel",
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -595,12 +799,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "e8602797ffe3c773",
@@ -616,12 +822,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ],
+    "prob": true
    }
   },
   "id": "4e79ed518ef7a00c",
@@ -637,14 +849,19 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Krajowa Izba Rozliczeniowa",
+    "firm": "KIR",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel",
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -661,14 +878,19 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Krajowa Izba Rozliczeniowa",
+    "firm": "KIR",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel",
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -685,12 +907,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "a6a407d71fc5d86a",
@@ -706,12 +933,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "46c6e757255fdde7",
@@ -727,12 +956,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "PSE",
+    "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "990c215b696ad936"
+    ]
    },
    "lead": {
     "v": 1,
@@ -752,12 +986,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -780,12 +1019,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -808,13 +1052,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Krajowa Izba Rozliczeniowa",
+    "firm": "KIR",
     "date": "2026-12-15",
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -831,13 +1080,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Krajowa Izba Rozliczeniowa",
+    "firm": "KIR",
     "date": "2026-12-15",
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
     ]
    }
   },
@@ -854,12 +1108,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "01c845021f3a8f5a",
@@ -875,12 +1134,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "b00bfc0eeaa72cfc",
@@ -896,12 +1160,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "d89c2fef05afb32f",
@@ -917,12 +1186,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -942,12 +1216,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "4c300862ea7a737d",
@@ -963,13 +1242,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Nestlé",
     "date": null,
     "attack": "wyciek",
     "data": [
      "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "ea9ab89bf4cd026f"
     ]
    }
   },
@@ -986,12 +1270,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "fdb4aa3119b224a6",
@@ -1007,12 +1293,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "294ea58f095a9ae1",
@@ -1028,12 +1319,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "bf5d690799166810",
@@ -1049,12 +1345,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "KIR",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
    }
   },
   "id": "c499ac5949f7543c",
@@ -1070,12 +1371,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1095,12 +1401,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "incydent",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "822d0ca53aa99577",
@@ -1116,12 +1424,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "df9b768178d7ae5f",
@@ -1137,12 +1450,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "c1a0c632e631a87f",
@@ -1158,12 +1473,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "e9770161072411d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1183,12 +1503,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "696825cf7a75618f",
@@ -1204,12 +1529,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "cb976699724ae269",
@@ -1225,12 +1552,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "7aa6f20a0b75206d",
@@ -1246,12 +1575,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "db5633d122278453",
@@ -1267,12 +1598,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "7a53060479224c6b",
@@ -1288,12 +1621,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1313,12 +1651,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "21195c55c914bdeb",
@@ -1334,12 +1677,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1361,12 +1709,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1388,12 +1741,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "1c3e01079cf856e6",
@@ -1409,12 +1764,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "588aefd07abe7422",
@@ -1430,12 +1787,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "6fe55b77c20ae63d",
@@ -1451,12 +1810,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "9b779d72c2520b03",
@@ -1472,12 +1833,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "1df42e58fc386011",
@@ -1493,12 +1856,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "daf2007bdc0a4307",
@@ -1514,12 +1879,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "1c518b943ca53921",
@@ -1535,12 +1902,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "c68f214e22d4ee6f",
@@ -1556,12 +1925,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "21a149718adc2159",
@@ -1577,12 +1951,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "0147a4873680cd6f",
@@ -1598,12 +1977,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "64932a5336fecc17",
@@ -1621,12 +2005,17 @@
    "translated": "google",
    "orig_title": "Portugal's largest bank shuts website and app after cyberattack",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "bank Portugalii",
+    "firm": "Caixa Geral de Depositos",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c369a588cde621d8"
+    ]
    }
   },
   "id": "c5220f5fe3035b1f",
@@ -1642,12 +2031,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "a92f3b72e3d146de",
@@ -1663,12 +2057,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "daade96e03cb6b5e",
@@ -1684,12 +2083,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1709,12 +2113,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1737,12 +2146,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "479edfdd792c70fe",
@@ -1758,12 +2172,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "aac72ffda75dee6f",
@@ -1779,12 +2198,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "852934b01eb694f4",
@@ -1800,12 +2224,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "97bd556edf027b35",
@@ -1821,12 +2250,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikei",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "d577226f0faa1ac3",
@@ -1842,12 +2276,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1869,12 +2308,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ikea",
+    "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "33121de6f7cb9362",
@@ -1890,12 +2334,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "f8c1fb36cec33ff4",
@@ -1911,12 +2360,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "d7bf73e439b56ba7",
@@ -1932,12 +2383,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "68fa6555da242ce6",
@@ -1953,12 +2406,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "ac035d4674eb87c0",
@@ -1974,12 +2432,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "990c215b696ad936"
+    ]
    },
    "lead": {
     "v": 1,
@@ -1999,12 +2462,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Coinbase, Saxo, Payoneer",
+    "firm": "Coinbase",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "68475becf90b76bd"
+    ]
    }
   },
   "id": "42aeb9cc4210b0b2",
@@ -2020,12 +2488,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "5ed3ace3112d6163",
@@ -2041,12 +2514,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8942c01ccd852635"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2070,12 +2548,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8942c01ccd852635"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2099,12 +2582,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Trivago",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b5518fc2e5a77e66"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2124,12 +2612,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "8bf6a0bdeff5ca5b",
@@ -2145,12 +2635,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "862fc2c91b920f9b"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2170,12 +2665,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "862fc2c91b920f9b"
+    ]
    }
   },
   "id": "a945e015999bcd4c",
@@ -2191,12 +2691,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c675b7348ab005b3"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2221,12 +2726,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "1fbec99328b27dd2",
@@ -2242,12 +2749,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "09805df0aef5e5f9"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2271,12 +2783,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Eurostar",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "09805df0aef5e5f9"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2300,12 +2817,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Caixa Geral de Depositos",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c369a588cde621d8"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2325,12 +2847,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "7c2169d2312f5028",
@@ -2346,12 +2870,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8786c341c57b5c2c"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2375,12 +2904,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8786c341c57b5c2c"
+    ]
    }
   },
   "id": "7bda1340791b1159",
@@ -2398,12 +2932,18 @@
    "orig_title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2425,12 +2965,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": "AT&T",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f8423362af24e945"
+    ]
    }
   },
   "id": "f8423362af24e945",
@@ -2446,12 +2991,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "76eb90ce4e1e4bd7",
@@ -2467,12 +3018,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "bd234ea09f4dc56e",
@@ -2488,12 +3045,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "da227130d1a59563",
@@ -2509,12 +3072,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "61a14dff19bc6ae6"
+    ]
    }
   },
   "id": "fba37a7d06ad8a7f",
@@ -2530,12 +3098,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "862fc2c91b920f9b"
+    ]
    }
   },
   "id": "584ca0c6f4381890",
@@ -2551,12 +3124,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "ee9be64cbb7d963e",
@@ -2572,12 +3151,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Bank of Maharashtra",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b9ad214a260fccea"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2597,12 +3181,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "862fc2c91b920f9b"
+    ]
    }
   },
   "id": "cd8ab0bb6a494b00",
@@ -2618,12 +3207,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "f309373488da13b6",
@@ -2639,12 +3234,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "862fc2c91b920f9b"
+    ]
    }
   },
   "id": "ed6acd713de06cdb",
@@ -2660,12 +3260,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "61a14dff19bc6ae6"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2685,12 +3290,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Carlsberg Polska",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "61a14dff19bc6ae6"
+    ]
    }
   },
   "id": "2bd51abf55379678",
@@ -2706,12 +3316,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "862fc2c91b920f9b"
+    ],
+    "name": "Lekarz ukarany przez UODO"
    }
   },
   "id": "862fc2c91b920f9b",
@@ -2727,12 +3343,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "c38179cce281fbac",
@@ -2748,12 +3366,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "eToro",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "ransomware",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "7ad0eb5c64d1d548"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2775,12 +3398,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Korea Hydro & Nuclear Power",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3ff151b0641b84a3"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2803,12 +3431,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Korea Hydro & Nuclear Power",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3ff151b0641b84a3"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2831,12 +3464,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c675b7348ab005b3"
+    ]
    }
   },
   "id": "838c3456ed6c2966",
@@ -2852,12 +3490,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "89904cb933d65de6",
@@ -2873,12 +3513,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "98e19efc672631c1",
@@ -2894,12 +3536,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "be0ea72319c98b9d",
@@ -2915,12 +3563,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "ccdb0c502f2343f4",
@@ -2936,12 +3586,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c675b7348ab005b3"
+    ]
    },
    "lead": {
     "v": 1,
@@ -2961,12 +3616,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Rolex",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c675b7348ab005b3"
+    ]
    }
   },
   "id": "3bf17e654cf85d82",
@@ -2984,12 +3644,14 @@
    "orig_title": "Multiple Bangladeshi banks suspend digital services to address cyberattack risks",
    "translated": "google",
    "ai": {
-    "v": 4,
-    "cat": "incydent",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "99b170705692d71a",
@@ -3005,12 +3667,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Polskie Sieci Elektroenergetyczne",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "990c215b696ad936"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3030,12 +3697,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ]
    }
   },
   "id": "088e11ca1efadf9e",
@@ -3068,12 +3740,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Wieluń",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ad2bc0690da88606"
+    ]
    }
   },
   "id": "ad2bc0690da88606",
@@ -3089,12 +3766,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "745bb5d721a7e386",
@@ -3110,12 +3789,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "211e5c27a8bd4d8c",
@@ -3131,12 +3812,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": "Orlen, Tauron",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "b42b56508131ec55",
@@ -3152,12 +3835,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Deichmann, JYSK, Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438",
+     "67523938b12cf51f"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3182,12 +3871,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Deichmann, JYSK, Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438",
+     "67523938b12cf51f"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3212,12 +3907,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Faktura.pl",
+    "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    }
   },
   "id": "22860a26fdaa53d7",
@@ -3235,7 +3935,8 @@
    "domain": "nestle.com",
    "pwn_count": 1048287,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Nestlé",
     "date": "2026-12-07",
@@ -3244,6 +3945,10 @@
      "telefon",
      "email",
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "ea9ab89bf4cd026f"
     ]
    }
   },
@@ -3260,12 +3965,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b0925f7afa505826"
+    ]
    }
   },
   "id": "b0925f7afa505826",
@@ -3281,12 +3991,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438"
+    ]
    }
   },
   "id": "f3cc2aa0226f126b",
@@ -3302,12 +4017,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Faktura.pl",
+    "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    }
   },
   "id": "c64560764455a36a",
@@ -3323,12 +4043,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Faktura.pl",
+    "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3350,12 +4075,17 @@
    "orig_title": "1Password to stop using Linux devices after fake job interview led to breach",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "e9770161072411d5"
+    ]
    }
   },
   "id": "73562f1d93a25fb8",
@@ -3371,12 +4101,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "OLX",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b3d217099003079c"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3396,12 +4131,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "OLX",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b3d217099003079c"
+    ]
    }
   },
   "id": "3b9a790e421b402b",
@@ -3417,12 +4157,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Faktura.pl",
+    "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    }
   },
   "id": "f699db8b8fd4ba3b",
@@ -3438,12 +4183,19 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7",
+     "5b478e39de8bd508"
+    ],
+    "prob": true
    }
   },
   "id": "6e496f06b40f2309",
@@ -3459,12 +4211,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Faktura.pl",
+    "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    }
   },
   "id": "19b26519e623ab9a",
@@ -3480,12 +4237,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Faktura.pl",
+    "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3505,12 +4267,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Faktura.pl",
+    "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    }
   },
   "id": "08b0f20a82c4ef21",
@@ -3526,12 +4293,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "e4ebda4b35dfcf32",
@@ -3547,12 +4316,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3572,12 +4346,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    }
   },
   "id": "446f9191c4cfc6c2",
@@ -3593,12 +4372,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "faktura.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
    }
   },
   "id": "0b9b27755e89bf3a",
@@ -3614,13 +4398,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Pepper.pl",
+    "firm": "pepper.pl",
     "date": null,
     "attack": "wyciek",
     "data": [
      "haslo"
+    ],
+    "by": "reczna",
+    "cases": [
+     "5b478e39de8bd508"
     ]
    }
   },
@@ -3637,12 +4426,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "szpital na Brochowie",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3b46591875f1b98e"
+    ]
    }
   },
   "id": "3b46591875f1b98e",
@@ -3658,12 +4452,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "fa52f14735272daa",
@@ -3679,12 +4475,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "42a1cc30d47b2d78",
@@ -3700,12 +4498,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Pepper.pl",
+    "firm": "pepper.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "5b478e39de8bd508"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3725,12 +4528,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Pepper.pl",
+    "firm": "pepper.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "5b478e39de8bd508"
+    ]
    }
   },
   "id": "78fdfae469cc22e9",
@@ -3746,12 +4554,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3771,12 +4584,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "IKEA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
    }
   },
   "id": "fe26d8ef9c581843",
@@ -3792,12 +4610,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3817,12 +4641,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "f423d446781670d9",
@@ -3838,13 +4668,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "pepper.pl",
     "date": "2026-12-04",
     "attack": "wyciek",
     "data": [
      "hash"
+    ],
+    "by": "reczna",
+    "cases": [
+     "5b478e39de8bd508"
     ]
    }
   },
@@ -3861,13 +4696,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "pepper.pl",
     "date": "2026-12-04",
     "attack": "wyciek",
     "data": [
      "hash"
+    ],
+    "by": "reczna",
+    "cases": [
+     "5b478e39de8bd508"
     ]
    }
   },
@@ -3886,12 +4726,18 @@
    "orig_title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -3936,12 +4782,17 @@
    "orig_title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Redis",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "5c9c7ae3833e6d09"
+    ]
    }
   },
   "id": "c226ed6d151d5ba2",
@@ -3974,12 +4825,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "740cad26073e2699",
@@ -3997,12 +4850,18 @@
    "orig_title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4024,12 +4883,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "aabf2657e21dc8ad",
@@ -4047,12 +4911,17 @@
    "orig_title": "British tax agency was hacked and never told 8.5M people their data was stolen",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "92642746f4c04ccb"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4074,12 +4943,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Konami",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "72bd64377f8f05aa"
+    ]
    }
   },
   "id": "72bd64377f8f05aa",
@@ -4095,12 +4969,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "e9770161072411d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4122,12 +5001,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "e65664b34361b80a",
@@ -4143,12 +5027,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Coinbase",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "68475becf90b76bd"
+    ]
    }
   },
   "id": "68475becf90b76bd",
@@ -4164,12 +5053,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4189,12 +5083,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "f177b30f1cb8f97f",
@@ -4210,12 +5109,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "3f11f8a396a50091",
@@ -4231,12 +5132,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "03c71cf00f1723f2",
@@ -4252,12 +5155,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "4f4b50c3d7a6370b",
@@ -4275,12 +5184,18 @@
    "orig_title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4300,12 +5215,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "841a226d0313cd7f",
@@ -4321,12 +5241,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": "2026-12-17",
-    "attack": "wlamanie",
-    "data": []
+    "attack": "ransomware",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "5ce10bbaca3411d6",
@@ -4342,12 +5268,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": "2026-12-17",
-    "attack": "wlamanie",
-    "data": []
+    "attack": "ransomware",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4367,12 +5299,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "c4cc8e4ef6dbd30d",
@@ -4388,12 +5322,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "012a2b486567e4be",
@@ -4409,12 +5345,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4434,12 +5376,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "ransomware",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4459,12 +5406,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "45f8a7eee5dbb104"
+    ]
    }
   },
   "id": "d8df423bcedf9c17",
@@ -4480,12 +5432,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "8175f20ae11afe91",
@@ -4501,12 +5455,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "ransomware",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "0a57e2688ca822db",
@@ -4522,12 +5481,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "95c98631118c670c",
@@ -4543,12 +5507,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Grupa Impel",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "e4b3dd1a5798bfb3"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4568,12 +5537,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "MRiT",
+    "firm": "biznes.gov.pl",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    }
   },
   "id": "89af229602535ef6",
@@ -4589,13 +5563,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
     ]
    }
   },
@@ -4612,13 +5591,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
     ]
    }
   },
@@ -4635,12 +5619,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    }
   },
   "id": "b1ee869b4c587692",
@@ -4656,12 +5645,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Biznes.gov.pl",
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    }
   },
   "id": "da33b38cee928c92",
@@ -4677,12 +5671,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    }
   },
   "id": "a76dcc98058fa160",
@@ -4698,12 +5697,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    }
   },
   "id": "f015befb9563e9fd",
@@ -4719,12 +5723,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Deloitte",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "040d7dbaa8094b3f"
+    ]
    }
   },
   "id": "040d7dbaa8094b3f",
@@ -4740,13 +5749,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Biznes.gov.pl",
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
     ]
    }
   },
@@ -4763,13 +5777,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Biznes.gov.pl",
+    "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
     ]
    }
   },
@@ -4786,12 +5805,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "fcbec581fecb64d5",
@@ -4807,12 +5831,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "20c4db52ac5eeecb",
@@ -4828,12 +5858,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Edenred",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c3f4c36b8146ff2a"
+    ]
    }
   },
   "id": "c3f4c36b8146ff2a",
@@ -4849,13 +5884,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
     ]
    }
   },
@@ -4874,12 +5914,18 @@
    "orig_title": "Polish state energy firms Orlen and Tauron hit by cyberattacks",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4899,12 +5945,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4924,12 +5975,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "02914f7789355d31",
@@ -4945,12 +6001,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4972,12 +6033,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "1Password",
     "date": null,
-    "attack": "phishing",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "e9770161072411d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -4997,12 +6063,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "ransomware",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5022,12 +6093,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Govee",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f79838c87af18780"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5049,13 +6125,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
     ]
    }
   },
@@ -5072,12 +6153,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "493bc6901edf31d3",
@@ -5093,12 +6176,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "45f8a7eee5dbb104"
+    ]
    }
   },
   "id": "90688690fef7157c",
@@ -5114,12 +6202,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5139,12 +6232,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "f8c5b0c9de8b887c",
@@ -5160,12 +6258,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "ac7da6c4101d6eb6",
@@ -5181,12 +6284,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Thermomix",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "45f8a7eee5dbb104"
+    ]
    }
   },
   "id": "45f8a7eee5dbb104",
@@ -5362,12 +6470,19 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron, Comarch",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258",
+     "f12f2d276fcfddc7"
+    ]
    }
   },
   "id": "7078018a716a4b4e",
@@ -5383,13 +6498,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Booking",
+    "firm": "Booking.com",
     "date": null,
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "18e8bfb766c03314"
     ]
    }
   },
@@ -5406,13 +6526,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Booking",
+    "firm": "Booking.com",
     "date": null,
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "18e8bfb766c03314"
     ]
    }
   },
@@ -5429,12 +6554,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "831589408959373a",
@@ -5450,12 +6581,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen, Tauron",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "f8036978c93bddd3",
@@ -5471,12 +6608,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Booking",
+    "firm": "Booking.com",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "18e8bfb766c03314"
+    ]
    }
   },
   "id": "940893a76ddf8d05",
@@ -5492,12 +6634,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": "2026-12-13",
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3be89f371cb5321b"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5517,12 +6664,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": "2026-12-13",
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3be89f371cb5321b"
+    ]
    }
   },
   "id": "81e8140e5964f8c9",
@@ -5538,12 +6690,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen, Tauron",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5",
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "9bd545fa6213c412",
@@ -5559,13 +6717,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Booking",
+    "firm": "Booking.com",
     "date": null,
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "18e8bfb766c03314"
     ]
    }
   },
@@ -5582,12 +6745,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Comarch",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f12f2d276fcfddc7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5611,12 +6779,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Comarch",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f12f2d276fcfddc7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5640,12 +6813,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "45bee5efa22787d0",
@@ -5661,12 +6839,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "bb67c077f34fa294",
@@ -5682,12 +6865,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Comarch",
     "date": "2026-12-07",
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f12f2d276fcfddc7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5711,12 +6899,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Comarch",
     "date": "2026-12-07",
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f12f2d276fcfddc7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5740,13 +6933,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Crédit Agricole",
     "date": null,
     "attack": "wyciek",
     "data": [
      "konto"
+    ],
+    "by": "reczna",
+    "cases": [
+     "af831428fde77e55"
     ]
    }
   },
@@ -5763,13 +6961,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Crédit Agricole",
     "date": null,
     "attack": "wyciek",
     "data": [
      "konto"
+    ],
+    "by": "reczna",
+    "cases": [
+     "af831428fde77e55"
     ]
    }
   },
@@ -5786,12 +6989,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "50dc60116dcb292f",
@@ -5807,12 +7015,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Axpo",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5832,12 +7045,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5857,12 +7075,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5882,12 +7105,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    },
    "lead": {
     "v": 1,
@@ -5907,12 +7135,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    }
   },
   "id": "7bd2daa68ee791d9",
@@ -5928,12 +7161,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "76f07b89a5117539",
@@ -5949,12 +7187,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "69056a4c7bb08048",
@@ -5970,12 +7213,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "6efd5e9625f6fd04",
@@ -5991,12 +7239,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "360ff9631486aba7",
@@ -6012,12 +7265,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -6037,12 +7295,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -6062,12 +7325,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "b684559844df2d12",
@@ -6083,12 +7351,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "96c57085085ea734",
@@ -6104,12 +7377,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "TAURON",
+    "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    },
    "lead": {
     "v": 1,
@@ -6129,12 +7407,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "TAURON",
+    "firm": "Tauron",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "df472a2016ad7fa4",
@@ -6150,12 +7433,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "677aae312e64f535",
@@ -6171,12 +7459,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ],
+    "prob": true
    }
   },
   "id": "270403fc83991285",
@@ -6192,12 +7486,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "26ceaca8ba2e40ff",
@@ -6213,12 +7512,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    }
   },
   "id": "5defbdf37e777e20",
@@ -6234,13 +7538,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Booking.com",
     "date": null,
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "18e8bfb766c03314"
     ]
    }
   },
@@ -6257,13 +7566,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Booking.com",
     "date": null,
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "18e8bfb766c03314"
     ]
    }
   },
@@ -6280,12 +7594,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -6307,12 +7626,17 @@
    "orig_title": "Poland’s Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
    "translated": "google",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -6332,12 +7656,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "1a438be2c83c8249"
+    ]
    },
    "lead": {
     "v": 1,
@@ -6357,12 +7686,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "lead": {
     "v": 1,
@@ -6382,7 +7716,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Liverpool FC",
     "date": null,
@@ -6391,6 +7726,10 @@
      "adres",
      "telefon",
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "0c7b88150455299b"
     ]
    }
   },
@@ -6407,7 +7746,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Liverpool FC",
     "date": null,
@@ -6416,6 +7756,10 @@
      "adres",
      "telefon",
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "0c7b88150455299b"
     ]
    }
   },
@@ -6432,12 +7776,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Redis",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "5c9c7ae3833e6d09"
+    ]
    }
   },
   "id": "5c9c7ae3833e6d09",
@@ -6453,12 +7802,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Redis",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "5c9c7ae3833e6d09"
+    ]
    }
   },
   "id": "5ee88e0fc525fc70",
@@ -6474,12 +7828,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "a764a0c9311eac03",
@@ -6495,12 +7854,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "7dde7a1ef2dac486",
@@ -6516,12 +7880,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "946049e81ad071f4",
@@ -6537,12 +7906,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "bd78e089c45ecaf4",
@@ -6558,12 +7932,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ORLEN",
+    "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "b7d56d9f4de27326",
@@ -6579,12 +7958,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ORLEN",
+    "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "61d907207e6f4d6c",
@@ -6600,13 +7984,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
     ]
    }
   },
@@ -6623,13 +8012,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
     "data": [
      "pesel"
+    ],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
     ]
    }
   },
@@ -6646,12 +8040,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "37a693dfcf325fd8",
@@ -6667,12 +8066,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "7cf36cba346bb95e",
@@ -6688,12 +8092,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    }
   },
   "id": "b55d371e26f673bd",
@@ -6709,13 +8118,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "POLREGIO",
     "date": null,
     "attack": "wyciek",
     "data": [
      "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "0ead0eaa35383cd2"
     ]
    }
   },
@@ -6732,13 +8146,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "POLREGIO",
     "date": null,
     "attack": "wyciek",
     "data": [
      "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "0ead0eaa35383cd2"
     ]
    }
   },
@@ -6755,12 +8174,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "OMEGA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "d72ce41834777f40"
+    ]
    }
   },
   "id": "d72ce41834777f40",
@@ -6776,12 +8200,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "OMEGA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "d72ce41834777f40"
+    ]
    }
   },
   "id": "3cc28418eadb3bc5",
@@ -6797,12 +8226,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "OMEGA",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "d72ce41834777f40"
+    ]
    }
   },
   "id": "b04e252e689dd520",
@@ -6818,12 +8252,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Departament Sprawiedliwości USA",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "0f6199e955aee379"
+    ]
    }
   },
   "id": "0f6199e955aee379",
@@ -6841,12 +8280,17 @@
    "domain": "tauron.pl",
    "victim": "TAURON Sprzedaż",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
-    "firm": "TAURON Sprzedaż",
+    "firm": "Tauron",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "66737f7c230bb258"
+    ]
    },
    "translated": "google"
   },
@@ -6865,12 +8309,17 @@
    "domain": "orlen.pl",
    "victim": "Orlen",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Orlen",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
    },
    "translated": "google",
    "orig_title": "Orlen: Polish energy giant Orlen hit by major cyberattack ‘from the east’"
@@ -6936,12 +8385,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "CyberFolks",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3be89f371cb5321b"
+    ]
    }
   },
   "id": "3be89f371cb5321b",
@@ -6957,12 +8411,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    }
   },
   "id": "1700cbae1a7d33cd",
@@ -6978,12 +8437,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Trend Micro",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ea03374c90157a38"
+    ]
    }
   },
   "id": "ab63d44cf62fb45e",
@@ -6999,12 +8463,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Trend Micro",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ea03374c90157a38"
+    ]
    }
   },
   "id": "cc22a72bb9f41425",
@@ -7020,12 +8489,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "97f5794f9d044d04",
@@ -7041,12 +8512,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    }
   },
   "id": "0c85c9e965860158",
@@ -7062,12 +8538,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    }
   },
   "id": "3121cae46b3320bc",
@@ -7083,12 +8564,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    }
   },
   "id": "47f700a320b0864c",
@@ -7104,12 +8590,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "86f229ca6ca5b745"
+    ]
    }
   },
   "id": "86f229ca6ca5b745",
@@ -7125,12 +8616,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ],
+    "prob": true
    }
   },
   "id": "74db53671eb5ce12",
@@ -7146,13 +8643,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": "2026-12-05",
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
     ]
    }
   },
@@ -7169,13 +8671,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": "2026-12-05",
     "attack": "wyciek",
     "data": [
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
     ]
    }
   },
@@ -7192,12 +8699,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    }
   },
   "id": "35117da120b62cb5",
@@ -7213,12 +8725,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Trend Micro",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ea03374c90157a38"
+    ]
    }
   },
   "id": "ea03374c90157a38",
@@ -7234,13 +8751,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Autopay",
     "date": null,
     "attack": "wyciek",
     "data": [
      "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "f0faba3c8f4914d5"
     ]
    }
   },
@@ -7609,7 +9131,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
@@ -7617,6 +9140,10 @@
     "data": [
      "pesel",
      "dowod"
+    ],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
     ]
    }
   },
@@ -7633,12 +9160,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    }
   },
   "id": "99c5ef79f480be92",
@@ -7654,13 +9186,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Redsys",
     "date": null,
     "attack": "wyciek",
     "data": [
      "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "9d01c7dbae89ac40"
     ]
    }
   },
@@ -7677,12 +9214,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "HashiCorp",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "50c395c36158b259"
+    ]
    }
   },
   "id": "50c395c36158b259",
@@ -7698,12 +9240,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "f3dd62db8ed65ef8",
@@ -7719,12 +9263,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Douglasa",
+    "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ]
    }
   },
   "id": "d5b27da2a95104e4",
@@ -7740,12 +9289,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "0cab2657bc0e29ed"
+    ]
    }
   },
   "id": "0cab2657bc0e29ed",
@@ -7761,12 +9315,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    }
   },
   "id": "7bde6380f0a2be5d",
@@ -7782,12 +9341,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "80e03755b2e6cfa2"
+    ]
    }
   },
   "id": "80e03755b2e6cfa2",
@@ -7803,13 +9367,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
     "data": [
      "haslo"
+    ],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
     ]
    }
   },
@@ -7826,13 +9395,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
     "data": [
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
     ]
    }
   },
@@ -7849,12 +9423,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "dea9b5be5b005d82",
@@ -7870,12 +9446,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ]
    }
   },
   "id": "d00a5515eaf62ca3",
@@ -7891,12 +9472,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ]
    }
   },
   "id": "6fb453fe123db002",
@@ -7912,12 +9498,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ],
+    "prob": true
    }
   },
   "id": "6f7657f8101e6910",
@@ -7933,12 +9525,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ]
    }
   },
   "id": "91d35c79a1969ff9",
@@ -7954,12 +9551,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ]
    }
   },
   "id": "0292b29ec51b4bad",
@@ -7975,12 +9577,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
+    ]
    }
   },
   "id": "567928686c826eac",
@@ -7996,12 +9603,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "reklama",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "ab481e10445c135f",
@@ -8017,12 +9626,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "305b4b8abc4a7225"
+    ]
    }
   },
   "id": "305b4b8abc4a7225",
@@ -8070,12 +9684,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": "Wizz Air,Ryanair",
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Ryanair, Wizz Air",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "119a02a96643a667",
+     "efef8c847dd9dd9e"
+    ]
    }
   },
   "id": "5f5ca6b01e933aaf",
@@ -8091,12 +9711,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "0e55e70df87d46a7"
+    ]
    }
   },
   "id": "0e55e70df87d46a7",
@@ -8112,12 +9737,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438"
+    ],
+    "prob": true
    }
   },
   "id": "d33f23ff85a965dd",
@@ -8133,12 +9764,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "8ef8b878b09b3b28",
@@ -8154,12 +9787,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "12352671b02e22bb",
@@ -8175,12 +9813,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "incydent",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "142563a80d4ef2da",
@@ -8196,13 +9836,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Douglas",
     "date": null,
     "attack": "wyciek",
     "data": [
      "haslo"
+    ],
+    "by": "reczna",
+    "cases": [
+     "67523938b12cf51f"
     ]
    }
   },
@@ -8219,12 +9864,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "d68030124b6498f3",
@@ -8240,12 +9887,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "LOT",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "13c0b80f3faa4c2c"
+    ]
    }
   },
   "id": "13c0b80f3faa4c2c",
@@ -8261,12 +9913,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438"
+    ],
+    "prob": true
    }
   },
   "id": "38238cb506b6ff55",
@@ -8282,12 +9940,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438"
+    ],
+    "prob": true
    }
   },
   "id": "7df8af1349b3afba",
@@ -8303,12 +9967,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438"
+    ]
    }
   },
   "id": "688120fdec210f9a",
@@ -8324,12 +9993,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438"
+    ]
    }
   },
   "id": "f8e8c70a1530081a",
@@ -8345,12 +10019,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "reklama",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "99ed24d1f269cc6a",
@@ -8368,7 +10044,8 @@
    "domain": "fnatic.com",
    "pwn_count": 269727,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Fnatic",
     "date": null,
@@ -8377,6 +10054,10 @@
      "haslo",
      "email",
      "urodzenie"
+    ],
+    "by": "reczna",
+    "cases": [
+     "2cad4c152a5e76fd"
     ]
    }
   },
@@ -8393,12 +10074,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "b229afc88dd79fd6",
@@ -8414,12 +10100,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Smartspot",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "d3f59adddb827571"
+    ]
    }
   },
   "id": "492277eac06b2372",
@@ -8435,13 +10126,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Wizz Air",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": [
      "haslo"
+    ],
+    "by": "reczna",
+    "cases": [
+     "efef8c847dd9dd9e"
     ]
    }
   },
@@ -8458,12 +10154,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Ryanair, Wizz Air",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "119a02a96643a667",
+     "efef8c847dd9dd9e"
+    ]
    }
   },
   "id": "92f4725f4ebec79a",
@@ -8479,12 +10181,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Smartspot",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "d3f59adddb827571"
+    ]
    }
   },
   "id": "b3cba7d68301677e",
@@ -8500,7 +10207,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Wizz Air",
     "date": null,
@@ -8508,6 +10216,10 @@
     "data": [
      "haslo",
      "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "efef8c847dd9dd9e"
     ]
    }
   },
@@ -8524,12 +10236,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "119a02a96643a667"
+    ]
    }
   },
   "id": "aa3b89df1c13c941",
@@ -8545,12 +10262,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "119a02a96643a667"
+    ]
    }
   },
   "id": "1009735ff1257281",
@@ -8566,12 +10288,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "119a02a96643a667"
+    ]
    }
   },
   "id": "c4cec36073245615",
@@ -8587,12 +10314,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "119a02a96643a667"
+    ]
    }
   },
   "id": "e716013be1d5d7af",
@@ -8608,12 +10340,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Ryanair",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "119a02a96643a667"
+    ]
    }
   },
   "id": "119a02a96643a667",
@@ -8629,7 +10366,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -8638,7 +10376,12 @@
      "adres",
      "telefon",
      "email"
-    ]
+    ],
+    "by": "reczna",
+    "cases": [
+     "52ba93b3edfcca1b"
+    ],
+    "prob": true
    }
   },
   "id": "ab03d204a6796e66",
@@ -8654,12 +10397,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "KFC, Pizza Hut",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "52ba93b3edfcca1b"
+    ]
    }
   },
   "id": "52ba93b3edfcca1b",
@@ -8675,12 +10423,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "f94cbab553467b7d",
@@ -8696,12 +10449,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "9af7db21366327cc",
@@ -8717,12 +10475,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "3d5a98d69bd85eec",
@@ -8738,7 +10498,8 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -8746,6 +10507,10 @@
     "data": [
      "adres",
      "telefon"
+    ],
+    "by": "reczna",
+    "cases": [
+     "f3cb956df3b503a8"
     ]
    }
   },
@@ -8762,12 +10527,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Nestlé",
     "date": null,
     "attack": "ransomware",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ea9ab89bf4cd026f"
+    ]
    }
   },
   "id": "8730a6a445d45467",
@@ -8783,12 +10553,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Nestlé",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ea9ab89bf4cd026f"
+    ]
    }
   },
   "id": "ea9ab89bf4cd026f",
@@ -8806,12 +10581,17 @@
    "domain": "biznes.gov.pl",
    "victim": "biznes.gov.pl",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "biznes.gov.pl",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
    },
    "translated": "google",
    "orig_title": "biznes.gov.pl: Польща розслідує кібератаку на ключовий державний портал для бізнесу • Медіа•Хаб"
@@ -8847,13 +10627,18 @@
    "domain": "breached.st",
    "pwn_count": 330428,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": "2026-12-03",
     "attack": "wyciek",
     "data": [
      "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "f75f8f459aefc3ab"
     ]
    }
   },
@@ -8887,12 +10672,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB Laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "80848ce8ae29cb41",
@@ -8908,12 +10698,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "3d6f9a77a74f7af6",
@@ -8929,12 +10724,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "41d61435abcb6359",
@@ -8950,12 +10750,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "c3baf369e258044a",
@@ -8971,12 +10776,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "7ddb8d540d0d43f5",
@@ -8992,12 +10802,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Alab",
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "78745484db42fc06",
@@ -9013,12 +10828,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "850e9e4845a53e68",
@@ -9034,12 +10854,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "d5521d6094613697",
@@ -9055,12 +10880,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "d2267b85be09c32f",
@@ -9076,12 +10906,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB Laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "55c795f0bdece156",
@@ -9097,13 +10932,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB laboratoria",
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
     "data": [
      "zdrowie"
+    ],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
     ]
    }
   },
@@ -9120,12 +10960,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "7d7f776aa40ac30f",
@@ -9141,12 +10986,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB laboratoria",
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "0644564fa7d0a758",
@@ -9162,12 +11012,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "9b132a8ec2069ca5",
@@ -9183,12 +11038,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB Laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "e3e7880855d62620",
@@ -9204,12 +11064,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "c9503e5be9768eb8",
@@ -9225,13 +11090,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
+    "attack": "inne",
     "data": [
      "zdrowie"
+    ],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
     ]
    }
   },
@@ -9248,12 +11118,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "878048bb7dacd69b",
@@ -9269,13 +11144,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
     "data": [
      "zdrowie"
+    ],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
     ]
    }
   },
@@ -9292,12 +11172,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "a623c3d2f04deff6",
@@ -9313,12 +11198,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "9c5c8d59c1fa2fb8",
@@ -9334,12 +11224,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB Laboratoria",
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "1a0a07bf52991d95",
@@ -9355,12 +11250,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "b027273dc427f03f",
@@ -9376,12 +11276,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "caf0cccb9addec47",
@@ -9397,12 +11302,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "11e73c8c74fee226",
@@ -9418,12 +11328,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "77b2b72dc4766f84",
@@ -9439,12 +11354,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB Laboratoria",
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "40a52d0f2544adb5",
@@ -9460,12 +11380,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "4c0a5bd92c414760",
@@ -9481,12 +11406,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "533c01f8b5e01ff9",
@@ -9502,12 +11432,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "4ac03e67e5da35e4",
@@ -9523,13 +11458,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
     "data": [
      "zdrowie"
+    ],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
     ]
    }
   },
@@ -9546,12 +11486,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "ALAB laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "f9b267a8c1f7ca53",
@@ -9567,12 +11512,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "aee504e32e4516cf",
@@ -9588,12 +11538,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "JYSK",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "3191eed884256438"
+    ]
    }
   },
   "id": "3191eed884256438",
@@ -9609,12 +11564,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Alab",
+    "firm": "ALAB",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "72ef84909a3bcfe3",
@@ -9630,12 +11590,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
-    "firm": "ALAB Laboratoria",
+    "firm": "ALAB",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "90146caab831fc53"
+    ]
    }
   },
   "id": "90146caab831fc53",
@@ -9651,12 +11616,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "klinika Bizet",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "70db1a77309ad495"
+    ]
    }
   },
   "id": "70db1a77309ad495",
@@ -9736,12 +11706,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
-    "firm": null,
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "UTK",
     "date": null,
-    "attack": "inne",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8e6481b457ed6e0b"
+    ]
    }
   },
   "id": "3fa39117bad22fe7",
@@ -9757,12 +11732,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "a92ebf8ea36f7053",
@@ -9874,12 +11851,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8e6481b457ed6e0b"
+    ],
+    "prob": true
    }
   },
   "id": "64917d1686f994d1",
@@ -9895,12 +11878,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "DoorDash",
     "date": null,
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f4fc4b05ff123ba4"
+    ]
    }
   },
   "id": "77ff65a4e8d8a199",
@@ -9918,7 +11906,8 @@
    "domain": "doordash.com",
    "pwn_count": 273905108,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "DoorDash",
     "date": "2026-10-22",
@@ -9928,6 +11917,10 @@
      "telefon",
      "email",
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "f4fc4b05ff123ba4"
     ]
    }
   },
@@ -9944,12 +11937,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "fb28cf401812db6f",
@@ -9967,12 +11962,17 @@
    "domain": "viennalife.pl",
    "victim": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A.",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Vienna Life",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
    },
    "translated": "google",
    "orig_title": "Vienna Life Towarzystwo Ubezpieczeń na Życie S.A.: Vienna Lifeへのサイバー攻撃、ポーランド顧客のデータが不正な手に渡った可能性 — BigGo ファイナンス"
@@ -10007,12 +12007,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "780d22beb7b4ad7d",
@@ -10028,12 +12030,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "e7ce39c0bc978147",
@@ -10049,12 +12053,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "7421e0ec0fc238d8",
@@ -10070,12 +12076,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "9ef60cb80fae6013",
@@ -10091,12 +12099,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "79b57664924e010b",
@@ -10112,12 +12122,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "8d918bd0a07155c5",
@@ -10135,7 +12147,8 @@
    "domain": "lifestance.com",
    "pwn_count": 1683676,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "LifeStance",
     "date": "2026-12-01",
@@ -10145,6 +12158,10 @@
      "telefon",
      "email",
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "91b8f15b2bbad530"
     ]
    }
   },
@@ -10161,12 +12178,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "f460b92a871434f7",
@@ -10182,12 +12201,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "8580783c8dde20e4",
@@ -10203,12 +12224,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "3335a48e5084737c",
@@ -10224,12 +12247,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "fc17421b531c02dd",
@@ -10245,12 +12270,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "2ec5c5768ef44fc6",
@@ -10268,7 +12295,8 @@
    "domain": "bf.st",
    "pwn_count": 711462,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": null,
     "date": "2026-12-01",
@@ -10276,6 +12304,10 @@
     "data": [
      "haslo",
      "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "1e5c66d669dabf40"
     ]
    }
   },
@@ -10294,7 +12326,8 @@
    "domain": "arte.tv",
    "pwn_count": 576724,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "ARTE",
     "date": "2026-11-11",
@@ -10302,6 +12335,10 @@
     "data": [
      "email",
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "0896b9d6e5ecfb93"
     ]
    }
   },
@@ -10318,12 +12355,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "ad6981c3e0e1265b",
@@ -10339,12 +12378,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "a9f5cd99bc768cb0",
@@ -10360,13 +12401,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Smartspot",
     "date": null,
     "attack": "wyciek",
     "data": [
      "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "d3f59adddb827571"
     ]
    }
   },
@@ -10383,12 +12429,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "65fceae174305ec3",
@@ -10404,13 +12452,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Smartspot",
     "date": null,
     "attack": "wyciek",
     "data": [
      "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "d3f59adddb827571"
     ]
    }
   },
@@ -10427,12 +12480,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "ARiMR",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "4ba0b215e9ca3585"
+    ]
    }
   },
   "id": "e16dbd27aa5dc594",
@@ -10448,12 +12506,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": "ARiMR",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "4ba0b215e9ca3585"
+    ]
    }
   },
   "id": "4ba0b215e9ca3585",
@@ -10469,12 +12532,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "incydent",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "9a69f2c4e826fa1e",
@@ -10490,12 +12555,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "d634d63587383102",
@@ -10513,12 +12580,17 @@
    "domain": "pzh.gov.pl",
    "victim": "Institut National de Santé Publique de Pologne (PZH)",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "PZH",
     "date": "2026-11-30",
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "da4bc89a4c798a90"
+    ]
    },
    "translated": "google",
    "orig_title": "Institut National de Santé Publique de Pologne (PZH): Cyber incident detected at Poland’s National Institute of Public Health"
@@ -10538,7 +12610,8 @@
    "domain": "decathlon.fr",
    "pwn_count": 137535,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Decathlon",
     "date": "2026-11-22",
@@ -10549,6 +12622,10 @@
      "email",
      "nazwisko",
      "zakupy"
+    ],
+    "by": "reczna",
+    "cases": [
+     "241dcbe4c5c69ea7"
     ]
    }
   },
@@ -10565,13 +12642,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Autopay",
     "date": null,
     "attack": "wyciek",
     "data": [
      "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "f0faba3c8f4914d5"
     ]
    }
   },
@@ -10588,12 +12670,17 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": "OMZRiK",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "5f9c775b1f8706ae"
+    ]
    }
   },
   "id": "5f9c775b1f8706ae",
@@ -10609,12 +12696,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "reklama",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "a93023cecdd04766",
@@ -10632,12 +12721,17 @@
    "domain": "utk.gov.pl",
    "victim": "Urząd Transportu Kolejowego (UTK)",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "UTK",
     "date": "2026-11-26",
     "attack": "wyciek",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8e6481b457ed6e0b"
+    ]
    },
    "translated": "google",
    "orig_title": "Urząd Transportu Kolejowego (UTK): Autoritatea Feroviară din Polonia confirmă un atac cibernetic și scurgerea de date din sistemele UTK"
@@ -10655,12 +12749,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "4b2cae5c9e051bcd",
@@ -10693,12 +12789,14 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "reklama",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "id": "64a929e8cece114b",
@@ -10716,13 +12814,18 @@
    "domain": "bromcom.com",
    "pwn_count": 355051,
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Bromcom",
     "date": "2026-09-06",
     "attack": "wyciek",
     "data": [
      "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "a5fabf1bfd912347"
     ]
    }
   },

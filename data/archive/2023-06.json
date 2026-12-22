@@ -10,7 +10,20 @@
   "summary": "Un article rapporte qu'une cyberattaque a paralysé la ville d'Olsztyn en Pologne. Les principales rues de la ville sont bloquées et les habitants rencontrent des problèmes pour acheter des tickets de transport en commun. Le système de gestion du trafic ne fonctionne plus et les panneaux d'informati…",
   "extra": {
    "domain": "zdzit.olsztyn.eu",
-   "victim": "ZDZiT"
+   "victim": "ZDZiT",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "ZDZiT Olsztyn",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c7276eab0f2d1ba4"
+    ]
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  },

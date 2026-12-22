@@ -44,7 +44,20 @@
   "summary": "Uniwersytet Warszawski potwierdził obecność złośliwego oprogramowania typu ransomware w swojej infrastrukturze IT, które zostało zidentyfikowane w styczniu 2026 roku. Wicepremier Krzysztof Gawkowski oraz rzeczniczka uczelni dr Anna Modzelewska zaznaczyli, że dotychczasowe ustalenia nie wskazują na…",
   "extra": {
    "domain": "uw.edu.pl",
-   "victim": "Uniwersytet Warszawski"
+   "victim": "Uniwersytet Warszawski",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Uniwersytet Warszawski",
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "cbd3bf66072e9b0a"
+    ]
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  }

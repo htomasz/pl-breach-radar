@@ -8,7 +8,21 @@
   "published": "2026-08-31T09:00:39+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "9cf31b5d56ee6d65"
+    ]
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -20,7 +34,21 @@
   "published": "2026-08-28T13:47:22+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "1da620f27b092962"
+    ]
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -49,7 +77,21 @@
   "published": "2026-08-13T14:11:29+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "MyDr",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "181c41190a1b4167"
+    ]
+   }
+  },
   "first_seen": "2026-12-21T21:11:11+00:00"
  },
  {
@@ -78,7 +120,18 @@
   "published": "2026-08-12T10:20:59+00:00",
   "kind": "news",
   "summary": "via UODO",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
   "first_seen": "2026-12-22T11:29:30+00:00"
  },
  {
@@ -92,7 +145,20 @@
   "summary": "MyDr enquête sur un incident de données concernant une partie de ses systèmes. L'entreprise a activé ses procédures de réponse aux incidents et collabore avec des experts externes, des autorités compétentes et des conseillers juridiques pour élucider la situation.",
   "extra": {
    "domain": "mydr.pl",
-   "victim": "MyDr"
+   "victim": "MyDr",
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "MyDr",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "181c41190a1b4167"
+    ]
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  },
@@ -105,7 +171,21 @@
   "published": "2026-08-08T17:00:00+00:00",
   "kind": "news",
   "summary": "Podczas ataku na sektor energetyczny pod koniec 2025 roku doszło także do incydentu w drugiej elektrociepłowni. Publikujemy raport ze szczegółami trwającego ponad trzy miesiące śledztwa, które zaowocowało odkryciem nieobserwowanego dotychczas wektora ataku w postaci prywatnego APN.",
-  "extra": {},
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "685797eb58e88d5a"
+    ]
+   }
+  },
   "first_seen": "2026-12-21T21:11:20+00:00"
  },
  {
@@ -136,7 +216,20 @@
   "summary": "Les autorités polonaises enquêtent sur une cyberattaque visant la chaîne de magasins Zabka. L'incident, survenu au début du mois d'août, concernait un accès non autorisé à certains systèmes informatiques utilisés pour l'échange d'informations entre le franchisé et le franchisé. L'attaque, attribuée…",
   "extra": {
    "domain": "zabka.pl",
-   "victim": "Zabka"
+   "victim": "Zabka",
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Żabka",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "045d9eef65220fe9"
+    ]
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  }

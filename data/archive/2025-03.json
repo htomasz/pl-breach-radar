@@ -10,7 +10,20 @@
   "summary": "La chaîne de magasins polonaise Smyk a confirmé une violation de données suite à une attaque par ransomware sur ses systèmes informatiques, affectant des employés, des contractants et des clients. L'incident a entraîné le vol de données sensibles, notamment des informations personnelles et des fich…",
   "extra": {
    "domain": "smyk.com",
-   "victim": "Smyk"
+   "victim": "Smyk",
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Smyk",
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "674cd74275f1ed26"
+    ]
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  },
@@ -25,7 +38,20 @@
   "summary": "L'Agence spatiale polonaise (POLSA) a été victime d'une cyberattaque, mettant en danger son infrastructure informatique. Des mesures de sécurité ont été mises en place pour protéger les systèmes et les opérations en cours visent à identifier les responsables de l'attaque. Le réseau de la POLSA a ét…",
   "extra": {
    "domain": "polsa.pl",
-   "victim": "POLSA (Polish Space Agency)"
+   "victim": "POLSA (Polish Space Agency)",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "POLSA",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "a16d39ed56c4df39"
+    ]
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  }

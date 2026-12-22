@@ -11,7 +11,8 @@
   "extra": {
    "domain": "toolost.com",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Too Lost",
     "date": "2026-11-02",
@@ -24,6 +25,10 @@
      "email",
      "nazwisko",
      "urodzenie"
+    ],
+    "by": "reczna",
+    "cases": [
+     "dd12a24b01835ed0"
     ]
    }
   },
@@ -40,12 +45,17 @@
   "summary": "via | Serwis Samorządowy PAP",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "4f3628412bd3af47"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -62,7 +72,8 @@
   "extra": {
    "domain": "careers360.com",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
     "firm": "Careers360",
     "date": "2026-11-14",
@@ -71,6 +82,10 @@
      "telefon",
      "email",
      "nazwisko"
+    ],
+    "by": "reczna",
+    "cases": [
+     "e16e6ae134e9fa33"
     ]
    }
   },
@@ -86,13 +101,18 @@
   "kind": "news",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": "Autopay",
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": [
      "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "f0faba3c8f4914d5"
     ]
    }
   },
@@ -110,12 +130,17 @@
   "summary": "via | Serwis Samorządowy PAP",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "OPS w Legionowie",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ca50c8929cdb89c2"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -131,12 +156,17 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Ośrodek Pomocy Społecznej w Legionowie",
+    "firm": "OPS w Legionowie",
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ca50c8929cdb89c2"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -152,12 +182,17 @@
   "summary": "via Prawo.pl",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "kara",
     "cat": "incydent",
     "firm": "OPS w Legionowie",
     "date": null,
-    "attack": "wyciek",
-    "data": []
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ca50c8929cdb89c2"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -175,12 +210,17 @@
    "domain": "zgorzelec.praca.gov.pl",
    "victim": "Powiatowy Urząd Pracy w Zgorzelcu",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Powiatowy Urząd Pracy w Zgorzelcu",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "a3f1d45a77a01c05"
+    ]
    }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
@@ -198,12 +238,17 @@
    "domain": "autopay.pl",
    "victim": "Autopay S.A.",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "wyciek",
     "cat": "incydent",
-    "firm": "Autopay S.A.",
+    "firm": "Autopay",
     "date": null,
-    "attack": "wlamanie",
-    "data": []
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "f0faba3c8f4914d5"
+    ]
    }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
@@ -221,12 +266,17 @@
    "domain": "epuap.gov.pl",
    "victim": "ePUAP (Système gouvernemental polonais)",
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "atak",
     "cat": "incydent",
     "firm": "ePUAP",
     "date": null,
     "attack": "wlamanie",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "ba877a446a83ef1b"
+    ]
    }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
@@ -259,12 +309,14 @@
   "summary": "via Termedia",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "reklama",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-22T11:03:13+00:00"
@@ -280,12 +332,14 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "poradnik",
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -301,12 +355,14 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -322,12 +378,17 @@
   "summary": "via UODO",
   "extra": {
    "ai": {
-    "v": 4,
-    "cat": "inne",
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "4d776375c65319d6"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -343,12 +404,17 @@
   "summary": "via Sekurak",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "phishing",
-    "data": []
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "11282143f1c51a01"
+    ]
    }
   },
   "first_seen": "2026-12-21T21:11:11+00:00"
@@ -364,12 +430,14 @@
   "summary": "via Prawo.pl",
   "extra": {
    "ai": {
-    "v": 4,
+    "v": 5,
+    "typ": "nie",
     "cat": "inne",
     "firm": null,
     "date": null,
     "attack": "inne",
-    "data": []
+    "data": [],
+    "by": "reczna"
    }
   },
   "first_seen": "2026-12-22T11:03:13+00:00"

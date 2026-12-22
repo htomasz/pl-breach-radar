@@ -10,7 +10,20 @@
   "summary": "Le 3 mars 2023, un incident de cyberattaque par ransomware a affecté le Centre de Santé Psychique de Drawsko Pomorskie (dans l'hôpital spécialisé MSWiA de Złocieńcu). L'attaque a entraîné le chiffrement de fichiers et la perte d'accès aux données archivées des patients et des employés. Bien qu'aucu…",
   "extra": {
    "domain": "szpitalkansk.pl",
-   "victim": "SP ZOZ Szpital Specjalistyczny MSWiA w Złocieńcu (Centre de Santé Psychique de Drawsko Pomorskie)"
+   "victim": "SP ZOZ Szpital Specjalistyczny MSWiA w Złocieńcu (Centre de Santé Psychique de Drawsko Pomorskie)",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Szpital MSWiA w Złocieńcu",
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "9a46e3723d121dba"
+    ]
+   }
   },
   "first_seen": "2026-12-21T23:00:42+00:00"
  }
