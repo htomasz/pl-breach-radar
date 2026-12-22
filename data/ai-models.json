@@ -3,6 +3,10 @@
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "blad": "przerwane po 0 z 90 wpisów",
    "proby": 3
+  },
+  "@cf/openai/gpt-oss-120b": {
+   "blad": "przerwane po 0 z 90 wpisów",
+   "proby": 1
   }
  },
  "wersja": "5-850d7ede2164"

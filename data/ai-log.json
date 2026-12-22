@@ -3,6 +3,176 @@
   {
    "czeka": 0,
    "neurony": 0.0,
+   "nieprzetworzone": 16,
+   "paczki": [
+    {
+     "ai": "Cloudflare → Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak na Orlen. Rafineria pracuje w trybie wyspowym"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 2
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Atak hakerski na Orlen. Jest problem na stacjach"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ ORLEN potwierdza atak hakerski"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Cyberatak na Orlen. Możliwe problemy z płatnościami"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Orlen ofiarą rosyjskiej wojny hybrydowej. Przeprowadzono atak hakerski na serwery spółki"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ OMEGA informuje o wycieku danych klientów"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Zhakowano Departament Sprawiedliwości USA. Skradziono dane pracowników organów ścigania"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✓ Atak z użyciem AI na polskiego hostingodawcę. Incydent w CyberFolks"
+     ],
+     "neurony": 0.0,
+     "powod": "",
+     "pozycje": 1,
+     "przetworzone": 1,
+     "wynik": "przetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "Gemini",
+     "etap": "dane z artykułów",
+     "lista": [
+      "✗ Cyberatak na giganta cyberbezpieczeństwa. Trend Micro potwierdza wyciek danych"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 1,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    },
+    {
+     "ai": "",
+     "etap": "branże firm",
+     "lista": [
+      "✗ Krajowa Izba Gospodarcza",
+      "✗ Vimm's Lair",
+      "✗ MyDr",
+      "✗ Starostwo Powiatowe w Wałczu",
+      "✗ adwokatura.info",
+      "✗ Medyc",
+      "✗ SPZOZ Warszawa-Ursynów",
+      "✗ Zdrowit",
+      "✗ Żabka",
+      "✗ PaKK-MED",
+      "✗ Urząd Miejski w Nowej Rudzie",
+      "✗ Ministerstwo Sprawiedliwości",
+      "✗ Szpital Wojewódzki w Szczecinie",
+      "✗ Uniwersytet Warszawski",
+      "✗ Smyk",
+      "✗ POLSA",
+      "✗ Big Cheese Studio",
+      "✗ Agata",
+      "✗ ZDZiT Olsztyn",
+      "✗ Szpital MSWiA w Złocieńcu"
+     ],
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany; Gemini: HTTP 503",
+     "pozycje": 20,
+     "przetworzone": 0,
+     "wynik": "niewysłane",
+     "zapytania": 0
+    },
+    {
+     "ai": "Cloudflare",
+     "etap": "porównanie modeli",
+     "neurony": 0.0,
+     "powod": "HTTP 429, kod 4006, Cloudflare: dzienny przydział wyczerpany",
+     "pozycje": 15,
+     "przetworzone": 0,
+     "wynik": "nieprzetworzone",
+     "zapytania": 1
+    }
+   ],
+   "przebieg": "2026-12-22T17:46:13+00:00",
+   "przetworzone": 8,
+   "wyslane": 24,
+   "zapytania": 11
+  },
+  {
+   "czeka": 0,
+   "neurony": 0.0,
    "nieprzetworzone": 35,
    "paczki": [
     {

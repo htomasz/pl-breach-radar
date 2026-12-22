@@ -1,5 +1,27 @@
 [
  {
+  "source": "reported",
+  "source_name": "Zgłoszone",
+  "title": "test.test: wyciek danych klientów",
+  "url": "https://test.test/",
+  "published": "2026-12-22T17:44:00+00:00",
+  "summary": "Nic wiecej nie wiem Dane: PESEL, karta płatnicza, hasło, telefon. Źródło: e-mail od firmy.",
+  "kind": "reported",
+  "extra": {
+   "domain": "",
+   "severity_override": null,
+   "file": "2026-12-22-test-test.yaml",
+   "data_leaked": [
+    "PESEL",
+    "karta płatnicza",
+    "hasło",
+    "telefon"
+   ]
+  },
+  "id": "rep-2026-12-22-test-test",
+  "first_seen": "2026-12-22T17:45:34+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na serwis KIR. Wyciek danych i ryzyko wyłudzenia kredytów",
@@ -8036,6 +8058,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "7dde7a1ef2dac486",
@@ -8062,6 +8088,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "946049e81ad071f4",
@@ -8088,6 +8118,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "bd78e089c45ecaf4",
@@ -8114,6 +8148,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "b7d56d9f4de27326",
@@ -8222,6 +8260,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "37a693dfcf325fd8",
@@ -8274,6 +8316,10 @@
     "cases": [
      "b8f47f2ba13de9d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "b55d371e26f673bd",
@@ -8356,6 +8402,10 @@
     "cases": [
      "d72ce41834777f40"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "d72ce41834777f40",
@@ -8433,6 +8483,12 @@
     "by": "reczna",
     "cases": [
      "0f6199e955aee379"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon"
     ]
    }
   },
@@ -8567,6 +8623,10 @@
     "cases": [
      "3be89f371cb5321b"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
    }
   },
   "id": "3be89f371cb5321b",
