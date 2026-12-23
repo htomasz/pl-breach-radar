@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych Yazio: Co powinno teraz zrobić 26,5 mln użytkowników dotkniętych wyciekiem",
+  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMHo5THlVdVVOa1U1T0JVRkhRaG85WnEwR1B0c2d2cnNiYmdaSldqX3UwdGZzWkFqNGw0bUF4UGxkdHAwTzUyU3p4ZnBzTXNvWkY4Mm9sMEVyMERPeDdSUmNENmxiZXJZODlVaVFKcGVGU2JJeVRial93dG1QM2lLMnlXLW1lM0xZMzlxalFEZmNyTjdmSC02MjlJUENLNTlBUlFaM1NOeldJODdFNkNmWndfQkxKb21WRlJHc0ZuRkZ5dFpjLUtBZDlMcw?oc=5",
+  "published": "2026-12-23T15:05:42+00:00",
+  "summary": "via Notebookcheck.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Yazio",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "fdeb81e66ed22b39"
+    ]
+   }
+  },
+  "id": "fdeb81e66ed22b39",
+  "first_seen": "2026-12-23T16:07:07+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Hackuj z nami systemy i pomagaj firmom z incydentami [oferta pracy w Sekuraku/Securitum]",
@@ -49,6 +75,34 @@
   },
   "id": "ce4cc0fda053acfd",
   "first_seen": "2026-12-23T15:07:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Volkswagena. Firma zaleca zastrzeżenie numeru PESEL",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPNlgzcHB4YjZjRVAwVGJCbVIxOGdGVVR4cEJmS3JXUzMtdnpoS29ndW5DeTdZdU5mQzB3WVhZMDJKTGtNV3JVQ29kN1lsQkJrT0JsRzJfVHhNWGtfU2xNNnRhdXZTdkd6Rmh0U2tBSDlPWElLNjcyc2FodjVYUTZ0ODdoVXZjaDZoRHV2Mw?oc=5",
+  "published": "2026-12-23T14:39:50+00:00",
+  "summary": "via ITHardware",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Volkswagen",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "ce4cc0fda053acfd"
+    ]
+   }
+  },
+  "id": "4d9db633ab9154bf",
+  "first_seen": "2026-12-23T16:07:07+00:00"
  },
  {
   "source": "googlenews",

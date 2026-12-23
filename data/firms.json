@@ -638,6 +638,12 @@
    "v": 3,
    "region": "pl"
   },
+  "yazio": {
+   "name": "Yazio",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "zabk": {
    "name": "Żabka",
    "sector": "handel",
