@@ -620,6 +620,12 @@
    "region": "pl",
    "v": 3
   },
+  "volkswagen": {
+   "name": "Volkswagen",
+   "sector": "produkcja",
+   "region": "pl",
+   "v": 3
+  },
   "wielun": {
    "name": "Wieluń",
    "sector": "administracja",
