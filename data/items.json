@@ -377,6 +377,32 @@
   "first_seen": "2026-12-23T20:07:14+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Krajowa Izba Rozliczeniowa padła ofiarą cyberataku. Wyciekły numery PESEL",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQN0F2TGJUVW84WDE0MGxuU1p1bmtTZGRfQy1uYlExMXZ3c1pDSjl2OG9mWEtlLUhnZ0ZjOFpHZFc2a3prdWVFNFNfQ2N4d3BOLV82Uzg5b0ZFTVZFTkJCd1JVeFJOOEtmXzNlaG9ma0gtZFBvX3VLckxZM1Y4QnhtdVc5U181Y2tsemFHd181MC1BV2ItWXFmWE05WFJxa1BhQVhJWjJfQzQ2X3A5aXJVWjV1MC1PaEE?oc=5",
+  "published": "2026-12-23T19:52:48+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   }
+  },
+  "id": "a17c593a3bc063ba",
+  "first_seen": "2026-12-23T23:41:57+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Wyciekły dane klientów restauracji. Oszuści chcą pieniędzy, grożąc anulowaniem rezerwacji stolika",
@@ -14506,28 +14532,5 @@
   },
   "id": "93aa1f99c8d4d0c8",
   "first_seen": "2026-12-18T19:48:23+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "\"UODO rusza w Kraj\". Konsultacje w zakresie przetwarzania i ochrony danych osobowych",
-  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSGlDZkkycG84WXNtMnJDSjBFS2xZSV8wRVlkcW1fOXJlQWl5dkxtbUIwWll4NTJrUjNnNkxtdGxScnlxdGZicFJYdkdSXzdNbkZnMTk0RkdwbkgxMmlhZUg1SkhESld0d3cwWmJRYXFvR2pjejRWT3M5dWZaVUtMcG5xRkJiZFB1XzhLZTRlNzVSLTNiQWdGdHdKZExyQjgyNC00eUxUN3E3Mm9TMVFadEdyMlZlNlRMOTdEQ1ExOXNKS3ZCMlR3X0JMZw?oc=5",
-  "published": "2026-11-23T22:29:00+00:00",
-  "summary": "via Szczecin.eu",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 5,
-    "typ": "nie",
-    "cat": "inne",
-    "firm": null,
-    "date": null,
-    "attack": "inne",
-    "data": [],
-    "by": "reczna"
-   }
-  },
-  "id": "64a929e8cece114b",
-  "first_seen": "2026-12-18T21:38:53+00:00"
  }
 ]

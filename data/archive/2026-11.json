@@ -1,5 +1,28 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "\"UODO rusza w Kraj\". Konsultacje w zakresie przetwarzania i ochrony danych osobowych",
+  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSGlDZkkycG84WXNtMnJDSjBFS2xZSV8wRVlkcW1fOXJlQWl5dkxtbUIwWll4NTJrUjNnNkxtdGxScnlxdGZicFJYdkdSXzdNbkZnMTk0RkdwbkgxMmlhZUg1SkhESld0d3cwWmJRYXFvR2pjejRWT3M5dWZaVUtMcG5xRkJiZFB1XzhLZTRlNzVSLTNiQWdGdHdKZExyQjgyNC00eUxUN3E3Mm9TMVFadEdyMlZlNlRMOTdEQ1ExOXNKS3ZCMlR3X0JMZw?oc=5",
+  "published": "2026-11-23T22:29:00+00:00",
+  "summary": "via Szczecin.eu",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "64a929e8cece114b",
+  "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
   "source": "hibp",
   "source_name": "Have I Been Pwned",
   "title": "Bromcom — 355 051 kont",
