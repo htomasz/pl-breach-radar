@@ -1,5 +1,86 @@
 [
  {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Cyberatak może odciąć Polaków od Internetu. Rząd reaguje",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/ministerstwo-cyfryzacji-rekomendacje-cyberbezpieczenstwo-operatorzy",
+  "published": "2026-12-23T17:44:00+00:00",
+  "summary": "Operatorzy telekomunikacyjni dostali nowe zalecenia dotyczące cyberbezpieczeństwa. Rząd zwraca uwagę na zagrożenia, które mogą sparaliżować sieci komórkowe, Internet i telefonię. Na liście znalazły się zarówno ataki hakerskie, jak i sabotaż infrastruktury. Sieci telekomunikacyjne pod szczególną ochroną Ministerstwo Cyfryzacji opublikowało dwie nowe rekomendacje Pełnomocnika Rządu do spraw Cyberbe…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "e03f2bbc1c2a70b8",
+  "first_seen": "2026-12-23T18:06:51+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciek danych klientów Pyszne.pl. Mógł objąć adresy dostaw",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciek-danych-klientow-pysznepl-mogl-objac-adresy-dostaw",
+  "published": "2026-12-23T17:33:10+00:00",
+  "summary": "Pyszne.pl poinformowało swoich klientów o incydencie bezpieczeństwa w firmie Stuart Polska, który skutkował skopiowaniem niektórych informacji dotyczących dostaw. Zagrożone są m.in. adresy dostaw czy adresy e-mail.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "email"
+    ],
+    "by": "ai",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   }
+  },
+  "id": "421ac216d240b523",
+  "first_seen": "2026-12-23T18:06:49+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Pyszne.pl. Mógł objąć adresy dostaw",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYXBxQk5lV3pFRnhzeTlRY2x6SGdhTHRkWlcwYlpMMXYzeDhhTVhfS2dycVpsQ3EwemswZWQ1em1MV1ZVOWVaaVYxc2QwMV9GM09QRF9NTjJuNnpHSEJJb3Q1bU54bXpxQmVfeGUwV3BKdG5fTGtUTDBseWhXSVlFdjQ5REc3eUdKMk50N2cxZHJnM1ozODkwNFhCMWVoTC10LTdXd2hheXRya0RqY3VQbldSNk9UUXVp?oc=5",
+  "published": "2026-12-23T17:33:10+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "email"
+    ],
+    "by": "ai",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   }
+  },
+  "id": "51e3630dfc9b6a2b",
+  "first_seen": "2026-12-23T18:06:58+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Hakerzy zaatakowali grupę Axpo. Skradziono dane Polaków, w tym numery PESEL",
