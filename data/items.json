@@ -1,5 +1,75 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Hakerzy zaatakowali grupę Axpo. Skradziono dane Polaków, w tym numery PESEL",
+  "url": "https://energia.rp.pl/energetyka-zawodowa/art45680191-hakerzy-zaatakowali-grupe-axpo-skradziono-dane-polakow-w-tym-numery-pesel",
+  "published": "2026-12-23T16:36:00+00:00",
+  "summary": "Szwajcarska grupa energetyczna Axpo padła ofiarą cyberataku, w wyniku którego skradziono dane polskich pracowników i kontrahentów. Firma informuje, że wśród przejętych informacji znalazły się numery PESEL i dowodów tożsamości.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "a3ef15f19e52f720",
+  "first_seen": "2026-12-23T17:07:04+00:00"
+ },
+ {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberatak na Axpo. Wyciekły dane pracowników i kontrahentów z Polski",
+  "url": "https://www.rmf24.pl/fakty/polska/news-cyberatak-na-axpo-wyciekly-dane-pracownikow-i-kontrahentow-z,nIdn,1031590",
+  "published": "2026-12-23T16:35:00+00:00",
+  "summary": "Cyberatak na Axpo. Wyciekły dane pracowników i kontrahentów z Polski",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "3a021725f22cdb2e",
+  "first_seen": "2026-12-23T17:07:07+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych Yazio: Co powinno teraz zrobić 26,5 mln użytkowników dotkniętych wyciekiem",
