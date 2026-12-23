@@ -2,6 +2,36 @@
  {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
+  "title": "„Faszyzm zostanie pokonany”. Hakerzy przejęli cyfrowe billboardy w Stambule",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/faszyzm-zostanie-pokonany-hakerzy-przejeli-cyfrowe-billboardy-w-stambule",
+  "published": "2026-12-23T07:50:51+00:00",
+  "summary": "Na billboardach w Stambule wyświetlono antyfaszystowskie hasła. Hakerów przejęli kontrolę nad urządzeniami i skierowali jasny przekaz do władz tego państwa: „Wolność zwycięży”.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "0d9a9eb4b89f7c43"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "0d9a9eb4b89f7c43",
+  "first_seen": "2026-12-23T08:02:05+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
   "title": "Wyciek danych klientów Renault",
   "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciek-danych-klientow-renault",
   "published": "2026-12-23T05:48:21+00:00",
