@@ -1,5 +1,65 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Atak na ePUAP. Ministerstwo Cyfryzacji nadal wyjaśnia incydent",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-na-epuap-ministerstwo-cyfryzacji-nadal-wyjasnia-incydent",
+  "published": "2026-12-23T10:34:01+00:00",
+  "summary": "10 listopada br. wicepremier i minister cyfryzacji Krzysztof Gawkowski poinformował o wykryciu i powstrzymaniu cyberataku na ePUAP. Ministerstwo Cyfryzacji odpowiedziało na nasze pytania dotyczące incydentu. Okoliczności zdarzenia wciąż są wyjaśniane.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "ePUAP",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ba877a446a83ef1b"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "80ead7a09df20095",
+  "first_seen": "2026-12-23T10:46:40+00:00"
+ },
+ {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Nawet 220 mln euro. Cyberatak na duży bank",
+  "url": "https://businessinsider.com.pl/gospodarka/cyberatak-na-duzy-bank-we-francji-sa-gigantyczne-straty/w3nd1n4",
+  "published": "2026-12-23T10:21:52+00:00",
+  "summary": "W listopadzie doszło do zuchwałego cyberataku na francuską grupę bankową Crédit Mutuel Arkéa. Początkowo władze firmy mówiły o stratach rzędu 100 mln euro. Teraz wychodzi, że może być to nawet 220 mln euro.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Crédit Mutuel Arkéa",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c48d855ba43dfa33"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "c48d855ba43dfa33",
+  "first_seen": "2026-12-23T10:46:55+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "IKEA potwierdza wyciek danych klientów. Wiadomo, jakie informacje mogły trafić w niepowołane ręce",

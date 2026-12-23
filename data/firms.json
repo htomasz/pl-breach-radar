@@ -148,6 +148,12 @@
    "v": 3,
    "region": "pl"
   },
+  "credit mutuel arke": {
+   "name": "Crédit Mutuel Arkéa",
+   "sector": "finanse",
+   "region": "swiat",
+   "v": 3
+  },
   "cyberfolks": {
    "name": "CyberFolks",
    "sector": "it",
