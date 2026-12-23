@@ -33,6 +33,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Gigantyczny wyciek danych Polaków. Wiadomo, co wpadło w ręce cyberprzestępców",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNlRMX0lxdWR4LUJ2cHkyWnRVWXpMQkYtcFFuUXN4dmp0SVUwOXVUeW5heXVHb01GS0xfd1lmN2RIMlZlcDFFdVRwc0tDVE1hQldHMjAxZjV6X25Mb0VsOTlpdXRIbmRMT2VsaDFDTTd0QzhlTzVnOXhydjFHOXdONFpHSHcxclc5TVJuMUNBYVhUcy1VdTZteXFtREtJVVZsRGEzN2pKd0FFQQ?oc=5",
+  "published": "2026-12-23T20:44:00+00:00",
+  "summary": "via Niezależna",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "46fe8763bdcf55d2"
+    ]
+   }
+  },
+  "id": "46fe8763bdcf55d2",
+  "first_seen": "2026-12-23T22:06:49+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych 1,6 mln klientów restauracji. Oszuści wykorzystują rezerwacje",
   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbnlDdHd3Tk05cjZGbWRQR3kxX25VTnpUZG1FNTI3andidEppZ0swUnN3cE5jblliekMyMGt3N3BjS2thd3RrcHFaaXpLOUh3N1ludFRGUU85NmlyM0lOOF84Vm5lSTNrM3EyVGRJczBMT0h6M280anp6Z1ZtLVlZNzFLMkxHZU0zeUpxbngxaU5MbE9ta3VCcl8teXh1ekswY0t4M0oxVW82MElqSGtEZnNQV1k4ZEpNTGx3dUxWd3FCOHQ2NlNhcQ?oc=5",
   "published": "2026-12-23T20:38:00+00:00",
@@ -183,6 +209,41 @@
   },
   "id": "49d30fc2c687f2ee",
   "first_seen": "2026-12-23T21:07:00+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na spółkę energetyczną. Dane Polaków w sieci",
+  "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWU5JY0ZUQVoxRVYyT21vNHBCOHVubnJ4R1A4UWFLbXdJbDRpSTdqYTVfcldfTFZ3Vm43X0F0ODV6ZUk4R3JpR3VkLU1JRm9EXy10UVNQNW9FS1ZzWkM1UERSWFUxeWFIZkZPOWxFVDhyQ1dTdTctRENOX3hEYU1KRWhoZ3AtU3ZpTHRwWTdHNWFlTkFXUDlXTjFOM2lyanBubVVUVHdRQ0pTX28yT2JB?oc=5",
+  "published": "2026-12-23T20:09:36+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "2816eabf97d60406",
+  "first_seen": "2026-12-23T22:06:49+00:00"
  },
  {
   "source": "sekurak",
@@ -377,6 +438,39 @@
   },
   "id": "2b09135f29d58107",
   "first_seen": "2026-12-23T19:06:46+00:00"
+ },
+ {
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
+  "title": "Stanley Black & Decker — 4 571 203 kont",
+  "url": "https://haveibeenpwned.com/Breach/StanleyBlackAndDecker",
+  "published": "2026-12-23T18:38:13+00:00",
+  "summary": "Domena: stanleyblackanddecker.com · Wyciek z: 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses, Support tickets, Warranty claims",
+  "kind": "news",
+  "extra": {
+   "domain": "stanleyblackanddecker.com",
+   "pwn_count": 4571203,
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Stanley Black & Decker",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "ai",
+    "cases": [
+     "e6017a7d53dbfb39"
+    ]
+   }
+  },
+  "id": "e6017a7d53dbfb39",
+  "first_seen": "2026-12-23T22:06:54+00:00"
  },
  {
   "source": "instalki",
@@ -1249,6 +1343,70 @@
   },
   "id": "7e2fa51743d2e3ae",
   "first_seen": "2026-12-23T05:02:22+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-156442 — Quantum CatDV: Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-156442",
+   "ransomware_use": false,
+   "vendor": "Quantum"
+  },
+  "id": "4cb3b36621e747a4",
+  "first_seen": "2026-12-23T22:06:54+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-156441 — Quantum CatDV: Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-156441",
+   "ransomware_use": false,
+   "vendor": "Quantum"
+  },
+  "id": "5cbba082294e43a7",
+  "first_seen": "2026-12-23T22:06:54+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-125615 — Six Apart Movable Type: Six Apart Movable Type OS Command Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-125615",
+   "ransomware_use": false,
+   "vendor": "Six Apart"
+  },
+  "id": "2a20004da432d0b1",
+  "first_seen": "2026-12-23T22:06:54+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-144980 — Six Apart Movable Type: Six Apart Movable Type Observable Discrepancy Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-144980",
+   "ransomware_use": false,
+   "vendor": "Six Apart"
+  },
+  "id": "8ff3fb6a326834d8",
+  "first_seen": "2026-12-23T22:06:54+00:00"
  },
  {
   "source": "hackernews",
