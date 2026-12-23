@@ -1,5 +1,260 @@
 [
  {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Hakerzy zaatakowali 1700 restauracji w Europie. Fałszywe wiadomości z żądaniem zaliczki",
+  "url": "https://businessinsider.com.pl/prawo/klienci-restauracji-w-niebezpieczenstwie-hakerzy-zadali-zaliczek-od-klientow/mybpqh9",
+  "published": "2026-12-23T20:51:17+00:00",
+  "summary": "Cyberprzestępcy włamali się do bazy danych serwisu rezerwacji stolików w restauracjach i wykorzystali wykradzione informacje do wyłudzeń. Klienci otrzymują fałszywe wiadomości z żądaniem zaliczki, a w razie odmowy oszuści grożą, że anulują rezerwację.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "2b09135f29d58107"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "aa5ea5936da6789b",
+  "first_seen": "2026-12-23T21:06:58+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych 1,6 mln klientów restauracji. Oszuści wykorzystują rezerwacje",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbnlDdHd3Tk05cjZGbWRQR3kxX25VTnpUZG1FNTI3andidEppZ0swUnN3cE5jblliekMyMGt3N3BjS2thd3RrcHFaaXpLOUh3N1ludFRGUU85NmlyM0lOOF84Vm5lSTNrM3EyVGRJczBMT0h6M280anp6Z1ZtLVlZNzFLMkxHZU0zeUpxbngxaU5MbE9ta3VCcl8teXh1ekswY0t4M0oxVW82MElqSGtEZnNQV1k4ZEpNTGx3dUxWd3FCOHQ2NlNhcQ?oc=5",
+  "published": "2026-12-23T20:38:00+00:00",
+  "summary": "via HorecaTrends",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "2b09135f29d58107"
+    ],
+    "prob": true
+   }
+  },
+  "id": "4773105a6d5a16af",
+  "first_seen": "2026-12-23T21:06:49+00:00"
+ },
+ {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Tauron informuje klientów o incydencie / wycieku",
+  "url": "https://sekurak.pl/tauron-informuje-klientow-o-incydencie-wycieku/",
+  "published": "2026-12-23T20:37:57+00:00",
+  "summary": "O pewnych problemach w Tauron pisaliśmy kilka dni temu. Dzisiaj z kolei firma przesłała bezpośrednio do klientów informację o incydencie. Do naruszenia jakich danych doszło? Wszystko na zrzucie poniżej: ~ms Artykuł Tauron informuje klientów o incydencie / wycieku pochodzi z serwisu Sekurak .",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "a0a39bb10ecc26aa",
+  "first_seen": "2026-12-23T21:06:41+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Tauron informuje klientów o incydencie / wycieku",
+  "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1UWUtfejdJNlpqcjRWQWJkUTZlOXNuc1ZVVk9WMlltcVVOai03MDRuMmFzQUN6MUM1U2FSYW5nYW5SNUIxejdENDFwTUg1OEpoSHpHMHJzQnByVUFtM19QWmdKQnhDMVZsUU5TWndudFpkRk9T?oc=5",
+  "published": "2026-12-23T20:37:00+00:00",
+  "summary": "via Sekurak",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "c0eba0348a7b2b1a",
+  "first_seen": "2026-12-23T21:06:49+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Pyszne.pl ostrzega klientów. Wyciekły dane związane z dostawami",
+  "url": "https://www.rp.pl/przemysl-spozywczy/art45680881-pyszne-pl-ostrzega-klientow-wyciekly-dane-zwiazane-z-dostawami",
+  "published": "2026-12-23T20:36:00+00:00",
+  "summary": "Pyszne.pl podało, że doszło do naruszenia bezpieczeństwa danych w firmie Stuart Polska, która obsługuje dostawy zamówień. Skopiowane informacje mogą obejmować dane osobowe klientów Pyszne.pl, w tym numery telefonów, adresy i kody do domofonów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "dd8deee7df7f729b",
+  "first_seen": "2026-12-23T21:06:59+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Cyberatak na spółkę energetyczną. Dane Polaków w sieci",
+  "url": "https://tvn24.pl/biznes/z-kraju/cyberatak-na-spolke-energetyczna-axpo-dane-polskich-klientow-w-sieci-st9403337",
+  "published": "2026-12-23T20:09:36+00:00",
+  "summary": "Dane polskich kontrahentów i pracowników spółki energetycznej Axpo zostały wykradzione w wyniku cyberataku w ubiegłym tygodniu - poinformował szwajcarski koncern. Jak dodano, incydent nie wpłynął na dostawy energii i gazu.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "49d30fc2c687f2ee",
+  "first_seen": "2026-12-23T21:07:00+00:00"
+ },
+ {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Pyszne.PL informuje o incydencie bezpieczeństwa / wycieku.",
+  "url": "https://sekurak.pl/pyszne-pl-informuje-o-incydencie-bezpieczenstwa-wycieku/",
+  "published": "2026-12-23T20:08:35+00:00",
+  "summary": "Firma wysłała do klientów taką informację: (…) Piszemy, aby poinformować Cię, że firma Stuart Polska Sp. z o.o., która realizowała dla nas dostawy zamówień, powiadomiła nas o incydencie bezpieczeństwa, który dotyczył zamówień składanych za pośrednictwem naszej platformy. W dniu 7 grudnia 2026 r. nieuprawniony podmiot zewnętrzny uzyskał dostęp do systemów... Artykuł Pyszne.PL informuje o incydenci…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "f8a333977dd04ef0",
+  "first_seen": "2026-12-23T21:06:41+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Pyszne.PL informuje o incydencie bezpieczeństwa / wycieku.",
+  "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbXNYdWVsUVVGZXZEYU1vZGI2QS1EckpYMmxUUENBRmtsQnQ1djgxTHJBaFd4XzVwUTNnaUxsU0dNZGtNRnh5NlkyRjVmMUFIdFRsZnlXdVhRWWhpVWdWNUlXd0J5SzY4X3lhNUpYRS1UTGNUSWkxMVpYN2pKOXhoZQ?oc=5",
+  "published": "2026-12-23T20:08:00+00:00",
+  "summary": "via Sekurak",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "bd4b30829b6c0c49",
+  "first_seen": "2026-12-23T21:06:49+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wielki wyciek danych w Finlandii i Estonii. Dotyczy aplikacji do rezerwacji w restauracjach",
@@ -122,6 +377,29 @@
   },
   "id": "2b09135f29d58107",
   "first_seen": "2026-12-23T19:06:46+00:00"
+ },
+ {
+  "source": "instalki",
+  "source_name": "Instalki.pl",
+  "title": "Liczba cyberataków wzrosła aż o 3000%. Wszystko przez AI",
+  "url": "https://www.instalki.pl/news/bezpieczenstwo/liczba-cyberatakow-wzrosla-az-o-3000-wszystko-przez-ai/",
+  "published": "2026-12-23T18:34:28+00:00",
+  "summary": "Firmy zajmujące się cyberbezpieczeństwem mają pełne ręce roboty. Niektóre z nich muszą już odmawiać pomocy kolejnym ofiarom cyberprzestępców. W październiku ubiegłego roku amerykańska firma Cloudflare powołała do życia specjalny zespół REACT, którego zadaniem jest pomoc organizacjom padającym ofiarą cyberataków. Jak się okazuje, jego pracownicy nie mogą ostatnio narzekać na nudę. Od 1 grudnia lic…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "387f3fd7281b6c6f",
+  "first_seen": "2026-12-23T21:06:58+00:00"
  },
  {
   "source": "googlenews",
