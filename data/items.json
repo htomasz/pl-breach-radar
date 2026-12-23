@@ -1,5 +1,87 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Lekarz wystawia recepty i odmawia wyjaśnień? Może narazić się na karę za łamanie RODO",
+  "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUnlXUXN5NnVQdEM1ekRLRXVpNkcxd2lVMFVrMnk1dXFyS3VhYVZKQmNqWHNMYUtyTlFkbW02T1puQ0dPZkVDWEM3RnNOcm96QmVmc000TnJyb0Y5S3JuemdsV3p0QkJoS1I1X0lDaldHV2RKMnVkRlUzVS1XY3A3OW54QlB6V1lzQWc1YllLcDJSRkE3bmtXeGhn?oc=5",
+  "published": "2026-12-23T13:00:00+00:00",
+  "summary": "via Prawo.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "8195b811cc43537a",
+  "first_seen": "2026-12-23T13:07:06+00:00"
+ },
+ {
+  "source": "energetyka24",
+  "source_name": "Energetyka24",
+  "title": "Cyberatak na Axpo. Wyciekły dane pracowników i kontrahentów",
+  "url": "https://energetyka24.com/energetyka/elektroenergetyka/cyberatak-na-axpo-wyciekly-dane-pracownikow-i-kontrahentow",
+  "published": "2026-12-23T12:55:57+00:00",
+  "summary": "Cyberatak na szwajcarską grupę energetyczną Axpo doprowadził do kradzieży danych osobowych polskich pracowników i kontrahentów firmy. Wśród przejętych informacji znalazły się m.in. numery PESEL i dokumentów tożsamości części zatrudnionych. Spółka zapewnia, że incydent nie wpłynął na funkcjonowanie elektrowni, sieci energetycznych ani dostawy prądu i gazu.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ],
+    "by": "ai",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   }
+  },
+  "id": "4086e7fcda11d5e3",
+  "first_seen": "2026-12-23T13:07:26+00:00"
+ },
+ {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "Cyberatak na cyber_Folks. Ile kosztuje zależność od jednego dostawcy IT?",
+  "url": "https://brandsit.pl/cyberatak-na-cyber_folks-ile-kosztuje-zaleznosc-od-jednego-dostawcy-it/",
+  "published": "2026-12-23T12:13:38+00:00",
+  "summary": "Cyberataki na cyber_Folks skłaniają do ponownej oceny opłacalności koncentracji usług IT, szczególnie w przedsiębiorstwach, których przychody bezpośrednio zależą od dostępności zewnętrznej infrastruktury cyfrowej.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "22141bdd9fa5739a"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "22141bdd9fa5739a",
+  "first_seen": "2026-12-23T13:07:30+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Atak na ePUAP. Ministerstwo Cyfryzacji nadal wyjaśnia incydent",
@@ -195,6 +277,32 @@
   },
   "id": "0d9a9eb4b89f7c43",
   "first_seen": "2026-12-23T08:02:05+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hakerzy uderzyli w serwis KIR. Zagrożone PESEL-e i numery dowodów",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNk53UURPRW1Wc0JkNVd6b25fc0xieUE2Qk8yN2w3NjJIaE5ZaVpXN2poSXBUaElxakRDSnR0Y0FXYmk1em9mcHdsWk8tWGZnZ1NmdXNLWFhkT2ZaS0hvV3R3NmR0aTJVSE52ODBXQnJ5VU5mcy03VHNiSU5QUEhFX3htSVgzMUxGVnhkVzRBTXpmNXp1MTFBZzU3ajZxQ0EyNFR2QV8zUkVIZmVRT1hLeWdKa1d2TWlfdVpz?oc=5",
+  "published": "2026-12-23T06:27:08+00:00",
+  "summary": "via Money.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   }
+  },
+  "id": "ff1601fcf0802ab2",
+  "first_seen": "2026-12-23T13:07:06+00:00"
  },
  {
   "source": "cyberdefence24",
