@@ -13164,35 +13164,5 @@
   },
   "id": "64a929e8cece114b",
   "first_seen": "2026-12-18T21:38:53+00:00"
- },
- {
-  "source": "hibp",
-  "source_name": "Have I Been Pwned",
-  "title": "Bromcom — 355 051 kont",
-  "url": "https://haveibeenpwned.com/Breach/Bromcom",
-  "published": "2026-11-23T06:36:04+00:00",
-  "summary": "Domena: bromcom.com · Wyciek z: 2026-09-06 · Email addresses",
-  "kind": "news",
-  "extra": {
-   "domain": "bromcom.com",
-   "pwn_count": 355051,
-   "ai": {
-    "v": 5,
-    "typ": "wyciek",
-    "cat": "incydent",
-    "firm": "Bromcom",
-    "date": "2026-09-06",
-    "attack": "wyciek",
-    "data": [
-     "email"
-    ],
-    "by": "reczna",
-    "cases": [
-     "a5fabf1bfd912347"
-    ]
-   }
-  },
-  "id": "a5fabf1bfd912347",
-  "first_seen": "2026-12-18T19:59:57+00:00"
  }
 ]
