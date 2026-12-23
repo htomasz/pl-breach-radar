@@ -364,6 +364,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "netto": {
+   "name": "Netto",
+   "sector": "handel",
+   "region": "swiat",
+   "v": 3
+  },
   "olx": {
    "name": "OLX",
    "sector": "handel",

@@ -1,5 +1,109 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Finlandia: wyciek danych 1,6 mln klientów restauracji. Oszuści żądają 300 euro przez WhatsApp",
+  "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOblZXTHFZckc4ZVlfRDR2cVpsOTBTbGM2eVlNREdwM1lYZnVUS0VidWNtTGd4ZzhCQTNNa3hFVkhrUDhOMERhS0xOX0Nyd2xBbjdiZGpBeFJpYS13UmpVcXFMMF9ObV9KN3pNT0M2WUVEYW1QcHA1Yko1QnVDYjhSN0RWTVlEZGd6VHFfUFQtNUZyMmhZSU5NOHlfcWs0a1lMN1BkUkdfUUxyZkpNZ2d3SDlZQWxQMXd5MDhybVhXb3ZRbjJxaUFqaE50RWh3MzQ5bm5hNGNuUk1hODZCaVBCWElWZjU?oc=5",
+  "published": "2026-12-23T18:41:00+00:00",
+  "summary": "via Portal spożywczy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "2b09135f29d58107"
+    ]
+   }
+  },
+  "id": "2b09135f29d58107",
+  "first_seen": "2026-12-23T19:06:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z Pyszne.pl. Wiemy, które kody trzeba szybko zmienić!",
+  "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNb2djQko2UWFLeWNqWk9EUW9xb0pqT0huUEpzWERINDZkWUU1RHJra1pDSXdIdklhVHVmZWllTnhWNmpleVh3a29GVmxyYnlPLWJrNGJDWDBYQXVubTZQOHczOEJNUE5pMC1BdjNpU2pyWTBOTmZaVTlFMkpXRnQ0ZVQ0UkJsanZDanlmZGxUaE1OT1VSdmUzQmZqQjVHbjJWQVN0bw?oc=5",
+  "published": "2026-12-23T18:30:34+00:00",
+  "summary": "via wPolityce.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   }
+  },
+  "id": "c878719e1c5d2cf9",
+  "first_seen": "2026-12-23T19:06:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerski na Netto w Danii. Wyciek danych 175 tys. pracowników",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTEZHeDdseTJ3MFVtdGtLNTVrbkUwOFJ4TlVzM0hqcDV3RWdMTWFxRE9IVXMycG5tSmlBTTRtR1JScjNuNUozXzYyUHBOV3dsWVR3LWpZSVowNjhubWtJMkFFZEVkc3VpNXZPU2o5Y2RRbHB2NVplS3YxLUp2YjRYZDl5eUdXNWFWR0dkRE5tbzRxaTFSa0F6dFlEaFhkMldGZzNFXy16WHJPS0lYWVczdC05cHFCZw?oc=5",
+  "published": "2026-12-23T18:27:17+00:00",
+  "summary": "via Money.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Netto",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "6569b93d877a3790"
+    ]
+   }
+  },
+  "id": "6569b93d877a3790",
+  "first_seen": "2026-12-23T19:06:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Twoje dane wyciekły z Taurona? Spółka wysyła ostrzeżenia i radzi zastrzec PESEL",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUnlhdEM3cHlON2daMWVjV3h3YVV3eTJPVkRPWmlrZVE3RFNwWG81RXU3aXBDeEtROHdYcjNReDhfbTdqcUlQUHdHUkxfMW1kZXRvWEp5bkVOcWthSXJ3Ql8zMHFVMEw2WVRLNEhiOHBIb3JoSHlvbzRkcFBqM202aENvLXAwT1JuNDhQb0F4c05UdzROdEZKWjQxTEVGUjhRVWRPOGZMU0gyQVFlQWItWVJhMjdDRHBWZkI3NGNB?oc=5",
+  "published": "2026-12-23T18:17:11+00:00",
+  "summary": "via Energetyka24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "636ad457db2d118a",
+  "first_seen": "2026-12-23T19:06:46+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "Cyberatak może odciąć Polaków od Internetu. Rząd reaguje",
