@@ -1,5 +1,112 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych klientów. Wiadomo, jakie informacje mogły trafić w niepowołane ręce",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPQkFKVmtLd00yOXBDek40TGViakRWY3MwdnhURlRySnY0blRBSzVRTWtSa3ByNkYwbTNkaWRZbUhGYlhWVGZZX01fblM3YTRWRmNqQ2lTbHpEcjJPVXFNcnJXeEg4N0Rpd3dFMlc4MmpnT3p5S3FQWjhOclloVUdaQTNuQUFPb1pkYkJQVzRaNmdkN1NtQUlHaU1FcmdCNWxxUGZ4RDhDM25kd2c0ZDJoTVJfUHhWMUFwQUdj?oc=5",
+  "published": "2026-12-23T10:00:00+00:00",
+  "summary": "via Fakt",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "441dce83f8616dda",
+  "first_seen": "2026-12-23T10:06:54+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Masz Samsunga? To wygląda jak włamanie do telefonu",
+  "url": "https://www.telepolis.pl/tech/sprzet/masz-samsunga-to-wyglada-jak-wlamanie-do-telefonu",
+  "published": "2026-12-23T09:33:00+00:00",
+  "summary": "Takie zachowanie telefonu może przypominać włamanie do systemu. Aplikacje włączają się same, scrollują, zamykają i znowu otwierdają - tak jakby ktoś zdalnie przejął urządzenie. Tymczasem to niekoniecznie hakerzy, lecz bardziej lenistwo. Bixby przejmie kontrolę nad aplikacjami? Samsung testuje funkcję App automation Samsung szykuje duży krok w rozwoju agentowego AI. W testowej wersji asystenta Bix…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "515f2314842df3d0",
+  "first_seen": "2026-12-23T10:06:47+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów IKEA. Cyberatak na zewnętrznego dostawcę objął również Polaków",
+  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1XNHprZ1R0WTZCeGxSMzZjQkNPNFU3YzFuTEJuTmRZSEk1RUpuaGFpZTByS3hRM3RrQlJBQVpXLUpIMXdObjFvejhDbzFINUg0QXZWcG9DekdJM3g2MU9aamlJSGNjQzdhWjR3YVZGNA?oc=5",
+  "published": "2026-12-23T09:22:16+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "74a45985f4763004",
+  "first_seen": "2026-12-23T10:06:54+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Stracili pieniądze po cyberataku na bank. Dostaną zwrot",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/stracili-pieniadze-po-cyberataku-na-bank-dostana-zwrot",
+  "published": "2026-12-23T09:01:16+00:00",
+  "summary": "Klienci Fio banku stracili swoje pieniądze po tym, jak instytucja padła ofiarą cyberataku. Sprawcy w sumie mieli dokonać transakcji o wartości pół miliona euro.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b387560f0a337a43"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto"
+    ]
+   }
+  },
+  "id": "b387560f0a337a43",
+  "first_seen": "2026-12-23T10:06:46+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "„Faszyzm zostanie pokonany”. Hakerzy przejęli cyfrowe billboardy w Stambule",
@@ -389,6 +496,41 @@
   },
   "id": "bbefab1deb5941ca",
   "first_seen": "2026-12-22T16:01:16+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT1UtYlZFTGlGUEg0N2swRE0zSG1jTW9wR3htcG5May1SZXJJOGNFYXdoa1BQemtuWnNtOUVEYU1NLVFMdXRjRGtrSlRXUlhSdzY4TUs0ZVRuUGt4OFRyTGZPclZYbXVYMnJpTnh1T3ZoYmNtT0NDMDFPaFJNbjJGeXpyWVNrdElHLVlVLWlDdWxON2hMbEJUTWd1SFozSlpBOG5zTC1PWmo5Ym5rZVFVS3R4ZmQ?oc=5",
+  "published": "2026-12-22T15:54:00+00:00",
+  "summary": "via RMF24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "05c4197e39fb37e3",
+  "first_seen": "2026-12-23T10:06:54+00:00"
  },
  {
   "source": "googlenews",
