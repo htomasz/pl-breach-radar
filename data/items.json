@@ -2,6 +2,104 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wielki wyciek danych w Finlandii i Estonii. Dotyczy aplikacji do rezerwacji w restauracjach",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZ2ROQmN3UExKZkg1ay0zUzZBM2N6Nzk3cXRSek9tdXE4Uk56LU0zSDdaTDY4ZHRBd1lkMGhyaE84dzFmSkNkOWprSmt4dnktWktZTjZSQW9OM1dPcEpBWWRPWXJBLWZRejdKeWtra2hLeVZXS3RXMGk4MlhTeWxvN0JIbXgtTWZHVjNDVERYYVcxem9GYUdKZnJfTjJscDZRS0xPeldzNTQ5MTFHcDItcFZ6eC1tUQ?oc=5",
+  "published": "2026-12-23T20:02:20+00:00",
+  "summary": "via Interia Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f2e0a7c949cf5373"
+    ]
+   }
+  },
+  "id": "f2e0a7c949cf5373",
+  "first_seen": "2026-12-23T20:07:02+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Cyberatak na Krajową Izbę Rozliczeniową. Zagrożone dane osobowe klientów",
+  "url": "https://www.rp.pl/bezpieczenstwo/art45680851-cyberatak-na-krajowa-izbe-rozliczeniowa-zagrozone-dane-osobowe-klientow",
+  "published": "2026-12-23T19:52:48+00:00",
+  "summary": "Krajowa Izba Rozliczeniowa wykryła atak na swój serwis obsługujący wnioski o odnowienie certyfikatów. Część danych klientów mogła zostać przejęta, w tym numery PESEL i dane dokumentów tożsamości.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "3221254702b2233e",
+  "first_seen": "2026-12-23T20:07:14+00:00"
+ },
+ {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Wyciekły dane klientów restauracji. Oszuści chcą pieniędzy, grożąc anulowaniem rezerwacji stolika",
+  "url": "https://www.rmf24.pl/fakty/swiat/news-wyciekly-dane-klientow-restauracji-oszusci-chca-pieniedzy-gr,nIdn,1031604",
+  "published": "2026-12-23T19:17:00+00:00",
+  "summary": "Wyciekły dane klientów restauracji. Oszuści chcą pieniędzy, grożąc anulowaniem rezerwacji stolika",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "2b09135f29d58107"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "57b3d4365cf48ab9",
+  "first_seen": "2026-12-23T20:07:16+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Finlandia: wyciek danych 1,6 mln klientów restauracji. Oszuści żądają 300 euro przez WhatsApp",
   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOblZXTHFZckc4ZVlfRDR2cVpsOTBTbGM2eVlNREdwM1lYZnVUS0VidWNtTGd4ZzhCQTNNa3hFVkhrUDhOMERhS0xOX0Nyd2xBbjdiZGpBeFJpYS13UmpVcXFMMF9ObV9KN3pNT0M2WUVEYW1QcHA1Yko1QnVDYjhSN0RWTVlEZGd6VHFfUFQtNUZyMmhZSU5NOHlfcWs0a1lMN1BkUkdfUUxyZkpNZ2d3SDlZQWxQMXd5MDhybVhXb3ZRbjJxaUFqaE50RWh3MzQ5bm5hNGNuUk1hODZCaVBCWElWZjU?oc=5",
   "published": "2026-12-23T18:41:00+00:00",
