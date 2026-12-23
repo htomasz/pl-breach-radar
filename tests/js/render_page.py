@@ -12,7 +12,8 @@ from radar.render import render_all  # noqa: E402
 EVIL = '"><img src=x onerror=alert(1)><script>alert(1)</script>'
 
 
-def item(n: int, src: str, title: str, hours: int = 1, **kw) -> Item:
+# Domyślnie „teraz”, a nie godzinę temu: tuż po północy wpis sprzed godziny jest z wczoraj, a test chce „dzisiaj”.
+def item(n: int, src: str, title: str, hours: int = 0, **kw) -> Item:
     when = (datetime.now(timezone.utc) - timedelta(hours=hours)).replace(microsecond=0).isoformat()
     return Item(src, kw.pop("name", src.upper()), title, kw.pop("url", f"https://example.pl/{n}"), when, **kw)
 
