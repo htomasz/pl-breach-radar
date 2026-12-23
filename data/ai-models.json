@@ -1,5 +1,90 @@
 {
  "modele": {
+  "@cf/google/gemma-4-26b-a4b-it": {
+   "bez_odpowiedzi": 0,
+   "kiedy": "2026-12-23T01:02:48+00:00",
+   "neurony": 266,
+   "paczki": {
+    "firma_odrzucona": 4,
+    "inne_linie": 0,
+    "osobno": 5,
+    "scalone": 0,
+    "zwrócone": 88,
+    "zła_sprawa": 0,
+    "zły_kod": 0,
+    "zły_numer": 0
+   },
+   "pomylki": [
+    "Cyberatak na paryską klinikę. Odwołano blisko 150 operacji\n    źle: firma; model: atak / - / Bizet / -; wzorzec: atak / - / klinika Bizet / -",
+    "Wyciekły dane medyczne pacjentów. Gigant ukarany. \"Zlekceważył zagrożenia\"\n    źle: typ, powtórki zwinięte; model: kara / - / - / zdrowie; wzorzec: dalej / ALAB / ALAB / zdrowie",
+    "Niemal 30 mln zł kary dla sieci laboratoriów. Poważne zaniedbania po wycieku dan\n    źle: typ, powtórki zwinięte; model: kara / - / - / -; wzorzec: dalej / ALAB / ALAB / -",
+    "Kara od UODO za wyciek danych medycznych ponad 200 tys. pacjentów. Urząd wskazuj\n    źle: typ, powtórki zwinięte; model: kara / - / - / zdrowie; wzorzec: dalej / ALAB / ALAB / -",
+    "ALAB ma zapłacić 30 mln zł kary. UODO: dane pacjentów były źle zabezpieczone. Sp\n    źle: powtórki zwinięte; model: dalej / - / - / -; wzorzec: dalej / ALAB / ALAB / -",
+    "UODO nakłada 30 mln zł kary. W tle kradzież danych 200 tys. osób\n    źle: powtórki zwinięte; model: dalej / - / - / -; wzorzec: dalej / ALAB / ALAB / -",
+    "UODO nałożyło blisko 30 mln zł kary. Minister cyfryzacji: państwo będzie bezwzgl\n    źle: powtórki zwinięte; model: dalej / - / - / -; wzorzec: dalej / ALAB / ALAB / -",
+    "Nestlé bada potencjalny cyberatak. Dwie grupy hakerskie twierdzą, że wykradły da\n    źle: typ; model: atak / - / Nestlé / -; wzorzec: wyciek / - / Nestlé / -",
+    "Wyciekły dane klientów restauracji. Na liście adresy, telefony i maile\n    źle: typ, powtórki zwinięte; model: wyciek / - / - / adres,telefon,email; wzorzec: dalej / KFC, Pizza Hut / - / adres,telefon,email",
+    "Wyciek danych z polskiego sklepu. Przez tydzień działał fałszywy formularz\n    źle: typ, powtórki zwinięte; model: wyciek / - / - / -; wzorzec: dalej / Smartspot / Smartspot / -",
+    "Wyciek danych tysięcy klientów. Chodzi o popularną sieć sklepów\n    źle: typ, powtórki zwinięte; model: wyciek / - / - / -; wzorzec: dalej / JYSK / - / -",
+    "Douglas informuje klientów o wycieku danych. Konieczna zmiana hasła\n    źle: dane; model: wyciek / - / Douglas / haslo; wzorzec: wyciek / - / Douglas / -",
+    "Trzecia luka w bramie pocztowej Cisco. Hakerzy ponownie atakują\n    źle: typ; model: atak / - / Cisco / -; wzorzec: nie / - / - / -",
+    "Wyciek danych w popularnej w Polsce sieci perfumerii. Sama zmiana hasła może nie\n    źle: typ, powtórki zwinięte; model: wyciek / - / - / -; wzorzec: dalej / Douglas / Douglas / -",
+    "Cyberatak na rządowe serwisy Korei Południowej. Wyciek danych cudzoziemców\n    źle: typ; model: atak / - / Korea Południowa / -; wzorzec: wyciek / - / - / -",
+    "TAURON Sprzedaż: Informacja | TAURON\n    źle: firma; model: wyciek / - / TAURON Sprzedaż / -; wzorzec: wyciek / - / Tauron / -",
+    "Możliwy wyciek danych klientów TAURONA. Spółki zalecają zastrzeżenie PESEL\n    źle: powtórki zwinięte, dane; model: dalej / - / - / pesel; wzorzec: dalej / Tauron / Tauron / -",
+    "Kolejny cyberatak, tym razem na karty płatnicze. Edenred alarmuje\n    źle: typ; model: atak / - / Edenred / karta; wzorzec: wyciek / - / Edenred / karta",
+    "Wyciek danych z ministerstwa. Cyberprzestępcy mogli przejąć 5 tysięcy numerów PE\n    źle: typ, powtórki zwinięte; model: wyciek / - / - / pesel; wzorzec: dalej / biznes.gov.pl / biznes.gov.pl / pesel",
+    "Hakerzy uderzyli w 2 polskie spółki energetyczne, powodując zakłócenia\n    źle: typ, powtórki zwinięte; model: atak / - / - / -; wzorzec: dalej / Orlen, Tauron / Orlen, Tauron / -",
+    "PAP Biznes: MAP planuje spotkanie z firmami SP w sprawie cyberataków\n    źle: typ, powtórki zwinięte, nieukryte; model: nie / - / - / -; wzorzec: dalej / Orlen, Tauron / Orlen, Tauron / -",
+    "Wyciek danych ze szpitala na Brochowie. Człowiek Godek miał się głośno chwalić. \n    źle: firma; model: wyciek / - / - / -; wzorzec: wyciek / - / szpital na Brochowie / -",
+    "Duży wyciek danych finansowych / księgowych z faktura.pl Dane z kilkunastu lat (\n    źle: typ; model: wyciek / faktura.pl / faktura.pl / -; wzorzec: dalej / faktura.pl / faktura.pl / -",
+    "Kolejne cyberataki. Wyciekły dane z popularnych serwisów\n    źle: typ, powtórki zwinięte; model: nie / - / - / -; wzorzec: dalej / faktura.pl, pepper.pl / - / -",
+    "OLX informuje o wycieku danych. Obejmuje NIP-y\n    źle: typ; model: wyciek / OLX / OLX / -; wzorzec: dalej / OLX / OLX / -",
+    "Gigantyczny wyciek danych! Hakerzy przejęli wrażliwe informacje\n    źle: typ, nowe widoczne, nieukryte; model: nie / - / - / -; wzorzec: wyciek / - / - / -",
+    "Wiele banków w Bangladeszu zawiesza usługi cyfrowe, aby zaradzić ryzyku cyberata\n    źle: typ; model: atak / - / - / -; wzorzec: nie / - / - / -",
+    "Kara pieniężna dla lekarza odmawiającego udzielenia wyjaśnień Prezesowi UODO\n    źle: typ, nieukryte; model: nie / - / - / -; wzorzec: kara / - / - / -",
+    "Rekomendacje dla spółek Skarbu Państwa po cyberatakach. \"System się zmienia, mus\n    źle: typ, powtórki zwinięte, nieukryte; model: nie / - / - / -; wzorzec: dalej / Orlen, Tauron / Orlen, Tauron / -",
+    "Recepty na silne leki i cudze dane. Lekarz ukarany przez UODO\n    źle: typ, powtórki zwinięte; model: kara / - / - / -; wzorzec: dalej / Kara pieniężna dla lekarza odmawiającego / - / -",
+    "Wyciek danych w AU10TIX dotknął klientów Coinbase, Saxo i Payoneer\n    źle: typ, powtórki zwinięte; model: wyciek / - / AU10TIX / -; wzorzec: dalej / Coinbase / Coinbase / -",
+    "Atak hakerski na KIR. Wyciekły dane części użytkowników podpisu elektronicznego\n    źle: typ; model: atak / - / KIR / -; wzorzec: wyciek / - / KIR / -",
+    "Zhakowano Krajową Izbę Rozliczeniową. Wyciekły dane klientów, w tym dowodów osob\n    źle: typ, powtórki zwinięte; model: atak / - / - / pesel,dowod; wzorzec: dalej / KIR / KIR / -",
+    "Cyberatak na Krajową Izbę Rozliczeniową. Wyciekły numery PESEL, dane z dokumentó\n    źle: powtórki zwinięte; model: dalej / - / - / pesel,dowod,zdrowie; wzorzec: dalej / KIR / KIR / -",
+    "Włamanie na maila Krajowej Izby Gospodarczej. Zagrożone numery paszportów\n    źle: typ; model: atak / - / Krajowa Izba Gospodarcza / dowod; wzorzec: wyciek / - / Krajowa Izba Gospodarcza / -"
+   ],
+   "sekundy": 43,
+   "tokeny": [
+    26371,
+    963
+   ],
+   "tokeny_szacowane": false,
+   "wpisy": 90,
+   "wynik": {
+    "dane": [
+     12,
+     14
+    ],
+    "firma": [
+     24,
+     27
+    ],
+    "nieukryte": [
+     72,
+     76
+    ],
+    "nowe widoczne": [
+     35,
+     36
+    ],
+    "powtórki zwinięte": [
+     14,
+     34
+    ],
+    "typ": [
+     64,
+     90
+    ]
+   }
+  },
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "bez_odpowiedzi": 0,
    "kiedy": "2026-12-22T22:02:34+00:00",
