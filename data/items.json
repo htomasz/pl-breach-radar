@@ -1,5 +1,61 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciek danych klientów Renault",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciek-danych-klientow-renault",
+  "published": "2026-12-23T05:48:21+00:00",
+  "summary": "Doszło do wycieku danych klientów Renault. To efekt zhakowania jednego z usługodawców koncernu. Firma podała zakres naruszenia, ale nie ujawnia jego skali.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Renault",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "9f6cd6b1c9a179c0"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "9f6cd6b1c9a179c0",
+  "first_seen": "2026-12-23T06:01:44+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Renault",
+  "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSGEyVTRUV0JaeWVhcjF0bHdHbXN4Q3hCanpoN3hQRkZyTFdCejdoZXZxdU5rZEc3QzRzcGEyRXgxd1ZnNDRPSjFWQ1ZrcTZzT0NVc29Pb0pCQVNiOGVEdlktQXhrWGUtNVJsQlBQdThrbVczU2JrbS05eXowM0ViTWVOWVctdU9rMzFqWmJaNXFnRjVSa2c?oc=5",
+  "published": "2026-12-23T05:48:21+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Renault",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "9f6cd6b1c9a179c0"
+    ]
+   }
+  },
+  "id": "1ae5bd6c495cf697",
+  "first_seen": "2026-12-23T06:01:53+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Odeszła legenda kina. Portugalia tworzy sztab kryzysowy w związku z cyberatakami",

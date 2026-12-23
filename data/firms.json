@@ -471,6 +471,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "renault": {
+   "name": "Renault",
+   "sector": "produkcja",
+   "region": "pl",
+   "v": 3
+  },
   "rolex": {
    "name": "Rolex",
    "sector": "handel",
