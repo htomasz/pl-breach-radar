@@ -1,5 +1,28 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Odeszła legenda kina. Portugalia tworzy sztab kryzysowy w związku z cyberatakami",
+  "url": "https://www.rp.pl/przeglad-wydarzen-z-nocy/art45677331-odeszla-legenda-kina-portugalia-tworzy-sztab-kryzysowy-w-zwiazku-z-cyberatakami",
+  "published": "2026-12-23T04:49:52+00:00",
+  "summary": "Przedstawiamy przegląd najważniejszych wydarzeń mijającej nocy: W wieku 96 lat zmarł Clint Eastwood, znany aktor i reżyser; Donald Trump spotkał się po raz pierwszy z nowym premierem Izraela Gadim Eisenkotem; w Portugalii powołano sztab kryzysowy w związku z falą cyberataków; armia USA unieruchomiła statek, który próbował przełamać blokadę irańskich portów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "7e2fa51743d2e3ae",
+  "first_seen": "2026-12-23T05:02:22+00:00"
+ },
+ {
   "source": "hackernews",
   "source_name": "Hacker News",
   "title": "Repozytorium Forgejo na Codeberg mogło zostać zagrożone",
