@@ -1,5 +1,83 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na Axpo. Grupa potwierdziła wyciek danych klientów i pracowników",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeU5kUm1GZWo5Z0tINWNxOHhKQTJ2THdnLW80Sk81U0RQQVpoTFNLeHJnQ0NHUThrTlE5dV9vLTlTNlBCQ29yaUlRXzEtZFY4THFLdVppZ1QwR2VCTC1NVHQ0Wk1Qd3lYNDdnYUJwNTVTRU4wbEl5b0NDdHVVOFF6MDd6V244ZUhBZElPanVKNGRDTU5VUFlWSkN5WDFuWjM5OVU1Q25nMA?oc=5",
+  "published": "2026-12-23T13:45:56+00:00",
+  "summary": "via XYZ",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   }
+  },
+  "id": "04c85b8e48f9ce0e",
+  "first_seen": "2026-12-23T14:06:42+00:00"
+ },
+ {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Cyberatak na szwajcarski koncern energetyczny. Wykradziono także dane wrażliwe polskich pracowników",
+  "url": "https://www.wnp.pl/energia/cyberatak-na-szwajcarski-koncern-energetyczny-wykradziono-takze-dane-wrazliwe-polskich-pracownikow,1132881.html",
+  "published": "2026-12-23T13:30:01+00:00",
+  "summary": "Szwajcarska grupa energetyczna Axpo poinformowała w komunikacie o tym, że padła 16 grudnia ofiara cyberataku. Elektrownie i sieci przesyłowe pracowały normalnie, także w naszym kraju. Teraz jednak ujawniono informacje, że hakerzy wykradli przetwarzane dane, w tym numery PESEL lub dokumentów tożsamości części pracowników oraz dane polskich kontrahentów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ],
+    "by": "ai",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   }
+  },
+  "id": "cf174772e8ca2bdd",
+  "first_seen": "2026-12-23T14:07:08+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak może zatrzymać dostawy paczek. Są nowe zalecenia bezpieczeństwa",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberatak-moze-zatrzymac-dostawy-paczek-sa-nowe-zalecenia-bezpieczenstwa",
+  "published": "2026-12-23T13:05:27+00:00",
+  "summary": "Zdalne otwieranie skrytek w automatach paczkowych, generowanie kodów odbioru przesyłek i zmiany adresów dostawy mają podlegać szczególnej kontroli. Wicepremier Krzysztof Gawkowski wydał nowe rekomendacje dotyczące cyberbezpieczeństwa operatorów pocztowych i telekomunikacyjnych. Część proponowanych rozwiązań mogą odczuć również użytkownicy aplikacji mobilnych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "add6a8b13c855b8d",
+  "first_seen": "2026-12-23T14:06:35+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Lekarz wystawia recepty i odmawia wyjaśnień? Może narazić się na karę za łamanie RODO",
@@ -50,6 +128,33 @@
   },
   "id": "4086e7fcda11d5e3",
   "first_seen": "2026-12-23T13:07:26+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Jeden z banków poinformował o wycieku danych. Informacje o klientach są bezpieczne",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONC0tbFZNUkVBQVRtQWlkallJZWgzSEZsNHRWUHJlV0FobUpyd3BVMjlIckpkeldjbWNjWDdHWFV1N3gyZTJfNEphUDNOYkt6YVQ4OE9sS0VKanVmQjJtYVBPUExWVVMtbFl3cVM5M280M1F0RWVTd1dra2NsaXg1Vnl0bWZBdDlwM3g5bklSTnVZR1lsSXJkaHhzOXpmRkFLZUl1TmNGZVZkeU1UMVJNN0JEWQ?oc=5",
+  "published": "2026-12-23T12:20:20+00:00",
+  "summary": "via Next Gazeta.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c1a72dda61d25027"
+    ],
+    "prob": true
+   }
+  },
+  "id": "4cfa6c6945b049c1",
+  "first_seen": "2026-12-23T14:06:42+00:00"
  },
  {
   "source": "brandsit",
