@@ -477,11 +477,11 @@
     "v": 5,
     "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Coop",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "1c5a035a3cf4d7c2"
     ]
