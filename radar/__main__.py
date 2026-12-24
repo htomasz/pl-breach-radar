@@ -183,7 +183,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     shown = unique(visible)
     filtered = unique([i for i in recent if hidden(i, hide)])
     # wątki liczone razem z powtórkami: sprawa z jednym artykułem podanym dwa razy zachowuje wiersz i kanał RSS
-    groups = assign_groups(visible, {**(cfg.get("grouping") or {}), "_keywords": kw}).only(shown)
+    groups = assign_groups(visible, {**(cfg.get("grouping") or {}), "_keywords": kw}, single=True).only(shown)
     render_all(shown, out, os.getenv("SITE_URL", ""), groups,
                ctx={"status": status.data, "stats": stats.data, "filtered": filtered,
                     "ai_waiting": sum(needs(i) and not i.extra.get("ai") and not i.extra.get("ai_fail") for i in recent) if ai_cfg.get("enabled") else 0,

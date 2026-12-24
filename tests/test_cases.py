@@ -100,9 +100,10 @@ def test_question_size_is_bounded():
 
 
 def test_example_in_the_prompt_follows_its_own_format():
-    out = prompt.parse(prompt._EXAMPLE_OUT, 10, stats := Counter())
-    assert len(out) == 10 and not stats["inne_linie"] and {a.typ for a in out.values()} == set(prompt.CODES.values())
+    out = prompt.parse(prompt._EXAMPLE_OUT, 12, stats := Counter())
+    assert len(out) == 12 and not stats["inne_linie"] and {a.typ for a in out.values()} == set(prompt.CODES.values())
     assert out[4].refs == [("S", 2)] and out[4].firm == "Lekarnia" and out[10].prob and out[6].refs == [("S", 3), ("S", 1)]
+    assert out[11].firm == "Kinorama" and out[12].refs == [("W", 5)] and out[12].firm == "Butolandia"
     for part in (prompt._SAFETY, prompt._CODES, prompt._STEPS, prompt._FORMAT, prompt._EXAMPLE_OUT):
         assert part in prompt.SYSTEM and part in prompt.SYSTEM.gemini
 
@@ -218,6 +219,30 @@ def test_threads_follow_cases_not_only_names():
     g = assign_groups(items, {})
     assert [g[i.id] for i in items[:3]] == ["Orlen", "Orlen", f"Orlen ({ORLEN.published_dt:%d.%m})"]
     assert {g[items[3].id], *g.also[items[3].id]} == {f"Orlen ({ORLEN.published_dt:%d.%m})", "Tauron"}
+
+
+def test_name_from_the_lead_becomes_the_case_header():
+    root = _i("Wyciekły dane klientów restauracji", 0.2, typ="wyciek")
+    it = _i("Oszuści żądają pieniędzy od klientów restauracji", 0.1, "Z bazy platformy StolikOnline wyciekły dane klientów restauracji.")
+    cases = Cases([root])
+    q = prompt.build([it], cases)
+    n = next(k for k, c in enumerate(q.refs, 1) if c.key == root.id)
+    a = ai.resolve(it, prompt.parse(f"W1 | DALEJ | S{n}=StolikOnline", 1, Counter())[1], q, cases)
+    assert (a["cases"], a["firm"], a.get("prob")) == ([root.id], "StolikOnline", None)
+    it.extra["ai"] = a
+    assert set(assign_groups([it, root], {}).values()) == {"StolikOnline"}
+
+
+def test_single_article_gets_a_header_only_with_a_known_firm(tmp_path):
+    items = [_i("Wyciek kart ze sklepu <Medora>", 0, typ="wyciek", firm="Medora"), _i("Duży wyciek danych", 0.1, typ="wyciek"),
+             _i("Prawdopodobnie Tauron", 0.2, typ="dalej", root=TAURON, prob=True)]
+    assert not assign_groups(items, {})                     # tydzień i inne podsumowania bez zmian
+    g = assign_groups(items, {}, single=True)
+    assert dict(g) == {items[0].id: "Medora"}
+    render_all(items, tmp_path, groups=g)
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert html.count('<span class="gname">') == 1 and '<span class="gname">Medora</span>' in html
+    assert 'class="grp solo"' in html and "&lt;Medora&gt;" in html and "<Medora>" not in html
 
 
 def test_page_puts_new_cases_first_and_folds_the_rest(tmp_path):

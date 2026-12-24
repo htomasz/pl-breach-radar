@@ -23,7 +23,7 @@ from .leak import KINDS
 from .models import Item, clean_chars
 from .weekly import PL
 
-TITLE_LIMIT, LEAD_LIMIT = 300, 300
+TITLE_LIMIT, LEAD_LIMIT = 300, 600        # nazwa firmy bywa dopiero w drugim zdaniu artykułu
 MAX_CASES = 40              # spraw w pytaniu; podpowiedziane zawsze się mieszczą
 CODES = {"WYCIEK": "wyciek", "ATAK": "atak", "DALEJ": "dalej", "KARA": "kara", "NIE": "nie"}
 
@@ -83,9 +83,12 @@ numer wpisu | KOD | kto | dane
 
 kto:
 - DALEJ: numer sprawy (S3), kilka po przecinku (S1,S2) albo numer wcześniejszego nowego wpisu (W2). Niepewne: S3?. \
-Jeśli sprawa nie miała nazwy, a wpis ją podaje: S3=Nazwa.
+Sprawa jest „bez nazwy”, a wpis podaje ofiarę choćby raz, \
+także tylko w A: zawsze dopisz nazwę, S3=Nazwa (dla nowego wpisu: W2=Nazwa).
 - WYCIEK, ATAK, KARA: ofiara w mianowniku, przepisana z wpisu („Zefiria”, nie „Zefirii”). Kilka równorzędnych po przecinku. \
-KARA za sprawę z listy: jej numer. Ofiarą nie jest urząd, który karze lub komentuje, sprawca, redakcja ani dostawca, przez \
+KARA za sprawę z listy: jej numer. \
+Nazwy szukaj w T, O i całym A, bo tytuł często ją pomija. Zwykle stoi po słowie „firma”, „sklep”, „sieć”, „platforma”, „serwis”, \
+„aplikacja”, „bank”, „szpital” albo w adresie strony; przepisz samą nazwę, bez tego słowa (szpital, urząd, uczelnia: pełna nazwa). Ofiarą nie jest urząd, który karze lub komentuje, sprawca, redakcja ani dostawca, przez \
 którego wyciekły dane klientów innej firmy. Wpis nie podaje nazwy: „-”. Nigdy nie zgaduj nazwy.
 - NIE: nic więcej nie pisz.
 dane: jakie dane ludzi wyciekły lub mogły wyciec, tylko z listy: {", ".join(KINDS)}. Tylko wprost wymienione jako ujawnione; \
@@ -119,7 +122,13 @@ W9 | 05.05 12:00 | Gazeta B
 T: Znowu atak na KOR. Tym razem nie działa inny system
 W10 | 05.05 12:10 | Radio E
 T: Duża firma e-mailowo ostrzega klientów po wycieku. Hasła są bezpieczne
-A: Sklep internetowy z elektroniką wysłał wiadomości w sprawie incydentu z 3 maja."""
+A: Sklep internetowy z elektroniką wysłał wiadomości w sprawie incydentu z 3 maja.
+W11 | 05.05 12:20 | Gazeta A
+T: Wyciekły dane widzów kin. Oszuści już piszą
+A: Z bazy platformy Kinorama, która sprzedaje bilety, wyciekły adresy e-mail.
+W12 | 05.05 12:40 | Portal D
+T: Popularny sklep z butami przeprasza klientów
+A: O wycieku pisaliśmy rano. Sklep Butolandia potwierdził, że chodzi o niego."""
 
 _EXAMPLE_OUT = """\
 W1 | DALEJ | S1
@@ -131,7 +140,9 @@ W6 | DALEJ | S3,S1
 W7 | KARA | Bramex
 W8 | NIE
 W9 | ATAK | KOR
-W10 | DALEJ | S1?"""
+W10 | DALEJ | S1?
+W11 | WYCIEK | Kinorama | email
+W12 | DALEJ | W5=Butolandia"""
 
 SYSTEM = Prompt(
     f"""{_ROLE}

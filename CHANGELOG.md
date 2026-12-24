@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Nazwa firmy jako nagłówek także wtedy, gdy o sprawie jest dopiero jeden wpis (Coop, Flexispot).
+- AI szuka nazwy firmy w całym opisie i na początku artykułu, a nie tylko w tytule, i dopisuje ją do sprawy, która była bez nazwy (TableOnline).
 - Porównanie modeli AI nie traci prób, gdy Cloudflare odmówi z powodu limitu, i rusza od nowa. Dziennik AI pokazuje tylko pytania o artykuły i firmy.
 - „Skąd to wiemy?” to trzy krótkie kolumny zamiast bloku tekstu.
 - Gładkie tło bez poziomych pasków.

@@ -374,8 +374,9 @@ def split_by_gap(items: list[Item], window: timedelta) -> list[list[Item]]:
     return out
 
 
-def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
-    """Zwraca Groups {item.id: nazwa_grupy} tylko dla wpisów, które trafiły do grupy."""
+def assign_groups(items: list[Item], cfg: dict | None = None, single: bool = False) -> dict[str, str]:
+    """Zwraca Groups {item.id: nazwa_grupy} tylko dla wpisów, które trafiły do grupy.
+    single: także sprawa z jednym wpisem, jeśli znamy firmę (na stronie nazwa firmy jest wtedy nagłówkiem)."""
     cfg = cfg or {}
     if not cfg.get("enabled", True):
         return Groups()
@@ -481,6 +482,7 @@ def assign_groups(items: list[Item], cfg: dict | None = None) -> dict[str, str]:
             result[it.id] = max(hit, key=lambda c: len(c[2]))[1]
 
     sizes = Counter([*result.values(), *(g for more in also.values() for g in more)])
-    out = Groups({k: v for k, v in result.items() if sizes[v] >= min_items})
+    named_firm = {c[1] for c in clusters if c[0]} if single else set()
+    out = Groups({k: v for k, v in result.items() if sizes[v] >= min_items or v in named_firm})
     out.also = {k: big for k, more in also.items() if k in out and (big := [g for g in more if sizes[g] >= min_items])}
     return out

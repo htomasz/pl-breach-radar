@@ -147,6 +147,7 @@ firm_region:
   Bank of Maharashtra: zagranica
   Caixa Geral de Depositos (CGD): zagranica
   Redsys: zagranica
+  TableOnline: polska             # Finlandia i Estonia, ale szeroko opisywane u nas: ma być widać od razu
 
 # Jakie dane wyciekły: gdy tytuł i opis o tym nie mówią, radar otwiera artykuł, czyta jego początek i pyta AI
 # o rodzaje danych (docs/klasyfikacja-ai.md). Zapisuje tylko wynik, nigdy tekst artykułu. Wymaga włączonego AI.
@@ -196,7 +197,7 @@ articles:
 # Grupowanie wpisów o tym samym podmiocie (np. Orlen) w zwijaną listę na stronie
 grouping:
   enabled: true
-  min_items: 2          # od ilu wpisów tworzyć grupę
+  min_items: 2          # od ilu wpisów tworzyć grupę (sprawa z nazwą firmy ma nagłówek już od jednego)
   stopwords: []         # słowa, które nie mają tworzyć grup, np. [Gawkowski]
   aliases:              # wymuszenie nazwy grupy (klucz: słowo z tytułu)
     vienna: Vienna Life
