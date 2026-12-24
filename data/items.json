@@ -1,5 +1,115 @@
 [
  {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Fałszywe rachunki i próby wyłudzeń po cyberataku. Tauron apeluje o ostrożność",
+  "url": "https://businessinsider.com.pl/firmy/cyberatak-na-tauron-klienci-zagrozeni-wyludzeniem-kredytu-i-oszustwami/g303nr8",
+  "published": "2026-12-24T08:43:04+00:00",
+  "summary": "Próby wyłudzenia kredytów, fałszywe wezwania do zapłaty rachunków, a nawet nieuprawniony dostęp do informacji o stanie zdrowia. To niektóre z zagrożeń, przed którymi Tauron ostrzega swoich klientów po cyberataku z 17 grudnia. Koncern energetyczny rozpoczął rozsyłanie zawiadomień do osób, których dane zostały objęte naruszeniem.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "zdrowie"
+    ]
+   }
+  },
+  "id": "200fb7da66e006fd",
+  "first_seen": "2026-12-24T09:06:59+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wielki wyciek danych. Tauron pisze do klientów, co może się stać",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRVliTFN2MUU0UTFlOWU1WHBjMlp6SEdDNW5qVFk0NzdtbjFSbXdKRTU5VFUwbXF3djFtRWpHR3pmUUdqWUh2cUZ5blkxZ2ZxamdoUW1tQ0FXdTNnMV9DaG1hb2lTX0FmLUVKQnJvR1Ftb2Jkcm8xYk9zbkZsdG9Pd2xWX0lLdDk2QnlxNTRubnplaTZFT0l5cHItLW5PVUp5dnJkeG1QMXlFR2JNWGxqVUgwTjJqYlUz?oc=5",
+  "published": "2026-12-24T08:04:43+00:00",
+  "summary": "via Money.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "dc888fc85e7f3873",
+  "first_seen": "2026-12-24T09:06:47+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Klienci Tauronu otrzymują ważne wiadomości. Wyciek danych po cyberataku",
+  "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQW1hOFpRQW50Ym56cU5Ed3JZdzNITW5mbUwtN2lnNzBkSkVGSTdHWXZ1M1VvYzlhZ0o5ZXA2TFBNeE9uZ1FtNDV6U0ZTMFRWdHhMUV9oTDdxUTk5OVhnZ2tZdmVmOUs5bmM2ZU9xQi1oNFNuVkYyOERVTWw3d1hyMHlDc0tlRURQSWNmUVZiWFZBWGw0VThDRGF3?oc=5",
+  "published": "2026-12-24T08:00:34+00:00",
+  "summary": "via Beskidzka24.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "c7d4e6f3ac7ec5f5",
+  "first_seen": "2026-12-24T09:06:47+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w Tauronie, klienci dostają ostrzeżenia. W tle widmo gigantycznej kary UODO - Bielsko",
+  "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPc09wZnVneFVJaEtqb1pPVDBpZmpPOVJrVWZwWWJnZnpqdlFLWllkUkhDWDFEQ3hrOUFWSUhGam1FbE5jd0FjcnFHUjZEbVNsNTdUMGk0aEF1SzU5Q1Z4SFI3b0dhVkpES0ZQaDJabjZuU2NqT0NHOGhaNXVNQ01oMTVRWGhDdXQydFgxUWxkWnpGWm85VHFlNmlyYy1yMWxuQVdwR1R5OXdqZy1Ba3lYZ1VzcUdiSjlLNmNLYVJBQ1RNd05GbTR3bm9n?oc=5",
+  "published": "2026-12-24T08:00:00+00:00",
+  "summary": "via Biała. Najpopularniejszy portal regionalny.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "ba4e378c1b6bd410",
+  "first_seen": "2026-12-24T09:06:47+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na TAURON tuż przed świętami. Dane osobowe klientów zagrożone, w tym numery PESEL",
