@@ -1421,17 +1421,17 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "b143c79311250106"
+     "2b09135f29d58107"
     ],
-    "people": 1600000
+    "prob": true
    }
   },
   "id": "b143c79311250106",
