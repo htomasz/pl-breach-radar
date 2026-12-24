@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Tauron wysyła ostrzeżenia po cyberataku. Spółka radzi klientom zastrzec PESEL",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQ3gtV2g3d2EzWUVmOGpxRm81ZlQ5N3pianNGR2NISlllYzM5WlF3ME8wYUxwZEg4ZVQ2WEpSeC1NN2tGRXdPVFpaM1NVMkR6Tjk5RnRGNWptOUFmM1dzOW9uNzFJa2ZvTllmNU8wN3NkSkU3QjRSdUlnUC10anV2cHdSYTNOb3JZa0xpR25pN0J5SDNDZzJ0WFlTQWtEcWFBWjAxUE1FRS1Jd2tLVmc?oc=5",
+  "published": "2026-12-24T07:01:45+00:00",
+  "summary": "via Next Gazeta.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "9ea3c1dc8044281c",
+  "first_seen": "2026-12-24T07:06:43+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "90 tys. zgłoszeń do UODO. Czy RODO nadąża za cyfryzacją gospodarki?",
