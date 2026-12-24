@@ -428,15 +428,25 @@ def _verification(cfg: dict | None) -> str:
                    if re.fullmatch(r"[A-Za-z0-9_-]{16,100}", code := str(seo.get(key) or "")))
 
 
-def stage(grp: list[Item], day: str) -> tuple[bool, str]:
+def _start(rated: list[tuple[Item, dict]], state: dict[str, Item]) -> Item | None:
+    """Pierwszy wpis sprawy, którego nie ma wśród pokazanych. Przy kilku sprawach ta, o której jest najwięcej wpisów,
+    a przy remisie najnowsza: lepiej pokazać starą sprawę na wierzchu, niż schować nową."""
+    n = Counter(k for _, a in rated for k in a["cases"])
+    roots = [i for k in n if (i := state.get(k)) and k in ((i.extra.get("ai") or {}).get("cases") or [])]
+    return max(roots, key=lambda i: (n[i.id], i.published_dt), default=None)
+
+
+def stage(grp: list[Item], day: str, state: dict[str, Item] | None = None) -> tuple[bool, str]:
     """(na wierzchu dnia?, znacznik) dla wątku albo pojedynczego wpisu.
 
     Nowa jest sprawa, której pierwszy wpis jest z tego samego dnia albo z poprzedniego. Wcześniejsze sprawy i kary idą do
-    zwijanej części dnia. Wpis bez oceny, deklaracja z leak site'u i wszystko niepewne zostaje na wierzchu."""
+    zwijanej części dnia. Wpis bez oceny, deklaracja z leak site'u i wszystko niepewne zostaje na wierzchu.
+    state: wszystkie wpisy {id: wpis}, także powtórki. Pierwszy wpis sprawy bywa powtórką z Google News, zamiast której
+    strona pokazuje wersję prosto z serwisu; początek sprawy bierzemy wtedy stąd."""
     rated = [(i, a) for i in grp if i.kind == "news" and (a := i.extra.get("ai") or {}).get("cases")]
     if len(rated) < len(grp):
         return True, ""
-    root = next((i for i, a in rated if i.id in a["cases"]), None)
+    root = next((i for i, a in rated if i.id in a["cases"]), None) or _start(rated, state or {})
     typ = root.extra["ai"].get("typ") if root else ""
     if typ == "kara" or all(a.get("typ") == "kara" for _, a in rated):
         return False, "kara"
@@ -462,7 +472,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     sources_cfg = ctx.get("sources") or []
     status = ctx.get("status") or {}
     # heatmapa i panel ransomware: cały stan, także gdy max_items przytnie listę
-    state = unique([i for i in ctx.get("state") or items if not hidden(i, ctx.get("hide") or ())])
+    everything = {i.id: i for i in ctx.get("state") or items}
+    state = unique([i for i in everything.values() if not hidden(i, ctx.get("hide") or ())])
     sev = {i.id: item_severity(i, sev_cfg) for i in items}
     names = sector_names(ctx.get("sectors"))
     sectors = assign_sectors(items, ctx.get("sectors"), ctx.get("firms"), groups)
@@ -508,12 +519,12 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         rows = days.setdefault(day, ([], []))
         mine = threads_of(i, groups)
         if not mine:
-            top, badge = stage([i], day)
+            top, badge = stage([i], day, everything)
             rows[not top].append(art(i, badge=badge))
         for g in mine:
             if g not in done:
                 done.add(g)
-                top, badge = stage(members[g], day)
+                top, badge = stage(members[g], day, everything)
                 rows[not top].append(thread(g, badge))
     days = {d: r for d, r in days.items() if any(r)}
 

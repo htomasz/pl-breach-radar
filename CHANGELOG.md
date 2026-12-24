@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Nowa sprawa, która zaczęła się od wpisu z Google News, nie trafia już do „wcześniejszych spraw”, gdy ten sam artykuł przyjdzie też prosto z serwisu.
 - 9 nowych źródeł RSS (Interia Biznes, Next Gazeta.pl, MANAGER+, Fakt, Onet, Newsmax Polska, ITHardware, Zero.pl, XYZ). Do tej pory ich teksty przychodziły tylko z Google News, bez opisu.
 - Wpis bez nazwy firmy trafia do znanej sprawy, gdy w ciągu 5 dni łączy je ta sama charakterystyczna liczba („1700 restauracji”). Okrągłe liczby i kwoty się nie liczą.
 - Nowy wzór pytania do AI (`radar/form.py`): AI tylko przepisuje fakty z tekstu, a o tym, czy to nowa sprawa, decyduje kod. Poprzedni wzór wraca po ustawieniu `ai.pattern: 1`. Actions → ocena AI mierzy wybrany wzór albo oba na tych samych wpisach.

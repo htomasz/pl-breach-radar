@@ -318,6 +318,31 @@ def test_case_from_yesterday_is_still_new_and_older_shows_its_start(tmp_path):
     assert stage([_i("bez oceny")], day)[0] and stage([_i("b", typ="dalej", root=TAURON)], day)[1] == "dalszy ciąg"
 
 
+@pytest.mark.parametrize("days,later", [(0.1, False), (4, True)])
+def test_case_that_began_with_a_google_news_copy_keeps_its_start(tmp_path, days, later):
+    """Pierwszy był wpis z Google News, a strona pokazuje ten sam artykuł prosto z serwisu."""
+    from radar.dedup import unique
+    title = "Wyciek danych milionów klientów. Kolejna sieć sklepów potwierdziła włamanie"
+    google = _i(title, days, "via Gazeta", src="googlenews", typ="wyciek", firm="Coop")
+    google.url = "https://news.google.com/rss/articles/x"
+    direct = _i(title, days, "Opis", src="gazeta", typ="wyciek", firm="Coop", root=google)
+    everything = [google, direct]
+    if later:
+        everything.insert(0, _i("Coop: nowe fakty", 0, typ="dalej", firm="Coop", root=google))
+    shown = unique(everything)
+    assert google not in shown and direct in shown
+    render_all(shown, tmp_path, groups=assign_groups(everything, {}, single=True).only(shown), ctx={"state": everything})
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "dalszy ciąg</span>" not in html
+    assert ('<details class="later">' in html) == later and (f"od {google.published_dt:%d.%m}" in html) == later
+
+
+def test_missing_start_never_hides_a_newer_case():
+    from radar.render import stage
+    both = _i("Tauron i KIR", typ="dalej", root=[TAURON, KIR])
+    assert stage([both], f"{NOW:%Y-%m-%d}", {i.id: i for i in KNOWN}) == (True, "")
+
+
 # ── początek artykułu i wrogie teksty ─────────────
 
 def test_article_opening_only_for_entries_without_description_from_allowed_sites():
