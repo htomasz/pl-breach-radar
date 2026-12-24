@@ -1,5 +1,59 @@
 [
  {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Wyciek danych ❌ kart płatniczych ze sklepu Flexispot (numer / data ważności / CVV).",
+  "url": "https://sekurak.pl/wyciek-danych-%e2%9d%8c-kart-platniczych-ze-sklepu-flexispot-numer-data-waznosci-cvv/",
+  "published": "2026-12-24T13:25:24+00:00",
+  "summary": "W skrócie: ktoś włamał się do sklepu i zainstalował złośliwe oprogramowanie kradnące dane kart podczas płatności. Sklep informuje: Wykryliśmy nieautoryzowaną zmianę konfiguracji na stronie realizacji zamówienia (checkout) w naszym sklepie internetowym flexispot[.]pl. W wyniku tego zdarzenia istnieje możliwość, że osoby nieuprawnione uzyskały dostęp do danych wprowadzanych podczas procesu płatnośc…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Flexispot",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "67a5847f38bf3053"
+    ]
+   }
+  },
+  "id": "67a5847f38bf3053",
+  "first_seen": "2026-12-24T14:24:38+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w Tauronie. Nawet milion klientów mogło paść ofiarą hakerów",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNUdXaExtUzJIRE12QjVQS3dLbWVnMDhLbWpXbnk0T2cxbVFtX05VYUdjbklvQlFLWWZvU0tzOE9RTHU5ZU1Nb3Job3BLNVp6Q0llVllWUHVHaEt6Z0JWb1BhRTZ0MnU1X3VkN19MUDBrbHBPLWxNWElqWm8wNExhYjFVM1l2aXdSeFd3eURFdmJ5Zi1ieG1tTkdUUnBkZXlTQmRUcGhFa2ppSFh4UVFRMXVB?oc=5",
+  "published": "2026-12-24T13:10:56+00:00",
+  "summary": "via salon24.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "86380eb4d8425cf8",
+  "first_seen": "2026-12-24T14:24:45+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "30 mln zł kary dla ALAB. UODO pokazuje, dlaczego same audyty nie chronią firmy",

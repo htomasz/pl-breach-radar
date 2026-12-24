@@ -232,6 +232,12 @@
    "v": 3,
    "region": "pl"
   },
+  "flexispot": {
+   "name": "Flexispot",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "fnatic": {
    "name": "Fnatic",
    "sector": "media",
