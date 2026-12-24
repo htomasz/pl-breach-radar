@@ -221,6 +221,42 @@ def test_threads_follow_cases_not_only_names():
     assert {g[items[3].id], *g.also[items[3].id]} == {f"Orlen ({ORLEN.published_dt:%d.%m})", "Tauron"}
 
 
+def test_wrong_case_number_is_corrected_by_the_title_and_the_amount():
+    alab = _i("29 994 426 zł kary z RODO dla ALAB Laboratoria", 3, typ="kara", firm="ALAB")
+    known = [*KNOWN, alab]
+    a = _ask(_i("ALAB ma zapłacić 30 mln zł kary. Spółka odpiera zarzuty"), "DALEJ | {Tauron}", known)
+    assert (a["cases"], a["firm"], a.get("prob")) == ([alab.id], "ALAB", None)
+    for line in ("DALEJ | -", "KARA | -"):
+        a = _ask(_i("Niemal 30 mln zł kary dla sieci laboratoriów"), line, known)
+        assert (a["cases"], a["firm"], a["prob"]) == ([alab.id], None, True)          # ta sama kwota: prawdopodobnie ta sprawa
+    for title in ("Niemal 20 mln zł kary dla sieci laboratoriów", "Bramex dostał 30 mln zł kary", "Firma straciła 30 mln zł"):
+        it = _i(title)
+        assert _ask(it, "DALEJ | -", known)["cases"] == [it.id], title
+
+
+def test_follow_up_put_aside_keeps_its_firm():
+    it = _i("Okup za dane klientów eToro", 0)
+    a = _ask(it, "DALEJ | {Tauron}=eToro")
+    assert (a["cases"], a["firm"]) == ([it.id], "eToro")
+
+
+def test_event_called_nothing_stays_visible():
+    for title, want in (("Gigantyczny wyciek danych! Hakerzy przejęli wrażliwe informacje", False),
+                        ("Zamiast gier wirus. Jedna ze stron z ROM-ami została zhakowana", False),
+                        ("Rekomendacje dla spółek po cyberatakach", False), ("Cyberataki będą droższe. Jak się chronić?", True)):
+        it = _i(title)
+        it.extra["ai"] = _ask(it, "NIE")
+        assert ai.hidden(it, ("poradnik", "reklama", "inne")) is want, title
+
+
+def test_evaluation_counts_twins_as_rated():
+    from radar import evaluate
+    rows = [r for r in evaluate.load() if "faktura.pl Dane z kilkunastu" in r[0].title]
+    assert evaluate.measure(rows, {"enabled": True}, None) == len(evaluate.asked(rows)) == 1      # bez pytania AI
+    total, wrong = evaluate.score(rows)
+    assert total["typ"] == (1, 1) and not wrong
+
+
 def test_name_from_the_lead_becomes_the_case_header():
     root = _i("Wyciekły dane klientów restauracji", 0.2, typ="wyciek")
     it = _i("Oszuści żądają pieniędzy od klientów restauracji", 0.1, "Z bazy platformy StolikOnline wyciekły dane klientów restauracji.")

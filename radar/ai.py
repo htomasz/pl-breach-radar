@@ -197,11 +197,16 @@ def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: s
             return _verdict("kara", "inne", [c.key for c in named], firm or named[0].firm, data, "ai")
         if found and not found[0].firm and not cases.strangers(title, found):       # „lekarz ukarany”: sprawa bez nazwy
             return _verdict("kara", "inne", [found[0].key], None, data, "ai", True)
+        if not names and (same := cases.same_penalty(i)):       # „30 mln zł kary dla sieci laboratoriów”: ta sama kwota co ALAB
+            return _verdict("kara", "inne", [same.key], None, data, "ai", True)
         return _verdict("kara", "inne", [i.id], firm, data, "ai")
 
     if a.typ == "dalej":
         found = list((shown or mine).values())
         if named := cases.mentions(text_of(i, lead), found):
+            return _follow(i, named, data, "ai", a.prob)
+        # model wskazał złą sprawę, ale tytuł sam wymienia znaną i żadnej obcej: „ALAB ma zapłacić 30 mln zł”
+        if (named := cases.named(title, when, cases.ACTIVE)) and not cases.strangers(title, named):
             return _follow(i, named, data, "ai", a.prob)
         first = found[0] if found else None
         if first and not first.firm and names:                  # sprawa bez nazwy właśnie ją dostała
@@ -209,6 +214,8 @@ def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: s
         # bez nazwy we wpisie: tylko sprawa, którą sam kod uważa za podobną, i bez obcej nazwy w tytule
         if first and first in cases.similar(i, lead) and not cases.strangers(title, found):
             return _follow(i, [first], data, "ai", prob=True)
+        if not names and (same := cases.same_penalty(i)):
+            return _follow(i, [same], data, "ai", prob=True)
         stats["osobno"] += 1        # brak sprawy albo w tytule stoi obca nazwa
         return _verdict("dalej", attack_type("dalej", _source_text(i)), [i.id], firm, data, "ai")
 
@@ -617,7 +624,9 @@ _ATTACK = re.compile(r"cyberatak|cybernapad|ransomware|\batak\w* hakersk|\bhaker
                      r"|wyciek\w* danych|wyciekły dane|kradzież\w* danych|kradzieży danych|wykrad\w+ dan", re.I)
 # coś się stało, a nie „co by było, gdyby”: „wyciekły dane z…”, „kolejny cyberatak”, „cyberataki na koncerny”
 _HAPPENED = re.compile(r"wyciekły dane|wykradziono|skradziono|zhakowano|\bkolejn\w+ (cyberatak|wyciek|atak)"
-                       r"|\bcyberatak\w* na \w", re.I)
+                       r"|\bcyberatak\w* na \w|\bpo cyberatak(u|ach)\b"
+                       r"|\b(hakerz\w+|cyberprzestępc\w+|przestępc\w+|sprawc\w+) (przejęli|wykradli|ukradli|skradli|zdobyli|zaatakowali|włamali|uderzyli)"
+                       r"|\bzosta(ł[aoy]?|li|ły) (zhakowan|zaatakowan)|\bpad(ł[aoy]?|li|ły) ofiarą", re.I)
 
 
 def _doubtful(i: Item, a: dict, victims: tuple = ()) -> bool:

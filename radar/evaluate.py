@@ -77,7 +77,8 @@ def measure(rows: list[tuple[Item, dict]], cfg: dict, session, stats: Counter | 
     stats, done = Counter() if stats is None else stats, 0
     size = max(1, min(int(cfg.get("batch", 15)), 25))
     for batch, before in parts(rows, size):
-        done += ai.classify_items(batch, {**cfg, "max_per_run": size}, session, rated=before, stats=stats, rules=False)
+        ai.classify_items(batch, {**cfg, "max_per_run": size}, session, rated=before, stats=stats, rules=False)
+        done += sum(bool(i.extra.get("ai")) for i in batch)     # razem z bliźniakami, które przepisały gotową ocenę
         if stats["przerwane"]:
             break
     return done
@@ -91,7 +92,9 @@ def check(it: Item, gold: dict) -> dict[str, bool]:
     """Które pola się zgadzają. „nowe widoczne” to najważniejsza miara: nowy wyciek nie może zniknąć ani trafić pod cudzą
     sprawę. Osobno „powtórki zwinięte”: dalszy ciąg rozpoznany jako dalszy ciąg właściwej sprawy."""
     a, typ = it.extra.get("ai") or {}, gold["typ"]
-    out = {"typ": a.get("typ") == typ}
+    # bliźniak pierwszego wpisu sprawy (ten sam artykuł w Google News) przepisuje jego ocenę, więc ma typ początku sprawy
+    copied = typ == "dalej" and a.get("typ") in ("wyciek", "atak") and it.id not in (a.get("cases") or [it.id])
+    out = {"typ": a.get("typ") == typ or copied and a["cases"] == gold["sprawy"]}
     new = typ in ("wyciek", "atak")
     if new:
         out["nowe widoczne"] = a.get("typ") in ("wyciek", "atak") or a.get("cases") == [it.id]

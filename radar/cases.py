@@ -36,6 +36,20 @@ _EVENT = re.compile(r"atak|wyci[eę]k|wykrad|skradz|kradzie|włama|hake|haker|zh
 _COMMON = re.compile(r"(cyber)?(atak|napad|incyden|przestep|bezpiecz)|wycie[kc]|haker|zhak|zhac|wlaman|kradzie|narusz|okup")
 
 
+_MONEY = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0]\d{3})+|\d{1,6}(?:,\d{1,3})?)\s*(tys\w*\.?|mln|milion\w*)?\s*(zł|euro)", re.I)
+
+
+def amounts(text: str) -> list[tuple[float, str]]:
+    """„29 994 426 zł”, „30 mln zł” → [(29994426, zł), (30000000, zł)]. Kwoty poniżej tysiąca pomijamy: bywają przypadkowe."""
+    out = []
+    for n, unit, cur in _MONEY.findall(text):
+        value = float(re.sub(r"\s", "", n).replace(",", "."))
+        value *= 1000 if unit.lower().startswith("tys") else 1_000_000 if unit else 1
+        if value >= 1000:
+            out.append((value, cur.lower()))
+    return out
+
+
 def clip(s: str | None, limit: int = 300) -> str:
     s = (s or "").strip()
     # Hacker News („Article URL: …”) i Google News („via Wydawca”) nie mają prawdziwego opisu
@@ -250,6 +264,15 @@ class Cases:
             return None
         return hits
 
+    def same_penalty(self, i: Item) -> Case | None:
+        """Bieżąca sprawa kary o tej samej kwocie (do 1%), gdy pasuje dokładnie jedna, a tytuł nie ma obcej nazwy."""
+        text = f"{i.title[:300]} {clip(i.summary)}"
+        if not PENALTY.search(text) or not (mine := amounts(text)):
+            return None
+        hits = [c for c in self.all.values() if c.typ == "kara" and -SAME_WAVE <= i.published_dt - c.last <= ACTIVE
+                and any(cur == k and abs(a - b) <= 0.01 * b for x in c.items for b, k in amounts(x.title[:300]) for a, cur in mine)]
+        return hits[0] if len(hits) == 1 and not self.strangers(i.title[:300], hits) else None
+
     # ── podpowiedzi dla AI ──
 
     def similar(self, i: Item, lead: str = "", limit: int = 3) -> list[Case]:
@@ -277,7 +300,7 @@ PLACES = ("Polska", "Polacy", "Polak", "Polskie", "Rosja", "Rosjanie", "Litwa", 
 
 # zwykłe słowa, od których zaczynają się tytuły i drugie zdania (po fold); przejrzane ręcznie na 517 tytułach z 2026-12-22
 STARTS = frozenset("""
-algorytm beda bezplatne brytyjski chinska dodatkowe donald dotyczyl drastyczny duzy eksperci ekspert ekspertka final gigant
+algorytm beda spolka spolki bezplatne brytyjski chinska dodatkowe donald dotyczyl drastyczny duzy eksperci ekspert ekspertka final gigant
 gigantyczny gielda grozny ile imiona klienci kolejni lawina lawinowy lepiej lekarz listonosze mam mamy masz ministerstwo mozesz
 mozliwy nadchodzi nagrywal najnowsze najpierw najpowazniejsze nasilaja nastepstwo niemal nieoficjalnie nieudzielanie
 niezidentyfikowane nieznana nowosci odwolano ogromny pelne pendrive phishing pierwsza piloci pobrano podano pojawila policja polscy

@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- „Ocena AI” nie kończy się już błędem, gdy wszystkie wpisy są ocenione: liczy też te, które przepisały ocenę bliźniaka.
+- Nowe zdarzenie, które AI uznało za nieistotne, zostaje na liście, gdy tytuł mówi, że ktoś przejął dane albo że stronę zhakowano. Zły numer sprawy od AI poprawia nazwa znanej firmy w tytule, a karę bez nazwy łączy ze sprawą ta sama kwota.
 - Nazwa firmy jako nagłówek także wtedy, gdy o sprawie jest dopiero jeden wpis (Coop, Flexispot).
 - AI szuka nazwy firmy w całym opisie i na początku artykułu, a nie tylko w tytule, i dopisuje ją do sprawy, która była bez nazwy (TableOnline).
 - Porównanie modeli AI nie traci prób, gdy Cloudflare odmówi z powodu limitu, i rusza od nowa. Dziennik AI pokazuje tylko pytania o artykuły i firmy.

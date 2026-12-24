@@ -82,9 +82,9 @@ Dokładnie jedna linia na każdy nowy wpis, w tej samej kolejności, i nic poza 
 numer wpisu | KOD | kto | dane
 
 kto:
-- DALEJ: numer sprawy (S3), kilka po przecinku (S1,S2) albo numer wcześniejszego nowego wpisu (W2). Niepewne: S3?. \
-Sprawa jest „bez nazwy”, a wpis podaje ofiarę choćby raz, \
-także tylko w A: zawsze dopisz nazwę, S3=Nazwa (dla nowego wpisu: W2=Nazwa).
+- DALEJ: numer sprawy i nazwa ofiary z wpisu (S3=Nazwa), a gdy wpis jej nie podaje, sam numer (S3); kilka po przecinku (S1,S2) albo numer wcześniejszego nowego wpisu (W2). Niepewne: S3?. \
+Dla nowego wpisu tak samo: W2=Nazwa. \
+Nazwę przepisz także wtedy, gdy pada tylko w A, a sprawa była dotąd „bez nazwy”.
 - WYCIEK, ATAK, KARA: ofiara w mianowniku, przepisana z wpisu („Zefiria”, nie „Zefirii”). Kilka równorzędnych po przecinku. \
 KARA za sprawę z listy: jej numer. \
 Nazwy szukaj w T, O i całym A, bo tytuł często ją pomija. Zwykle stoi po słowie „firma”, „sklep”, „sieć”, „platforma”, „serwis”, \
@@ -131,9 +131,9 @@ T: Popularny sklep z butami przeprasza klientów
 A: O wycieku pisaliśmy rano. Sklep Butolandia potwierdził, że chodzi o niego."""
 
 _EXAMPLE_OUT = """\
-W1 | DALEJ | S1
+W1 | DALEJ | S1=Zefiria
 W2 | WYCIEK | Medora | pesel
-W3 | DALEJ | W2 | adres
+W3 | DALEJ | W2=Medora | adres
 W4 | DALEJ | S2=Lekarnia
 W5 | WYCIEK | -
 W6 | DALEJ | S3,S1
