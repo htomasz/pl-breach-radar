@@ -1,5 +1,48 @@
 [
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa. Trwa sprawdzanie, czy doszło do wycieku danych",
+  "url": "https://managerplus.pl/incydent-cyberbezpieczenstwa-urzad-miasta-krakowa-84376",
+  "published": "2026-12-24T19:50:00+00:00",
+  "summary": "W Wigilię wykryto incydent cyberbezpieczeństwa w krakowskim magistracie. Ograniczono dostęp do aplikacji mKraków i portalu Open Data. Służby informatyczne miasta ustalają skalę zdarzenia oraz sprawdzają, czy doszło do wycieku danych osobowych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "b7653004c98e91f1",
+  "first_seen": "2026-12-24T19:51:38+00:00"
+ },
+ {
+  "source": "reported",
+  "source_name": "Zgłoszone",
+  "title": "Urząd Miasta Krakowa: incydent cyberbezpieczeństwa, część e-usług wyłączona",
+  "url": "https://wiadomosci.onet.pl/krakow/incydent-cyberbezpieczenstwa-w-krakowie-zostala-poinformowana-nask/1c9vtt9",
+  "published": "2026-12-24T18:05:00+00:00",
+  "summary": "Wykryty 24.12 incydent w miejskiej infrastrukturze IT. Magistrat ograniczył część e-usług: nie działają m.in. Karta Krakowska, karty KKR3+ oraz bilety okresowe i rozkłady jazdy w mKraków. Powiadomiono CSIRT NASK. Trwa ustalanie, czy naruszono dane osobowe, na razie urząd tego nie potwierdził. Incydent: 2026-12-24. Źródło: Onet.",
+  "kind": "reported",
+  "extra": {
+   "domain": "krakow.pl",
+   "severity_override": null,
+   "file": "2026-12-24-urzad-miasta-krakowa.yaml",
+   "data_leaked": []
+  },
+  "id": "rep-2026-12-24-urzad-miasta-krakowa",
+  "first_seen": "2026-12-24T19:51:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "IKEA potwierdza wyciek danych klientów. Wyjaśniamy konsekwencje",
