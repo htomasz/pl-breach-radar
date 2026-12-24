@@ -78,6 +78,41 @@
   "first_seen": "2026-12-24T18:16:54+00:00"
  },
  {
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
+  "title": "CCIJP — 84 944 kont",
+  "url": "https://haveibeenpwned.com/Breach/CCIJP",
+  "published": "2026-12-24T16:26:38+00:00",
+  "summary": "Domena: ccijp.fr · Wyciek z: 2026-12-21 · Dates of birth, Email addresses, Genders, Names, Nationalities, Phone numbers, Photos, Physical addresses, Places of birth",
+  "kind": "news",
+  "extra": {
+   "domain": "ccijp.fr",
+   "pwn_count": 84944,
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "CCIJP",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "ai",
+    "cases": [
+     "6885bf8c5aa81b8b"
+    ],
+    "people": 84944
+   }
+  },
+  "id": "6885bf8c5aa81b8b",
+  "first_seen": "2026-12-24T19:12:26+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych z 1700 restauracji. Hakerzy znaleźli nowy sposób na wyłudzenie pieniędzy od gości",

@@ -124,6 +124,12 @@
    "v": 3,
    "region": "pl"
   },
+  "ccijp": {
+   "name": "CCIJP",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
   "cisco": {
    "name": "Cisco",
    "sector": "it",
