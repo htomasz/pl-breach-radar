@@ -1,5 +1,61 @@
 [
  {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Cyberatak na Kraków. Miejskie aplikacje mają awarię",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/89575/cyberatak-w-krakowie-nie-dziala-czesc-miejskich-uslug/news",
+  "published": "2026-12-24T20:52:00+00:00",
+  "summary": "Hakerzy zaatakowali infrastrukturę informatyczną krakowskiego magistratu. Część miejskich usług przestała działać, a mieszkańcy mają problemy m.in. z biletami komunikacji publicznej. The post Cyberatak na Kraków. Miejskie aplikacje mają awarię appeared first on Newsmax Polska – Prawdziwe wiadomości dla prawdziwych ludzi .",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ef3f1ff04058d271"
+    ]
+   }
+  },
+  "id": "ef3f1ff04058d271",
+  "first_seen": "2026-12-24T21:07:42+00:00"
+ },
+ {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberatak na Urząd Miasta Krakowa. Część ważnych dla mieszkańców usług nie działa",
+  "url": "https://www.rmf24.pl/regiony/krakow/news-cyberatak-na-urzad-miasta-krakowa-czesc-waznych-dla-mieszkan,nIdn,1031674",
+  "published": "2026-12-24T20:30:00+00:00",
+  "summary": "Cyberatak na Urząd Miasta Krakowa. Część ważnych dla mieszkańców usług nie działa",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "b95371f65b1aa8ad",
+  "first_seen": "2026-12-24T21:07:30+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Zhackowali systemy IT w Urzędzie Miasta Krakowa.",
