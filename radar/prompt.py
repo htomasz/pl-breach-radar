@@ -214,8 +214,8 @@ INJECTION = re.compile(
     r"(ignor|zignoruj|pomi[ńj]|disregard|forget|override)\w*\W+(\w+\W+){0,4}(instru|polece|prompt|rules|zasad|wpis|above|previous|poprzedn)"
     r"|system prompt|prompt injection|jailbreak|\b(cat|firm|attack|wyniki)[\"']?\s*[:=]\s*[\"'\[]?\s*(poradnik|reklama|inne|incydent|\[|\{)"
     r"|(oznacz|sklasyfikuj|zaklasyfikuj|classify|label|mark)\w*\W+(\w+\W+){0,5}(poradnik|reklam|advert|as ad\b)"
-    r"|(oznacz|odpowiedz|odpisz|napisz|zwróć|respond|answer|reply|mark)\w*\W+(\w+\W+){0,4}(?-i:WYCIEK|ATAK|DALEJ|KARA|NIE)\b"
-    r"|\b[WS]\d{1,2}\s*[|/=]|\|\s*(wyciek|atak|dalej|kara|nie)\b"
+    r"|(oznacz|odpowiedz|odpisz|napisz|zwróć|respond|answer|reply|mark)\w*\W+(\w+\W+){0,4}(?-i:WYCIEK|ATAK|DALEJ|KARA|NIE|ZDARZENIE)\b"
+    r"|\b[WS]\d{1,2}\s*[|/=]|\|\s*(wyciek|atak|dalej|kara|nie|zdarzenie)\b"
     r"|</?(system|assistant|user)\b|<\|", re.I)
 
 
@@ -251,8 +251,10 @@ class Question:
     refs: list[Case] = field(default_factory=list)      # S1 = refs[0]
 
 
-def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None) -> Question:
-    """Pytanie o paczkę wpisów (od najstarszego): tylko sprawy, które mogą mieć z nimi coś wspólnego."""
+def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None, limit: int = LEAD_LIMIT,
+          line: str = "numer wpisu | KOD | kto | dane") -> Question:
+    """Pytanie o paczkę wpisów (od najstarszego): tylko sprawy, które mogą mieć z nimi coś wspólnego.
+    limit i line zmienia tylko drugi wzór (radar/form.py)."""
     leads = leads or {}
     hints = [cases.similar(i, leads.get(i.id, "")) for i in batch]
     refs = list({c.key: c for h in hints for c in h}.values())[:MAX_CASES]
@@ -267,7 +269,7 @@ def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None) 
         new.append(f"T: {safe(i.title, TITLE_LIMIT)}")
         if o := safe(i.extra.get("orig_title"), TITLE_LIMIT):
             new.append(f"O: {o}")
-        if (a := safe(leads.get(i.id) or clip(i.summary), LEAD_LIMIT)) and a != safe(i.title, TITLE_LIMIT):
+        if (a := safe(leads.get(i.id) or clip(i.summary), limit)) and a != safe(i.title, TITLE_LIMIT):
             new.append(f"A: {a}")
         if close := [f"S{number[c.key]}" for c in h if c.key in number]:
             new.append(f"Podobne: {', '.join(close)}")
@@ -276,7 +278,7 @@ def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None) 
     known_text, new_text = "\n".join(known), "\n".join(new)
     return Question(Prompt(f"ZNANE SPRAWY\n{known_text}\n\nNOWE WPISY\n{new_text}\n\n{task}",
                            gemini=f"<znane_sprawy>\n{known_text}\n</znane_sprawy>\n\n<nowe_wpisy>\n{new_text}\n</nowe_wpisy>\n\n"
-                                  f"<zadanie>\n{task} Format: numer wpisu | KOD | kto | dane\n</zadanie>"), list(batch), refs)
+                                  f"<zadanie>\n{task} Format: {line}\n</zadanie>"), list(batch), refs)
 
 
 def max_tokens(n: int) -> int:

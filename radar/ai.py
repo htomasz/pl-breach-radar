@@ -511,14 +511,17 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
         i.extra.pop("ai_fail", None)
         cases.add(i)
 
+    form = cfg.get("_form") or prompt       # drugi wzór (radar/form.py) podaje tylko pomiar, radar/evaluate.py
+    settle = getattr(form, "resolve", resolve)
+
     if call is None and ask is not None:
         def call(q: prompt.Question):
-            return ask(prompt.SYSTEM, q.text, None, prompt.max_tokens(len(q.batch)))
+            return ask(form.SYSTEM, q.text, None, form.max_tokens(len(q.batch)))
 
     def send(batch: list[Item]) -> int | None:
         """Liczba ocenionych; None = AI nie odpowiada, reszta poczeka do następnego przebiegu (bez kar dla wpisów)."""
         leads = leads_of(batch) if leads_of else {}
-        q = prompt.build(batch, cases, leads)
+        q = form.build(batch, cases, leads)
         try:
             raw = call(q)
         except Exception as e:      # sieć, limit dzienny (429), zły token
@@ -529,7 +532,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
             note(batch, (), reason(e))
             return None
         try:
-            answers = prompt.parse(raw, len(batch), stats)
+            answers = form.parse(raw, len(batch), stats)
         except Exception as e:      # AI to dodatek, błąd nie blokuje zbierania
             stats["zły_format"] += 1
             log.warning("AI: zła odpowiedź (%s) dla paczki %d wpisów", type(e).__name__, len(batch))
@@ -537,7 +540,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
         ok = set()
         for n, i in enumerate(batch, 1):
             if n in answers:
-                save(i, resolve(i, answers[n], q, cases, leads.get(i.id, ""), stats))
+                save(i, settle(i, answers[n], q, cases, leads.get(i.id, ""), stats))
                 ok.add(i.id)
             else:
                 i.extra["ai_fail"] = i.extra.get("ai_fail", 0) + 1

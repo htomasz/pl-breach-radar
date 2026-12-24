@@ -2,38 +2,57 @@
 
     python -m radar.evaluate                        # model z config.yaml
     python -m radar.evaluate --model @cf/…/…        # inny model, bez zmiany ustawień radaru
-    python -m radar.evaluate --model gemini-3.5-flash-lite     # zapas (GEMINI_API_KEY, ok. 6 zapytań)
+    python -m radar.evaluate --model gemini-3.5-flash-lite     # zapas (GEMINI_API_KEY, ok. 7 zapytań)
+    python -m radar.evaluate --wzor 2               # drugi wzór pytania (radar/form.py); „oba” = jeden po drugim
 
 Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN (Gemini: GEMINI_API_KEY). Mierzy zawsze jeden model, bez reguł z radar/cases.py
-i bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów z dziennego limitu.
+i bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów na wzór z dziennego limitu.
 
 Wzorzec (oceny ustalił Claude 2026-12-22, ta sama praca co radar/ratings.json): wiersz z „historia” to wcześniejszy wpis,
 z którego powstaje lista znanych spraw; pozostałe wpisy ocenia model, a przed każdą paczką zna on poprawną historię.
+
+Dodatek (tests/ocena/opisy.json, z 2026-12-24): wpisy z nazwą ofiary dopiero w opisie i liczby osób. Ma osobne wyniki, a leży
+w osobnym pliku, bo zmiana wpisy.json uruchamia w radarze samoczynne porównanie modeli (radar/compare.py).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 
 import requests
 import yaml
 
-from . import ai, gemini
+from . import ai, form, gemini
 from .cases import text_of
 from .group import firm_key, split_firms
 from .models import Item
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLD = ROOT / "tests" / "ocena" / "wpisy.json"
+EXTRA = ROOT / "tests" / "ocena" / "opisy.json"
+PATTERNS = {"1": None, "2": form}       # None = wzór, na którym działa radar (radar/prompt.py)
 
 
 def load(path: Path = GOLD) -> list[tuple[Item, dict]]:
     """Wszystkie wiersze wzorca, od najstarszego. Wpisy do oceny to te bez „historia”."""
+    return _rows(json.loads(path.read_text(encoding="utf-8")))
+
+
+def load_extra() -> tuple[list[tuple[Item, dict]], dict]:
+    """(wiersze dodatku, dla których cały główny wzorzec jest historią; {id: ile osób})"""
+    extra = json.loads(EXTRA.read_text(encoding="utf-8"))
+    past = [{**g, "historia": True} for g in json.loads(GOLD.read_text(encoding="utf-8"))]
+    return _rows(past + extra["wpisy"]), extra["osoby"]
+
+
+def _rows(data: list[dict]) -> list[tuple[Item, dict]]:
     out = []
-    for g in json.loads(path.read_text(encoding="utf-8")):
+    for g in data:
         it = Item("ocena", g["z"], g["t"], f"https://example.org/{g['id']}", g["d"], summary=g.get("s", ""))
         it.id = g["id"]
         if g.get("o"):
@@ -131,10 +150,64 @@ def score(rows: list[tuple[Item, dict]]) -> tuple[dict[str, tuple[int, int]], li
     return {k: (a, b) for k, (a, b) in total.items()}, wrong
 
 
+def names_found(rows: list[tuple[Item, dict]]) -> tuple[int, int]:
+    """Dodatek: ile wpisów z nazwą ofiary w tekście dostało właściwą nazwę, także przy dalszym ciągu sprawy."""
+    todo = [(i, g) for i, g in asked(rows) if g.get("firma")]
+    return sum(_firms((i.extra.get("ai") or {}).get("firm")) in (_firms(g["firma"]), _firms(g.get("pelna") or g["firma"])) for i, g in todo), len(todo)
+
+
+def people_found(rows: list[tuple[Item, dict]], people: dict) -> tuple[int, int]:
+    """Ile razy liczba osób się zgadza; null we wzorcu = liczba we wpisie to pieniądze albo coś innego, ma zostać puste."""
+    todo = [(i, people[i.id]) for i, _ in asked(rows) if i.id in people]
+    return sum((i.extra.get("ai") or {}).get("people") in (want if isinstance(want, list) else [want]) for i, want in todo), len(todo)
+
+
+@dataclass
+class Result:
+    main: dict[str, tuple[int, int]]
+    extra: dict[str, tuple[int, int]]
+    wrong: list[str]
+    done: int
+    n: int
+    neurons: int
+
+
+def run(pattern: str, cfg: dict, session) -> Result:
+    """Jeden wzór na głównym zestawie i na dodatku. Główny idzie w tych samych paczkach co zawsze, żeby dało się go
+    porównać z wcześniejszymi pomiarami."""
+    usage: Counter = Counter()
+    cfg = {**cfg, "_form": PATTERNS[pattern], "_usage": usage}
+    rows, (more, people) = load(), load_extra()
+    done = measure(rows, cfg, session)
+    if done == len(asked(rows)):        # po odmowie nie pytamy dalej
+        done += measure(more, cfg, session)
+    (main, wrong), (extra, wrong2) = score(rows), score(more)
+    extra = {**extra, "nazwa z opisu": names_found(more)}
+    if pattern == "2":                  # pierwszy wzór o to nie pyta
+        a, b = people_found(rows, people), people_found(more, people)
+        extra["ile osób"] = (a[0] + b[0], a[1] + b[1])
+    return Result(main, extra, wrong + [f"[dodatek] {w}" for w in wrong2], done, len(asked(rows)) + len(asked(more)), round(usage["neurons"]))
+
+
+def table(results: dict[str, Result]) -> str:
+    """Tabela Markdown: wiersz = miara, kolumna = wzór."""
+    def cell(v: tuple[int, int] | None) -> str:
+        return f"{v[0]}/{v[1]} ({100 * v[0] / v[1]:.0f}%)" if v and v[1] else "nie pyta"
+
+    out = ["| | " + " | ".join(f"wzór {k}" for k in results) + " |", "|---" * (len(results) + 1) + "|"]
+    for part, title in (("main", ""), ("extra", "dodatek: ")):
+        for k in dict.fromkeys(k for r in results.values() for k in getattr(r, part)):
+            out.append(f"| {title}{k} | " + " | ".join(cell(getattr(r, part).get(k)) for r in results.values()) + " |")
+    out.append("| ocenione wpisy | " + " | ".join(f"{r.done}/{r.n}" for r in results.values()) + " |")
+    out.append("| neurony | " + " | ".join(str(r.neurons or "brak danych") for r in results.values()) + " |")
+    return "\n".join(out)
+
+
 def main() -> int:
     p = argparse.ArgumentParser(prog="radar.evaluate", description="Trafność AI na wpisach ocenionych ręcznie")
     p.add_argument("-c", "--config", default=str(ROOT / "config.yaml"))
     p.add_argument("--model", default="", help="model Workers AI, np. @cf/meta/llama-3.3-70b-instruct-fp8-fast")
+    p.add_argument("--wzor", default="1", choices=[*PATTERNS, "oba"], help="1 = obecny, 2 = nowy (radar/form.py)")
     a = p.parse_args()
     cfg = dict((yaml.safe_load(Path(a.config).read_text(encoding="utf-8")) or {}).get("ai") or {})
     cfg["enabled"] = True
@@ -146,17 +219,16 @@ def main() -> int:
     if ai.connect(cfg, requests.Session()) is None:
         print("Brak CF_ACCOUNT_ID / CF_AI_TOKEN (dla Gemini: GEMINI_API_KEY) albo zła nazwa modelu.")
         return 2
-    rows = load()
-    n_all = len(asked(rows))
-    done = measure(rows, cfg, requests.Session())
-    total, wrong = score(rows)
-    print(f"Model: {cfg.get('model') or ai.DEFAULT_MODEL}, wersja promptu: {ai.VERSION}")
-    print(f"Ocenione: {done} z {n_all}")
-    for k, (ok, n) in total.items():
-        print(f"{k:18} {ok:3} / {n:3}  ({100 * ok / n:.0f}%)")
-    print("\nPomyłki:" if wrong else "\nBez pomyłek.")
-    print("\n".join(f"- {w}" for w in wrong))
-    return 0 if done == n_all else 1
+    results = {k: run(k, cfg, requests.Session()) for k in (PATTERNS if a.wzor == "oba" else [a.wzor])}
+    head = f"Model: {cfg.get('model') or ai.DEFAULT_MODEL}, wersja ocen: {ai.VERSION}"
+    print(head, table(results), sep="\n\n")
+    for k, r in results.items():
+        print(f"\nWzór {k}, pomyłki:" if r.wrong else f"\nWzór {k}: bez pomyłek.")
+        print("\n".join(f"- {w}" for w in r.wrong))
+    if path := os.getenv("GITHUB_STEP_SUMMARY"):        # same liczby, bez tytułów z internetu
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"### Ocena AI\n\n{head}\n\n{table(results)}\n")
+    return 0 if all(r.done == r.n for r in results.values()) else 1
 
 
 if __name__ == "__main__":

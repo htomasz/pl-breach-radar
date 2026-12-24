@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Drugi wzór pytania do AI (`radar/form.py`) do testów: AI tylko przepisuje fakty z tekstu, a o tym, czy to nowa sprawa, decyduje kod. Actions → ocena AI mierzy wybrany wzór albo oba na tych samych wpisach. Radar nadal działa na pierwszym.
 - Statystyki („Liczba cyberataków na systemy AI wzrosła”) nie trafiają już na listę spraw.
 - „Ocena AI” nie kończy się już błędem, gdy wszystkie wpisy są ocenione: liczy też te, które przepisały ocenę bliźniaka.
 - Nowe zdarzenie, które AI uznało za nieistotne, zostaje na liście, gdy tytuł mówi, że ktoś przejął dane albo że stronę zhakowano. Zły numer sprawy od AI poprawia nazwa znanej firmy w tytule, a karę bez nazwy łączy ze sprawą ta sama kwota.
