@@ -1,5 +1,37 @@
 [
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Wyciekły dane klientów restauracji. Oszuści żądają pieniędzy",
+  "url": "https://tvn24.pl/biznes/tech/wyciek-danych-1-6-mln-klientow-w-finlandii-i-estonii-platforma-tableonline-ostrzega-przed-oszustwami-st9404041",
+  "published": "2026-12-24T09:06:03+00:00",
+  "summary": "Z bazy danych platformy TableOnline, umożliwiającej rezerwację stolików w restauracjach w Finlandii i Estonii, wyciekły dane ponad 1,6 miliona klientów. Wśród ujawnionych informacji znalazły się adresy e-mail, imiona i nazwiska, numery telefonów, a w niektórych przypadkach również daty urodzenia i adresy pocztowe.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "ai",
+    "cases": [
+     "2b09135f29d58107"
+    ],
+    "prob": true
+   }
+  },
+  "id": "1209ca10a15f04ff",
+  "first_seen": "2026-12-24T10:07:07+00:00"
+ },
+ {
   "source": "businessinsider-pl",
   "source_name": "Business Insider Polska",
   "title": "Fałszywe rachunki i próby wyłudzeń po cyberataku. Tauron apeluje o ostrożność",
@@ -328,6 +360,38 @@
   },
   "id": "b784579e9307be6b",
   "first_seen": "2026-12-24T04:07:21+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane klientów restauracji. Oszuści żądają pieniędzy",
+  "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUkU2Z0RQam00MGNnMlNwV3U2TFZOM0JoRDNhWk10RmtWQVhuX2xkN3dLTjB1djhmM3AxMjdjQk9KWFpIdFdLaW9PS0ZZaFF5cnJ5VDEzSXBXS2ZZbGhnQmtxVDAwREpZVFVQSFZQNEVxVDlXekhHMTZyZ2M0M0lQLUhDQTJYc0JIa2QyR2dCNjI1NDZHVS1KWno2Ykc4Q2tfNEFsQlRyVFVWN192OWVFQWhMS1Q4LUg2QjBlM0IxaGlTbmZ0N1lWV2tXSzVMY0RnNXNDcVBB?oc=5",
+  "published": "2026-12-23T21:51:00+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "ai",
+    "cases": [
+     "2b09135f29d58107"
+    ],
+    "prob": true
+   }
+  },
+  "id": "951a3e39b98f5658",
+  "first_seen": "2026-12-24T10:06:51+00:00"
  },
  {
   "source": "businessinsider-pl",
