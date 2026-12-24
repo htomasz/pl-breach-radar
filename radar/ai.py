@@ -42,7 +42,7 @@ import requests
 
 from . import prompt
 from .budget import LimitReached, neurons, tokens
-from .cases import AGAIN, SAME_WAVE, Case, Cases, clip as _clip, text_of
+from .cases import AGAIN, SAME_TRAITS, SAME_WAVE, Case, Cases, clip as _clip, text_of
 from .gemini import MODEL as GEMINI_MODEL, Gemini, GeminiError
 from .group import firm_key, fold, not_victim, same_word, split_firms
 from .journal import NO_KEYS, Journal
@@ -525,12 +525,38 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
         i.extra.pop("ai_fail", None)
         cases.add(i)
 
-    form = cfg.get("_form") or prompt       # drugi wzór (radar/form.py) podaje tylko pomiar, radar/evaluate.py
+    form = cfg.get("_form") or prompt
     settle = getattr(form, "resolve", resolve)
 
     if call is None and ask is not None:
         def call(q: prompt.Question):
             return ask(form.SYSTEM, q.text, None, form.max_tokens(len(q.batch)))
+
+    second = None       # drugi model pyta tylko o wpisy, które pierwszy chce ukryć
+    if ask and cfg.get("second") and cfg["second"] != (cfg.get("model") or DEFAULT_MODEL):
+        second = cloudflare({**cfg, "model": cfg["second"]}, session)
+
+    def look_again(batch: list[Item], answers: dict, leads: dict) -> dict[int, tuple]:
+        """{numer wpisu: (odpowiedź, pytanie)} od drugiego modelu dla wpisów z oceną NIE, gdy on widzi zdarzenie.
+        Bez odpowiedzi drugiego modelu zostaje ocena pierwszego."""
+        nonlocal second
+        doubt = [n for n, a in sorted(answers.items()) if a.typ == "nie"]
+        if not doubt or not second or getattr(cfg.get("_backup"), "primary", None):      # Cloudflare już dziś odmówił
+            return {}
+        few = [batch[n - 1] for n in doubt]
+        q = form.build(few, cases, {i.id: leads[i.id] for i in few if i.id in leads})
+        try:
+            got = form.parse(second(form.SYSTEM, q.text, None, form.max_tokens(len(few))), len(few), Counter())
+        except Exception as e:
+            log.warning("AI: drugi model nie odpowiedział (%s)", reason(e))
+            journal.record("drugie sprawdzenie", [i.title for i in few], [False] * len(few), reason(e))
+            second = None
+            return {}
+        journal.record("drugie sprawdzenie", [i.title for i in few], [n in got for n in range(1, len(few) + 1)], NO_ANSWER)
+        out = {doubt[n - 1]: (a, q) for n, a in got.items() if a.typ != "nie"}
+        stats["drugi_model_pytany"] += len(few)
+        stats["drugi_model_przywrócił"] += len(out)
+        return out
 
     def send(batch: list[Item]) -> int | None:
         """Liczba ocenionych; None = AI nie odpowiada, reszta poczeka do następnego przebiegu (bez kar dla wpisów)."""
@@ -551,14 +577,17 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
             stats["zły_format"] += 1
             log.warning("AI: zła odpowiedź (%s) dla paczki %d wpisów", type(e).__name__, len(batch))
             answers = {}
-        ok = set()
+        ok = {batch[n - 1].id for n in answers}
+        note(batch, ok, NO_ANSWER)
+        again = look_again(batch, answers, leads)
         for n, i in enumerate(batch, 1):
-            if n in answers:
+            if n in again:              # modele się różnią: wpis zostaje na liście, oznaczony jako niepewny
+                verdict = settle(i, again[n][0], again[n][1], cases, leads.get(i.id, ""), stats)
+                save(i, verdict if verdict["typ"] == "nie" else {**verdict, "unsure": True})
+            elif n in answers:
                 save(i, settle(i, answers[n], q, cases, leads.get(i.id, ""), stats))
-                ok.add(i.id)
             else:
                 i.extra["ai_fail"] = i.extra.get("ai_fail", 0) + 1
-        note(batch, ok, NO_ANSWER)
         stats["poprawne"] += len(ok)
         return len(ok)
 
@@ -594,6 +623,35 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     log.info("AI: diagnostyka %s", ", ".join(f"{k}={v}" for k, v in sorted(stats.items()) if v) or "-")
     log.info("AI: oceniono %d z %d wpisów", done, len(todo))
     return done
+
+
+def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
+    """Wpis bez nazwy ofiary, oceniony wcześniej osobno, dołącza do sprawy, która pasuje dopiero teraz: gdy nazwa firmy albo
+    szczegóły pojawiły się w późniejszych artykułach. Same reguły, bez pytania AI. Ręcznych ocen nie rusza."""
+    news = {i.id: i for i in [*rated, *items] if i.kind == "news" and (i.extra.get("ai") or {}).get("v") == VERSION}
+    cases = Cases(list(news.values()))
+    newest = max((i.published_dt for i in news.values()), default=None)
+    changed = []
+    for key, case in sorted(cases.all.items(), key=lambda c: c[1].first):
+        root = news.get(key)
+        if (not root or newest - root.published_dt > 2 * SAME_TRAITS or case.forms
+                or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] or x.extra["ai"]["typ"] == "kara"
+                       or x.id != key and not _same_article(x, root) for x in case.items)):
+            continue            # sprawa ma nazwę, inne artykuły albo ręczną ocenę
+        del cases.all[key]
+        found = cases.same_count(root) or cases.same_traits(root)
+        if not found:
+            cases.all[key] = case
+            continue
+        for x in case.items:
+            old = x.extra["ai"]
+            x.extra["ai"] = {**_follow(x, [found], list(old.get("data") or []), old["by"], prob=True),
+                             **{k: old[k] for k in ("people", "unsure") if k in old}}
+            found.add(x)
+            changed.append(x)
+    if changed:
+        log.info("AI: do znanych spraw dołączyło później %d wpisów", len(changed))
+    return changed
 
 
 def recheck_items(items: list[Item], cfg: dict, session: requests.Session, call=None) -> list[Item]:

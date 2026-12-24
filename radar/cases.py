@@ -19,9 +19,10 @@ from functools import lru_cache
 from .group import DEFAULT_STOP, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
-from .traits import COUNTRIES, body, kinds, offices, place_words, places
+from .traits import COUNTRIES, body, kinds, offices, phrases, place_words, places
 
 ACTIVE = timedelta(days=14)         # tyle od ostatniego wpisu sprawa jest „bieżąca”: podpowiadana i dopasowywana regułą
+RARE = 8                            # słowo z najwyżej tylu spraw może wskazywać sprawę (_same_phrase)
 REMEMBER = timedelta(days=365)      # starszą wskazujemy tylko wtedy, gdy jej nazwa jest we wpisie
 SAME_WAVE = timedelta(days=2)       # „kolejny atak” na tę samą firmę w dwa dni to jeszcze ta sama fala doniesień
 SAME_COUNT = timedelta(days=5)      # tyle dni ta sama charakterystyczna liczba wskazuje tę samą sprawę
@@ -223,6 +224,7 @@ class Cases:
         self.all: dict[str, Case] = {}
         self.common: set[str] = set()       # zwykłe słowa: występują małą literą
         self.stems: set[str] = set()
+        self._uses: dict[object, set[str]] = {}     # zwrot albo jego słowo → sprawy, w których padło
         for i in sorted((i for i in items if i.kind == "news"), key=lambda i: i.published_dt):
             self.add(i)
 
@@ -230,6 +232,10 @@ class Cases:
         plain = {fold(w) for w in _WORD.findall(_DOMAIN.sub(" ", f"{i.title[:300]} {clip(i.summary)}")) if w.islower()}
         self.common |= plain
         self.stems |= {stem(w) for w in plain if len(w) >= 5}
+        about = (i.extra.get("ai") or {}).get("cases") or [i.id]
+        for pair in phrases(facts_of(i)):
+            for what in (pair, *pair):
+                self._uses.setdefault(what, set()).update(about)
         for key in (i.extra.get("ai") or {}).get("cases") or []:
             self.all.setdefault(key, Case(key)).add(i)
 
@@ -350,9 +356,16 @@ class Cases:
              + bool((mine := self._special(text)) and mine & set().union(*map(self._special, theirs))))
         return bool((mine := offices(text)) and mine & set().union(*map(offices, theirs))), n, where
 
+    def _same_phrase(self, i: Item, c: Case) -> bool:
+        """Rzadki zwrot z tytułu („zapisy rozmów”), który padł tylko w tej sprawie. Oba słowa muszą być niecodzienne: zwykłe to
+        te, które powtarzają się w wielu sprawach radaru. Opis się nie liczy, bo powtarza zdania z innych komunikatów."""
+        mine, limit = phrases(i.title[:300]), max(RARE, len(self.all) // 20)
+        near = {p for x in c.items if x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_TRAITS for p in phrases(facts_of(x))}
+        return any(self._uses.get(p, set()) <= {c.key, i.id} and all(len(self._uses.get(w, ())) <= limit for w in p) for p in mine & near)
+
     def same_traits(self, i: Item) -> Case | None:
-        """Sprawa z ostatnich dni, którą wpis bez nazwy ofiary wskazuje cechami: ten sam urząd miasta („krakowski magistrat”)
-        albo co najmniej dwie z trzech: miejsce, charakterystyczna liczba, nazwa usługi. Samo miasto nie wystarcza.
+        """Sprawa z ostatnich dni, którą wpis bez nazwy ofiary wskazuje cechami: ten sam urząd miasta („krakowski magistrat”),
+        co najmniej dwie z trzech (miejsce, charakterystyczna liczba, nazwa usługi) albo rzadki zwrot. Samo miasto nie wystarcza.
 
         Wynik to zawsze „prawdopodobnie”. Wpis zostaje osobno, gdy pasują dwie sprawy, tytuł zapowiada coś nowego, wymienia
         obcą nazwę lub inne miejsce albo mowa o ofierze innego rodzaju (szpital, a nie urząd)."""
@@ -362,7 +375,7 @@ class Cases:
         hits = []
         for c in self.all.values():
             office, n, where = self._shared(i, c, text)
-            if (office or n >= 2) and (not (new := places(title) - where) or where and new <= COUNTRIES) and kinds(text) <= set().union(*map(kinds, [*(facts_of(x) for x in c.items), *c.forms])):
+            if (office or n >= 2 or self._same_phrase(i, c)) and (not (new := places(title) - where) or where and new <= COUNTRIES) and kinds(text) <= set().union(*map(kinds, [*(facts_of(x) for x in c.items), *c.forms])):
                 hits.append(c)
         return hits[0] if len(hits) == 1 and not self.strangers(title, hits, place_words(title)) else None
 

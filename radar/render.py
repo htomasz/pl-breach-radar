@@ -436,7 +436,16 @@ def _start(rated: list[tuple[Item, dict]], state: dict[str, Item]) -> Item | Non
     return max(roots, key=lambda i: (n[i.id], i.published_dt), default=None)
 
 
+UNSURE = "niepewne"
+
+
 def stage(grp: list[Item], day: str, state: dict[str, Item] | None = None) -> tuple[bool, str]:
+    """Miejsce i znacznik; „niepewne”, gdy dwa modele AI różnie oceniły każdy wpis sprawy."""
+    top, badge = _stage(grp, day, state)
+    return top, badge or (UNSURE if all((i.extra.get("ai") or {}).get("unsure") for i in grp) else "")
+
+
+def _stage(grp: list[Item], day: str, state: dict[str, Item] | None = None) -> tuple[bool, str]:
     """(na wierzchu dnia?, znacznik) dla wątku albo pojedynczego wpisu.
 
     Nowa jest sprawa, której pierwszy wpis jest z tego samego dnia albo z poprzedniego. Wcześniejsze sprawy i kary idą do
@@ -462,7 +471,8 @@ def stage(grp: list[Item], day: str, state: dict[str, Item] | None = None) -> tu
 
 
 def _stage_badge(text: str) -> str:
-    return f'<span class="stan">{escape(text)}</span>' if text else ""
+    why = ' title="Dwa modele AI oceniły to różnie: może nie chodzić o konkretny wyciek ani atak"' if text == UNSURE else ""
+    return f'<span class="stan"{why}>{escape(text)}</span>' if text else ""
 
 
 # ───────────────────────────── page ─────────────────────────────
@@ -493,7 +503,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     def in_thread(x: Item) -> str:
         """Znacznik wpisu w wątku: tylko to, czego nie mówi nagłówek."""
         a = x.extra.get("ai") or {}
-        return "prawdopodobnie ta sprawa" if a.get("prob") else "kara" if a.get("typ") == "kara" else ""
+        return "prawdopodobnie ta sprawa" if a.get("prob") else "kara" if a.get("typ") == "kara" else UNSURE if a.get("unsure") else ""
 
     def thread(g: str, badge: str) -> str:
         grp = members[g]

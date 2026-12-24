@@ -38,7 +38,7 @@ def measure(model: str, cfg: dict, budget: Budget, session: requests.Session, ro
     usage: Counter = Counter()
     stats: Counter = Counter()
     conf = {**cfg, "enabled": True, "model": model, "_budget": budget, "_backlog": True,
-            "_journal": None, "_usage": usage, "_backup": None, "_deadline": time.monotonic() + MAX_SECONDS}
+            "_journal": None, "_usage": usage, "_backup": None, "second": None, "_deadline": time.monotonic() + MAX_SECONDS}
     evaluate.measure(rows, conf, session, stats)
     todo = [it for it, _ in evaluate.asked(rows)]
     if stats["przerwane"]:

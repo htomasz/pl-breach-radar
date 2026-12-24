@@ -121,6 +121,22 @@ się nie liczy: radar ponawia pytanie w następnym przebiegu. Porównania nie ma
 
 Ustawienia: `ai:` w `config.yaml` (model, limit na przebieg, które kategorie ukrywać).
 
+## Drugi model sprawdza wpisy do ukrycia
+
+Najgorsza pomyłka to ukryty prawdziwy wyciek. Dlatego wpisy, które główny model ocenił jako NIE, dostaje jeszcze drugi model (`ai.second`, domyślnie Gemma 4 26B, około 4 razy tańsza od Llamy).
+
+- Oba mówią NIE: wpis jest ukryty jak dotąd.
+- Drugi widzi zdarzenie: wpis zostaje na stronie ze znacznikiem „niepewne”.
+- Drugi nie odpowiada albo skończył się dzienny limit neuronów: zostaje ocena pierwszego, a radar działa dalej.
+
+Pusta wartość `second: ""` wyłącza sprawdzanie. Actions → ocena AI z pustym polem „model” mierzy cały ten układ, a z wpisaną nazwą tylko podany model.
+
+## Łączenie bez pytania AI
+
+Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Ocen z `radar/ratings.json` nie zmienia.
+
+Tego nie da się ustalić automatycznie: tytuł typu „Popularna sieć handlowa ostrzega klientów”, bez opisu i bez charakterystycznego szczegółu. Taki wpis stoi osobno, z napisem „nazwa firmy: nie podano”.
+
 ## Zapas: Google Gemini
 
 Gdy Cloudflare nie odpowie (np. wyczerpany przydział, kod `4006`, awaria) albo zadziała dzienny bezpiecznik neuronów,

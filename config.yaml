@@ -210,6 +210,9 @@ ai:
   enabled: true
   model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   pattern: 2            # wzór pytania: 2 = AI przepisuje fakty, decyduje kod (radar/form.py); 1 = poprzedni, AI samo ocenia
+  # Drugi model sprawdza tylko wpisy, które pierwszy chce ukryć (NIE). Gdy widzi w nich zdarzenie, wpis zostaje na stronie
+  # ze znacznikiem „niepewne”. Pusty tekst = wyłącz.
+  second: "@cf/google/gemma-4-26b-a4b-it"
   batch: 15             # wpisów w jednym zapytaniu (max 25)
   max_per_run: 60       # limit na przebieg — chroni dzienny przydział
   recheck_per_run: 40   # zaległe wpisy (stara wersja oceny, archiwum bez oceny) na przebieg; 0 = wyłącz

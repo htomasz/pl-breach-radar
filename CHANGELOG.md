@@ -4,6 +4,10 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Wpis bez nazwy ofiary dołącza do znanej sprawy (jako „prawdopodobnie”) także wtedy, gdy łączy je rzadki zwrot z tytułu, który padł tylko w tej sprawie („zapisy rozmów”).
+- Radar w każdym przebiegu wraca do wpisów bez nazwy z ostatnich 6 dni i dołącza je do sprawy, gdy szczegóły pojawiły się dopiero w późniejszych artykułach. Bez pytania AI. Ręcznych ocen nie zmienia.
+- Drugi model AI (`ai.second`, Gemma) sprawdza wpisy, które pierwszy chce ukryć. Gdy widzi w nich zdarzenie, wpis zostaje na stronie ze znacznikiem „niepewne”.
+- Przy wycieku, w którym nikt nie podał nazwy, jest „nazwa firmy: nie podano”.
 - Wpis bez nazwy ofiary trafia do znanej sprawy (jako „prawdopodobnie”), gdy w ciągu 3 dni mowa o urzędzie tego samego miasta („krakowski magistrat” = Urząd Miasta Krakowa) albo zgadzają się co najmniej dwie cechy: miejsce, charakterystyczna liczba, nazwa usługi. Samo miasto nie wystarcza. Słownik miejsc: `radar/traits.py`.
 - Sprawy o wspólnych cechach są pierwsze w podpowiedziach dla AI.
 - Zgłoszenie z `reported/` ma nagłówek z nazwą (pole `domain`, a bez niego początek tytułu przed dwukropkiem) i trafia do jednej sprawy z newsami o tej samej firmie z tych samych dni.

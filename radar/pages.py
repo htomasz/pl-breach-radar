@@ -19,6 +19,7 @@ from .group import fold, headline
 from .leak import KINDS
 from .models import Item
 from .page import base_url, breadcrumbs, compact, not_found, publisher, redirect, subpage
+from .traits import places
 from .weekly import PL
 
 _VIA = re.compile(r"^via\s+(.{2,60})$")
@@ -221,15 +222,27 @@ def write_sitemap(companies: Companies, path: Path, site: str) -> None:
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
-def _facts(kinds: list[str], n: int | None, limit: int = 12) -> str:
-    """Rodzaje danych i liczba osób; przy każdym wycieku w tej samej kolejności, a czego nie znamy, to „nie podano”."""
+# nazwa własna w środku zdania albo opis, z którego wiadomo, o kogo chodzi („rejestr cen nieruchomości”)
+_POINTS = re.compile(r"[^\W\d_A-Z][,\d]* (?!Polak|Polsk|Polk)[A-ZĆŁŚŹŻ][^\W\d_A-Z]|(?i:\b(?:rejestr|urz[ęą]d|rząd|fiskus|minister|resort|szpital))")
+
+
+def _nameless(items: list[Item]) -> bool:
+    """Same newsy i żaden nie mówi, czyje dane wyciekły: ani AI nie znalazło nazwy, ani tytuł nie wskazuje ofiary."""
+    return all(i.kind == "news" and not i.extra.get("domain") and not (i.extra.get("ai") or {}).get("firm")
+               and not places(i.title) and not _POINTS.search(i.title) for i in items)
+
+
+def _facts(kinds: list[str], n: int | None, limit: int = 12, nameless: bool = False) -> str:
+    """Nazwa firmy (tylko gdy nikt jej nie podał), rodzaje danych i liczba osób; przy każdym wycieku w tej samej kolejności,
+    a czego nie znamy, to „nie podano”."""
     why = ' title="Nie ma tego w tytułach, opisach ani początkach artykułów, które przeczytał radar"'
     if not kinds and not n:
-        return f'<span class="np"{why}>jakie dane i ilu osób: nie podano</span>'
+        return f'<span class="np"{why}>{"nazwa firmy, " if nameless else ""}jakie dane i ilu osób: nie podano</span>'
+    who = f'<span class="np"{why}>nazwa firmy: nie podano</span>' if nameless else ""
     data = data_tags(kinds, limit=limit) if kinds else f'<span class="np"{why}>jakie dane: nie podano</span>'
     count = (f'<span class="np" title="Tyle podają artykuły, czasem to szacunek">ilu osób: <b>{people.label(n)}</b></span>' if n
              else f'<span class="np"{why}>ilu osób: nie podano</span>')
-    return data + count
+    return who + data + count
 
 
 def item_line(i: Item, companies: Companies, in_group: bool) -> str:
@@ -239,7 +252,7 @@ def item_line(i: Item, companies: Companies, in_group: bool) -> str:
         out = data_tags(kinds)
     else:
         leak = bool(kinds) or (i.extra.get("ai") or {}).get("attack") == "wyciek"
-        out = _facts(kinds, people.of_item(i)) + '<a class="todo" href="co-zrobic.html">co zrobić?</a>' if leak else ""
+        out = _facts(kinds, people.of_item(i), nameless=not companies.of_item(i) and _nameless([i])) + '<a class="todo" href="co-zrobic.html">co zrobić?</a>' if leak else ""
         if c := companies.of_item(i):
             out += f'<a class="firm" href="firma/{c.slug}.html">{escape(c.name)}: wszystko o sprawie</a>'
     return f'<span class="dl">{out}</span>' if out else ""
@@ -252,7 +265,7 @@ def group_line(grp: list[Item], companies: Companies, attack: str) -> str:
     out = ""
     if kinds or attack == "wyciek":
         n = people.of_items([i for i in grp if not c or i.id in c.own])
-        out = _facts(kinds, n, limit=5) + '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
+        out = _facts(kinds, n, limit=5, nameless=not c and _nameless(grp)) + '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
     if c:
         out += f'<a class="firm" href="firma/{c.slug}.html">strona firmy</a>'
     return f'<span class="dl">{out}</span>' if out else ""

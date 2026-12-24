@@ -12,7 +12,7 @@ import requests
 import yaml
 
 from . import compare, form, ratings
-from .ai import Hide, classify_items, hidden, needs, recheck_items
+from .ai import Hide, classify_items, hidden, needs, recheck_items, rejoin
 from .archive import Archive
 from .article import Reader, domains, openings, read_articles
 from .budget import Budget
@@ -159,6 +159,8 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     # jednorazowo: wpisy ze starszą oceną, potem archiwum; po przejściu całości nic już tu nie trafia
     checked = recheck_items([i for i in store.sorted() if i.extra.get("ai")] + archived_news, ai_cfg, session)
     archive.add([i for i in checked if i.id not in store.items])
+    if ai_cfg.get("enabled"):
+        rejoin(store.sorted(), [i for i in archived_news if i.extra.get("ai")])
     hide = Hide.build(ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else [], store.sorted())
     # jakie dane wyciekły: początek artykułu z dozwolonych serwisów; zostaje tylko lista rodzajów, nigdy tekst
     try:

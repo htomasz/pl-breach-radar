@@ -213,6 +213,7 @@ def main() -> int:
     cfg["enabled"] = True
     if a.model:
         cfg["model"] = a.model
+        cfg.pop("second", None)     # podany model mierzymy sam; bez niego cały układ z config.yaml
     if gemini.MODEL.match(str(cfg.get("model") or "")):
         cfg["_backup"] = gemini.Gemini.build({**(cfg.get("fallback") or {}), "enabled": True, "model": cfg["model"],
                                               "max_requests_per_run": 50})
@@ -220,7 +221,8 @@ def main() -> int:
         print("Brak CF_ACCOUNT_ID / CF_AI_TOKEN (dla Gemini: GEMINI_API_KEY) albo zła nazwa modelu.")
         return 2
     results = {k: run(k, cfg, requests.Session()) for k in (PATTERNS if a.wzor == "oba" else [a.wzor])}
-    head = f"Model: {cfg.get('model') or ai.DEFAULT_MODEL}, wersja ocen: {ai.VERSION}"
+    two = f" + {cfg['second']} (sprawdza NIE)" if cfg.get("second") else ""
+    head = f"Model: {cfg.get('model') or ai.DEFAULT_MODEL}{two}, wersja ocen: {ai.VERSION}"
     print(head, table(results), sep="\n\n")
     for k, r in results.items():
         print(f"\nWzór {k}, pomyłki:" if r.wrong else f"\nWzór {k}: bez pomyłek.")

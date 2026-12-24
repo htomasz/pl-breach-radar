@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-from .group import fold, same_word
+from .group import fold, same_word, stem
 
 # miejsce: początek przymiotnika (po fold: bez ogonków). Pominięte nazwy, które są też zwykłym słowem (Piła, Police, Żory).
 _PLACES = """
@@ -61,6 +61,26 @@ _KINDS = {k: re.compile(rf"\b({rx})", re.I) for k, rx in {
     "sklep": r"sklep|drogeri|perfumeri|supermarket", "ubezpieczyciel": r"ubezpiecz", "restauracja": r"restaurac",
     "wodociągi": r"wodoci[ąa]g", "przewoźnik": r"przewo[źz]nik|kolej(e|owy|owa)\b|\bMPK\b", "kurier": r"kurier", "hotel": r"hotel",
     "energetyka": r"energety|elektrown|rafineri", "starostwo": r"starostw|powiatow", "ministerstwo": r"ministerstw|resort", "muzeum": r"muze"}.items()}
+
+
+# słowa z komunikatów, porad i tytułów po każdym wycieku: zwrot z takim słowem nie wskazuje sprawy
+_PRESS = re.compile(
+    r"komunikat|wyda[lnw]|oswiadcz|falszyw|uwag|uwaz|piln|zewnetrzn|dostawc|oszu[sk]|wiadomos|podejrzan|zastrze|inform|poinform|potwierdz"
+    r"|ujawni|ostrze|zagrozon|zadaj|wycie[kc]|wykra|skrad|przej[ae]|atak|cyber|haker|wlam|incydent|powazn|ogromn|wielk|gigant"
+    r"|dan(e|ych)$|osobow|pesel|numer|klient|system|bezpieczenst|problem|spolk|firm")
+_FILL = frozenset("oraz jest jako przez przed ktory ktora ktore ktorzy tego tych jego jej ich nie byc moze mogly mogl mogla zostal zostaly zostala "
+                  "swoich wszystko jakie jaki jaka teraz juz tylko takze dla pod nad bez ale czy gdy aby roku dzis wiadomo doszlo".split())
+_BREAK = re.compile(r"[.!?:;,–—|„”\"()]+")
+
+
+@lru_cache(maxsize=4096)
+def phrases(text: str) -> frozenset[tuple[str, str]]:
+    """Pary sąsiednich słów (rdzenie, bez drobnych słów) z tytułu i opisu: „zapisy rozmów” → (zapis, rozmow)."""
+    out = set()
+    for part in _BREAK.split(text):
+        words = [stem(f) for w in _WORD.findall(part) if len(f := fold(w)) >= 4 and not f.isdigit() and f not in _FILL]
+        out |= {p for p in zip(words, words[1:]) if not any(_PRESS.match(w) for w in p)}
+    return frozenset(out)
 
 
 def body(text: str) -> str:
