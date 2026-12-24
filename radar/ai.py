@@ -629,6 +629,15 @@ _HAPPENED = re.compile(r"wyciekły dane|wykradziono|skradziono|zhakowano|\bkolej
                        r"|\bzosta(ł[aoy]?|li|ły) (zhakowan|zaatakowan)|\bpad(ł[aoy]?|li|ły) ofiarą", re.I)
 
 
+# „Liczba cyberataków na systemy AI wzrosła”: to statystyka, a nie atak na kogoś
+_COUNT = re.compile(r"\b(liczb\w+|wzrost\w*|przyrost\w*|statystyk\w*) (\w+ )?(cyber)?atak\w*( na\b)?", re.I)
+
+
+def _happened(title: str) -> bool:
+    """Czy tytuł mówi, że coś się stało. Resztę tytułu po statystyce sprawdzamy normalnie („… wzrosła. Wyciekły dane z X”)."""
+    return bool(_HAPPENED.search(_COUNT.sub(" ", title)))
+
+
 def _doubtful(i: Item, a: dict, victims: tuple = ()) -> bool:
     """„Inne” o ataku (narada po cyberataku na Orlen) to zwykle dalszy ciąg sprawy. „Poradnik” zostaje na liście,
     gdy tytuł mówi o ataku i: model sam podał rodzaj ataku (sprzeczna odpowiedź), coś się już stało albo pada
@@ -643,7 +652,7 @@ def _doubtful(i: Item, a: dict, victims: tuple = ()) -> bool:
         return bool(_ATTACK.search(text))
     if cat != "poradnik" or not _ATTACK.search(i.title):
         return False
-    if a.get("attack") not in (None, "inne") or _HAPPENED.search(i.title):
+    if a.get("attack") not in (None, "inne") or _happened(i.title):
         return True
     return _names_victim(i.title, victims)
 
@@ -656,7 +665,8 @@ def _names_victim(title: str, victims: tuple) -> bool:
 # statystyki zgłoszeń i dyskusja o przepisach: „Rekordowa liczba zgłoszeń do UODO”, „Trzeba zmienić RODO”
 _STATISTICS = re.compile(r"(rekord|lawin|zalan|zalew|powód[źz])\w*\W+(\w+\W+){0,4}(zgłosze|wycieków)"
                          r"|(zgłosze\w*|wycieków)\W+(\w+\W+){0,6}rekord|\btys\w*\W+zgłosze"
-                         r"|\b(rośnie|wzrosła|rekordowa) liczba (cyberatak|wyciek|atak|zgłosze)|zmieni\w+ RODO", re.I)
+                         r"|\b(rośnie|wzrosła|rekordowa) liczba (cyberatak|wyciek|atak|zgłosze)"
+                         r"|\bliczba (cyberatak|wyciek|atak|zgłosze)\w*\W+(\w+\W+){0,4}(wzros|rośnie|spad)|zmieni\w+ RODO", re.I)
 # przeciek o sprzęcie albo grze: „Nowy pad Xbox Elite wyciekł”
 _GADGET = re.compile(r"\b(pad|kontroler|smartfon|telefon|konsol|xbox|playstation|iphone|galaxy|pixel|zwiastun|gameplay"
                      r"|specyfikacj|render)\w*\b", re.I)
@@ -671,7 +681,7 @@ def _noise(i: Item, victims: tuple = ()) -> bool:
     if _GADGET.search(t) and _LEAKED.search(t) and not _PEOPLE.search(t):
         return True
     return bool(_STATISTICS.search(t)) and not (
-        re.search(r"\bkar[ayęą]\b|\bukara", t, re.I) or _HAPPENED.search(t) or _names_victim(t, victims))
+        re.search(r"\bkar[ayęą]\b|\bukara", t, re.I) or _happened(t) or _names_victim(t, victims))
 
 
 if __name__ == "__main__":

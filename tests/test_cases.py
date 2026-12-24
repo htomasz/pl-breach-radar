@@ -249,6 +249,20 @@ def test_event_called_nothing_stays_visible():
         assert ai.hidden(it, ("poradnik", "reklama", "inne")) is want, title
 
 
+def test_statistics_are_hidden_but_attacks_are_not():
+    hide = ("poradnik", "reklama", "inne")
+    for title, want in (("AWS: Liczba cyberataków na systemy AI wzrosła dziewięciokrotnie", True),
+                        ("Wzrost cyberataków na szpitale. Raport", True),
+                        ("Cyberatak na Tauron", False), ("Cyberataki na koncerny energetyczne", False),
+                        ("Liczba cyberataków na banki rośnie. Wyciekły dane klientów Medory", False),
+                        ("Liczba ataków rośnie. Kolejny cyberatak na szpital", False)):
+        it = _i(title)
+        it.extra["ai"] = _ask(it, "NIE")
+        assert ai.hidden(it, hide) is want, title
+    assert ai.hidden(_i("Liczba cyberataków na systemy AI wzrosła dziewięciokrotnie"), hide)       # jeszcze bez oceny AI
+    assert not ai.hidden(_i("Cyberatak na Tauron"), hide)
+
+
 def test_evaluation_counts_twins_as_rated():
     from radar import evaluate
     rows = [r for r in evaluate.load() if "faktura.pl Dane z kilkunastu" in r[0].title]
