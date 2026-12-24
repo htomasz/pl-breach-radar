@@ -26,6 +26,58 @@
   "first_seen": "2026-12-24T17:06:52+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych klientów. Wyjaśniamy konsekwencje",
+  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbEhDQVo5YnF0aHgyN2xCREI3NlduT1Q4ckdQYzhIQWlOT0FGZkRJeWpXdjFveW1CRTBOdmtOeEZ4cFo5cFNia0w3WUFwSXVmbjhjUDltRnE5dmFhWDRZanlDYVU1bjItWDVpN1VZaDcwUm10LXM1NXQxdDJuNUh1cW9iaUc?oc=5",
+  "published": "2026-12-24T17:00:40+00:00",
+  "summary": "via ITHardware",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "562e6ae3d3dbad0d",
+  "first_seen": "2026-12-24T17:55:05+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z 1700 restauracji. Hakerzy znaleźli nowy sposób na wyłudzenie pieniędzy od gości",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONkszTUlkX2xfazZUQXdyb1A0RENSU0U3Nk5wOHh2ZlNGVVVFbnJnbVROeWRuVEUzcER4OURIbDdKRmZSVFBhVXBOMTZRMjQxanNLbzJrZHZ0anNpZ21xT1JVckpURUdpbkNVNVhmMldmazk1Vy1kMWVFNUxoX2lxTkhfaHFhYkpEbmtWRHJhXy1TUWhOdHFrV19sSQ?oc=5",
+  "published": "2026-12-24T13:50:00+00:00",
+  "summary": "via wPolsce24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1add65e7ad1b36a1"
+    ]
+   }
+  },
+  "id": "1add65e7ad1b36a1",
+  "first_seen": "2026-12-24T17:55:05+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Wyciek danych ❌ kart płatniczych ze sklepu Flexispot (numer / data ważności / CVV).",
