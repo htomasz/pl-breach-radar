@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA potwierdza wyciek danych klientów. Wyjaśniamy konsekwencje",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaXQ1emJCZmR1VEJRRmI4dnlRc2dROHhWUEpOMlRGRm5Qa21JWUJXQmpucUx3elBTdklwVFBWaVhVcUFvRWRKM1VBYUNqbFc2M25sTXhodTdER19yZzFQQzRPMmVUQ1lBWE5jalp4VEFQTjc2bm5DY1FGLTFiRDZCQ0g0U2pvRlBrMlp6OHhobkhLb2g3SHVVdl9PbXNRVnJybTZxYmU0TVh5Y0E?oc=5",
+  "published": "2026-12-24T17:00:40+00:00",
+  "summary": "via ITHardware",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "80e4c3130a8c881f",
+  "first_seen": "2026-12-24T17:06:52+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Wyciek danych ❌ kart płatniczych ze sklepu Flexispot (numer / data ważności / CVV).",
