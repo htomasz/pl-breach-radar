@@ -5758,6 +5758,32 @@
   "first_seen": "2026-12-21T12:05:38+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na luksusowego giganta. Wyciekły Imiona, adresy i telefony klientów Rolexa",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVUpoSlJEeW1hVzRTQ2pwZUdzUDlNQXppb0N5VjhsZWtNNVFoTzBHRmZFeWVKcGdLWXdRd20xbGh2aHpyMFp0VFlmUWZwWDNSSUNUZTFtdGVTTWgzbXhsNHZwV1dTX0Q3ZWtTQlFSZ09WMWt2cWJ0Wi1tN2RYcVpOSkhGNjNjTXNIWlVZQ0FnYURTM3JJcFdFQzBmdVg5dnpfWmx0U2M5d2kwXzY1N25sMkZ0VUoySG03U0RpTEpR?oc=5",
+  "published": "2026-12-21T11:30:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Rolex",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c675b7348ab005b3"
+    ]
+   }
+  },
+  "id": "a0775d69b227c315",
+  "first_seen": "2026-12-24T19:06:46+00:00"
+ },
+ {
   "source": "businessinsider-pl",
   "source_name": "Business Insider Polska",
   "title": "Nowe wytyczne dla spółek po cyberatakach. Minister mówi o 19 punktach",
