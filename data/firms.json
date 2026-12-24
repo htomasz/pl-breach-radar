@@ -585,6 +585,12 @@
    "v": 3,
    "region": "pl"
   },
+  "szpital w siedlc": {
+   "name": "szpital w Siedlcach",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
   "szpital wojewodzki w szczecin": {
    "name": "Szpital Wojewódzki w Szczecinie",
    "sector": "zdrowie",

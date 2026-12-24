@@ -132,6 +132,34 @@
   "first_seen": "2026-12-24T14:24:45+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych pacjentów szpitala w Siedlcach. Wykradziono treść rozmów telefonicznych",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE41SVVVYkM2QmMwaFI4RVM5U1dUaTcxbVJoV2FaVHVueXZNcFlIYUFLQnFOTDh6djU2OE5nNEt6dmxJR05QSFpOUEJ6WlhRb0FlbWdDOUUtZDBkbXVSNXdoYTVSSElQdUF5OWVHeGVB?oc=5",
+  "published": "2026-12-24T13:02:16+00:00",
+  "summary": "via Łuków24.info",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "szpital w Siedlcach",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon"
+    ],
+    "by": "ai",
+    "cases": [
+     "a64b79e4ed9b1d83"
+    ]
+   }
+  },
+  "id": "a64b79e4ed9b1d83",
+  "first_seen": "2026-12-24T18:07:17+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "30 mln zł kary dla ALAB. UODO pokazuje, dlaczego same audyty nie chronią firmy",
