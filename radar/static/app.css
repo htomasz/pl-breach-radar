@@ -251,6 +251,7 @@ article.is-new{border-left-color:var(--new);background:rgba(199,146,234,.045)}
 .dt{display:inline-block;font:600 12.5px/1.5 var(--sans)!important;color:var(--amb)!important;border:1px solid rgba(255,176,32,.45);border-radius:4px;padding:0 7px;margin:0 6px 4px 0;text-decoration:none!important}
 a.dt:hover{background:rgba(255,176,32,.12)}
 .c .dl{display:block;margin-top:5px;font-size:13px}
+.np{font:13px var(--sans);color:var(--dim);margin-right:12px}.np b{color:var(--amb);font-weight:600}
 .dl .todo,.dl .firm{font:13px var(--sans)!important;color:var(--acc2)!important;margin-right:12px;text-decoration:underline!important;text-underline-offset:3px}
 .warn{color:var(--amb)!important}
 .prose{max-width:74ch;font-size:16px;line-height:1.6}

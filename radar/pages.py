@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from . import guide, report
+from . import guide, people, report
 from .companies import Companies, Company
 from .group import fold, headline
 from .leak import KINDS
@@ -221,25 +221,38 @@ def write_sitemap(companies: Companies, path: Path, site: str) -> None:
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
+def _facts(kinds: list[str], n: int | None, limit: int = 12) -> str:
+    """Rodzaje danych i liczba osób; przy każdym wycieku w tej samej kolejności, a czego nie znamy, to „nie podano”."""
+    why = ' title="Nie ma tego w tytułach, opisach ani początkach artykułów, które przeczytał radar"'
+    if not kinds and not n:
+        return f'<span class="np"{why}>jakie dane i ilu osób: nie podano</span>'
+    data = data_tags(kinds, limit=limit) if kinds else f'<span class="np"{why}>jakie dane: nie podano</span>'
+    count = (f'<span class="np" title="Tyle podają artykuły, czasem to szacunek">ilu osób: <b>{people.label(n)}</b></span>' if n
+             else f'<span class="np"{why}>ilu osób: nie podano</span>')
+    return data + count
+
+
 def item_line(i: Item, companies: Companies, in_group: bool) -> str:
-    """Wiersz pod tytułem wpisu: rodzaje danych, a poza wątkiem też „co zrobić” i strona firmy."""
+    """Wiersz pod tytułem wpisu: rodzaje danych, a poza wątkiem też liczba osób, „co zrobić” i strona firmy."""
     kinds = companies.kinds_of(i)
-    out = data_tags(kinds)
-    if not in_group:
-        if kinds or (i.extra.get("ai") or {}).get("attack") == "wyciek":
-            out += '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
+    if in_group:
+        out = data_tags(kinds)
+    else:
+        leak = bool(kinds) or (i.extra.get("ai") or {}).get("attack") == "wyciek"
+        out = _facts(kinds, people.of_item(i)) + '<a class="todo" href="co-zrobic.html">co zrobić?</a>' if leak else ""
         if c := companies.of_item(i):
             out += f'<a class="firm" href="firma/{c.slug}.html">{escape(c.name)}: wszystko o sprawie</a>'
     return f'<span class="dl">{out}</span>' if out else ""
 
 
 def group_line(grp: list[Item], companies: Companies, attack: str) -> str:
-    """To samo dla nagłówka wątku: rodzaje danych ze wszystkich jego wpisów o jednej firmie."""
+    """To samo dla nagłówka wątku: ze wszystkich jego wpisów o jednej firmie."""
     c = companies.of_group(grp)
     kinds = list(c.data(grp)) if c else [k for k in KINDS if any(k in companies.kinds_of(i) for i in grp)]
-    out = data_tags(kinds, limit=5)
+    out = ""
     if kinds or attack == "wyciek":
-        out += '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
+        n = people.of_items([i for i in grp if not c or i.id in c.own])
+        out = _facts(kinds, n, limit=5) + '<a class="todo" href="co-zrobic.html">co zrobić?</a>'
     if c:
         out += f'<a class="firm" href="firma/{c.slug}.html">strona firmy</a>'
     return f'<span class="dl">{out}</span>' if out else ""

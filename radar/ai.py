@@ -162,7 +162,10 @@ def by_rule(i: Item, cases: Cases) -> dict | None:
     if _noise(i, cases.victims):
         return _verdict("nie", "inne", [], None, [], "regula")
     found = cases.rule(i)
-    return _follow(i, found, [], "regula") if found else None
+    if found:
+        return _follow(i, found, [], "regula")
+    same = cases.same_count(i)
+    return _follow(i, [same], [], "regula", prob=True) if same else None
 
 
 def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: str = "", stats: Counter | None = None) -> dict:

@@ -4,7 +4,10 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
-- Drugi wzór pytania do AI (`radar/form.py`) do testów: AI tylko przepisuje fakty z tekstu, a o tym, czy to nowa sprawa, decyduje kod. Actions → ocena AI mierzy wybrany wzór albo oba na tych samych wpisach. Radar nadal działa na pierwszym.
+- Wpis bez nazwy firmy trafia do znanej sprawy, gdy w ciągu 5 dni łączy je ta sama charakterystyczna liczba („1700 restauracji”). Okrągłe liczby i kwoty się nie liczą.
+- Nowy wzór pytania do AI (`radar/form.py`): AI tylko przepisuje fakty z tekstu, a o tym, czy to nowa sprawa, decyduje kod. Poprzedni wzór wraca po ustawieniu `ai.pattern: 1`. Actions → ocena AI mierzy wybrany wzór albo oba na tych samych wpisach.
+- Przy każdym wycieku w tej samej kolejności: rodzaje danych i ilu osób dotyczą. Czego nie ma w artykułach, to „nie podano”.
+- Radar rozpoznaje firmę także pod krótszą lub dłuższą nazwą (ALAB, „ALAB Laboratoria”).
 - Statystyki („Liczba cyberataków na systemy AI wzrosła”) nie trafiają już na listę spraw.
 - „Ocena AI” nie kończy się już błędem, gdy wszystkie wpisy są ocenione: liczy też te, które przepisały ocenę bliźniaka.
 - Nowe zdarzenie, które AI uznało za nieistotne, zostaje na liście, gdy tytuł mówi, że ktoś przejął dane albo że stronę zhakowano. Zły numer sprawy od AI poprawia nazwa znanej firmy w tytule, a karę bez nazwy łączy ze sprawą ta sama kwota.

@@ -3,7 +3,7 @@
     python -m radar.evaluate                        # model z config.yaml
     python -m radar.evaluate --model @cf/…/…        # inny model, bez zmiany ustawień radaru
     python -m radar.evaluate --model gemini-3.5-flash-lite     # zapas (GEMINI_API_KEY, ok. 7 zapytań)
-    python -m radar.evaluate --wzor 2               # drugi wzór pytania (radar/form.py); „oba” = jeden po drugim
+    python -m radar.evaluate --wzor 2               # nowszy wzór pytania (radar/form.py); „oba” = jeden po drugim
 
 Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN (Gemini: GEMINI_API_KEY). Mierzy zawsze jeden model, bez reguł z radar/cases.py
 i bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów na wzór z dziennego limitu.
@@ -35,7 +35,7 @@ from .models import Item
 ROOT = Path(__file__).resolve().parent.parent
 GOLD = ROOT / "tests" / "ocena" / "wpisy.json"
 EXTRA = ROOT / "tests" / "ocena" / "opisy.json"
-PATTERNS = {"1": None, "2": form}       # None = wzór, na którym działa radar (radar/prompt.py)
+PATTERNS = {"1": None, "2": form}       # None = poprzedni wzór (radar/prompt.py)
 
 
 def load(path: Path = GOLD) -> list[tuple[Item, dict]]:
@@ -207,7 +207,7 @@ def main() -> int:
     p = argparse.ArgumentParser(prog="radar.evaluate", description="Trafność AI na wpisach ocenionych ręcznie")
     p.add_argument("-c", "--config", default=str(ROOT / "config.yaml"))
     p.add_argument("--model", default="", help="model Workers AI, np. @cf/meta/llama-3.3-70b-instruct-fp8-fast")
-    p.add_argument("--wzor", default="1", choices=[*PATTERNS, "oba"], help="1 = obecny, 2 = nowy (radar/form.py)")
+    p.add_argument("--wzor", default="1", choices=[*PATTERNS, "oba"], help="2 = używany w radarze (radar/form.py), 1 = poprzedni")
     a = p.parse_args()
     cfg = dict((yaml.safe_load(Path(a.config).read_text(encoding="utf-8")) or {}).get("ai") or {})
     cfg["enabled"] = True

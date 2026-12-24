@@ -6,7 +6,7 @@ Pierwszy wzór (radar/prompt.py) każe modelowi samemu rozstrzygać, czy to nowy
 sprawy. Tu ustala to resolve(): po nazwie ofiary i liście spraw, a wyciek od ataku odróżniają słowa we wpisie.
 O sprawę pytamy AI tylko wtedy, gdy nazwa niczego nie rozstrzyga.
 
-Radar tego wzoru jeszcze NIE używa. Mierzy go `python -m radar.evaluate --wzor 2` na tych samych wpisach co pierwszy.
+Włącza go config.yaml → ai.pattern: 2 (1 = pierwszy wzór). Pomiar: `python -m radar.evaluate --wzor 2`.
 
 Bezpieczeństwo jak w radar/prompt.py: tekst wpisów jest niezaufany, z odpowiedzi czytamy tylko linie w tym formacie,
 a nazwa, rodzaj danych i liczba osób muszą naprawdę paść we wpisie.
@@ -18,9 +18,11 @@ from collections import Counter
 from dataclasses import dataclass
 
 from . import ai, prompt
-from .cases import AGAIN, SAME_WAVE, Case, Cases, clip, text_of
+from .cases import AGAIN, SAME_WAVE, Case, Cases, _name_words, clip, text_of
+from .group import GENERIC, same_word
 from .leak import KINDS, validate
 from .models import Item
+from .people import numbers
 from .prompt import Prompt, Question
 
 TEXT_LIMIT = 2500           # opis albo początek artykułu
@@ -186,19 +188,6 @@ def parse(raw, n: int, stats: Counter) -> dict[int, Answer]:
 
 # ───────────────────────────── ile osób ─────────────────────────────
 
-_NUMBER = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0.]\d{3})+|\d+(?:,\d{1,2})?)(?![\d])\s*(tys\w*|mln|milion\w*)?", re.I)
-_HALF = re.compile(r"\bpół miliona\b", re.I)
-
-
-def numbers(text: str) -> list[int]:
-    """„1,6 mln” → 1600000, „16 993” → 16993, „pół miliona” → 500000."""
-    out = [500_000] * len(_HALF.findall(text))
-    for n, unit in _NUMBER.findall(text):
-        value = float(re.sub(r"[ \u00a0.]", "", n).replace(",", "."))
-        out.append(round(value * (1000 if unit.lower().startswith("tys") else 1_000_000 if unit else 1)))
-    return out
-
-
 def people(answer: str, text: str) -> int | None:
     """Liczba z odpowiedzi, tylko jeśli taka sama stoi we wpisie."""
     got = numbers(answer[:60])
@@ -228,6 +217,21 @@ def resolve(i: Item, a: Answer, q: Question, cases: Cases, lead: str = "", stats
     return out
 
 
+def _case_of(name: str, when, cases: Cases) -> Case | None:
+    """Bieżąca sprawa tej firmy, także pod krótszą albo dłuższą nazwą: ALAB = „ALAB Laboratoria”, Tauron = „TAURON Sprzedaż”.
+    Dwie różne sprawy o pasującej nazwie to wątpliwość, więc żadna."""
+    if (c := cases.of_firm(name, when)) and when - c.last <= cases.ACTIVE:
+        return c
+    mine = _name_words(name)
+
+    def same(other: tuple[str, ...]) -> bool:
+        short, long = sorted((mine, other), key=len)
+        return bool(short) and len(short[0]) >= 4 and short[0] not in GENERIC | cases.common and all(map(same_word, short, long))
+
+    found = [c for c in cases.all.values() if -SAME_WAVE <= when - c.last <= cases.ACTIVE and any(same(_name_words(f)) for f in c.forms)]
+    return found[0] if len(found) == 1 else None
+
+
 def _meant(a: Answer, q: Question, cases: Cases) -> list[Case]:
     """Sprawy, na które wskazało AI, także zaczęte w tej samej paczce."""
     out = [q.refs[n - 1] for kind, n in a.refs if kind == "S" and 1 <= n <= len(q.refs)]
@@ -247,8 +251,8 @@ def _decide(i: Item, a: Answer, q: Question, cases: Cases, lead: str, stats: Cou
     when, title = i.published_dt, i.title[:300]
     names = [n for p in ai.split_firms(a.firm) if (n := ai.valid_firm(p, i, lead))]
     firm = ", ".join(names)[:120] or None
-    hits = [cases.of_firm(n, when) for n in names]
-    known = list({c.key: c for c in hits if c and when - c.last <= cases.ACTIVE}.values())
+    hits = [_case_of(n, when, cases) for n in names]
+    known = list({c.key: c for c in hits if c}.values())
     if not names and (named := cases.named(title, when, cases.ACTIVE)) and not cases.strangers(title, named):
         known = named       # AI nie podało nazwy, a tytuł wymienia tylko znane sprawy
 

@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       wzor:
-        description: "Wzór pytania: 1 = obecny, 2 = nowy (test), oba = jeden po drugim i wspólna tabela"
+        description: "Wzór pytania: 2 = używany w radarze, 1 = poprzedni, oba = jeden po drugim i wspólna tabela"
         type: choice
         options: ["1", "2", "oba"]
-        default: "1"
+        default: "2"
       model:
         description: Model do porównania, np. gemini-3.5-flash-lite (puste = model z config.yaml)
         type: string

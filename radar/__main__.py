@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import compare, ratings
+from . import compare, form, ratings
 from .ai import Hide, classify_items, hidden, needs, recheck_items
 from .archive import Archive
 from .article import Reader, domains, openings, read_articles
@@ -144,6 +144,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     translate_items(store.sorted(), langs, session)
     # AI (Cloudflare Workers AI): nowy wyciek, dalszy ciąg znanej sprawy, kara czy nic z tego — tylko nowe wpisy, wynik w stanie
     ai_cfg = dict(cfg.get("ai") or {})
+    ai_cfg["_form"] = form if str(ai_cfg.get("pattern", 1)) == "2" else None      # wzór pytania, radar/form.py
     ai_cfg["_budget"] = budget = Budget(state.parent / "ai-usage.json", ai_cfg)
     ai_cfg["_backup"] = backup = Gemini.build(ai_cfg.get("fallback"))     # None bez GEMINI_API_KEY
     ai_cfg["_journal"] = journal = Journal(state.parent / "ai-log.json")

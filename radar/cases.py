@@ -22,6 +22,7 @@ from .models import Item
 ACTIVE = timedelta(days=14)         # tyle od ostatniego wpisu sprawa jest „bieżąca”: podpowiadana i dopasowywana regułą
 REMEMBER = timedelta(days=365)      # starszą wskazujemy tylko wtedy, gdy jej nazwa jest we wpisie
 SAME_WAVE = timedelta(days=2)       # „kolejny atak” na tę samą firmę w dwa dni to jeszcze ta sama fala doniesień
+SAME_COUNT = timedelta(days=5)      # tyle dni ta sama charakterystyczna liczba wskazuje tę samą sprawę
 NAME_LIMIT = 60
 
 _WORD = re.compile(r"\w+")
@@ -29,6 +30,7 @@ _DROP = {"sa", "spolka", "sp", "oo", "grupa", "group", "inc", "ltd", "com", "gov
 
 AGAIN = re.compile(r"\b(kolejn\w+|ponown\w+|zn[óo]w(u)?|drug(i|a|ie|iego)|nast[ęe]pn\w+|now(y|ego|ym) (cyber)?(atak|wyciek|incydent)\w*"
                    r"|inn(y|a|e|ego|ej|ym)|tym razem|nie tylko|again|another|second)\b", re.I)
+_NEW_WAY = re.compile(r"\bnow\w+ (sposób|sposob\w*|metod\w*)", re.I)        # „nowy sposób na wyłudzenie” to nie nowe zdarzenie
 PENALTY = re.compile(r"\bkar(a|y|ę|ą|ami|om|ach)\b|\bukara|\bgrzywn|\bfined?\b", re.I)
 _EVENT = re.compile(r"atak|wyci[eę]k|wykrad|skradz|kradzie|włama|hake|haker|zhak|zhack|incyden|narusz|okup|ransom|breach|hack|dan(e|ych)\b", re.I)
 
@@ -47,6 +49,30 @@ def amounts(text: str) -> list[tuple[float, str]]:
         value *= 1000 if unit.lower().startswith("tys") else 1_000_000 if unit else 1
         if value >= 1000:
             out.append((value, cur.lower()))
+    return out
+
+
+_COUNTED = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0]\d{3})+|\d{1,6}(?:,\d{1,2})?)\s*(tys\w*\.?|mln|milion\w*)?\s+((?:[^\W\d]+\s+){0,1}[^\W\d]+)", re.I)
+_UNIT = re.compile(r"^(zł|euro|dolar|usd|eur|proc|przelew|transakcj|godzin|dni|minut|lat|rok|grud|stycz|listopad|punkt)", re.I)
+_LINK = {"w", "z", "na", "i", "o", "do", "od", "po", "za", "dla", "przez"}
+
+
+def counts(text: str) -> set[tuple[int, str]]:
+    """Charakterystyczne liczby z rzeczownikiem: „1700 restauracji” → (1700, restaura…), „1,6 mln klientów” → (1600000, klient…).
+
+    Okrągłe i częste (500 tys., 25 tys., 2 mln), małe, lata, kwoty i procenty pomijamy: same nie mówią, o jaką sprawę chodzi."""
+    out = set()
+    for n, unit, words in _COUNTED.findall(text):
+        value = float(re.sub(r"\s", "", n).replace(",", "."))
+        value = round(value * (1000 if unit.lower().startswith("tys") else 1_000_000 if unit else 1))
+        digits = str(value).rstrip("0")
+        if value < 1000 or len(digits) < 2 or digits[-1] == "5" and len(digits) == 2 or (not unit and 1900 <= value <= 2100):
+            continue
+        for w in words.split():
+            if w.lower() in _LINK or _UNIT.match(w):
+                break               # „1700 w Europie”, „1113 przelewów”: dalej nie ma już tego, co policzono
+            if len(w) >= 4:
+                out.add((value, stem(fold(w))))
     return out
 
 
@@ -272,6 +298,16 @@ class Cases:
         hits = [c for c in self.all.values() if c.typ == "kara" and -SAME_WAVE <= i.published_dt - c.last <= ACTIVE
                 and any(cur == k and abs(a - b) <= 0.01 * b for x in c.items for b, k in amounts(x.title[:300]) for a, cur in mine)]
         return hits[0] if len(hits) == 1 and not self.strangers(i.title[:300], hits) else None
+
+    def same_count(self, i: Item) -> Case | None:
+        """Bieżąca sprawa z tą samą charakterystyczną liczbą i rzeczownikiem („1700 restauracji”), gdy pasuje dokładnie jedna.
+        Dla wpisu bez obcej nazwy w tytule i bez słów „kolejny”, „drugi”; wynik to zawsze „prawdopodobnie ta sprawa”."""
+        t = i.title[:300]
+        if AGAIN.search(_NEW_WAY.sub(" ", t)) or PENALTY.search(t) or not _EVENT.search(t) or not (mine := counts(f"{t} . {clip(i.summary)}")):
+            return None
+        hits = [c for c in self.all.values() if any(abs(i.published_dt - x.published_dt) <= SAME_COUNT and x.id != i.id
+                and mine & counts(f"{x.title[:300]} . {clip(x.summary)}") for x in c.items)]
+        return hits[0] if len(hits) == 1 and not self.strangers(t, hits) else None
 
     # ── podpowiedzi dla AI ──
 

@@ -99,9 +99,9 @@ albo lokalnie `python -m radar.evaluate`. Wynik: „nowe widoczne” (najważnie
 Jeden pomiar zużywa zwykle ok. 1000–1500 neuronów (szacunek, poza dziennym bezpiecznikiem radaru), niczego nie zapisuje i nie zmienia strony. Gdy radar pomyli się na stronie,
 dopisz ten wpis do wzorca.
 
-**Dwa wzory pytania.** Radar działa na wzorze 1 (`radar/prompt.py`): AI samo ocenia, czy to nowy wyciek, czy dalszy ciąg.
-Wzór 2 (`radar/form.py`) jest na razie tylko do testu: AI wypełnia formularz (zdarzenie, kto, sprawa, dane, ile osób), a resztę
-ustala kod. W „ocena AI” wybierz wzór 1, 2 albo oba; oba dostają te same wpisy, a tabela jest w podsumowaniu przebiegu.
+**Dwa wzory pytania.** Radar działa na wzorze 2 (`radar/form.py`): AI wypełnia formularz (zdarzenie, kto, sprawa, dane, ile osób),
+a resztę ustala kod. We wzorze 1 (`radar/prompt.py`) AI samo ocenia, czy to nowy wyciek, czy dalszy ciąg; powrót: `ai.pattern: 1`
+w config.yaml. W „ocena AI” wybierz wzór 1, 2 albo oba; oba dostają te same wpisy, a tabela jest w podsumowaniu przebiegu.
 `tests/ocena/opisy.json` to dodatek z osobnym wynikiem: nazwa ofiary dopiero w opisie i liczba osób.
 
 **W razie wątpliwości wpis zostaje na liście.** NIE nie ukrywa wpisu, gdy tytuł mówi o ataku i wymienia znaną ofiarę albo coś, co się stało
