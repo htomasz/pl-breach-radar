@@ -1,5 +1,100 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Wyciek danych klientów Pyszne.pl. Zamawiałeś jedzenie? Uważaj na te wiadomości",
+  "url": "https://spidersweb.pl/2026/12/wyciek-danych-klientow-pyszne-pl.html",
+  "published": "2026-12-24T10:47:00+00:00",
+  "summary": "Wyciek danych klientów Pyszne.pl. Zamawiałeś jedzenie? Uważaj na te wiadomości",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "3d979d96e8ada86f",
+  "first_seen": "2026-12-24T10:53:28+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Pyszne.pl. Zamawiałeś jedzenie? Uważaj na te wiadomości",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBqSDZYTWUtTUJtdUd3VDYxVTBJT0toQ2NvalNSOGJzd0llaWZMVGFaSnNYbkJ6ZHdKM185dGZacl8wMHVlSjBIN0Z0Z2xLVFgydzY5N0lzSks3MUFtVXB5UWNWaHliZU1zcVNSMl95eFlxQXhuS0E?oc=5",
+  "published": "2026-12-24T10:47:00+00:00",
+  "summary": "via Spider's Web",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "1ea1ab9a1c9544e2",
+  "first_seen": "2026-12-24T10:53:35+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Urzędy przechodzą w tryb offline. Australijski rząd obawia się cyberataków",
+  "url": "https://tvn24.pl/biznes/tech/australia-urzedy-przechodza-w-tryb-offline-na-swieta-bozego-narodzenia-sluzby-ostrzegaja-przed-cyberatakami-st9404200",
+  "published": "2026-12-24T10:07:06+00:00",
+  "summary": "W obawie przed cyberatakami Australia zawiesiła na czas świąt część internetowych usług administracji publicznej. Decyzję podjęto po ostrzeżeniu służb, że ograniczona obsada urzędów zwiększa podatność systemów informatycznych - podała w czwartek agencja AFP. Przerwa w dostępie do usług potrwa do 4 stycznia 2027 roku.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "253b2e68b3e7b2cb",
+  "first_seen": "2026-12-24T10:53:49+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Wyciekły dane klientów restauracji. Oszuści żądają pieniędzy",
@@ -360,6 +455,29 @@
   },
   "id": "b784579e9307be6b",
   "first_seen": "2026-12-24T04:07:21+00:00"
+ },
+ {
+  "source": "telko",
+  "source_name": "Telko.in",
+  "title": "AWS: Liczba cyberataków na systemy AI wzrosła dziewięciokrotnie",
+  "url": "https://www.telko.in/aws-liczba-cyberatakow-na-systemy-ai-wzrosla-dziewieciokrotnie",
+  "published": "2026-12-23T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "151cc51f73af0d04",
+  "first_seen": "2026-12-24T10:53:59+00:00"
  },
  {
   "source": "googlenews",
