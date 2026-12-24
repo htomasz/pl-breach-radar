@@ -1,0 +1,13 @@
+title: "Urząd Miasta Krakowa: incydent cyberbezpieczeństwa, część e-usług wyłączona"
+date: 2026-12-24
+time: "19:05"
+source: "Onet"
+url: "https://wiadomosci.onet.pl/krakow/incydent-cyberbezpieczenstwa-w-krakowie-zostala-poinformowana-nask/1c9vtt9"
+summary: >-
+  Wykryty 24.12 incydent w miejskiej infrastrukturze IT. Magistrat ograniczył część e-usług:
+  nie działają m.in. Karta Krakowska, karty KKR3+ oraz bilety okresowe i rozkłady jazdy w mKraków.
+  Powiadomiono CSIRT NASK. Trwa ustalanie, czy naruszono dane osobowe, na razie urząd tego nie potwierdził.
+data_leaked: []
+incident_dates: "2026-12-24"
+domain: krakow.pl
+severity:
