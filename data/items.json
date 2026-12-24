@@ -56,6 +56,32 @@
   "first_seen": "2026-12-24T21:07:30+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych pacjentów: wykradli zapisy rozmów. Co zrobić",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUmxMcjlzckVMdWFvTzZxRGVPX0NQa3M0RzR4RFEyc3ZYd3c4V0N2ZkJzejRtSTVFZUZtMHkxbnF1QmViNHFIWGVVaEJmVTNTYXdPWHJvMy0tdEVGT1k0akRUcXVVRTEtOVVlVmItWHlGbGJkT1E0XzRCWUFOVXFmdC04aTQ5cXBQNW1sdXMyajl5Skk4VGktOEYzeXpxb01OTjB4TDUxMHhOaVU2ZTZ4VUNYVQ?oc=5",
+  "published": "2026-12-24T20:04:00+00:00",
+  "summary": "via Devstock Academy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b110b09da3bc975a"
+    ]
+   }
+  },
+  "id": "b110b09da3bc975a",
+  "first_seen": "2026-12-24T23:07:12+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Zhackowali systemy IT w Urzędzie Miasta Krakowa.",
