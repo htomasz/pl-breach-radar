@@ -204,17 +204,17 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "szpital w Siedlcach",
+    "firm": "Mazowiecki Szpital Wojewódzki",
     "date": null,
     "attack": "wyciek",
     "data": [
      "telefon"
     ],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "a64b79e4ed9b1d83"
+     "ba28231dde583e57"
     ]
    }
   },
@@ -604,7 +604,7 @@
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "ba28231dde583e57"
     ]
