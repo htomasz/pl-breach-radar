@@ -1,0 +1,121 @@
+"""Cechy szczególne wpisu: miejsce, urząd miasta, charakterystyczne liczby, nazwy usług i rodzaj ofiary.
+
+Wpis bez nazwy firmy („Cyberatak na Kraków. Miejskie aplikacje mają awarię”) da się po nich dopasować do znanej sprawy
+bez pytania AI; decyduje o tym radar/cases.py → Cases.same_traits. Tu jest tylko słownik i rozpoznawanie.
+"""
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+
+from .group import fold, same_word
+
+# miejsce: początek przymiotnika (po fold: bez ogonków). Pominięte nazwy, które są też zwykłym słowem (Piła, Police, Żory).
+_PLACES = """
+Warszawa: warszawsk, stoleczn | Kraków: krakowsk | Łódź: lodzk | Wrocław: wroclawsk | Poznań: poznansk | Gdańsk: gdansk
+Szczecin: szczecinsk | Bydgoszcz: bydgosk | Lublin: lubelsk | Białystok: bialostock | Katowice: katowick | Gdynia: gdynsk
+Częstochowa: czestochowsk | Radom: radomsk | Rzeszów: rzeszowsk | Toruń: torunsk | Sosnowiec: sosnowieck | Kielce: kieleck
+Gliwice: gliwick | Olsztyn: olsztynsk | Zabrze: zabrzansk | Bielsko: bielsk | Bytom: bytomsk | Zielona Góra: zielonogorsk
+Rybnik: rybnick | Opole: opolsk | Tychy: tysk | Gorzów: gorzowsk | Elbląg: elblask | Dąbrowa Górnicza: dabrowsk
+Płock: plock | Wałbrzych: walbrzysk | Włocławek: wloclawsk | Tarnów: tarnowsk | Chorzów: chorzowsk | Koszalin: koszalinsk
+Kalisz: kalisk | Legnica: legnick | Grudziądz: grudziadzk | Jaworzno: jaworznick | Słupsk: slupsk | Jastrzębie: jastrzebsk
+Nowy Sącz: nowosadeck | Jelenia Góra: jeleniogorsk | Siedlce: siedleck | Mysłowice: myslowick | Konin: koninsk | Piotrków: piotrkowsk
+Inowrocław: inowroclawsk | Lubin: lubinsk | Ostrowiec: ostrowieck | Suwałki: suwalsk | Stargard: stargardzk | Gniezno: gnieznien
+Głogów: glogowsk | Pabianice: pabianick | Leszno: leszczynsk | Zamość: zamojsk | Łomża: lomzynsk | Pruszków: pruszkowsk
+Ełk: elck | Tomaszów: tomaszowsk | Chełm: chelmsk | Mielec: mieleck | Przemyśl: przemysk | Stalowa Wola: stalowowolsk
+Kędzierzyn: kedzierzynsk | Tczew: tczewsk | Biała Podlaska: bialsk | Bełchatów: belchatowsk | Świdnica: swidnick | Będzin: bedzinsk
+Zgierz: zgiersk | Piekary: piekarsk | Racibórz: raciborsk | Legionowo: legionowsk | Ostrołęka: ostroleck | Świętochłowice: swietochlowick
+Wejherowo: wejherowsk | Zawiercie: zawiercian | Skierniewice: skierniewick | Starachowice: starachowick | Tarnobrzeg: tarnobrzesk
+Puławy: pulawsk | Wodzisław: wodzislawsk | Kołobrzeg: kolobrzesk | Krosno: krosnien | Kutno: kutnowsk | Sopot: sopock
+Otwock: otwock | Ciechanów: ciechanowsk | Sieradz: sieradzk | Oświęcim: oswiecimsk | Świnoujście: swinoujsk | Wałcz: waleck
+Wieluń: wielunsk | Zakopane: zakopiansk | Bolesławiec: boleslawieck | Nowy Targ: nowotarsk | Żyrardów: zyrardowsk | Malbork: malborsk
+Finlandia: finsk | Estonia: estonsk | Norwegia: norwesk | Szwecja: szwedzk | Dania: dunsk | Niemcy: niemieck | Francja: francusk
+Hiszpania: hiszpansk | Portugalia: portugalsk | Włochy: wlosk | Belgia: belgijsk | Holandia: holendersk | Szwajcaria: szwajcarsk
+Austria: austriack | Czechy: czesk | Słowacja: slowack | Litwa: litewsk | Łotwa: lotewsk | Ukraina: ukrainsk | Rumunia: rumunsk
+Bułgaria: bulgarsk | Węgry: wegiersk | Irlandia: irlandzk | Japonia: japonsk | Korea: koreansk | Chiny: chinsk | Indie: indyjsk
+Izrael: izraelsk | Turcja: tureck | Australia: australijsk | Kanada: kanadyjsk | Brazylia: brazylijsk
+"""
+NAMES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {}      # miejsce → (słowa nazwy, przymiotniki)
+for _row in re.split(r"[|\n]", _PLACES):
+    if _row.strip():
+        _name, _adjs = _row.split(":")
+        NAMES[_name.strip()] = (tuple(fold(_name).split()), tuple(a.strip() for a in _adjs.split(",")))
+
+COUNTRIES = frozenset(list(NAMES)[list(NAMES).index("Finlandia"):])
+_NOT_PLACE = {"dan", "dane", "danych", "danymi", "danym"}         # „Dane klientów” na początku zdania to nie Dania
+
+_WORD = re.compile(r"\w+")
+_ADJ_END = r"(i|a|ie|iego|iej|iemu|im|ich|imi|ą|y|e|ego|ej|emu|ym|ych|ymi)?"
+_ADJ = re.compile("^(" + "|".join(sorted({a for _, adjs in NAMES.values() for a in adjs}, key=len, reverse=True)) + ")"
+                  + fold(_ADJ_END) + "$")
+_OF_ADJ = {a: n for n, (_, adjs) in NAMES.items() for a in adjs}
+
+# „The post … appeared first on Newsmax Polska …”, „Artykuł … pochodzi z serwisu …”: stopki kanałów RSS
+_FOOTER = re.compile(r"\b(The post\b.*?\bappeared first on|Artykuł\b.{0,200}?\bpochodzi z)\b.*$", re.S)
+
+# Rodzaj ofiary. Wpis o szpitalu nie jest o urzędzie, nawet gdy zgadza się miasto i liczba.
+_KINDS = {k: re.compile(rf"\b({rx})", re.I) for k, rx in {
+    "urząd miasta": r"magistra(t|c)|ratusz|urz[ąę]d\w* (miasta|miejsk)", "szpital": r"szpital|klinik|przychodni|laborator|pogotowi",
+    "uczelnia": r"uczelni|uniwersyte|politechni|akademi[iaą]\b", "szkoła": r"szko[łl]|przedszkol|liceum", "bank": r"bank(?!omat|not)",
+    "sąd": r"s[ąa]d(zie|u|y|owi|em)?\b|prokuratur", "policja": r"policj|komend[aąyę]", "lotnisko": r"lotnisk|lotnicz",
+    "sklep": r"sklep|drogeri|perfumeri|supermarket", "ubezpieczyciel": r"ubezpiecz", "restauracja": r"restaurac",
+    "wodociągi": r"wodoci[ąa]g", "przewoźnik": r"przewo[źz]nik|kolej(e|owy|owa)\b|\bMPK\b", "kurier": r"kurier", "hotel": r"hotel",
+    "energetyka": r"energety|elektrown|rafineri", "starostwo": r"starostw|powiatow", "ministerstwo": r"ministerstw|resort", "muzeum": r"muze"}.items()}
+
+
+def body(text: str) -> str:
+    return _FOOTER.sub("", text)
+
+
+@lru_cache(maxsize=4096)
+def _spans(text: str) -> tuple[tuple[str, int, int], ...]:
+    """[(miejsce, numer pierwszego słowa, numer za ostatnim)]: „Krakowa”, „w Zielonej Górze”, „krakowskiego”."""
+    words = [(w, fold(w)) for w in _WORD.findall(text)]
+    out = []
+    for k, (w, f) in enumerate(words):
+        if m := _ADJ.match(f):
+            out.append((_OF_ADJ[m[1]], k, k + 1))
+        elif w[0].isupper() and f not in _NOT_PLACE:
+            for name, parts in _by_start(f[:2]):
+                run = words[k:k + len(parts)]
+                if len(run) == len(parts) and all(r[0][0].isupper() and (same_word(p, r[1]) or p == "gora" and r[1] == "gorze"
+                                                                          or len(parts) > 1 and p[:4] == r[1][:4]) for p, r in zip(parts, run)):
+                    out.append((name, k, k + len(parts)))
+                    break
+    return tuple(out)
+
+
+@lru_cache(maxsize=None)
+def _by_start(two: str) -> list[tuple[str, tuple[str, ...]]]:
+    return [(n, parts) for n, (parts, _) in NAMES.items() if parts[0][:2] == two]
+
+
+def places(text: str) -> set[str]:
+    return {n for n, *_ in _spans(text)}
+
+
+def place_words(text: str) -> set[str]:
+    words = [fold(w) for w in _WORD.findall(text)]
+    return {w for _, a, b in _spans(text) for w in words[a:b]}
+
+
+@lru_cache(maxsize=4096)
+def offices(text: str) -> frozenset[str]:
+    """Miasta, o których urzędzie mówi tekst: „krakowski magistrat”, „ratusz w Krakowie”, „Urząd Miasta Krakowa” → {Kraków}."""
+    words, out = [fold(w) for w in _WORD.findall(text)], set()
+    at = _spans(text)
+    for k, w in enumerate(words):
+        if re.match(r"(magistra(t|cie)|ratusz)", w):
+            lo, hi = k, k + 1
+        elif re.match(r"urz[ae]d", w) and k + 1 < len(words) and re.match(r"(miasta$|miejsk)", words[k + 1]):
+            lo, hi = k, k + 2
+        else:
+            continue
+        # miejsce tuż przed („krakowski magistrat”) albo tuż za („magistrat w Krakowie”)
+        out |= {n for n, a, b in at if b == lo or a == hi or a == hi + 1 and words[hi] in ("w", "we", "stolecznego")}
+    return frozenset(out)
+
+
+@lru_cache(maxsize=4096)
+def kinds(text: str) -> frozenset[str]:
+    return frozenset(k for k, rx in _KINDS.items() if rx.search(text))

@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Wpis bez nazwy ofiary trafia do znanej sprawy (jako „prawdopodobnie”), gdy w ciągu 3 dni mowa o urzędzie tego samego miasta („krakowski magistrat” = Urząd Miasta Krakowa) albo zgadzają się co najmniej dwie cechy: miejsce, charakterystyczna liczba, nazwa usługi. Samo miasto nie wystarcza. Słownik miejsc: `radar/traits.py`.
+- Sprawy o wspólnych cechach są pierwsze w podpowiedziach dla AI.
 - Zgłoszenie z `reported/` ma nagłówek z nazwą (pole `domain`, a bez niego początek tytułu przed dwukropkiem) i trafia do jednej sprawy z newsami o tej samej firmie z tych samych dni.
 - Radar rozpoznaje nazwy urzędów w odmianie („w Urzędzie Miasta Krakowa”).
 - „Trwa sprawdzanie, czy doszło do wycieku” to atak, a nie potwierdzony wyciek.

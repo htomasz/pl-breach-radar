@@ -530,5 +530,6 @@
  "353857adb8e58cba": {"typ": "dalej", "sprawy": ["c499ac5949f7543c"], "firma": "KIR", "tytul": "Cyberatak na KIR: wyciek danych osobowych, numerów PESEL i dokumentów tożsamości. Komunika"},
  "bbefab1deb5941ca": {"typ": "dalej", "sprawy": ["c499ac5949f7543c"], "firma": "KIR", "tytul": "Cyberatak na Krajową Izbę Rozliczeniową. „Naruszenie poufności danych”"},
  "6e0cf31b16285205": {"typ": "dalej", "sprawy": ["990c215b696ad936"], "firma": "Polskie Sieci Elektroenergetyczne", "tytul": "Cyberatak na Polskie Sieci Energetyczne. To już kolejny po Orlenie"},
- "708817fe67d6ade0": {"typ": "wyciek", "sprawy": ["708817fe67d6ade0"], "firma": "Krajowa Izba Gospodarcza", "tytul": "Włamanie na maila Krajowej Izby Gospodarczej. Zagrożone numery paszportów"}
+ "708817fe67d6ade0": {"typ": "wyciek", "sprawy": ["708817fe67d6ade0"], "firma": "Krajowa Izba Gospodarcza", "tytul": "Włamanie na maila Krajowej Izby Gospodarczej. Zagrożone numery paszportów"},
+ "b143c79311250106": {"typ": "dalej", "sprawy": ["2b09135f29d58107"], "pewne": false, "tytul": "Wielki wyciek w Finlandii i Estonii. Cyberatak na popularną aplikację"}
 }

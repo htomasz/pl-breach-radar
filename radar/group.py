@@ -480,7 +480,8 @@ def assign_groups(items: list[Item], cfg: dict | None = None, single: bool = Fal
 
     # Zgłoszenie (reported/) dołącza do sprawy tej samej firmy, która zaczęła się w tych samych dniach, i daje jej nazwę.
     # Sprawa bez nazwy pasuje, gdy nazwa ze zgłoszenia stoi w tytule jej pierwszego wpisu. Późniejsze zgłoszenie zostaje osobno.
-    from .cases import AGAIN
+    from .cases import AGAIN, facts_of
+    from .traits import kinds, offices
     for r in sorted((i for i in items if i.kind == "reported"), key=lambda i: i.published_dt, reverse=True):
         if not (names := report_names(r)):
             continue
@@ -488,7 +489,9 @@ def assign_groups(items: list[Item], cfg: dict | None = None, single: bool = Fal
         close = sorted((c for c in clusters if abs(c[2][0].published_dt - r.published_dt) <= REPORTED),
                        key=lambda c: abs(c[2][0].published_dt - r.published_dt))
         hits = list({c[0]: c for c in reversed(close) if c[0] in mine}.values()) + [      # po jednej, najbliższej, na nazwę
-            c for c in close if not c[0] and not AGAIN.search(c[2][0].title) and any(_in_title(n, c[2][0].title) for n in names)]
+            c for c in close if not c[0] and not AGAIN.search(c[2][0].title) and (
+                any(_in_title(n, c[2][0].title) for n in names)
+                or offices(r.title) & offices(t := facts_of(c[2][0])) and kinds(t) == {"urząd miasta"})]
         clusters = [c for c in clusters if c not in hits]
         used_labels -= {c[1] for c in hits}
         both = {i.id: i for c in hits for i in c[2]} | {r.id: r}

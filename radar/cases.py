@@ -14,15 +14,18 @@ import math
 import re
 from collections import Counter
 from datetime import datetime, timedelta
+from functools import lru_cache
 
 from .group import DEFAULT_STOP, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
+from .traits import COUNTRIES, body, kinds, offices, place_words, places
 
 ACTIVE = timedelta(days=14)         # tyle od ostatniego wpisu sprawa jest „bieżąca”: podpowiadana i dopasowywana regułą
 REMEMBER = timedelta(days=365)      # starszą wskazujemy tylko wtedy, gdy jej nazwa jest we wpisie
 SAME_WAVE = timedelta(days=2)       # „kolejny atak” na tę samą firmę w dwa dni to jeszcze ta sama fala doniesień
 SAME_COUNT = timedelta(days=5)      # tyle dni ta sama charakterystyczna liczba wskazuje tę samą sprawę
+SAME_TRAITS = timedelta(days=3)     # tyle dni dwie zgodne cechy (miasto, liczba, nazwa usługi) wskazują tę samą sprawę
 NAME_LIMIT = 60
 
 _WORD = re.compile(r"\w+")
@@ -87,6 +90,29 @@ def clip(s: str | None, limit: int = 300) -> str:
 def text_of(i: Item, lead: str = "") -> str:
     """Wszystko, co wiemy z wpisu: tytuł, tytuł oryginalny, opis i (tylko w pamięci) początek artykułu."""
     return " ".join([i.title[:300], (i.extra.get("orig_title") or "")[:300], clip(i.summary), lead])
+
+
+def facts_of(i: Item) -> str:
+    """Tytuł i dłuższy kawałek opisu, bez stopki kanału RSS."""
+    return f"{i.title[:300]} . {clip(body(i.summary or ''), 600)}"
+
+
+@lru_cache(maxsize=4096)
+def _values(text: str) -> frozenset[int]:
+    return frozenset(v for v, _ in counts(text))
+
+
+@lru_cache(maxsize=4096)
+def _proper(text: str) -> frozenset[str]:
+    """Nazwy własne po fold(), bez miejsc, urzędów z listy i pierwszych słów zdań."""
+    plain, skip = _plain(), place_words(text)
+    return frozenset(f for w, start, _ in _capitals(text) if not start and len(f := fold(w)) >= 4 and not f.isdigit()
+                     and f not in skip and stem(f) not in plain and not _COMMON.match(f))
+
+
+@lru_cache(maxsize=1)
+def _plain() -> frozenset[str]:
+    return frozenset(stem(fold(w)) for w in (*DEFAULT_STOP, *PLACES, *(p for v in NOT_VICTIMS for p in v.split())))
 
 
 def _name_words(name: str) -> tuple[str, ...]:
@@ -255,18 +281,18 @@ class Cases:
 
     # ── reguły zamiast AI ──
 
-    def strangers(self, title: str, known: list[Case]) -> bool:
-        """Czy w tytule jest nazwa, której nie znamy: „Nie tylko Orlen. Tauron potwierdza cyberatak”."""
+    def strangers(self, title: str, known: list[Case], ok: set[str] = frozenset()) -> bool:
+        """Czy w tytule jest nazwa, której nie znamy: „Nie tylko Orlen. Tauron potwierdza cyberatak”. ok: słowa sprawdzone inaczej."""
         victims = {w for v in self.victims for w in v}
         mine = {n for c in known for f in c.forms for n in (*_name_words(f), fold(f))}
-        plain = {stem(fold(w)) for w in (*DEFAULT_STOP, *PLACES, *(p for v in NOT_VICTIMS for p in v.split()))}
+        plain = _plain()
         domains = {fold(title[a:b]) for *_, a, b, _ in _domains(title)}
         for w, start, _ in _capitals(title):
             f = fold(w)
             # „Drastyczny wzrost…”: zwykłe słowo na początku zdania, z listy albo znane w innej odmianie
-            if start and f not in victims and (stem(f) in self.stems or f in STARTS):
+            if start and f not in victims and (stem(f) in self.stems or f in STARTS or f.endswith(("skie", "ckie", "skich", "ckich"))):
                 continue
-            if w.isdigit() or len(f) < 3 or (f in self.common and f not in domains) or stem(f) in plain or _COMMON.match(f):
+            if f in ok or w.isdigit() or len(f) < 3 or (f in self.common and f not in domains) or stem(f) in plain or _COMMON.match(f):
                 continue
             if any(same_word(n, f) for n in mine) or (w.isupper() and w in {x for c in known for y in c.forms for x in _initials(y)}):
                 continue
@@ -309,6 +335,37 @@ class Cases:
                 and mine & counts(f"{x.title[:300]} . {clip(x.summary)}") for x in c.items)]
         return hits[0] if len(hits) == 1 and not self.strangers(t, hits) else None
 
+    def _special(self, text: str) -> set[str]:
+        """Nazwy własne poza początkiem zdania i poza miejscami: usługi, aplikacje, dostawcy („mKraków”, „Yotpo”)."""
+        return {stem(f) for f in _proper(text) if f not in self.common}
+
+    def _shared(self, i: Item, c: Case, text: str) -> tuple[bool, int, set[str]]:
+        """(ten sam urząd miasta?, ile rodzajów cech się zgadza, wspólne miejsca). Liczą się tylko wpisy sprawy z tych samych dni."""
+        near = [x for x in c.items if x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_TRAITS]
+        if not near:
+            return False, 0, set()
+        theirs = [*(facts_of(x) for x in near), *c.forms]       # osobno, bo wtedy każdy tekst rozbieramy tylko raz
+        where = places(text) & set().union(*map(places, theirs))
+        n = (bool(where) + bool(_values(text) & set().union(*map(_values, theirs)))
+             + bool((mine := self._special(text)) and mine & set().union(*map(self._special, theirs))))
+        return bool((mine := offices(text)) and mine & set().union(*map(offices, theirs))), n, where
+
+    def same_traits(self, i: Item) -> Case | None:
+        """Sprawa z ostatnich dni, którą wpis bez nazwy ofiary wskazuje cechami: ten sam urząd miasta („krakowski magistrat”)
+        albo co najmniej dwie z trzech: miejsce, charakterystyczna liczba, nazwa usługi. Samo miasto nie wystarcza.
+
+        Wynik to zawsze „prawdopodobnie”. Wpis zostaje osobno, gdy pasują dwie sprawy, tytuł zapowiada coś nowego, wymienia
+        obcą nazwę lub inne miejsce albo mowa o ofierze innego rodzaju (szpital, a nie urząd)."""
+        title, text = i.title[:300], facts_of(i)
+        if AGAIN.search(_NEW_WAY.sub(" ", title)) or PENALTY.search(title) or not _EVENT.search(text):
+            return None
+        hits = []
+        for c in self.all.values():
+            office, n, where = self._shared(i, c, text)
+            if (office or n >= 2) and (not (new := places(title) - where) or where and new <= COUNTRIES) and kinds(text) <= set().union(*map(kinds, [*(facts_of(x) for x in c.items), *c.forms])):
+                hits.append(c)
+        return hits[0] if len(hits) == 1 and not self.strangers(title, hits, place_words(title)) else None
+
     # ── podpowiedzi dla AI ──
 
     def similar(self, i: Item, lead: str = "", limit: int = 3) -> list[Case]:
@@ -322,10 +379,13 @@ class Cases:
         df = Counter(w for d in docs.values() for w in d)
         mine = {stem(fold(w)) for w in _WORD.findall(text) if len(w) > 3}
 
+        facts = facts_of(i)
+        traits = {c.key: 2 if office else n for c in live for office, n, _ in [self._shared(i, c, facts)]}
+
         def score(c: Case) -> float:
             fresh = sum(abs(when - x.published_dt) <= SAME_WAVE for x in c.items)
             return (sum(math.log(1 + len(live) / df[w]) for w in mine & docs[c.key]) / math.sqrt(4 + len(docs[c.key]))
-                    + 0.5 * math.log1p(fresh))
+                    + 0.5 * math.log1p(fresh) + 1.5 * traits.get(c.key, 0))
         return out + sorted(live, key=lambda c: (-score(c), c.key))[:limit - len(out)]
 
 

@@ -175,7 +175,7 @@ def by_rule(i: Item, cases: Cases) -> dict | None:
     found = cases.rule(i)
     if found:
         return _follow(i, found, [], "regula")
-    same = cases.same_count(i)
+    same = cases.same_count(i) or cases.same_traits(i)
     return _follow(i, [same], [], "regula", prob=True) if same else None
 
 

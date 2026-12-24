@@ -399,6 +399,53 @@ def test_unconfirmed_leak_is_an_attack():
         assert is_leak([], t)
 
 
+# ── wpis bez nazwy ofiary: urząd miasta i cechy szczególne ──
+
+CITY_CASE = _i("Incydent w Urzędzie Miasta Krakowa", 1, "Ograniczono dostęp do aplikacji mKraków. Dane 48 tys. mieszkańców.", typ="atak", firm="Urząd Miasta Krakowa")
+APP_CASE = _i("Finlandia: wyciek danych 1,6 mln klientów restauracji", 1, typ="wyciek", firm="TableOnline")
+
+
+@pytest.mark.parametrize("title,summary,root", [
+    ("Cyberatak na Kraków. Miejskie aplikacje mają awarię", "Hakerzy zaatakowali infrastrukturę krakowskiego magistratu.", CITY_CASE),
+    ("Atak hakerski w Krakowie", "Ratusz w Krakowie wyłączył część usług.", CITY_CASE),
+    ("Cyberatak w Krakowie", "Nie działa między innymi mKraków.", CITY_CASE),                       # miasto i nazwa usługi
+    ("Wielki wyciek w Finlandii i Estonii", "Wyciekły dane ok. 1,6 mln osób.", APP_CASE),           # miejsce i liczba
+    ("Cyberatak na szpital w Krakowie", "Lekarze pracują na papierze.", None),                      # samo miasto
+    ("Cyberatak na szpital w Krakowie", "Wcześniej zaatakowano krakowski magistrat i mKraków.", None),
+    ("Cyberatak w Krakowie", "Nie działa strona lotniska.", None),
+    ("Hakerzy zaatakowali krakowską firmę", "Wyciekły dane klientów.", None),
+    ("Medora: cyberatak w Krakowie", "Mówi o tym krakowski magistrat.", None),                       # obca nazwa
+    ("Kolejny cyberatak na Kraków", "Hakerzy znów w krakowskim magistracie.", None),
+    ("Cyberatak na Gdynię", "Pracownicy gdyńskiego magistratu nie mają dostępu do poczty.", None),
+    ("Cyberatak na Kraków i Gdynię", "Problemy zgłasza krakowski magistrat.", None),
+    ("Wyciek w Finlandii", "Wyciekły dane 500 tys. osób.", None),
+])
+def test_nameless_entry_joins_only_with_the_same_office_or_two_traits(title, summary, root):
+    got = ai.by_rule(_i(title, 0, summary), Cases([*KNOWN, CITY_CASE, APP_CASE]))
+    assert (got["cases"] == [root.id] and got["prob"] and got["firm"] is None) if root else got is None
+
+
+def test_traits_need_exactly_one_case_from_the_same_days():
+    new = _i("Cyberatak na Kraków", 0, "Problemy krakowskiego magistratu.")
+    old = _i("Incydent w Urzędzie Miasta Krakowa", 5, typ="atak", firm="Urząd Miasta Krakowa")
+    two = _i("Atak na krakowski ratusz", 1, typ="atak")
+    assert ai.by_rule(new, Cases([old])) is None and ai.by_rule(new, Cases([CITY_CASE, two])) is None
+
+
+def test_places_and_offices_in_any_form():
+    from radar.traits import body, offices, places
+    for t in ("krakowski magistrat", "w krakowskim magistracie", "ratusz w Krakowie", "Urząd Miasta Krakowa", "Urzędu Miejskiego w Krakowie"):
+        assert offices(t) == {"Kraków"}, t
+    assert not offices("Atak na szpital w Krakowie") and offices("magistrat w Zielonej Górze") == {"Zielona Góra"}
+    assert places("Dane klientów wyciekły") == set() and places("Bank w Danii") == {"Dania"}
+    assert body("Opis. The post Tytuł appeared first on Gazeta Kraków.") == "Opis. "
+
+
+def test_shared_traits_come_first_in_the_hints_for_ai():
+    many = [_i(f"Atak na sklep numer {n}, klienci czekają", 0.5, typ="atak", firm=f"Sklepex{n}") for n in range(6)]
+    assert Cases([*many, CITY_CASE]).similar(_i("Sklep i klienci: atak na krakowski magistrat"))[0].root is CITY_CASE
+
+
 # ── początek artykułu i wrogie teksty ─────────────
 
 def test_article_opening_only_for_entries_without_description_from_allowed_sites():
