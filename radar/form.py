@@ -199,12 +199,11 @@ def people(answer: str, text: str) -> int | None:
 # dane nazwane wprost jako zagrożone; słowa o samym wycieku i kradzieży zna radar/ai.py → _LEAK
 _EXPOSED = re.compile(r"narusz\w+ (ochrony|poufności) danych|(okup\w*|pieniędzy) za dane\b|posiadani\w+ (\w+ )?danych|(zagrożon|przejęt|przejęl|wykradzion|pobran|ujawnion|skopiowa)\w* (\w+ ){0,2}dan(e|ych)\b"
                       r"|dostęp\w* do (\w+ ){0,2}(danych|baz)\b|dane (\w+ ){0,8}(trafiły|trafić|przejęte|zagrożone|ujawnione)", re.I)
-_NO_LEAK = re.compile(r"\b(nie doszło do|nie stwierdzono|bez|wyklucz\w+) (\w+ )?(wycieku|kradzieży)", re.I)
 
 
 def is_leak(data: list[str], text: str) -> bool:
     """Wyciek czy sam atak: po danych od AI albo po słowach we wpisie."""
-    text = _NO_LEAK.sub(" ", text)
+    text = ai.sure(text)
     return bool(data or ai._LEAK.search(text) or _EXPOSED.search(text))
 
 

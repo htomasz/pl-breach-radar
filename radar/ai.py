@@ -130,6 +130,17 @@ _PHISH = re.compile(r"phishing|podszy[wł]", re.I)
 _LEAK = re.compile(r"\bwyci(ek|ec)\w*|wykrad|skradz|skradł|kradzie\w+ dan|ujawni\w+ dan|data breach|\bleak|stolen", re.I)
 
 
+# „nie doszło do wycieku”, „sprawdzają, czy doszło do wycieku”: wyciek zaprzeczony albo niepotwierdzony
+_NO_LEAK = re.compile(r"\b(nie doszło do|nie stwierdzono|bez|wyklucz\w+) (\w+ )?(wycieku|kradzieży)( danych)?"
+                      r"|\b(sprawdza|ustala|wyjaśnia|bada|weryfikuj|analizuj)\w*[^.?!]{0,40}\bczy\b[^.?!]{0,60}"
+                      r"\b(wyci(ek|ec)|wykrad|skradz|kradzie|narusz)\w*( ochrony)?( danych| dane)?", re.I)
+
+
+def sure(text: str) -> str:
+    """Tekst bez zdań o wycieku, którego nie było albo nikt go jeszcze nie potwierdził."""
+    return _NO_LEAK.sub(" ", text)
+
+
 def attack_type(typ: str, text: str, case: Case | None = None) -> str:
     """Rodzaj ataku z treści wpisu; gdy wpis o nim nie mówi, z początku sprawy. Modelu o to nie pytamy."""
     if typ in ("kara", "nie"):
@@ -138,7 +149,7 @@ def attack_type(typ: str, text: str, case: Case | None = None) -> str:
         return "ransomware"
     if _DDOS.search(text):
         return "ddos"
-    if typ == "wyciek" or _LEAK.search(text):
+    if typ == "wyciek" or _LEAK.search(sure(text)):
         return "wyciek"
     if typ == "atak":
         return "phishing" if _PHISH.search(text) else "wlamanie"

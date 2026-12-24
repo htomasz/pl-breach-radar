@@ -1,4 +1,5 @@
 {
+ "b7653004c98e91f1": {"typ": "atak", "sprawy": ["b7653004c98e91f1"], "firma": "Urząd Miasta Krakowa", "tytul": "Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa. Trwa sprawdzanie, czy doszło do"},
  "ba28231dde583e57": {"typ": "wyciek", "sprawy": ["ba28231dde583e57"], "firma": "Mazowiecki Szpital Wojewódzki", "tytul": "Wyciekły dane pacjentów Mazowieckiego Szpitala Wojewódzkiego. Wykradziono zapisy rozmów"},
  "a64b79e4ed9b1d83": {"typ": "dalej", "sprawy": ["ba28231dde583e57"], "firma": "Mazowiecki Szpital Wojewódzki", "tytul": "Wyciek danych pacjentów szpitala w Siedlcach. Wykradziono treść rozmów telefonicznych"},
  "1add65e7ad1b36a1": {"typ": "dalej", "sprawy": ["2b09135f29d58107"], "pewne": false, "tytul": "Wyciek danych z 1700 restauracji. Hakerzy znaleźli nowy sposób na wyłudzenie pieniędzy od"},

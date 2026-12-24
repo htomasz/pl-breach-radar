@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .group import GENERIC, NOT_VICTIMS, best_form, canon_keys, firm_key, fold, split_by_gap, split_firms, stem
+from .group import GENERIC, NOT_VICTIMS, best_form, canon_keys, firm_key, fold, report_names, split_by_gap, split_firms, stem
 from .leak import KINDS, leaked, union
 from .models import Item
 from .severity import group_severity
@@ -87,8 +87,7 @@ def names_of(i: Item) -> list[str]:
     if i.kind == "ransomware":
         return [i.title.split(" — ")[0].strip()]
     if i.kind == "reported":
-        m = re.match(r"\s*([^:]{2,60}):\s", i.title)
-        return [m.group(1).strip()] if m else []
+        return report_names(i)[-1:]         # z tytułu, a gdy tam nazwy nie ma, adres serwisu
     a = i.extra.get("ai") or {}
     return split_firms(a.get("firm")) if i.kind == "news" and a.get("cat") == "incydent" else []
 

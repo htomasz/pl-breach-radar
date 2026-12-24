@@ -343,6 +343,62 @@ def test_missing_start_never_hides_a_newer_case():
     assert stage([both], f"{NOW:%Y-%m-%d}", {i.id: i for i in KNOWN}) == (True, "")
 
 
+# ── zgłoszenia z reported/ ────────────────────────
+
+def _report(title, days=0.0, domain="krakow.pl"):
+    return Item("reported", "Zgłoszone", title, "", (NOW - timedelta(days=days)).isoformat(), kind="reported",
+                id=f"rep-{abs(hash((title, days)))}", extra={"domain": domain, "data_leaked": []})
+
+
+CITY = "Urząd Miasta Krakowa: incydent, część usług wyłączona"
+
+
+def test_report_joins_news_about_the_same_victim_and_names_the_case(tmp_path):
+    r = _report(CITY)
+    news = [_i("Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa", 0.1, typ="atak"),         # AI nie podało nazwy
+            _i("Atak na magistrat", 0.2, typ="atak", firm="Urząd Miasta Krakowa"), _i("Hakerzy w Krakowie", 0.3, typ="atak", firm="Kraków")]
+    other = [_i("Atak na szpital w Krakowie", 0.1, typ="atak"), _i("Wyciek w Urzędzie Miasta Gdyni", 0.1, typ="wyciek"),
+             _i("Kolejny atak, teraz w Urzędzie Miasta Krakowa", 0.1, typ="atak")]
+    items = [r, *news, *other]
+    g = assign_groups(items, {}, single=True)
+    assert {g.get(i.id) for i in [r, *news]} == {"krakow.pl"} and not any(g.get(i.id) == "krakow.pl" for i in other)
+    render_all(items, tmp_path, groups=g)
+    assert '<span class="gname">krakow.pl</span>' in (tmp_path / "index.html").read_text(encoding="utf-8")
+
+
+def test_report_alone_gets_a_header_and_a_later_one_stays_separate():
+    r = _report(CITY)
+    assert assign_groups([r], {}, single=True)[r.id] == "krakow.pl"
+    assert assign_groups([r2 := _report(CITY, domain="")], {}, single=True)[r2.id] == "Urząd Miasta Krakowa"
+    assert not assign_groups([bad := _report("Bez nazwy", domain='"><script>')], {}, single=True).get(bad.id)
+    old = _i("Atak na Urząd Miasta Krakowa", 8, typ="atak", firm="Urząd Miasta Krakowa")
+    g = assign_groups([r, old], {}, single=True)
+    assert g[r.id] != g[old.id]
+
+
+def test_report_does_not_keep_an_old_case_on_top():
+    from radar.render import stage
+    day = f"{NOW:%Y-%m-%d}"
+    assert stage([_i("b", 0, typ="dalej", root=TAURON), TAURON, _report("Tauron: atak", 5)], day) == (False, f"od {NOW - timedelta(days=5):%d.%m}")
+    assert stage([_report(CITY)], day) == (True, "")
+
+
+def test_office_name_is_found_in_any_form():
+    for name, text in [("Urząd Miasta Krakowa", "Incydent w Urzędzie Miasta Krakowa"), ("Sąd Rejonowy w Lublinie", "Wyciek w Sądzie Rejonowym w Lublinie"),
+                       ("Starostwo Powiatowe w Wałczu", "Atak na Starostwo Powiatowe w Wałczu"), ("Uniwersytet Gdański", "Atak na Uniwersytecie Gdańskim"),
+                       ("Urząd Miejski w Sosnowcu", "Dane z Urzędu Miejskiego w Sosnowcu")]:
+        assert ai.valid_firm(name, _i(text)) == name, text
+    assert ai.valid_firm("Urząd Miasta Krakowa", _i("Incydent w Urzędzie Miasta Gdyni")) is None
+
+
+def test_unconfirmed_leak_is_an_attack():
+    from radar.form import is_leak
+    for t in ("Trwa sprawdzanie, czy doszło do wycieku danych", "Służby ustalają, czy naruszono dane osobowe"):
+        assert not is_leak([], t) and ai.attack_type("atak", t) != "wyciek"
+    for t in ("Wyciek danych w sklepie. Policja sprawdza, czy winny jest pracownik", "Sprawdź, czy wyciekły twoje dane"):
+        assert is_leak([], t)
+
+
 # ── początek artykułu i wrogie teksty ─────────────
 
 def test_article_opening_only_for_entries_without_description_from_allowed_sites():

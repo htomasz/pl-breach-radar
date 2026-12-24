@@ -20,5 +20,5 @@ url: ""                                        # link do komunikatu, jeśli jest
 summary: ""                                    # 1–3 zdania, co się stało
 data_leaked: []                                # np. [email, hash hasła, PESEL, adres, telefon]
 incident_dates: ""                             # np. "2026-12-03 – 2026-12-16"
-domain: ""                                     # np. firma.pl — trafi do :check domena.pl
+domain: ""                                     # np. firma.pl: nagłówek sprawy na stronie i :check firma.pl
 severity:                                      # 1–5; puste = policz automatycznie

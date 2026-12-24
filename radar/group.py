@@ -258,12 +258,17 @@ GENERIC = {stem(fold(w)) for w in (
 # końcówki odmiany po fold(); para (końcówka w nazwie, końcówka w tekście)
 _ENDINGS = {"", "a", "e", "i", "o", "u", "y", "ie", "ia", "ii", "iu", "em", "om", "iem", "owi", "ow", "ach", "ami", "ym",
             "ymi", "im", "imi", "ych", "ich", "ej", "iej", "ego", "iego", "emu", "iemu", "ze", "s", "es"}
-_SWAPS = {("ka", "ce"), ("ga", "dze"), ("ta", "cie"), ("da", "dzie"), ("ra", "rze"), ("la", "li"), ("sta", "scie")}
+_SWAPS = {("ka", "ce"), ("ga", "dze"), ("ta", "cie"), ("da", "dzie"), ("ra", "rze"), ("la", "li"), ("sta", "scie"),
+          ("t", "cie"), ("d", "dzie"), ("r", "rze"), ("ek", "ku"), ("ek", "kiem"), ("ec", "ca"), ("ec", "cu"), ("ec", "cem")}
+# słowa z nazw urzędów, w których odmiana zmienia środek (urząd → urzędzie, miasto → mieście), po fold()
+_ODD = {**{f"urzed{e}": "urzad" for e in ("u", "owi", "em", "zie", "y", "ow", "om", "ami", "ach")},
+        "miescie": "miasto", "powiecie": "powiat", "sadzie": "sad"}
 
 
 def same_word(name: str, word: str) -> bool:
     """Czy słowo z tekstu to słowo nazwy w innej odmianie (oba po fold): kraków/krakowa, żabka/żabce,
     thermomix/thermomiksa. Całe słowa: „lot” to nie „piloci” ani „lotnisko”."""
+    name, word = _ODD.get(name, name), _ODD.get(word, word)
     if name == word:
         return True
     name, word = (re.sub(r"ks(?=[a-z]{0,3}$)", "x", w) for w in (name, word))
@@ -287,7 +292,7 @@ def not_victim(name: str) -> bool:
 def firm_key(name: str) -> tuple[str, ...]:
     """Tauron S.A. / Grupa TAURON / Tauronu → ("tauron",); biznes.gov.pl → ("biznes",)."""
     words = [w for w in re.findall(r"\w+", fold(name)) if w not in _KEY_DROP]
-    return tuple(stem(w) for w in words)
+    return tuple(stem(_ODD.get(w, w)) for w in words)
 
 
 _SPLIT = re.compile(r"\s*[,;]\s*|\s+/\s+")
@@ -296,6 +301,27 @@ _SPLIT = re.compile(r"\s*[,;]\s*|\s+/\s+")
 def split_firms(name: str | None) -> list[str]:
     """„Orlen, Tauron” → [Orlen, Tauron]; „Foo, Inc.” → [Foo]."""
     return [p for p in _SPLIT.split(name or "") if firm_key(p)]
+
+
+_HOST = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$")
+
+
+def report_names(i: Item) -> list[str]:
+    """Nazwy ze zgłoszenia (reported/*.yaml): adres serwisu z pola domain, potem to, co stoi w tytule przed dwukropkiem."""
+    host = re.sub(r"^www\.", "", str(i.extra.get("domain") or "").strip().lower())
+    m = re.match(r"\s*([^:]{2,60}):\s", i.title)
+    return [n for n in (host if _HOST.match(host) and len(host) <= 60 else "", m[1].strip() if m else "") if firm_key(n)]
+
+
+def _in_title(name: str, title: str) -> bool:
+    """Czy pełna nazwa stoi w tytule, słowo po słowie i w dowolnej odmianie: „w Urzędzie Miasta Krakowa”."""
+    if "." in name:
+        return name.lower() in {title[a:b].lower() for a, b, *_ in _domains(title)}
+    want, words = re.findall(r"\w+", fold(name)), re.findall(r"\w+", title)
+    if len(want) == 1 and stem(want[0]) in GENERIC:
+        return False
+    runs = (words[k:k + len(want)] for k in range(len(words) - len(want) + 1))
+    return any(any(w[0].isupper() for w in run) and all(same_word(n, fold(w)) for n, w in zip(want, run)) for run in runs)
 
 
 def headline(items: list[Item], name: str) -> Item:
@@ -308,6 +334,9 @@ def headline(items: list[Item], name: str) -> Item:
         if (i.extra.get("ai") or {}).get("cat") != "inne" and words and all(any(same_word(w, t) for t in title) for w in words):
             return i
     return (own or items)[0]
+
+
+REPORTED = timedelta(days=3)       # tyle może dzielić zgłoszenie i początek sprawy, żeby mówiły o tym samym
 
 
 class Groups(dict):
@@ -449,6 +478,24 @@ def assign_groups(items: list[Item], cfg: dict | None = None, single: bool = Fal
                 continue
             clusters.append((key, named(name, cl[0].published_dt), cl))
 
+    # Zgłoszenie (reported/) dołącza do sprawy tej samej firmy, która zaczęła się w tych samych dniach, i daje jej nazwę.
+    # Sprawa bez nazwy pasuje, gdy nazwa ze zgłoszenia stoi w tytule jej pierwszego wpisu. Późniejsze zgłoszenie zostaje osobno.
+    from .cases import AGAIN
+    for r in sorted((i for i in items if i.kind == "reported"), key=lambda i: i.published_dt, reverse=True):
+        if not (names := report_names(r)):
+            continue
+        mine = {canon.get(k, k) for n in names if (k := firm_key(n))}
+        close = sorted((c for c in clusters if abs(c[2][0].published_dt - r.published_dt) <= REPORTED),
+                       key=lambda c: abs(c[2][0].published_dt - r.published_dt))
+        hits = list({c[0]: c for c in reversed(close) if c[0] in mine}.values()) + [      # po jednej, najbliższej, na nazwę
+            c for c in close if not c[0] and not AGAIN.search(c[2][0].title) and any(_in_title(n, c[2][0].title) for n in names)]
+        clusters = [c for c in clusters if c not in hits]
+        used_labels -= {c[1] for c in hits}
+        both = {i.id: i for c in hits for i in c[2]} | {r.id: r}
+        cl = sorted(both.values(), key=lambda i: i.published_dt)
+        clusters.append((hits[0][0] if hits and hits[0][0] else firm_key(names[-1]), named(names[0], cl[0].published_dt), cl))
+    reports = {i.id for i in items if i.kind == "reported"}
+
     result: dict[str, str] = {}
     also: dict[str, list[str]] = {}
     for _, label, cl in sorted(clusters, key=lambda c: -len(c[2])):     # główny wątek wpisu = największy
@@ -459,7 +506,7 @@ def assign_groups(items: list[Item], cfg: dict | None = None, single: bool = Fal
                 result[i.id] = label
 
     # reszta: reguły; grupa z reguł o tej samej firmie (Tauron) dołącza do klastra AI
-    rest = [i for i in items if i.id not in firm and i.id not in cased]
+    rest = [i for i in items if i.id not in firm and i.id not in cased and i.id not in reports]
     by_id = {i.id: i for i in rest}
     for iid, lbl in _rule_groups(rest, cfg).items():
         it = by_id[iid]

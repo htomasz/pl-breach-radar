@@ -443,8 +443,9 @@ def stage(grp: list[Item], day: str, state: dict[str, Item] | None = None) -> tu
     zwijanej części dnia. Wpis bez oceny, deklaracja z leak site'u i wszystko niepewne zostaje na wierzchu.
     state: wszystkie wpisy {id: wpis}, także powtórki. Pierwszy wpis sprawy bywa powtórką z Google News, zamiast której
     strona pokazuje wersję prosto z serwisu; początek sprawy bierzemy wtedy stąd."""
+    reports = [i for i in grp if i.kind == "reported"]      # zgłoszenia nie mają oceny, liczy się ich data
     rated = [(i, a) for i in grp if i.kind == "news" and (a := i.extra.get("ai") or {}).get("cases")]
-    if len(rated) < len(grp):
+    if not rated or len(rated) + len(reports) < len(grp):
         return True, ""
     root = next((i for i, a in rated if i.id in a["cases"]), None) or _start(rated, state or {})
     typ = root.extra["ai"].get("typ") if root else ""
@@ -454,9 +455,10 @@ def stage(grp: list[Item], day: str, state: dict[str, Item] | None = None) -> tu
         return False, "dalszy ciąg"
     if typ not in ("wyciek", "atak"):       # AI nie umiało wskazać sprawy
         return True, ""
-    if (datetime.strptime(day, "%Y-%m-%d").date() - local(root.published_dt).date()).days <= 1:
+    start = local(min(i.published_dt for i in [root, *reports]))
+    if (datetime.strptime(day, "%Y-%m-%d").date() - start.date()).days <= 1:
         return True, ""
-    return False, f"od {local(root.published_dt):%d.%m}"
+    return False, f"od {start:%d.%m}"
 
 
 def _stage_badge(text: str) -> str:
