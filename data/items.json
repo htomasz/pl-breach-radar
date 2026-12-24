@@ -1,5 +1,51 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "90 tys. zgłoszeń do UODO. Czy RODO nadąża za cyfryzacją gospodarki?",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQd25uejlxTnVDMUhUaERRWk1Ia1lmX1d6U2VJZ3l0VTFjRHBFNWEyT0FIVkxva0ZXTDR3WnZDV3o3Sk5lcm9ZeWkyMUdrR0ZrMjUwc1hTUzE1R2o5RXlYMExsSElzSWFnS2FMSS1OSVRMY2lCY0hveW1DX3V1S3BPSjNjd01VbE5hcUdLNDR3?oc=5",
+  "published": "2026-12-24T04:00:00+00:00",
+  "summary": "via Brandsit",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula"
+   }
+  },
+  "id": "4b3044a9de31fb63",
+  "first_seen": "2026-12-24T04:06:56+00:00"
+ },
+ {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "90 tys. zgłoszeń do UODO. Czy RODO nadąża za cyfryzacją gospodarki?",
+  "url": "https://brandsit.pl/90-tys-zgloszen-do-uodo-czy-rodo-nadaza-za-cyfryzacja-gospodarki/",
+  "published": "2026-12-24T04:00:00+00:00",
+  "summary": "Czterokrotny wzrost liczby zgłoszeń naruszeń ochrony danych do UODO w 2026 r. stawia pod znakiem zapytania efektywność obecnego modelu regulacyjnego w gospodarce coraz silniej uzależnionej od zewnętrznych dostawców technologii.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula"
+   }
+  },
+  "id": "b784579e9307be6b",
+  "first_seen": "2026-12-24T04:07:21+00:00"
+ },
+ {
   "source": "businessinsider-pl",
   "source_name": "Business Insider Polska",
   "title": "Hakerzy zaatakowali 1700 restauracji w Europie. Fałszywe wiadomości z żądaniem zaliczki",
