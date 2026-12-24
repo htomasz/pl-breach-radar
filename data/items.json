@@ -239,7 +239,7 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "TableOnline",
     "date": null,
     "attack": "wyciek",
     "data": [
@@ -248,11 +248,10 @@
      "nazwisko",
      "urodzenie"
     ],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "2b09135f29d58107"
-    ],
-    "prob": true
+    ]
    }
   },
   "id": "1209ca10a15f04ff",
@@ -624,7 +623,7 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "TableOnline",
     "date": null,
     "attack": "wyciek",
     "data": [
@@ -633,11 +632,10 @@
      "nazwisko",
      "urodzenie"
     ],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "2b09135f29d58107"
-    ],
-    "prob": true
+    ]
    }
   },
   "id": "951a3e39b98f5658",
@@ -656,15 +654,14 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "TableOnline",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "2b09135f29d58107"
-    ],
-    "prob": true
+    ]
    },
    "lead": {
     "v": 1,
@@ -713,15 +710,14 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "TableOnline",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "2b09135f29d58107"
-    ],
-    "prob": true
+    ]
    }
   },
   "id": "4773105a6d5a16af",
@@ -972,13 +968,13 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "TableOnline",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "f2e0a7c949cf5373"
+     "2b09135f29d58107"
     ]
    }
   },
@@ -1059,15 +1055,14 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "TableOnline",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "2b09135f29d58107"
-    ],
-    "prob": true
+    ]
    },
    "lead": {
     "v": 1,
@@ -1096,11 +1091,11 @@
     "v": 5,
     "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "TableOnline",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "2b09135f29d58107"
     ]
@@ -1695,13 +1690,13 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "CyberFolks",
     "date": null,
-    "attack": "inne",
+    "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "22141bdd9fa5739a"
+     "8942c01ccd852635"
     ]
    },
    "lead": {
@@ -1858,13 +1853,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "dalej",
+    "typ": "atak",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Fio banka",
     "date": null,
-    "attack": "inne",
+    "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "b387560f0a337a43"
     ]

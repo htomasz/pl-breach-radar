@@ -238,6 +238,12 @@
    "v": 3,
    "region": "pl"
   },
+  "fio bank": {
+   "name": "Fio banka",
+   "sector": "finanse",
+   "region": "pl",
+   "v": 3
+  },
   "flexispot": {
    "name": "Flexispot",
    "sector": "handel",
@@ -582,6 +588,12 @@
   "szpital wojewodzki w szczecin": {
    "name": "Szpital Wojewódzki w Szczecinie",
    "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "tableonline": {
+   "name": "TableOnline",
+   "sector": "uslugi",
    "region": "pl",
    "v": 3
   },
