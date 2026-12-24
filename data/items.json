@@ -121,6 +121,32 @@
   "first_seen": "2026-12-24T10:53:49+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Pyszne.pl: co z kodem do domofonu",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQkdiMVlDbjQ3QW1pUTkwNkhqU0JMaUg0TmtPbzl2ckFCaGRkVHVfVmxqckM5NnlXOUtXZW5tYVZsQ25nMjRBaHVsQ2R3cE50U0s1ZDJOdjBTNmxPQk10LWtJbVNMbDlqbFZabVNHX2dGY2ZPNVhOOEhpLUoxNlBFSUZLd0tYUmhDV2dsekFrNUlJbk12bFdwUlhXcEYzTnh2aVl5QmNvNGhZYnNTdkxTS3d3OA?oc=5",
+  "published": "2026-12-24T09:18:00+00:00",
+  "summary": "via Devstock Academy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   }
+  },
+  "id": "921c648b0ae06de8",
+  "first_seen": "2026-12-24T13:07:12+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Wyciekły dane klientów restauracji. Oszuści żądają pieniędzy",
