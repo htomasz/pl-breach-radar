@@ -713,3 +713,78 @@ sources:
     filter: true
     keywords: *kw_news
     enabled: true
+
+  # ── Dodane 2026-12-24 ──────────────────────────────────────────────
+  # Wydawcy, których teksty przychodziły tylko z Google News, czyli bez opisu.
+  # Media ogólne, więc wąskie słowa w tytule.
+  - id: interia-biznes
+    name: Interia Biznes
+    type: rss
+    url: https://biznes.interia.pl/feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: next-gazeta
+    name: Next Gazeta.pl
+    type: rss
+    url: https://next.gazeta.pl/pub/rss/rssnext.xml
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: managerplus
+    name: Magazyn MANAGER+
+    type: rss
+    url: https://managerplus.pl/feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: fakt
+    name: Fakt
+    type: rss
+    url: https://www.fakt.pl/rss
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: onet
+    name: Wiadomości Onet
+    type: rss
+    url: https://wiadomosci.onet.pl/.feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: newsmax
+    name: Newsmax Polska
+    type: rss
+    url: https://newsmaxpolska.pl/feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: ithardware
+    name: ITHardware
+    type: rss
+    url: https://ithardware.pl/feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: zero
+    name: Zero.pl
+    type: rss
+    url: https://zero.pl/feed
+    filter: true
+    keywords: *kw_news
+    enabled: true
+
+  - id: xyz
+    name: XYZ
+    type: rss
+    url: https://xyz.pl/feed
+    filter: true
+    keywords: *kw_news
+    enabled: true

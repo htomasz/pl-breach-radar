@@ -20,6 +20,7 @@ Aktualna lista z adresami i filtrami jest zawsze w [`config.yaml`](../config.yam
 | ⚡ | Energetyka24 · WNP.pl · Telko.in | RSS | wąskie słowa (`keywords_news`) — energetyka, przemysł, telekomy |
 | 🇵🇱 | Brandsit · Geekweek (Interia) | RSS | słowa w tytule |
 | 📰 | Business Insider · money.pl · Rzeczpospolita · Gazeta Prawna · TVN24 · RMF24 · Polsat News | RSS | wąskie słowa (`keywords_news`) |
+| 📰 | Interia Biznes · Next Gazeta.pl · MANAGER+ · Fakt · Onet · Newsmax Polska · ITHardware · Zero.pl · XYZ | RSS | wąskie słowa (`keywords_news`) |
 | 🇬🇧 | Notes from Poland | RSS | słowa EN (cyberattack, data breach…) → tłumaczone |
 | 🌍 | Infosecurity Magazine · The Cyber Express · Hackread · CyberScoop · Graham Cluley · Cybersecurity Dive · Computer Weekly | RSS | tylko o Polsce → tłumaczone |
 | 💀 | ransomware.live | API `/v2/countryvictims/PL` | — |
