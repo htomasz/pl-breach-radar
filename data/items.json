@@ -1,5 +1,35 @@
 [
  {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Zhackowali systemy IT w Urzędzie Miasta Krakowa.",
+  "url": "https://sekurak.pl/zhackowali-systemy-it-w-urzedzie-miasta-krakowa/",
+  "published": "2026-12-24T19:52:11+00:00",
+  "summary": "Urząd Miasta Krakowa informuje o incydencie bezpieczeństwa. 24 grudnia wykryto incydent cyberbezpieczeństwa dotyczący infrastruktury teleinformatycznej Urzędu Miasta Krakowa. W ramach działań zabezpieczających czasowo ograniczono dostępność części systemów informatycznych, w tym wybranych usług aplikacji mKraków oraz portalu Open Data. W związku z incydentem nie działają między innymi usługa Kart…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "28f8e8ac7b7abaa7",
+  "first_seen": "2026-12-24T19:59:13+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa. Trwa sprawdzanie, czy doszło do wycieku danych",
@@ -10,13 +40,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "atak",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Urząd Miasta Krakowa",
     "date": null,
-    "attack": "wyciek",
+    "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "b7653004c98e91f1"
     ]

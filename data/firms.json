@@ -651,6 +651,12 @@
    "v": 3,
    "region": "pl"
   },
+  "urzad miast krakow": {
+   "name": "Urząd Miasta Krakowa",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
   "urzad miejski w nowej rudz": {
    "name": "Urząd Miejski w Nowej Rudzie",
    "sector": "administracja",
