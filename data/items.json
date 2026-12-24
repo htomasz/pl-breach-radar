@@ -66,15 +66,15 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Mazowiecki Szpital Wojewódzki",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "b110b09da3bc975a"
+     "ba28231dde583e57"
     ]
    }
   },
