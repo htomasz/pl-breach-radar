@@ -334,6 +334,12 @@
    "v": 3,
    "region": "pl"
   },
+  "mazowiecki szpital wojewodzki": {
+   "name": "Mazowiecki Szpital Wojewódzki",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
   "medyc": {
    "name": "Medyc",
    "sector": "zdrowie",

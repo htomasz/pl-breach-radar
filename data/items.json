@@ -2,6 +2,154 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Cyberatak na TAURON tuż przed świętami. Dane osobowe klientów zagrożone, w tym numery PESEL",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPN1laMXBLdEtGX1hVbnpaU09JVnB1SXp2V1lKelp3dmxwMk1td25pb0xLcEh5MTlBdF9JNEpNMVlIQnloOEJURkFVNXh2Z3V5UnZTQW51WVNNQkpHRTA4OVlfZmhTUzFrNnJUSzQ2bkE0bEVKdzRycy1pZm4taUZ1b0lrVW1ZVHZUOU1jYTJB?oc=5",
+  "published": "2026-12-24T07:33:10+00:00",
+  "summary": "via gsmManiaK.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "3f0414a1e55f0187",
+  "first_seen": "2026-12-24T08:06:55+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciekły dane pacjentów Mazowieckiego Szpitala Wojewódzkiego. Wykradziono zapisy rozmów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciekly-dane-pacjentow-mazowieckiego-szpitala-wojewodzkiego-wykradziono-zapisy-rozmow",
+  "published": "2026-12-24T07:16:52+00:00",
+  "summary": "Wyciekły dane pacjentów Mazowieckiego Szpitala Wojewódzkiego w Siedlcach. Sprawca pobrał bazy z tekstowymi zapisami rozmów telefonicznych. Incydent może obejmować m.in informacje dotyczące zdrowia.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Mazowiecki Szpital Wojewódzki",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ba28231dde583e57"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "zdrowie",
+     "telefon",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "ba28231dde583e57",
+  "first_seen": "2026-12-24T08:06:50+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane pacjentów Mazowieckiego Szpitala Wojewódzkiego. Wykradziono zapisy rozmów",
+  "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRlpmNHlVSHJOUUlzNVh3OHNsYWFzcDdPdmx6ZG1hSUpzc1RSbDI5cG8xaTRfSjN6UVNDZE5Gd1d4a2Q5OU10SEJXQUp0dTk0LWQzS3A2bnJ5S0NpcWh1dWljQktBd0pBdVVIbXU2MkpGOGRGcmxIVnZBSmdpWDJ2ZlhqNTBiWTVocXZEREZ1THNndE9hTnhMQTB1QmZ4U2ZZd2xTdF9BbVRZWEF0XzJCVXVCYVN6eFoya2lyeEEwRklXNGR0a3BUU1NyQVkyV1UzNm1GLU10Zi1NeW5PajdGZg?oc=5",
+  "published": "2026-12-24T07:16:52+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Mazowiecki Szpital Wojewódzki",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ba28231dde583e57"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "zdrowie",
+     "telefon",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "4b65d74be4d4fe8f",
+  "first_seen": "2026-12-24T08:06:55+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych milionów klientów. Kolejna sieć sklepów potwierdziła włamanie",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOeUg1SnRvSFdTelpTcHU2bGw4VnFvY0xFVnByUDRtN2lZT2FiNXV1T1BVa1B3SWFKQ1phUF9ndVF3cTlOelFBSThJbjg3U2czUXpNVnpZWDJJZmxTVklRbGRaZDhnY3FqNml4YmxNNmg2VEd2c3drV3dPbElrRW1HX1MtbTFod04zSExGb21B?oc=5",
+  "published": "2026-12-24T07:15:00+00:00",
+  "summary": "via Newsmax Polska",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1c5a035a3cf4d7c2"
+    ]
+   }
+  },
+  "id": "1c5a035a3cf4d7c2",
+  "first_seen": "2026-12-24T08:06:55+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "UODO ujawnia, dlaczego ALAB dostał 30 mln zł kary. Szokujące ustalenia kontrolerów",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOWNlUFRPenN5c2p6Tml4WERtMHdOUV9pYnRZa041dFl2SnB6YU9UREpiMWxsaTBKZFg5bTA1S3N5dmRLOGJnTXFNVFJwNHpLb2U5eV9rXzJSbTNQaTNVM011eWxxUk52Z1cyOWRFQkY5amRNUFoySFdFRS1CSTVKS2hBRE9kZmRHc2V4eUJFbUhoVU9tUzdNRlJ1eUIzQUR3VkhV?oc=5",
+  "published": "2026-12-24T07:07:01+00:00",
+  "summary": "via Zero.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "90146caab831fc53"
+    ]
+   }
+  },
+  "id": "2383213f0a851cae",
+  "first_seen": "2026-12-24T08:06:55+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Tauron wysyła ostrzeżenia po cyberataku. Spółka radzi klientom zastrzec PESEL",
   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQ3gtV2g3d2EzWUVmOGpxRm81ZlQ5N3pianNGR2NISlllYzM5WlF3ME8wYUxwZEg4ZVQ2WEpSeC1NN2tGRXdPVFpaM1NVMkR6Tjk5RnRGNWptOUFmM1dzOW9uNzFJa2ZvTllmNU8wN3NkSkU3QjRSdUlnUC10anV2cHdSYTNOb3JZa0xpR25pN0J5SDNDZzJ0WFlTQWtEcWFBWjAxUE1FRS1Jd2tLVmc?oc=5",
   "published": "2026-12-24T07:01:45+00:00",
