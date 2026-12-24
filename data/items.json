@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "30 mln zł kary dla ALAB. UODO pokazuje, dlaczego same audyty nie chronią firmy",
+  "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0yc3dGQ29rbmVfQWdWOEtUOVl0OFJ0a0tVZ3VBajN0alpMY3YwT19LOGxnbGJVdVh2bnp1UXVzMTdlNm5ocndBWm1fdUFaOXVfZmo4bTRsYzdiYUpHTGJCWVdKMng4Slo3eDg4THdsVUhibDkxQmJRNQ?oc=5",
+  "published": "2026-12-24T11:35:11+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "90146caab831fc53"
+    ]
+   }
+  },
+  "id": "30001d5f1a9f1bec",
+  "first_seen": "2026-12-24T12:07:10+00:00"
+ },
+ {
   "source": "spidersweb",
   "source_name": "Spider's Web",
   "title": "Wyciek danych klientów Pyszne.pl. Zamawiałeś jedzenie? Uważaj na te wiadomości",
