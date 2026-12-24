@@ -52,6 +52,32 @@
   "first_seen": "2026-12-24T17:55:05+00:00"
  },
  {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "IKEA potwierdza wyciek danych klientów. Wyjaśniamy konsekwencje",
+  "url": "https://ithardware.pl/aktualnosci/ikea_wyciek_danych_klientow_yotpo-57576.html",
+  "published": "2026-12-24T17:00:40+00:00",
+  "summary": "IKEA potwierdziła, że doszło do wycieku danych osobowych części klientów. Był to efekt cyberataku na firmę Yotpo, będącą zewnętrznym dostawcą oprogramowania odpowiedzialnego za obsługę ocen i opinii o produktach. Pozyskane przez... Pełna wersja strony https://ithardware.pl/aktualnosci/ikea_wyciek_danych_klientow_yotpo-57576.html",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "1dfbd561bc13db1b",
+  "first_seen": "2026-12-24T18:16:54+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych z 1700 restauracji. Hakerzy znaleźli nowy sposób na wyłudzenie pieniędzy od gości",
@@ -62,16 +88,17 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "1add65e7ad1b36a1"
-    ]
+     "2b09135f29d58107"
+    ],
+    "prob": true
    }
   },
   "id": "1add65e7ad1b36a1",
@@ -184,6 +211,32 @@
   },
   "id": "30001d5f1a9f1bec",
   "first_seen": "2026-12-24T12:07:10+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "30 mln zł kary dla ALAB. UODO pokazuje, dlaczego same audyty nie chronią firmy",
+  "url": "https://managerplus.pl/alab-kara-uodo-audyty-ryzyko-zarzadzanie-55559",
+  "published": "2026-12-24T11:35:11+00:00",
+  "summary": "Pełne uzasadnienie decyzji UODO wobec ALAB pokazuje, że zamawianie audytów i ponoszenie wydatków na IT nie wystarcza. Liczy się reakcja na wykryte ryzyko, skuteczność zabezpieczeń i nadzór nad ich wdrażaniem.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "90146caab831fc53"
+    ]
+   }
+  },
+  "id": "f386cc4686a5a814",
+  "first_seen": "2026-12-24T18:16:50+00:00"
  },
  {
   "source": "spidersweb",
@@ -474,6 +527,32 @@
   "first_seen": "2026-12-24T08:06:55+00:00"
  },
  {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Wyciekły dane klientów Pyszne.pl. Jest komunikat firmy. To większa akcja",
+  "url": "https://next.gazeta.pl/next/7,151243,33193493,wyciekly-dane-klientow-pyszne-pl-jest-komunikat-firmy-to-wieksza.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-24T07:31:00+00:00",
+  "summary": "Wyciekły dane klientów zamawiających jedzenie przez Pyszne.pl między 5 grudnia 2025 r. a 19 października 2026 r. - poinformowała platforma w komunikacie. Do incydentu bezpieczeństwa doszło 7 grudnia w firmie Stuart Polska.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   }
+  },
+  "id": "4ef0c9ea93e91875",
+  "first_seen": "2026-12-24T18:16:49+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Wyciekły dane pacjentów Mazowieckiego Szpitala Wojewódzkiego. Wykradziono zapisy rozmów",
@@ -570,6 +649,32 @@
   "first_seen": "2026-12-24T08:06:55+00:00"
  },
  {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Wyciek danych milionów klientów. Kolejna sieć sklepów potwierdziła włamanie",
+  "url": "https://newsmaxpolska.pl/swiat/aktualnosci/89403/norwegia-wyciek-danych-w-coopie/news",
+  "published": "2026-12-24T07:15:00+00:00",
+  "summary": "Kolejny duży wyciek danych dotknął klientów popularnych sieci handlowych. Po incydencie związanym z programem IKEA Family włamanie do systemu dostawcy programu lojalnościowego potwierdził norweski Coop. Zagrożone mogą być dane dotyczące co najmniej miliona osób. The post Wyciek danych milionów klientów. Kolejna sieć sklepów potwierdziła włamanie appeared first on Newsmax Polska – Prawdziwe wiadom…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Coop",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "1c5a035a3cf4d7c2"
+    ]
+   }
+  },
+  "id": "6a5a729e02162777",
+  "first_seen": "2026-12-24T18:16:53+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "UODO ujawnia, dlaczego ALAB dostał 30 mln zł kary. Szokujące ustalenia kontrolerów",
@@ -596,6 +701,32 @@
   "first_seen": "2026-12-24T08:06:55+00:00"
  },
  {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "UODO ujawnia, dlaczego ALAB dostał 30 mln zł kary. Szokujące ustalenia kontrolerów",
+  "url": "https://zero.pl/news/uodo-ujawnia-dlaczego-alab-dostal-30-mln-zl-kary-szokujace-ustalenia-kontrolerow?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-24T07:05:07+00:00",
+  "summary": "Chciwość, zaniedbanie, pycha i lenistwo – gdyby zarząd ALABu przyszedł do spowiedzi, musiałby wyznać takie grzechy. Zamiast księdza w firmie pojawili się jednak kontrolerzy Urzędu Ochrony Danych Osobowych i właśnie ujawnili, jak dokładnie wyglądało zabezpieczenie systemów spółki, z której ukradziono dane 200 tys. Polaków. Cały dokument jest naprawdę wart lektury.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "90146caab831fc53"
+    ]
+   }
+  },
+  "id": "ea429689a2c73a69",
+  "first_seen": "2026-12-24T18:16:54+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Tauron wysyła ostrzeżenia po cyberataku. Spółka radzi klientom zastrzec PESEL",
@@ -620,6 +751,34 @@
   },
   "id": "9ea3c1dc8044281c",
   "first_seen": "2026-12-24T07:06:43+00:00"
+ },
+ {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Polski gigant energetyczny ostrzega klientów po cyberataku. Oto co trzeba zrobić",
+  "url": "https://next.gazeta.pl/next/7,151243,33193495,polski-gigant-energetyczny-ostrzega-klientow-po-cyberataku.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-24T07:01:00+00:00",
+  "summary": "Tauron rozpoczął rozsyłanie zawiadomień do klientów, których dane zostały objęte naruszeniem po ubiegłotygodniowym cyberataku na spółki Tauron Sprzedaż i Tauron Sprzedaż GZE. Koncern zaleca zastrzeżenie numeru PESEL i uruchomił specjalną infolinię czynną również w święta.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "6854cdd154441007",
+  "first_seen": "2026-12-24T18:16:49+00:00"
  },
  {
   "source": "googlenews-uodo",
@@ -1062,6 +1221,33 @@
   "first_seen": "2026-12-23T20:07:02+00:00"
  },
  {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Wielki wyciek w Finlandii i Estonii. Cyberatak na popularną aplikację",
+  "url": "https://biznes.interia.pl/gospodarka/news-cyberatak-w-aplikacji-rezerwacyjnej-milionowy-wyciek-w-finla,nId,23592500",
+  "published": "2026-12-23T20:02:20+00:00",
+  "summary": "Wyciekły dane ok. 1,6 mln osób w Finlandii i Estonii w wyniku incydentu z aplikacji do rezerwacji stolików w restauracjach. Przestępcy po włamaniu wysyłali fałszywe wiadomości do klientów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b143c79311250106"
+    ],
+    "people": 1600000
+   }
+  },
+  "id": "b143c79311250106",
+  "first_seen": "2026-12-24T18:16:49+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Cyberatak na Krajową Izbę Rozliczeniową. Zagrożone dane osobowe klientów",
@@ -1121,6 +1307,32 @@
   },
   "id": "a17c593a3bc063ba",
   "first_seen": "2026-12-23T23:41:57+00:00"
+ },
+ {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Tauron wydał komunikat ws. wycieku danych. Radzi, by zastrzec PESEL",
+  "url": "https://biznes.interia.pl/gospodarka/news-tauron-wydal-komunikat-ws-wycieku-danych-radzi-by-zastrzec-p,nId,23592502",
+  "published": "2026-12-23T19:49:06+00:00",
+  "summary": "Tauron rozpoczął indywidualne informowanie klientów, których dane osobowe zostały objęte naruszeniem. Otrzymują oni zawiadomienia wraz ze wskazówkami dotyczącymi ochrony danych. Ze względów ostrożności spółka zaleca klientom m.in. bezpłatne zastrzeżenie PESEL.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "f14e91294261ae8c",
+  "first_seen": "2026-12-24T18:16:49+00:00"
  },
  {
   "source": "rmf24",
@@ -1575,6 +1787,34 @@
   "first_seen": "2026-12-23T16:07:07+00:00"
  },
  {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "Wyciek danych klientów Volkswagena. Firma zaleca zastrzeżenie numeru PESEL",
+  "url": "https://ithardware.pl/aktualnosci/volkswagen_wyciek_danych_klientow_pesel-57543.html",
+  "published": "2026-12-23T14:39:50+00:00",
+  "summary": "Doszło do wycieku danych klientów Volkswagen Financial Services oraz Volkswagen Bank korzystających z usług finansowania zakupu i wynajmu samochodów. Na razie nie wiadomo, jak duża jest skala zdarzenia oraz jakie dokładnie dane... Pełna wersja strony https://ithardware.pl/aktualnosci/volkswagen_wyciek_danych_klientow_pesel-57543.html",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Volkswagen",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "ce4cc0fda053acfd"
+    ]
+   }
+  },
+  "id": "57b15e9cea3db0c6",
+  "first_seen": "2026-12-24T18:16:54+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Hakerzy pozyskali numery dowodów i PESEL. Axpo ujawnia skalę wycieku",
@@ -1599,6 +1839,32 @@
   },
   "id": "e4eed9e5fae88428",
   "first_seen": "2026-12-23T15:07:06+00:00"
+ },
+ {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Numery dowodów i PESEL w rękach hakerów. Axpo ujawnia skalę wycieku danych",
+  "url": "https://biznes.interia.pl/gospodarka/news-axpo-ujawnia-zakres-wycieku-danych-numery-dowodow-i-pesel-w,nId,23592383",
+  "published": "2026-12-23T14:27:16+00:00",
+  "summary": "W wyniku cyberataku na grupę energetyczną Axpo wykradziono dane polskich kontrahentów, ich przedstawicieli oraz pracowników. Wyciek objął m.in. numery dowodów tożsamości i numery PESEL niewielkiej grupy zatrudnionych - poinformowała firma w komunikacie wysłanym PAP. Podkreślono, że incydent bezpieczeństwa nie wpłynął na dostawy energii ani gazu.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   }
+  },
+  "id": "961c4c8c070b4e93",
+  "first_seen": "2026-12-24T18:16:49+00:00"
  },
  {
   "source": "googlenews",
@@ -1923,6 +2189,32 @@
   "first_seen": "2026-12-23T10:06:54+00:00"
  },
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Wyciek danych klientów IKEA. Cyberatak na zewnętrznego dostawcę objął również Polaków",
+  "url": "https://managerplus.pl/ikea-wyciek-danych-klientow-yotpo-68742",
+  "published": "2026-12-23T09:22:16+00:00",
+  "summary": "Cyberatak na Yotpo doprowadził do wycieku danych części uczestników IKEA Family, również w Polsce. Sieć przygotowuje powiadomienia dla klientów i ostrzega przed phishingiem.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "8625817c42d31adc",
+  "first_seen": "2026-12-24T18:16:50+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Stracili pieniądze po cyberataku na bank. Dostaną zwrot",
@@ -2154,6 +2446,29 @@
   "first_seen": "2026-12-23T22:06:54+00:00"
  },
  {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "Hakerzy przypomnieli firmom o drukarkach. Akcje Xeroxa wystrzeliły o 43 proc.",
+  "url": "https://ithardware.pl/aktualnosci/hakerzy_xerox_drukarki-57513.html",
+  "published": "2026-12-22T20:05:10+00:00",
+  "summary": "Jeszcze niedawno wielkie korporacje chciały pozbywać się papierowych dokumentów i przenosić całą działalność do chmury. Teraz okazuje się, że zwykła kartka papieru jest wyjątkowo atrakcyjnym zabezpieczeniem na wypadek cyberataku. Inwestorzy... Pełna wersja strony https://ithardware.pl/aktualnosci/hakerzy_xerox_drukarki-57513.html",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "73bb749649512ace",
+  "first_seen": "2026-12-24T18:16:54+00:00"
+ },
+ {
   "source": "hackernews",
   "source_name": "Hacker News",
   "title": "Repozytorium Forgejo na Codeberg mogło zostać zagrożone",
@@ -2180,6 +2495,32 @@
   },
   "id": "89eda5613a2d529e",
   "first_seen": "2026-12-23T00:02:00+00:00"
+ },
+ {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "Cyberatak na KIR. Doszło do naruszenia bezpieczeństwa danych osobowych klientów",
+  "url": "https://ithardware.pl/aktualnosci/kir_cyberatak_naruszenie_danych_osobowych_systemy_bankowe-57508.html",
+  "published": "2026-12-22T18:34:10+00:00",
+  "summary": "Krajowa Izba Rozliczeniowa poinformowała o cyberataku na część swojej infrastruktury informatycznej. W wyniku zdarzenia doszło do wycieku danych osobowych niektórych klientów korzystających z serwisu umożliwiającego odnawianie certyfikatów.... Pełna wersja strony https://ithardware.pl/aktualnosci/kir_cyberatak_naruszenie_danych_osobowych_systemy_bankowe-57508.html",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   }
+  },
+  "id": "c54db2014189cb66",
+  "first_seen": "2026-12-24T18:16:54+00:00"
  },
  {
   "source": "hackernews",
