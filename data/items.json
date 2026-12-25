@@ -79,6 +79,33 @@
   "first_seen": "2026-12-25T17:07:12+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerski na kilkadziesiąt parafii. Przestępcy zażądali pół bitcoina okupu",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaFM1NFJfdGh1cUdqdTNwS1p6WjVIdFdTblhIYnQ4Qlhsb3lmTWstd0dPRHpjNnk3alYtVUl6ZWVPSG1tWVhIblFxb1A4bXVhVGpjSUV4a0RjMk5XVS11allHMWNELU92V0tQTkx1STdEN2tKc3I2UHVWZWwwVFpYWWVpQ3FWNC14UEZKMVdIamQyejdkX2otQk1mYkNjM0JJaVZJMW9rTUxiM054ZzRDZW1lTjdLcXk5?oc=5",
+  "published": "2026-12-25T16:19:57+00:00",
+  "summary": "via Wiadomości Onet",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   }
+  },
+  "id": "b7126df4c4d2804f",
+  "first_seen": "2026-12-25T22:07:07+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Cyberatak na Autopay. KNF nie odnotował nieautoryzowanych transakcji, sprawę bada prokuratura",
