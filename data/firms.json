@@ -11,6 +11,12 @@
    "sector": "energetyka",
    "v": 2
   },
+  "a2a": {
+   "name": "A2A",
+   "sector": "energetyka",
+   "region": "swiat",
+   "v": 3
+  },
   "adwokatur info": {
    "name": "adwokatura.info",
    "sector": "uslugi",
@@ -410,6 +416,12 @@
    "name": "Netto",
    "sector": "handel",
    "region": "swiat",
+   "v": 3
+  },
+  "nexi": {
+   "name": "Nexi",
+   "sector": "finanse",
+   "region": "pl",
    "v": 3
   },
   "olx": {

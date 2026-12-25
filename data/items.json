@@ -1,5 +1,31 @@
 [
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Świąteczna fala cyberataków w Europie. Hakerzy uderzają w sektor finansowy, energetykę i administrację",
+  "url": "https://managerplus.pl/swiateczna-fala-cyberatakow-w-europie-2026",
+  "published": "2026-12-25T20:25:27+00:00",
+  "summary": "Nexi ujawnia skalę kradzieży danych płatniczych, A2A zmaga się z awarią usług, a francuskie służby badają dwa incydenty informatyczne.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Nexi, A2A",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "cb3166a98eb284e1",
+  "first_seen": "2026-12-25T21:07:46+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Jak minął dzień: Chwalińska w Shenzhen, atak hakerski na parafie, nowe fakty ws. tragedii w Krzczonowie",
@@ -194,6 +220,32 @@
   "first_seen": "2026-12-25T16:07:07+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "W Wigilię zaatakowali strony polskich parafii. Hakerzy mają konkretne żądanie",
+  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSTE0OGVESkhsV2RRejluR0FOZUZ6NW5BYjZReEgzeE0zLUQ2Y09QM2hSMldydU11SjdRaHNnWEVSLXdrMjNKZnBtZ2RCUjltcmRpQjVpYnJOWXdDb3Bmak1fMFFpZlJoN0pXdWcta1lrT3kzNU1nM0RkcUJVd3phNzJfZjNIZWFlUTFfZnBQS05jYVloZElNTjYxamxxYnZZUUFOQ0dqSkwyUm51Q0JFZFMzamRwcGszcGtTQjZPZ19Ta2JHZ1J4TE45QQ?oc=5",
+  "published": "2026-12-25T15:13:59+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c3206ab47c4cae0a"
+    ]
+   }
+  },
+  "id": "c3206ab47c4cae0a",
+  "first_seen": "2026-12-25T21:07:22+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Atak hakerów na parafie w całej Polsce. Co wyciekło?",
@@ -275,6 +327,23 @@
   },
   "id": "acf157c99a47b50b",
   "first_seen": "2026-12-25T15:05:14+00:00"
+ },
+ {
+  "source": "ransomware-live-pl",
+  "source_name": "ransomware.live (PL)",
+  "title": "Centrum Usług Logistycznych — qilin",
+  "url": "https://www.ransomware.live/group/qilin",
+  "published": "2026-12-25T14:11:53.212570+00:00",
+  "summary": "Grupa: qilin · Sektor: Transportation · Domena: www.cul.com.pl · N/A",
+  "kind": "ransomware",
+  "extra": {
+   "group": "qilin",
+   "domain": "www.cul.com.pl",
+   "sector": "Transportation",
+   "attackdate": ""
+  },
+  "id": "e90919f609871792",
+  "first_seen": "2026-12-25T21:07:14+00:00"
  },
  {
   "source": "tvn24",
