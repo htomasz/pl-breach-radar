@@ -1,5 +1,92 @@
 [
  {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Atak hakerów na parafie w całej Polsce. Co wyciekło?",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/89683/atak-hakerski-na-parafie-jest-zadanie-okupu/news",
+  "published": "2026-12-25T15:01:00+00:00",
+  "summary": "Kilkadziesiąt parafii w całej Polsce nie będzie dobrze wspominać tej Wigilii. W świąteczny wieczór ktoś zaatakował ich strony internetowe, a na ekranach pojawiły się komunikaty o zaszyfrowaniu danych. Cyberprzestępca domaga się okupu w wysokości pół bitcoina za odblokowanie wszystkich zaatakowanych serwisów. The post Atak hakerów na parafie w całej Polsce. Co wyciekło? appeared first on Newsmax P…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   }
+  },
+  "id": "fdf71686375a7bdb",
+  "first_seen": "2026-12-25T15:05:42+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "IKEA, Douglas, JYSK, Tauron: grudniowe wycieki danych w Polsce i lekcja o dostawcach",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObDVfT09RRlAzbklsa0NFNV83LXJKdE15dWpkUUlZNXROQmhlMEJSVlRnazAxSGpyMFF5bFFQNW0yeUI1S1RHdlpEREVCdjVxc3hGV2pFUXp5OUxoaDVLNllKZ2JFMzlXWU43XzZkUWZkMVhKYTBzSl9aWVVWWDhPNzlQcHlRWlBVYTM5c2RKalB5QnViaDNqS2t0MDEyamVxZ2dqUnBBUWJhdUlFMFEyS1ZLaldUTjRaU1RHSG04ZUJoRW96dVJIRTRXNWk?oc=5",
+  "published": "2026-12-25T14:46:54+00:00",
+  "summary": "via Computerworld.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "JYSK, Douglas, Tauron, IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "3191eed884256438",
+     "67523938b12cf51f",
+     "66737f7c230bb258",
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "acf157c99a47b50b",
+  "first_seen": "2026-12-25T15:05:14+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Atak hakerski na kościelne strony i żądanie zapłaty w bitcoinach",
+  "url": "https://tvn24.pl/katowice/slaskie-atak-hakerski-na-strony-parafii-st9405560",
+  "published": "2026-12-25T14:02:17+00:00",
+  "summary": "W czasie gdy Polacy świętowali Boże Narodzenie na strony polskich kilkudziesięciu podmiotów kościelnych - głównie parafii.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "c19533639c9103c3",
+  "first_seen": "2026-12-25T15:05:26+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Tauron wyłączył popularną aplikację. Doszło do wycieku danych",
@@ -69,7 +156,7 @@
     "data": [],
     "by": "ai",
     "cases": [
-     "119066affcc491cd"
+     "932029341fd959ac"
     ],
     "prob": true
    }
@@ -96,8 +183,9 @@
     "data": [],
     "by": "ai",
     "cases": [
-     "119066affcc491cd"
-    ]
+     "932029341fd959ac"
+    ],
+    "prob": true
    }
   },
   "id": "119066affcc491cd",
@@ -258,6 +346,38 @@
   },
   "id": "121286927f0d3c73",
   "first_seen": "2026-12-25T10:07:42+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na Autopay. KNF ujawnia, czy klienci stracili pieniądze. Ważny komunikat dla posiadaczy kart",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQV0F2SFpwOG5vOEkxV0J6akk5cHJvTVRSRFdWcnNqS1FoV2dydkVRTl9hZW44U1RPSklmbWcxZW9uOGR6ZDhjMWs4YjdCZ29MeWR4MVFwcXJFSi12aXFEbkJsU3JDUE56MHlNR2J1em5kRzZDUkJobXBYRk82aUFJRlNDTGZTNUd6T1BvQWRRb1pRQ0tlQm9UdWQ5Ml96TUllQnlFekV4ekJkUWFlNlJtSFFDVQ?oc=5",
+  "published": "2026-12-25T09:11:00+00:00",
+  "summary": "via Business Insider Polska",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f0faba3c8f4914d5"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta"
+    ]
+   }
+  },
+  "id": "95be1a768ef0fbdb",
+  "first_seen": "2026-12-25T15:05:14+00:00"
  },
  {
   "source": "geekweek",
@@ -462,12 +582,13 @@
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne",
+    "attack": "wlamanie",
     "data": [],
     "by": "ai",
     "cases": [
-     "6dc8148ce4681f98"
-    ]
+     "b7653004c98e91f1"
+    ],
+    "prob": true
    }
   },
   "id": "6dc8148ce4681f98",
@@ -566,12 +687,13 @@
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne",
+    "attack": "wlamanie",
     "data": [],
     "by": "ai",
     "cases": [
-     "85772205911d549e"
-    ]
+     "b7653004c98e91f1"
+    ],
+    "prob": true
    }
   },
   "id": "85772205911d549e",
