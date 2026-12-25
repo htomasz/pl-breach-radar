@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Tauron wyłączył popularną aplikację. Doszło do wycieku danych",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOWloTXROeThuWkxmV2UyN2tGbHhpTWFSeFhIWGlIaUhqbkJZaTgzYkc3S0hPb3JyWlF1d01jSURaVTV5S3NOMTRCNl9BN2w1T0ZLN0ZGZnd4bGdmQTdwV1MyVTFNbW4tQ3U1d3d6OUlCaC1xWGk5aHlkdkdlZ0NqR2hKcXdWS2RnQXlHQlhFNVJFdmpNeWI0NHVyWW01ZW9o?oc=5",
+  "published": "2026-12-25T13:18:32+00:00",
+  "summary": "via INSTALKI",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "e87b4ce739377319",
+  "first_seen": "2026-12-25T14:06:41+00:00"
+ },
+ {
   "source": "securityweek",
   "source_name": "SecurityWeek",
   "title": "Z innych wiadomości: RSA Quantum Research, ataki hakerskie na polskie firmy energetyczne, niezałatana luka w systemie Windows SMB",
