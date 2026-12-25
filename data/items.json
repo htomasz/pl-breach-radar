@@ -2,6 +2,151 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Kraj uwielbiany przez Polaków ofiarą cyberataku. Wyciek danych 860 tys. podróżnych",
+  "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRjJhd0hmOXdxTmstZ1U5dXJEelpnVTVvR3VkOEZab0dlME1RTUd5akQzRlh0eE9wWE5oOW1BN05ucU5icHFsSFdIMDRub3daVmpTUXh6UGw3VVVTczY1dG5jUVFrWDFBNERwcElEQ2k2SXBULXZIQ01BdVRyV2ZlNmtnOTJ4bzc0WmdFYkNCVTV2MmdaOFRaYVV6YU55MGMyaWJtNGlOMXF3MWU4dmM3ZUtzendfM3JhLXZibmlnS1YyQm1lb0R2Qnl3?oc=5",
+  "published": "2026-12-25T08:36:17+00:00",
+  "summary": "via Business Insider Polska",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "024d4039d0f86aec"
+    ],
+    "prob": true,
+    "people": 860000
+   }
+  },
+  "id": "fcd4d5a5ff2032f4",
+  "first_seen": "2026-12-25T09:07:11+00:00"
+ },
+ {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Kraj, który pokochali Polacy, ofiarą cyberataku. Wyciekły dane 860 tys. podróżnych",
+  "url": "https://businessinsider.com.pl/wiadomosci/kraj-uwielbiany-przez-polakow-ofiara-cyberataku-wyciek-danych-860-tys-podroznych/x8xd124",
+  "published": "2026-12-25T08:36:17+00:00",
+  "summary": "Korea Południowa przeżywa prawdziwy boom turystyczny wśród Polaków. Teraz pojawiły się jednak niepokojące informacje z Seulu. Podejrzany cyberatak na system celny mógł doprowadzić do ujawnienia danych osobowych około 860 tys. podróżnych. Władze badają, czy hakerzy wykorzystali sztuczną inteligencję.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "024d4039d0f86aec"
+    ],
+    "people": 860000
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "dowod",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "024d4039d0f86aec",
+  "first_seen": "2026-12-25T09:07:23+00:00"
+ },
+ {
+  "source": "bezprawnik",
+  "source_name": "Bezprawnik",
+  "title": "Tauron powiadomił klientów o wycieku danych, ale nie wspomniał o prawie do odszkodowania",
+  "url": "https://bezprawnik.pl/wyciek-danych-tauron/",
+  "published": "2026-12-25T08:35:00+00:00",
+  "summary": "Tauron powiadomił klientów o wycieku danych, ale nie wspomniał o prawie do odszkodowania",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "784a699e6921b766",
+  "first_seen": "2026-12-25T09:07:09+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Tauron powiadomił klientów o wycieku danych, ale nie wspomniał o prawie do odszkodowania",
+  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CbU15RGQtNDVaYXpHOHcyX08xY3pnaGlvYUk2THV1akZiS1FXX18ya0ZOTkNHd013dFFYSV9tX1FUbzlQcmEtR0RUTXY0ek84ekp6SFd3?oc=5",
+  "published": "2026-12-25T08:35:00+00:00",
+  "summary": "via Bezprawnik",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "57b70480fae6a9dc",
+  "first_seen": "2026-12-25T09:07:11+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych osób dzwoniących do szpitala w Siedlcach. Placówka wydała komunikat",
+  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQbzNMZUxzRHUxZWtUWV9YRWwyTllmQVl5QlA5NDRDZFpiUDJfSXZGSWNpZ3ZJUVB6Tm1panNLUi1tTkhidTNxcm1ReUFGajFDdVp0M2ZsYkRIbVFtYm9sN2FGb3czODRxbTcwNDEzejd6ODNuT2JraHhTMFhjaHJXb2E0bw?oc=5",
+  "published": "2026-12-25T08:11:00+00:00",
+  "summary": "via Tygodnik Siedlecki",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f14ca7729d04075d"
+    ]
+   }
+  },
+  "id": "f14ca7729d04075d",
+  "first_seen": "2026-12-25T09:07:11+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Ekspert: wycieki danych powinny nauczyć nas pokory",
   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSUlSQW9RWVVrbThKM2JmU1lWM0hzSm85cTBrU25oem8zNlNOQ2ZFVzh0aktIOTI3MUZ2N0pTckVpbFplNDJsd1NISXc0cy1RYlpKa09ibm9oNW1YWE9UM0swZ3UwYnRBUi0wcXFpNXJPVnFvNGVsOW9kVWM3VTdReXNiS0gyLTN6XzlQMlI4b3d3ZlNYS3BBZm1SZVdCVGRkMVRLSUlOODg?oc=5",
   "published": "2026-12-25T08:00:03+00:00",
