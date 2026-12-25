@@ -2,6 +2,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych księży i wiernych. Hakerzy żądają okupu w bitcoinach",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZ2ppRHY5cHZsUldJM3RQUGdLZnpQXzFYSmRKbzNpTXBhUFgwUGZLUEpsZ0lSNW1sSUdZcjh4YXc2Qk1mdGZDZXVlOXpnNXpJRU9mZVJKZ3pOUDJMN2FYckl6ZmRLV3JGalpPTGJEak9UNFNlU1hjbENrY3lRTFpUNjd3a0swU0hoYmlZajJiS2NtOHhyUklwNUppM182OE0?oc=5",
+  "published": "2026-12-25T11:41:54+00:00",
+  "summary": "via Polskie Radio 24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "119066affcc491cd"
+    ]
+   }
+  },
+  "id": "119066affcc491cd",
+  "first_seen": "2026-12-25T12:06:54+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Śledztwo po cyberataku na Autopay. Urząd uspokaja",
   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHdzR2JSaWZhT2g3dEQtRHBZeUVCUjdXNUNRMGVfcFhsc2xMVEhIUGJBZWpIai0zYmU4OWY3VGctMkZtRWd0NVdDbUlCZ1BBcTIxYUNvX3d4d05yVjVXVFo2WDRLTm5IQlptYjl5MVBfNlktYXlPSG4ySFFBQ2hXdVRQMlJlRlZfMVE3Z0NyWFY3ZXFxYUxpTzczcXE0M3VzQkd2S0RpeFZkU2p5aVNiSw?oc=5",
   "published": "2026-12-25T11:37:12+00:00",
@@ -20,10 +46,52 @@
     "cases": [
      "f0faba3c8f4914d5"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta",
+     "telefon",
+     "email"
+    ]
    }
   },
   "id": "961aa1dddb92f0d7",
   "first_seen": "2026-12-25T11:40:34+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Śledztwo po cyberataku na Autopay. Urząd uspokaja",
+  "url": "https://tvn24.pl/biznes/tech/wyciek-danych-klientow-autopay-sledztwo-po-cyberataku-urzad-knf-uspokaja-st9405276",
+  "published": "2026-12-25T11:37:12+00:00",
+  "summary": "Urząd Komisji Nadzoru Finansowego nie otrzymał sygnałów o nieautoryzowanych transakcjach powiązanych z cyberatakiem na dostawcę usług płatniczych Autopay - przekazał szef działu komunikacji urzędu Jacek Barszczewski.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "f0faba3c8f4914d5"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta",
+     "telefon",
+     "email"
+    ]
+   }
+  },
+  "id": "e9b90e4f878f96d2",
+  "first_seen": "2026-12-25T12:07:09+00:00"
  },
  {
   "source": "cyberdefence24",
