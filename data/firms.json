@@ -328,6 +328,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "koreansk sluzb celn": {
+   "name": "Koreańska służba celna",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
   "krajow izba gospodarcz": {
    "name": "Krajowa Izba Gospodarcza",
    "sector": "uslugi",

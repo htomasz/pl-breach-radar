@@ -67,16 +67,14 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Koreańska służba celna",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "024d4039d0f86aec"
-    ],
-    "prob": true,
-    "people": 860000
+    ]
    }
   },
   "id": "fcd4d5a5ff2032f4",
@@ -95,15 +93,14 @@
     "v": 5,
     "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Koreańska służba celna",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "024d4039d0f86aec"
-    ],
-    "people": 860000
+    ]
    },
    "lead": {
     "v": 1,
@@ -186,13 +183,13 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Mazowiecki Szpital Wojewódzki",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "f14ca7729d04075d"
+     "ba28231dde583e57"
     ]
    }
   },
@@ -274,6 +271,32 @@
   },
   "id": "ef3f1ff04058d271",
   "first_seen": "2026-12-24T21:07:42+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Niepokojący komunikat z Krakowa. Urząd sprawdza, czy wyciekły dane osobowe",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYUZmT2ZBV19iaHpFSTBVYzE4Yk9Balg1Wk43X25HRjR0bVhvQlE0MEhRUWktWlF6WUFiTEthbVVVZ0xlOEpiNnBKa2JpSk5QZ2l6a0d2Um1JTFRic0xWOXNXejdSdVJVWjA5TE1GQktwcENwcU11cS1nYUVwbjRvcjB5S0Q4VnpTd19fSl9tVExmdnlZeDZ6T1pnSXMwc3prUWpxUzJybjQzMk9LM19vVk13?oc=5",
+  "published": "2026-12-24T20:47:14+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "85772205911d549e"
+    ]
+   }
+  },
+  "id": "85772205911d549e",
+  "first_seen": "2026-12-25T10:52:28+00:00"
  },
  {
   "source": "rmf24",
