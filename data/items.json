@@ -1,5 +1,60 @@
 [
  {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Cyberatak na Autopay. KNF ujawnia, czy klienci stracili pieniądze. Ważny komunikat dla posiadaczy kart",
+  "url": "https://businessinsider.com.pl/wiadomosci/cyberatak-na-autopay-knf-ujawnia-czy-klienci-stracili-pieniadze/1fqbn5w",
+  "published": "2026-12-25T09:11:00+00:00",
+  "summary": "Po cyberataku na Autopay nie ma dotychczas sygnałów o nieautoryzowanych transakcjach bezpośrednio powiązanych z incydentem — wynika z informacji Urzędu Komisji Nadzoru Finansowego. To jednak nie oznacza, że ryzyko zostało całkowicie wykluczone. Firma nie potwierdziła, czy dane, których mógł dotyczyć wyciek, zostały skopiowane lub wykorzystane przez cyberprzestępców.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f0faba3c8f4914d5"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta"
+    ]
+   }
+  },
+  "id": "121286927f0d3c73",
+  "first_seen": "2026-12-25T10:07:42+00:00"
+ },
+ {
+  "source": "geekweek",
+  "source_name": "Geekweek (Interia)",
+  "title": "Hakerzy nie boją się przecinków. Zobacz, co naprawdę chroni hasła",
+  "url": "https://geekweek.interia.pl/internet/news-wpisujesz-przecinek-w-hasle-by-zmylic-hakerow-poznaj-skutecz,nId,23583441",
+  "published": "2026-12-25T09:10:03+00:00",
+  "summary": "W sieci krąży porada, by dodawać przecinek do hasła w celu uszkodzenia plików CSV wykradzionych przez hakerów. Eksperci od cyberbezpieczeństwa obalają ten mit. Nowoczesne programy automatycznie ujmują takie dane w cudzysłów i struktura pliku pozostaje nienaruszona. Co więcej, firmy zazwyczaj szyfrują hasła przez haszowanie, zmieniając je w zupełnie inny ciąg znaków. Zamiast polegać na nieskuteczn…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "87ce7bd9a5840646",
+  "first_seen": "2026-12-25T10:07:56+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Kraj uwielbiany przez Polaków ofiarą cyberataku. Wyciek danych 860 tys. podróżnych",
