@@ -1,4 +1,7 @@
 {
+ "f14ca7729d04075d": {"typ": "dalej", "sprawy": ["ba28231dde583e57"], "firma": "Mazowiecki Szpital Wojewódzki", "tytul": "Wyciek danych osób dzwoniących do szpitala w Siedlcach"},
+ "024d4039d0f86aec": {"typ": "wyciek", "sprawy": ["024d4039d0f86aec"], "firma": "Koreańska służba celna", "tytul": "Kraj, który pokochali Polacy, ofiarą cyberataku"},
+ "fcd4d5a5ff2032f4": {"typ": "dalej", "sprawy": ["024d4039d0f86aec"], "firma": "Koreańska służba celna", "tytul": "Kraj uwielbiany przez Polaków ofiarą cyberataku"},
  "b110b09da3bc975a": {"typ": "dalej", "sprawy": ["ba28231dde583e57"], "firma": "Mazowiecki Szpital Wojewódzki", "tytul": "Wyciek danych pacjentów: wykradli zapisy rozmów. Co zrobić"},
  "ef3f1ff04058d271": {"typ": "dalej", "sprawy": ["b7653004c98e91f1"], "firma": "Urząd Miasta Krakowa", "tytul": "Cyberatak na Kraków. Miejskie aplikacje mają awarię"},
  "b7653004c98e91f1": {"typ": "atak", "sprawy": ["b7653004c98e91f1"], "firma": "Urząd Miasta Krakowa", "tytul": "Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa. Trwa sprawdzanie, czy doszło do"},
