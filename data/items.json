@@ -1,5 +1,61 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wigilijny atak hakerski na polskie parafie. Sprawca żąda okupu",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/wigilijny-atak-hakerski-na-polskie-parafie-sprawca-zada-okupu",
+  "published": "2026-12-25T11:32:10+00:00",
+  "summary": "W Wigilię doszło do cyberataku na strony polskich parafii. Sprawca zażądał okupu, twierdząc, że zaszyfrował dane będące w ich bazach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "932029341fd959ac"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "932029341fd959ac",
+  "first_seen": "2026-12-25T11:33:14+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z Autopay i obawy o pieniądze. Jest komunikat KNF",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNLW90R2JOUk1DQTZhR0hOeG81NkFPNEhkTEsyZGpOX0Z4UW5ZWWMtWnI1LTE3T25Ub2xtblotMGNNdDAwN0RxWWM4bmlwcU5kY2VYY2lLcGZiRHpMa29URDRXUk44UFVBYUc2VmJFNGlDTElnMzUySXVhZkpHMEJfMDZSYm9BLURPM0tBWUs1Q3dzelRGbzZfVFlMUFh3TE1XZ0d2TTN0ZjhsY3BY?oc=5",
+  "published": "2026-12-25T10:47:00+00:00",
+  "summary": "via PulsHR.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "f0faba3c8f4914d5"
+    ]
+   }
+  },
+  "id": "f321c0cd03b6a5f8",
+  "first_seen": "2026-12-25T11:33:25+00:00"
+ },
+ {
   "source": "businessinsider-pl",
   "source_name": "Business Insider Polska",
   "title": "Cyberatak na Autopay. KNF ujawnia, czy klienci stracili pieniądze. Ważny komunikat dla posiadaczy kart",
@@ -245,6 +301,31 @@
   },
   "id": "5002d7a448272aed",
   "first_seen": "2026-12-25T07:07:22+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Wyciekł kod źródłowy systemu Windows 3.1 z systemu OS/2",
+  "url": "https://archive.org/details/ibm-os2-v2.x-windows-3.1-source-code",
+  "published": "2026-12-25T04:43:34+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Windows 3.1 source code from OS/2 leaked",
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "fbfc715a010ac080",
+  "first_seen": "2026-12-25T11:33:34+00:00"
  },
  {
   "source": "newsmax",
@@ -752,6 +833,23 @@
   },
   "id": "f386cc4686a5a814",
   "first_seen": "2026-12-24T18:16:50+00:00"
+ },
+ {
+  "source": "reported",
+  "source_name": "Zgłoszone",
+  "title": "Strony parafialne: włamanie na 27 witryn, sprawca żąda okupu",
+  "url": "",
+  "published": "2026-12-24T11:00:00+00:00",
+  "summary": "W Wigilię zaatakowano 27 stron, głównie parafii, m.in. z Rybnika, Bierunia, Zabrza i Żor. Mają wyświetlać komunikat o zaszyfrowaniu danych. Sprawca żąda pół bitcoina i twierdzi, że ma dane i korespondencję wiernych, telefony księży oraz bazy eParafia (sakramenty, intencje). Tego nie potwierdzono. Skargi na parafie przyjmuje KIOD, nie UODO. Incydent: 2026-12-24. Źródło: wpis w internecie, bez potwierdzenia.",
+  "kind": "reported",
+  "extra": {
+   "domain": "",
+   "severity_override": null,
+   "file": "2026-12-24-strony-parafialne.yaml",
+   "data_leaked": []
+  },
+  "id": "rep-2026-12-24-strony-parafialne",
+  "first_seen": "2026-12-25T11:33:10+00:00"
  },
  {
   "source": "spidersweb",
