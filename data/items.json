@@ -112,6 +112,32 @@
   "first_seen": "2026-12-24T19:59:13+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Zhackowali systemy IT w Urzędzie Miasta Krakowa.",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBDN0R6ZE1GVVI1b2VzSWhWM0ZBSHdfaklxSU44Mkw0X0k3U3FtalJMWkhJbUNxQ0ZvUUxIWDE1dGo5NzhCUlFxRzYyUkV1M1lCMzl2S2R4TV9GN1cwdmdlMVREVkw4bUhSVEpjMmNDcWtOcnIwVmc?oc=5",
+  "published": "2026-12-24T19:52:00+00:00",
+  "summary": "via Sekurak",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "bd4e84f91fb67182",
+  "first_seen": "2026-12-25T06:07:11+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa. Trwa sprawdzanie, czy doszło do wycieku danych",
