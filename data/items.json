@@ -15737,22 +15737,5 @@
   },
   "id": "4b2cae5c9e051bcd",
   "first_seen": "2026-12-21T01:05:40+00:00"
- },
- {
-  "source": "ransomware-live-pl",
-  "source_name": "ransomware.live (PL)",
-  "title": "BIURO RACHUNKOWE RACHEXPERT SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ — spacebears",
-  "url": "https://www.ransomware.live/group/spacebears",
-  "published": "2026-11-25T02:44:43.562091+00:00",
-  "summary": "Grupa: spacebears · Sektor: Professional Services · Domena: www.rachexpert.pl · Wrocław accounting firm. Provides full bookkeeping and simplified accounting (ryczałt, KPiR) for companies and sole traders, payroll and HR, VAT, JPK, PIT and CIT returns, and files reports with the tax office and ZUS under client powers of attorney.- annual employee income certificates and owners’…",
-  "kind": "ransomware",
-  "extra": {
-   "group": "spacebears",
-   "domain": "www.rachexpert.pl",
-   "sector": "Professional Services",
-   "attackdate": ""
-  },
-  "id": "93aa1f99c8d4d0c8",
-  "first_seen": "2026-12-18T19:48:23+00:00"
  }
 ]
