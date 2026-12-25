@@ -1,5 +1,32 @@
 [
  {
+  "source": "onet",
+  "source_name": "Wiadomości Onet",
+  "title": "Atak hakerski na kilkadziesiąt parafii. Przestępcy zażądali pół bitcoina okupu",
+  "url": "https://wiadomosci.onet.pl/kraj/atak-hakerski-na-kilkadziesiat-parafii-przestepcy-zazadali-pol-bitcoina-okupu/ed6f4zn",
+  "published": "2026-12-25T16:19:57+00:00",
+  "summary": "Kilkadziesiąt stron internetowych parafii i instytucji kościelnych w Polsce padło ofiarą skoordynowanego ataku hakerskiego. Cyberprzestępcy zaszyfrowali dane i zażądali okupu w wysokości pół bitcoina, grożąc ujawnieniem przejętych informacji. Sprawą zajmuje się CERT Polska.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   }
+  },
+  "id": "e4593cccd7ebb896",
+  "first_seen": "2026-12-25T17:07:12+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Cyberatak na Autopay. KNF nie odnotował nieautoryzowanych transakcji, sprawę bada prokuratura",
@@ -1999,6 +2026,36 @@
   },
   "id": "b784579e9307be6b",
   "first_seen": "2026-12-24T04:07:21+00:00"
+ },
+ {
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Kraków",
+  "url": "https://x.com/krakow_pl/status/2136115814172430720",
+  "published": "2026-12-24T00:00:00+00:00",
+  "summary": "Le 24 décembre, la mairie de Cracovie a détecté un incident de cybersécurité touchant son infrastructure informatique. Par mesure de protection, l'accès à certains systèmes a été temporairement restreint, notamment le portail Open Data et certains services de l'application mKraków. Les autorités ai…",
+  "kind": "news",
+  "extra": {
+   "domain": "krakow.pl",
+   "victim": "Kraków",
+   "translated": "google",
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "efe2dba7d74576a7",
+  "first_seen": "2026-12-25T17:06:54+00:00"
  },
  {
   "source": "telko",
