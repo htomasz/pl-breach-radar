@@ -1,5 +1,146 @@
 [
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Cyberatak na Autopay. KNF nie odnotował nieautoryzowanych transakcji, sprawę bada prokuratura",
+  "url": "https://managerplus.pl/cyberatak-autopay-knf-sledztwo-prokuratura-96729",
+  "published": "2026-12-25T15:26:01+00:00",
+  "summary": "Ponad sześć tygodni po cyberataku na Autopay UKNF nie otrzymał informacji o nieautoryzowanych transakcjach bezpośrednio powiązanych z incydentem. Sprawę bada gdańska prokuratura. Operator nadal nie potwierdził skopiowania ani wykorzystania danych klientów. Wyjaśniamy, kiedy bank musi zwrócić pieniądze i kiedy odpowiedzialność może ponosić posiadacz karty.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Autopay",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f0faba3c8f4914d5"
+    ]
+   }
+  },
+  "id": "8d6b96c1fa117d15",
+  "first_seen": "2026-12-25T16:07:18+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na właściciela Netto. Naruszenie może dotyczyć 175 tys. pracowników, również w Polsce",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQMnhSbGVkNktHUjdDbUlfNkw0LVJZZlBTYkVQdFBKR2w2MnBnbEJNZ2FWSDhBQ1Btcm1FU3g3SkJMZ2VYbEVhTTh5TlYyU1JJRXJpeUF0ZWZCb0FoRVg4R2Y3ZVpaZXpPLUE?oc=5",
+  "published": "2026-12-25T15:25:07+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Netto",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "6569b93d877a3790"
+    ]
+   }
+  },
+  "id": "57281bc8646d6ee4",
+  "first_seen": "2026-12-25T16:06:54+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Cyberatak na właściciela Netto. Naruszenie może dotyczyć 175 tys. pracowników, również w Polsce",
+  "url": "https://managerplus.pl/cyberatak-netto-salling-group-40588",
+  "published": "2026-12-25T15:25:07+00:00",
+  "summary": "Salling Group potwierdziła naruszenie bezpieczeństwa danych pracowników w trzech europejskich krajach, w tym w Polsce. Osobny wyciek u dostawcy usług informatycznych może dotyczyć 7 tys. duńskich klientów. Koncern wdrożył dodatkowe zabezpieczenia, a sklepy działają bez zakłóceń.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Netto",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "6569b93d877a3790"
+    ]
+   }
+  },
+  "id": "e61713f31995a253",
+  "first_seen": "2026-12-25T16:07:18+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Cyberatak na Kraków w Wigilię. Bilety okresowe w telefonie nie działają i nie da się ich pokazać kontrolerowi",
+  "url": "https://spidersweb.pl/2026/12/mkrakow-awaria-bilety-okresowe-mkkm.html",
+  "published": "2026-12-25T15:20:00+00:00",
+  "summary": "Cyberatak na Kraków w Wigilię. Bilety okresowe w telefonie nie działają i nie da się ich pokazać kontrolerowi",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "6b9c8e1ee1291718",
+  "first_seen": "2026-12-25T16:06:50+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Wigilijny atak hakerski na parafie. Zagrożone dane o sakramentach i intencjach mszalnych",
+  "url": "https://www.rp.pl/spoleczenstwo/art45682921-wigilijny-atak-hakerski-na-parafie-zagrozone-dane-o-sakramentach-i-intencjach-mszalnych",
+  "published": "2026-12-25T15:13:59+00:00",
+  "summary": "Kilkadziesiąt stron internetowych polskich parafii zostało zaatakowanych w Wigilię – poinformował portal Niebezpiecznik. Sprawcy twierdzą, że przejęli dane wiernych, duchownych i bazy systemu eParafia. Za odblokowanie wszystkich witryn domagają się okupu w wysokości 0,5 bitcoina.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon"
+    ]
+   }
+  },
+  "id": "21df0af042d15b07",
+  "first_seen": "2026-12-25T16:07:07+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Atak hakerów na parafie w całej Polsce. Co wyciekło?",
@@ -25,6 +166,33 @@
   },
   "id": "fdf71686375a7bdb",
   "first_seen": "2026-12-25T15:05:42+00:00"
+ },
+ {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Atak hakerów na parafie w całej Polsce. Co wyciekło?",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/89683/atak-hakerski-na-parafie-zadaja-okupu/news",
+  "published": "2026-12-25T15:01:00+00:00",
+  "summary": "Kilkadziesiąt parafii w całej Polsce nie będzie dobrze wspominać tej Wigilii. W świąteczny wieczór ktoś zaatakował ich strony internetowe, a na ekranach pojawiły się komunikaty o zaszyfrowaniu danych. Cyberprzestępca domaga się okupu w wysokości pół bitcoina za odblokowanie wszystkich zaatakowanych serwisów. The post Atak hakerów na parafie w całej Polsce. Co wyciekło? appeared first on Newsmax P…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   }
+  },
+  "id": "9675431fe7763722",
+  "first_seen": "2026-12-25T16:07:20+00:00"
  },
  {
   "source": "googlenews",
@@ -107,10 +275,54 @@
     "cases": [
      "66737f7c230bb258"
     ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "adres",
+     "telefon",
+     "nazwisko"
+    ]
    }
   },
   "id": "e87b4ce739377319",
   "first_seen": "2026-12-25T14:06:41+00:00"
+ },
+ {
+  "source": "instalki",
+  "source_name": "Instalki.pl",
+  "title": "Tauron wyłączył popularną aplikację. Doszło do wycieku danych",
+  "url": "https://www.instalki.pl/news/software/tauron-wylaczyl-popularna-aplikacje-doszlo-do-wycieku-danych/",
+  "published": "2026-12-25T13:18:32+00:00",
+  "summary": "Jeżeli chcieliście sprawdzić, ile prądu zużyliście podczas świątecznych przygotowań, korzystając z aplikacji Tauron eLicznik, mamy złą wiadomość. Usługa została wyłączona w związku z wyciekiem danych osobowych. Kiedy ponownie będzie dostępna? Tego Tauron na razie nie zdradza. Tauron wyłączył eLicznik. Bez informacji o terminie powrotu Jeżeli regularnie korzystacie z aplikacji eLicznik, zapewne za…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "adres",
+     "telefon",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "84db8fb91534e134",
+  "first_seen": "2026-12-25T16:07:06+00:00"
  },
  {
   "source": "securityweek",
@@ -288,6 +500,35 @@
   },
   "id": "932029341fd959ac",
   "first_seen": "2026-12-25T11:33:14+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Włamanie do KFC Japan ujawniło aż 17,45 mln kont aplikacji",
+  "url": "https://japan.kfc.co.jp/news_release/8208",
+  "published": "2026-12-25T11:12:12+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "KFC Japan breach exposes up to 17.45M app accounts",
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KFC Japan",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "52ba93b3edfcca1b"
+    ],
+    "people": 17450000
+   }
+  },
+  "id": "1b489e07c50c8277",
+  "first_seen": "2026-12-25T16:07:02+00:00"
  },
  {
   "source": "googlenews",

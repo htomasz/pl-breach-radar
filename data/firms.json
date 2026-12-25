@@ -304,6 +304,12 @@
    "v": 3,
    "region": "pl"
   },
+  "kfc japan": {
+   "name": "KFC Japan",
+   "sector": "handel",
+   "region": "swiat",
+   "v": 3
+  },
   "kir": {
    "name": "KIR",
    "sector": "finanse",
