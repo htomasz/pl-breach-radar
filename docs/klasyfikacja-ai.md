@@ -133,7 +133,7 @@ Pusta wartość `second: ""` wyłącza sprawdzanie. Actions → ocena AI z pusty
 
 ## Łączenie bez pytania AI
 
-Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Ocen z `radar/ratings.json` nie zmienia.
+Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Ocen z `radar/ratings.json` nie zmienia.
 
 Tego nie da się ustalić automatycznie: tytuł typu „Popularna sieć handlowa ostrzega klientów”, bez opisu i bez charakterystycznego szczegółu. Taki wpis stoi osobno, z napisem „nazwa firmy: nie podano”.
 

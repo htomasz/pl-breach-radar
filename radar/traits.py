@@ -60,7 +60,14 @@ _KINDS = {k: re.compile(rf"\b({rx})", re.I) for k, rx in {
     "sąd": r"s[ąa]d(zie|u|y|owi|em)?\b|prokuratur", "policja": r"policj|komend[aąyę]", "lotnisko": r"lotnisk|lotnicz",
     "sklep": r"sklep|drogeri|perfumeri|supermarket", "ubezpieczyciel": r"ubezpiecz", "restauracja": r"restaurac",
     "wodociągi": r"wodoci[ąa]g", "przewoźnik": r"przewo[źz]nik|kolej(e|owy|owa)\b|\bMPK\b", "kurier": r"kurier", "hotel": r"hotel",
-    "energetyka": r"energety|elektrown|rafineri", "starostwo": r"starostw|powiatow", "ministerstwo": r"ministerstw|resort", "muzeum": r"muze"}.items()}
+    "energetyka": r"energety|elektrown|rafineri", "starostwo": r"starostw|powiatow", "ministerstwo": r"ministerstw|resort", "muzeum": r"muze",
+    "parafia": r"e?parafi|ksi[ęe]ż(a|y|om|mi)?\b|ksi[ąa]dz|duchown|wiern(i|ych|ym|ymi)\b|diecezj|proboszcz"}.items()}
+
+# Ofiary tak rzadkie, że drugi taki atak w trzy dni to prawie na pewno ten sam: parafie, księża i wierni, muzeum, wodociągi.
+RARE_KINDS = frozenset({"parafia", "muzeum", "wodociągi", "lotnisko"})
+# Taka placówka jest w mniejszym mieście zwykle jedna albo dwie: „szpital w Siedlcach” to Mazowiecki Szpital Wojewódzki.
+_LOCAL = frozenset({"szpital", "uczelnia", "starostwo", "sąd"})
+_BIG = frozenset({"Warszawa", "Kraków", "Łódź", "Wrocław", "Poznań", "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin", "Białystok", "Katowice"})
 
 
 # słowa z komunikatów, porad i tytułów po każdym wycieku: zwrot z takim słowem nie wskazuje sprawy
@@ -114,14 +121,22 @@ def places(text: str) -> set[str]:
     return {n for n, *_ in _spans(text)}
 
 
-def place_words(text: str) -> set[str]:
+def place_words(text: str, only: set[str] | None = None) -> set[str]:
+    """Słowa, którymi zapisano miejsca; only: tylko te z podanych miejsc."""
     words = [fold(w) for w in _WORD.findall(text)]
-    return {w for _, a, b in _spans(text) for w in words[a:b]}
+    return {w for n, a, b in _spans(text) if only is None or n in only for w in words[a:b]}
+
+
+# „Urząd sprawdza…” to urząd miasta, ale „Urząd Ochrony Danych”, „urząd skarbowy” czy „urząd gminy” już nie
+_OTHER_OFFICE = re.compile(r"ochron|skarbow|celn|prac[yi]|marszalk|wojewodz|gmin|powiat|patentow|komunikac|regulac|statystyczn|stanu|zamowien"
+                           r"|lotnictw|transport|dozor|morsk|konkurenc|do$|ds$|spraw$")
+_CITY_IT = re.compile(r"(system|aplikacj|uslug|serwis|stron|infrastruktur|siec|sieci|portal)")
 
 
 @lru_cache(maxsize=4096)
 def offices(text: str) -> frozenset[str]:
-    """Miasta, o których urzędzie mówi tekst: „krakowski magistrat”, „ratusz w Krakowie”, „Urząd Miasta Krakowa” → {Kraków}."""
+    """Miasta, o których urzędzie mówi tekst: „krakowski magistrat”, „ratusz w Krakowie”, „Urząd Miasta Krakowa” → {Kraków}.
+    Gdy w całym tekście jest tylko jedno miejsce, wystarczy „Komunikat z Krakowa. Urząd sprawdza…” i „Kraków… miejskie systemy”."""
     words, out = [fold(w) for w in _WORD.findall(text)], set()
     at = _spans(text)
     for k, w in enumerate(words):
@@ -133,9 +148,21 @@ def offices(text: str) -> frozenset[str]:
             continue
         # miejsce tuż przed („krakowski magistrat”) albo tuż za („magistrat w Krakowie”)
         out |= {n for n, a, b in at if b == lo or a == hi or a == hi + 1 and words[hi] in ("w", "we", "stolecznego")}
+    if not out and len(one := {n for n, *_ in at}) == 1 and not one & COUNTRIES:
+        after = [*words[1:], ""]
+        if any(re.match(r"urz[ae]d(u|owi|em|zie)?$", w) and not _OTHER_OFFICE.match(n) or re.match(r"miejsk", w) and _CITY_IT.match(n)
+               for w, n in zip(words, after)):
+            out = one
     return frozenset(out)
 
 
 @lru_cache(maxsize=4096)
 def kinds(text: str) -> frozenset[str]:
     return frozenset(k for k, rx in _KINDS.items() if rx.search(text))
+
+
+def same_victim(title: str, theirs: set[str] | frozenset[str], where: set[str]) -> bool:
+    """Czy tytuł opisuje ofiarę sprawy bez nazwy: rzadki rodzaj („parafie”, „wierni”) albo placówka w tym samym mniejszym mieście
+    („szpital w Siedlcach”). theirs: rodzaje ofiar w sprawie, where: wspólne miejsca."""
+    mine = kinds(title) & theirs
+    return bool(mine & RARE_KINDS or mine & _LOCAL and (where & places(title)) - _BIG - COUNTRIES)

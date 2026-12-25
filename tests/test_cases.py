@@ -428,8 +428,10 @@ def test_nameless_entry_joins_only_with_the_same_office_or_two_traits(title, sum
 def test_traits_need_exactly_one_case_from_the_same_days():
     new = _i("Cyberatak na Kraków", 0, "Problemy krakowskiego magistratu.")
     old = _i("Incydent w Urzędzie Miasta Krakowa", 5, typ="atak", firm="Urząd Miasta Krakowa")
-    two = _i("Atak na krakowski ratusz", 1, typ="atak")
+    two = _i("Atak na krakowski ratusz", 1, typ="atak", firm="Ratusz")
     assert ai.by_rule(new, Cases([old])) is None and ai.by_rule(new, Cases([CITY_CASE, two])) is None
+    nameless = _i("Atak na krakowski ratusz", 1, typ="atak")        # drugi wpis bez nazwy nie przeszkadza: wygrywa sprawa z nazwą
+    assert ai.by_rule(new, Cases([CITY_CASE, nameless]))["cases"] == [CITY_CASE.id]
 
 
 def test_places_and_offices_in_any_form():

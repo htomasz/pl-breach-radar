@@ -19,7 +19,7 @@ from functools import lru_cache
 from .group import DEFAULT_STOP, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
-from .traits import COUNTRIES, body, kinds, offices, phrases, place_words, places
+from .traits import COUNTRIES, RARE_KINDS, body, kinds, offices, phrases, place_words, places, same_victim
 
 ACTIVE = timedelta(days=14)         # tyle od ostatniego wpisu sprawa jest „bieżąca”: podpowiadana i dopasowywana regułą
 RARE = 8                            # słowo z najwyżej tylu spraw może wskazywać sprawę (_same_phrase)
@@ -212,6 +212,11 @@ class Case:
         return [k for k in KINDS if k in got]
 
     @property
+    def victim_kinds(self) -> set[str]:
+        """Rodzaje ofiar wymienione we wpisach sprawy i w jej nazwie: szpital, urząd miasta, parafia."""
+        return set().union(*map(kinds, [*(facts_of(x) for x in self.items), *self.forms]))
+
+    @property
     def leaked(self) -> bool:
         own = [i.extra["ai"].get("attack") == "wyciek" for i in self.items if len(i.extra["ai"]["cases"]) == 1]
         return self.typ == "wyciek" or bool(self.kinds) or sum(own) * 2 > len(own)
@@ -296,7 +301,7 @@ class Cases:
         for w, start, _ in _capitals(title):
             f = fold(w)
             # „Drastyczny wzrost…”: zwykłe słowo na początku zdania, z listy albo znane w innej odmianie
-            if start and f not in victims and (stem(f) in self.stems or f in STARTS or f.endswith(("skie", "ckie", "skich", "ckich"))):
+            if start and f not in victims and (stem(f) in self.stems or f in STARTS or _PLAIN_FORM.search(w.lower())):
                 continue
             if f in ok or w.isdigit() or len(f) < 3 or (f in self.common and f not in domains) or stem(f) in plain or _COMMON.match(f):
                 continue
@@ -307,6 +312,17 @@ class Cases:
                 continue            # słowo z pełnej nazwy znanej ze skrótu
             return True
         return False
+
+    def foreign(self, title: str, found: list[Case]) -> bool:
+        """Jak strangers(), ale miasto znane z tych spraw nie jest obcą nazwą: „Niepokojący komunikat z Krakowa”."""
+        where = {p for c in found for t in [*(facts_of(x) for x in c.items), *c.forms] for p in places(t)}
+        return self.strangers(title, found, place_words(title, where))
+
+    def other_victim(self, title: str, case: Case) -> bool:
+        """Tytuł mówi o ofierze innego rodzaju niż sprawa: „popularna sieć sklepów” to nie restauracje, „parafie” to nie urząd miasta.
+        Gdy wpisy sprawy nie mówią, czym zajmuje się ofiara, przeszkadza tylko rodzaj rzadki."""
+        mine, theirs = kinds(title), case.victim_kinds
+        return not mine & theirs and bool(mine & RARE_KINDS or mine and theirs)
 
     def rule(self, i: Item) -> list[Case] | None:
         """Dalszy ciąg bez pytania AI: tytuł wymienia tylko znane, bieżące sprawy. None = niech oceni AI."""
@@ -365,7 +381,8 @@ class Cases:
 
     def same_traits(self, i: Item) -> Case | None:
         """Sprawa z ostatnich dni, którą wpis bez nazwy ofiary wskazuje cechami: ten sam urząd miasta („krakowski magistrat”),
-        co najmniej dwie z trzech (miejsce, charakterystyczna liczba, nazwa usługi) albo rzadki zwrot. Samo miasto nie wystarcza.
+        co najmniej dwie z trzech (miejsce, charakterystyczna liczba, nazwa usługi), rzadki zwrot albo opis ofiary, który pasuje
+        tylko do niej („parafie”, „szpital w Siedlcach”). Samo miasto nie wystarcza.
 
         Wynik to zawsze „prawdopodobnie”. Wpis zostaje osobno, gdy pasują dwie sprawy, tytuł zapowiada coś nowego, wymienia
         obcą nazwę lub inne miejsce albo mowa o ofierze innego rodzaju (szpital, a nie urząd)."""
@@ -374,9 +391,15 @@ class Cases:
             return None
         hits = []
         for c in self.all.values():
+            if not any(x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_TRAITS for x in c.items):
+                continue
             office, n, where = self._shared(i, c, text)
-            if (office or n >= 2 or self._same_phrase(i, c)) and (not (new := places(title) - where) or where and new <= COUNTRIES) and kinds(text) <= set().union(*map(kinds, [*(facts_of(x) for x in c.items), *c.forms])):
+            theirs = c.victim_kinds
+            if ((office or n >= 2 or self._same_phrase(i, c) or same_victim(title, theirs, where))
+                    and (not (new := places(title) - where) or where and new <= COUNTRIES) and kinds(text) <= theirs):
                 hits.append(c)
+        # sprawa z nazwą wygrywa z osobnymi wpisami bez nazwy, które opisują to samo i same czekają na dołączenie
+        hits = [c for c in hits if c.forms] or hits
         return hits[0] if len(hits) == 1 and not self.strangers(title, hits, place_words(title)) else None
 
     # ── podpowiedzi dla AI ──
@@ -393,7 +416,8 @@ class Cases:
         mine = {stem(fold(w)) for w in _WORD.findall(text) if len(w) > 3}
 
         facts = facts_of(i)
-        traits = {c.key: 2 if office else n for c in live for office, n, _ in [self._shared(i, c, facts)]}
+        traits = {c.key: 2 if office or same_victim(i.title[:300], c.victim_kinds, where) else n
+                  for c in live for office, n, where in [self._shared(i, c, facts)]}
 
         def score(c: Case) -> float:
             fresh = sum(abs(when - x.published_dt) <= SAME_WAVE for x in c.items)
@@ -407,6 +431,9 @@ PLACES = ("Polska", "Polacy", "Polak", "Polskie", "Rosja", "Rosjanie", "Litwa", 
           "Siemoniak", "Balczun", "Fąfara", "Standerski", "Skarb", "RODO", "PESEL", "NIP", "CVV", "MAP", "MRiT", "MSWiA", "KNF", "PAP",
           "Biznes", "Internet", "Google", "Portugalia", "Niemcy", "Francja", "Hiszpania", "Włochy", "Szwajcaria", "Belgia", "Korea")
 
+# formy, których nie mają nazwy firm: „Wprowadzono…”, „Niepokojący…”, „Wyjaśniamy…”, „Zamawiałeś…”, „Twierdzą…”, „Miejskie…”
+_PLAIN_FORM = re.compile(r"(ono|[iw]ano|ąc(y|a|e|ych|ego)|[aei]my|(dz|cz|sz|aj|uj|ej)ą|ł(eś|aś)|[sc]ki(e|ch))$")
+
 # zwykłe słowa, od których zaczynają się tytuły i drugie zdania (po fold); przejrzane ręcznie na 517 tytułach z 2026-12-22
 STARTS = frozenset("""
 algorytm beda spolka spolki bezplatne brytyjski chinska dodatkowe donald dotyczyl drastyczny duzy eksperci ekspert ekspertka final gigant
@@ -417,4 +444,16 @@ poszkodowani powazne powazny pozyskiwanie prezes przedstawiciele przedszkole prz
 recepty rekomendacje rekordowa rekrutacja resort rzad sasiad sezon smartfony spodziewaj sprawozdanie stacje ucierpieli ujawniam
 uwaga uwazaj uzupelnienie weto wicemarszalek wiele wielki wraca wykradziono wykryto wyslal wyslales zagrozone zapobieganie zarzad
 zawieszono zazadano zhakowano zlekcewazyl znana znany
+administracja adwokat afera akcja akcje aktualizacja alarm alarmujace alert apel awaria baza bedzie burmistrz chaos chca chce chodzi coraz czesc
+dane dlatego dopiero doradca doszlo dramat dwa dyrekcja dyrektor dyrektorka dzialanie dziesiatki dzis dzisiaj efekt fala
+fatalne glosna glosny gmina grozi grozba groznie grupa historia ilu informacja informacje informatycy instytucja internauci jakie jeden jedna jest
+kilka kilkadziesiat kilkaset kiedy klopoty kogo kolejka komunikat koniec konsekwencje kto ktos ktore kulisy ludzie mail maile
+mieszkancy mieszkanka mieszkaniec miliony milion minister mnostwo naruszenie naukowcy niebezpieczna niebezpieczny niepokojaca niepokojace niestety niewiarygodne
+nocny nowe nowa nowy obywatele od odeszla ofiara ofiary ogromna ogromne ogromny olbrzymi operator organizacja osrodek oszust oszusci
+oto pacjenci pacjent paraliz pasazerowie pelnomocnik pieniadze pilna pilne pilny placowka plaga po podejrzany podatnicy popularna popularne popularny portal
+potezna potezne potezny potwierdza potwierdzili pracownicy pracownik prezydent problem problemy prokurator prokuratura przelom przerwa przestepcy przez
+rachunki raport ratusz rodzice rosyjscy ruszylo sa samorzad seria setki siec skandal skargi skutki slady sledczy sledztwo sluzby specjalisci sprawa sprawca
+sprawcy sprawdz straty strona strony studenci szef szokujace szkola szpital szyfrowanie szwajcarski takie telefon to tragedia trwa trwaja trzy
+tysiace urzad urzednicy urzednik ustalono uzytkownicy wazna wazne wazny we wedlug wiadomo wiadomosc wigilijny wladze wlasciciel wojewoda wojt wrazliwe wniosek wprowadzono
+wszystko wstrzasajace wstydliwe wyciekly wyjasniamy wystarczyl za zabezpieczenia zaatakowano zablokowano zagrozenie zaklad zamawiales zamieszanie zaskakujace zawiadomienie zdjecia zle zniknely zobacz
 """.split())

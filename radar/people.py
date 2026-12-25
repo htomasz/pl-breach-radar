@@ -13,7 +13,8 @@ from .models import Item
 _NUMBER = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0.]\d{3})+|\d+(?:,\d{1,2})?)(?![\d])\s*(tys\w*|mln|milion\w*)?", re.I)
 _HALF = re.compile(r"\bpół miliona\b", re.I)
 _WHO = (r"(?:osób|osoby|osobom|ludzi|klient\w*|użytkownik\w*|kont|kontach|pacjent\w*|pracownik\w*|polaków|pasażer\w*|abonent\w*"
-        r"|uczestnik\w*|obywatel\w*|podatnik\w*|poszkodowan\w*)\b")
+        r"|uczestnik\w*|obywatel\w*|podatnik\w*|poszkodowan\w*|podróżn(?:ych|ym|i)|turyst\w*|cudzoziemc\w*|mieszkańc\w*|wiernych"
+        r"|kandydat\w*|student\w*|uczni\w*|czytelnik\w*|gości)\b")
 _COUNT = re.compile(r"((?<![\d.,])(?:\d{1,3}(?:[ \u00a0.]\d{3})+|\d{1,9}(?:,\d{1,2})?)\s*(?:tys\w*\.?|mln|milion\w*)?|\bpół miliona|\bmilion)"
                     r"\s+(?:[^\W\d]+ ){0,2}?" + _WHO, re.I)
 SMALLEST = 1000             # „24 klientów” z tytułu to za często przypadek; mniejszą liczbę może podać AI

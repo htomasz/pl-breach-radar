@@ -56,7 +56,9 @@ def rating(i: Item, r: dict, root: Item | None = None) -> dict:
             "date": old.get("date") if event else None, "attack": attack_type(typ, text_of(i), case),
             "data": list(old.get("data") or []) if event else [], "by": "reczna",
             **({"cases": r.get("sprawy") or [i.id]} if event else {}), **({"name": r["nazwa"]} if event and r.get("nazwa") else {}),
-            **({"prob": True} if event and r.get("pewne") is False else {})}
+            **({"prob": True} if event and r.get("pewne") is False else {}),
+            # liczba osób ustalona wcześniej z artykułu zostaje; znacznik „niepewne” znika, bo ocenił to człowiek
+            **({"people": old["people"]} if event and old.get("people") else {})}
 
 
 def apply(items: list[Item], rows: dict[str, dict] | None = None) -> list[Item]:

@@ -226,7 +226,7 @@ def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: s
         if first and not first.firm and names:                  # sprawa bez nazwy właśnie ją dostała
             return _follow(i, [first], data, "ai", a.prob, firm)
         # bez nazwy we wpisie: tylko sprawa, którą sam kod uważa za podobną, i bez obcej nazwy w tytule
-        if first and first in cases.similar(i, lead) and not cases.strangers(title, found):
+        if first and first in cases.similar(i, lead) and not cases.foreign(title, found) and not cases.other_victim(title, first):
             return _follow(i, [first], data, "ai", prob=True)
         if not names and (same := cases.same_penalty(i)):
             return _follow(i, [same], data, "ai", prob=True)
@@ -627,7 +627,8 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
 
 def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
     """Wpis bez nazwy ofiary, oceniony wcześniej osobno, dołącza do sprawy, która pasuje dopiero teraz: gdy nazwa firmy albo
-    szczegóły pojawiły się w późniejszych artykułach. Same reguły, bez pytania AI. Ręcznych ocen nie rusza."""
+    szczegóły pojawiły się w późniejszych artykułach. Razem z nim idą wpisy, które radar już do niego dołączył. Same reguły,
+    bez pytania AI. Ręcznych ocen nie rusza."""
     news = {i.id: i for i in [*rated, *items] if i.kind == "news" and (i.extra.get("ai") or {}).get("v") == VERSION}
     cases = Cases(list(news.values()))
     newest = max((i.published_dt for i in news.values()), default=None)
@@ -636,11 +637,11 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
         root = news.get(key)
         if (not root or newest - root.published_dt > 2 * SAME_TRAITS or case.forms
                 or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] or x.extra["ai"]["typ"] == "kara"
-                       or x.id != key and not _same_article(x, root) for x in case.items)):
-            continue            # sprawa ma nazwę, inne artykuły albo ręczną ocenę
+                       for x in case.items)):
+            continue            # sprawa ma nazwę, karę albo ręczną ocenę
         del cases.all[key]
         found = cases.same_count(root) or cases.same_traits(root)
-        if not found:
+        if not found or any(cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
             cases.all[key] = case
             continue
         for x in case.items:

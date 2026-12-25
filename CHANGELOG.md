@@ -4,6 +4,10 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Wpis bez nazwy ofiary dołącza do sprawy (jako „prawdopodobnie”) także po opisie ofiary: „parafie”, „księża i wierni” to jedna sprawa, „szpital w Siedlcach” to Mazowiecki Szpital Wojewódzki, a „Komunikat z Krakowa. Urząd sprawdza…” to Urząd Miasta Krakowa. W dużych miastach sam „szpital w…” nie wystarcza.
+- Radar nie odrzuca już dobrej odpowiedzi AI z powodu nazwy miasta albo zwykłego słowa na początku zdania („Niepokojący komunikat z Krakowa”). Odrzuca za to wskazanie sprawy o ofierze innego rodzaju (sklep, a nie restauracja).
+- Wpis bez nazwy, który dołącza do sprawy później, zabiera ze sobą wpisy już do niego dołączone. Gdy pasuje sprawa z nazwą i osobny wpis bez nazwy, wygrywa ta z nazwą.
+- Ręczna ocena nie kasuje już liczby osób. Radar rozpoznaje też „860 tys. podróżnych”, mieszkańców, turystów i studentów.
 - Wpis bez nazwy ofiary dołącza do znanej sprawy (jako „prawdopodobnie”) także wtedy, gdy łączy je rzadki zwrot z tytułu, który padł tylko w tej sprawie („zapisy rozmów”).
 - Radar w każdym przebiegu wraca do wpisów bez nazwy z ostatnich 6 dni i dołącza je do sprawy, gdy szczegóły pojawiły się dopiero w późniejszych artykułach. Bez pytania AI. Ręcznych ocen nie zmienia.
 - Drugi model AI (`ai.second`, Gemma) sprawdza wpisy, które pierwszy chce ukryć. Gdy widzi w nich zdarzenie, wpis zostaje na stronie ze znacznikiem „niepewne”.
