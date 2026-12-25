@@ -1,5 +1,31 @@
 [
  {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Jak minął dzień: Chwalińska w Shenzhen, atak hakerski na parafie, nowe fakty ws. tragedii w Krzczonowie",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/89728/jak-minal-dzien-najwazniejsze-informacje-z-25-grudnia-2026/news",
+  "published": "2026-12-25T19:30:00+00:00",
+  "summary": "Drodzy Czytelnicy, oto nasze codzienne podsumowanie, z którego dowiecie się Jak minął dzień. Wygodnie, w jednym miejscu, punktualnie o 20:30. Dziś piszemy o występie Mai Chwalińskiej w Shenzhen, cyberataku na parafie, nowych ustaleniach ws. tragedii w Krzczonowie. The post Jak minął dzień: Chwalińska w Shenzhen, atak hakerski na parafie, nowe fakty ws. tragedii w Krzczonowie appeared first on New…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "af079e847cb114d1"
+    ]
+   }
+  },
+  "id": "af079e847cb114d1",
+  "first_seen": "2026-12-25T20:07:29+00:00"
+ },
+ {
   "source": "onet",
   "source_name": "Wiadomości Onet",
   "title": "Atak hakerski na kilkadziesiąt parafii. Przestępcy zażądali pół bitcoina okupu",
