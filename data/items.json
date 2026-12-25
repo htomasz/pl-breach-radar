@@ -1,5 +1,32 @@
 [
  {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Kraków zmaga się ze skutkami cyberataku. Ograniczenia w miejskiej aplikacji",
+  "url": "https://zero.pl/news/krakow-zmaga-sie-ze-skutkami-cyberataku-ograniczenia-w-miejskiej-aplikacji?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-25T06:59:52+00:00",
+  "summary": "Urząd Miasta Krakowa wykrył incydent cyberbezpieczeństwa w swojej infrastrukturze teleinformatycznej. Czasowo ograniczono działanie części usług aplikacji mKraków oraz portalu Open Data.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "5002d7a448272aed",
+  "first_seen": "2026-12-25T07:07:22+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Cyberatak na Kraków. Miejskie aplikacje mają awarię",
