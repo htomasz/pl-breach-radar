@@ -1,5 +1,57 @@
 [
  {
+  "source": "securityweek",
+  "source_name": "SecurityWeek",
+  "title": "Z innych wiadomości: RSA Quantum Research, ataki hakerskie na polskie firmy energetyczne, niezałatana luka w systemie Windows SMB",
+  "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+  "published": "2026-12-25T12:33:46+00:00",
+  "summary": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw appeared first on SecurityWeek .",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "87fb8dfb785e4578",
+  "first_seen": "2026-12-25T13:07:25+00:00"
+ },
+ {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Atak hakerów na polskie parafie. Twierdzą, że przejęli dane wiernych. Żądają okupu",
+  "url": "https://next.gazeta.pl/next/7,151243,33194118,atak-hakerow-na-polskie-parafie-twierdza-ze-przejeli-dane.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-25T12:23:00+00:00",
+  "summary": "Kilkadziesiąt stron internetowych polskich parafii zostało w Wigilię zablokowanych w wyniku ataku hakerskiego. Sprawcy twierdzą, że przejęli bazy danych z informacjami o wiernych, duchownych oraz sakramentach, i domagają się jednego wspólnego okupu w bitcoinie.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "119066affcc491cd"
+    ],
+    "prob": true
+   }
+  },
+  "id": "73db8f525c796808",
+  "first_seen": "2026-12-25T13:07:43+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych księży i wiernych. Hakerzy żądają okupu w bitcoinach",
@@ -368,6 +420,32 @@
   },
   "id": "dc418384179aa5c9",
   "first_seen": "2026-12-25T08:06:56+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Kraków i cyberatak. Wprowadzono ograniczony dostęp do części miejskich systemów",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeDVpbW1SMVAteXkxTFplLW5MT2ZzZTd4M1BsUVg1cWV4UEg4azlhQkJQWWRTVVpWUzZ0TGFERFFJNTJkdUd2dkFjZXBEZllBNHpjbnE1MjY4QlVQeW42anluQVV4Smdwdl9ock0zNlhUMkJaX3lXSXlGby1TcTczeGU3ai1YWlMyV01OcWZsRGFVaHluN0pGY2hPY1NwZTJfdnp2b1NLc0JRZw?oc=5",
+  "published": "2026-12-25T07:28:42+00:00",
+  "summary": "via INNPoland.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "6dc8148ce4681f98"
+    ]
+   }
+  },
+  "id": "6dc8148ce4681f98",
+  "first_seen": "2026-12-25T13:07:21+00:00"
  },
  {
   "source": "zero",
