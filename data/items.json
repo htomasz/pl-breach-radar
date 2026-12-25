@@ -1,5 +1,28 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Ekspert: wycieki danych powinny nauczyć nas pokory",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSUlSQW9RWVVrbThKM2JmU1lWM0hzSm85cTBrU25oem8zNlNOQ2ZFVzh0aktIOTI3MUZ2N0pTckVpbFplNDJsd1NISXc0cy1RYlpKa09ibm9oNW1YWE9UM0swZ3UwYnRBUi0wcXFpNXJPVnFvNGVsOW9kVWM3VTdReXNiS0gyLTN6XzlQMlI4b3d3ZlNYS3BBZm1SZVdCVGRkMVRLSUlOODg?oc=5",
+  "published": "2026-12-25T08:00:03+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "dc418384179aa5c9",
+  "first_seen": "2026-12-25T08:06:56+00:00"
+ },
+ {
   "source": "zero",
   "source_name": "Zero.pl",
   "title": "Kraków zmaga się ze skutkami cyberataku. Ograniczenia w miejskiej aplikacji",
@@ -15767,28 +15790,5 @@
   },
   "id": "8e6481b457ed6e0b",
   "first_seen": "2026-12-18T20:42:06+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "Wraca sprawa nagrywania dźwięku w ośrodkach dla osób nietrzeźwych. UODO podtrzymał swoje stanowisko",
-  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVDVXTGFlUnR1NFZzNGh1ZC13VGl5RFhUS0tVMEhaY0ZvMDZ1Y0hSbXVlaVJyeExLUXlJSkhBV3NpYzdUbVo4bC0zd2VlQmpkdHlEbHJkWWdicF9Ic1d1SjJoOVQxQzdnTGJQZ0luTDNaZmdWOUlnaWwwcDlscWFKbnFPbzdFd1VCYTIyQlpSSXhuYUJ2UFZRZEpJZ18zS0dXa2drdE9WMEpaaGl5WWxxZzFOYWl5Rlk?oc=5",
-  "published": "2026-11-25T08:00:00+00:00",
-  "summary": "via | Serwis Samorządowy PAP",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 5,
-    "typ": "nie",
-    "cat": "inne",
-    "firm": null,
-    "date": null,
-    "attack": "inne",
-    "data": [],
-    "by": "reczna"
-   }
-  },
-  "id": "4b2cae5c9e051bcd",
-  "first_seen": "2026-12-21T01:05:40+00:00"
  }
 ]

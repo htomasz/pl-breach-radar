@@ -1,5 +1,28 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Wraca sprawa nagrywania dźwięku w ośrodkach dla osób nietrzeźwych. UODO podtrzymał swoje stanowisko",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVDVXTGFlUnR1NFZzNGh1ZC13VGl5RFhUS0tVMEhaY0ZvMDZ1Y0hSbXVlaVJyeExLUXlJSkhBV3NpYzdUbVo4bC0zd2VlQmpkdHlEbHJkWWdicF9Ic1d1SjJoOVQxQzdnTGJQZ0luTDNaZmdWOUlnaWwwcDlscWFKbnFPbzdFd1VCYTIyQlpSSXhuYUJ2UFZRZEpJZ18zS0dXa2drdE9WMEpaaGl5WWxxZzFOYWl5Rlk?oc=5",
+  "published": "2026-11-25T08:00:00+00:00",
+  "summary": "via | Serwis Samorządowy PAP",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "4b2cae5c9e051bcd",
+  "first_seen": "2026-12-21T01:05:40+00:00"
+ },
+ {
   "source": "ransomware-live-pl",
   "source_name": "ransomware.live (PL)",
   "title": "BIURO RACHUNKOWE RACHEXPERT SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ — spacebears",
