@@ -1,4 +1,6 @@
 {
+ "5e3ef2d899f6544a": {"typ": "nie", "tytul": "Zastrzegł PESEL, a oszuści i tak ubezpieczyli na niego 11 samochodów"},
+ "af079e847cb114d1": {"typ": "dalej", "sprawy": ["932029341fd959ac"], "pewne": false, "tytul": "Jak minął dzień: Chwalińska w Shenzhen, atak hakerski na parafie"},
  "932029341fd959ac": {"typ": "atak", "sprawy": ["932029341fd959ac"], "firma": "Strony parafialne", "tytul": "Wigilijny atak hakerski na polskie parafie. Sprawca żąda okupu"},
  "f14ca7729d04075d": {"typ": "dalej", "sprawy": ["ba28231dde583e57"], "firma": "Mazowiecki Szpital Wojewódzki", "tytul": "Wyciek danych osób dzwoniących do szpitala w Siedlcach"},
  "024d4039d0f86aec": {"typ": "wyciek", "sprawy": ["024d4039d0f86aec"], "firma": "Koreańska służba celna", "tytul": "Kraj, który pokochali Polacy, ofiarą cyberataku"},

@@ -20,6 +20,7 @@ CASES = [*KNOWN, CHURCH, CITY, HOSPITAL, BIG]
     ("Kraków i cyberatak. Wprowadzono ograniczony dostęp do części miejskich systemów", CITY),
     ("Niepokojący komunikat z Krakowa. Urząd sprawdza, czy wyciekły dane osobowe", CITY),
     ("Wyciek danych osób dzwoniących do szpitala w Siedlcach. Placówka wydała komunikat", HOSPITAL),
+    ("W Wigilię zaatakowali strony polskich parafii. Hakerzy mają konkretne żądanie", CHURCH),      # święto to nie nazwa
     ("Kolejny atak na parafie", None),
     ("Parafia w Gdyni padła ofiarą cyberataku", None),                      # inne miejsce
     ("Medora: wyciek danych księży", None),                                 # obca nazwa

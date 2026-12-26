@@ -228,6 +228,12 @@ def test_advice_says_who_wrote_it_and_where_to_get_help(tmp_path):
     assert len(guide.DESC) <= 158
 
 
+def test_guide_says_what_pesel_protection_does_not_cover():
+    body = guide.body()
+    assert "może sprawdzić zastrzeżenie, zanim sprzeda OC samochodu, ale nie musi" in body
+    assert 'href="#oc"' in body and 'id="oc"' in body
+
+
 def test_company_tips_have_no_guide_only_links():
     # pierwsze zdanie porady trafia na strony firm, gdzie kotwice poradnika nie istnieją
     assert all("<" not in first for first, _ in guide.BY_KIND.values())

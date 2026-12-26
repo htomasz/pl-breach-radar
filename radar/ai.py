@@ -750,11 +750,20 @@ _LEAKED = re.compile(r"\bwyciek(ł[aoy]?|ły)?\b", re.I)
 _PEOPLE = re.compile(r"\bdan(e|ych|ymi)\b|haker|atak|włama|hase?ł|klient|użytkowni|kont[ao]?\b|kradzie|ransom|\bkar[ayęą]\b", re.I)
 
 
+# „Zastrzegł PESEL, a oszuści i tak…”, „Zastrzeżenie PESEL nie chroni”: tekst o lukach w zastrzeżeniu, a nie o wycieku.
+# „Firma radzi zastrzec PESEL” tu nie pasuje, bo tak pisze się po prawdziwym wycieku.
+_PESEL_GAP = re.compile(r"\bzastrzeg(ł|ła|łeś|łaś|łem|łam|li) (swój |numer )*PESEL|\b(mimo|pomimo) zastrzeż\w+ (\w+ )?PESEL"
+                        r"|\bzastrzeż(enie|ony) (numeru |numer )?PESEL\W+(\w+ )?nie (chroni|pomaga|pomoże|wystarcz|zawsze|blokuje|daje)", re.I)
+_BREACH = re.compile(r"wycie[kc]|wykrad|skrad|kradzie\w+ dan|atak|hake|haker|włama|zhak|naruszeni|incyden|baz[ayęy] danych", re.I)
+
+
 def _noise(i: Item, victims: tuple = ()) -> bool:
     """Zastępczo, do czasu oceny AI: oczywiście nie na temat. Trafia do panelu „odfiltrowane”, a gdy AI wróci,
     decyduje jego ocena. Tytuł z nazwą znanej ofiary, karą albo faktem („wyciekły dane z…”) zostaje na liście."""
     t = i.title[:TEXT_LIMIT]        # wzorce są wolne na sztucznie długim tytule
     if _GADGET.search(t) and _LEAKED.search(t) and not _PEOPLE.search(t):
+        return True
+    if _PESEL_GAP.search(t) and not _BREACH.search(f"{t} {_clip(i.summary)}") and not _names_victim(t, victims):
         return True
     return bool(_STATISTICS.search(t)) and not (
         re.search(r"\bkar[ayęą]\b|\bukara", t, re.I) or _happened(t) or _names_victim(t, victims))

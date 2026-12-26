@@ -4,6 +4,9 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Poradnik mówi, czego nie blokuje zastrzeżenie PESEL: ubezpieczyciel OC może je sprawdzić, ale nie musi. Doszło, jak włączyć powiadomienia UFG o polisach na swoje dane i co zrobić z obcą polisą.
+- Tekst o lukach w zastrzeżeniu PESEL („Zastrzegł PESEL, a oszuści i tak…”) nie jest już wyciekiem. „Firma radzi zastrzec PESEL” dalej ocenia AI.
+- „W Wigilię”, „w Boże Narodzenie” w tytule to data, a nie obca nazwa, więc taki wpis dołącza do swojej sprawy.
 - Wpis bez nazwy ofiary dołącza do sprawy (jako „prawdopodobnie”) także po opisie ofiary: „parafie”, „księża i wierni” to jedna sprawa, „szpital w Siedlcach” to Mazowiecki Szpital Wojewódzki, a „Komunikat z Krakowa. Urząd sprawdza…” to Urząd Miasta Krakowa. W dużych miastach sam „szpital w…” nie wystarcza.
 - Radar nie odrzuca już dobrej odpowiedzi AI z powodu nazwy miasta albo zwykłego słowa na początku zdania („Niepokojący komunikat z Krakowa”). Odrzuca za to wskazanie sprawy o ofierze innego rodzaju (sklep, a nie restauracja).
 - Wpis bez nazwy, który dołącza do sprawy później, zabiera ze sobą wpisy już do niego dołączone. Gdy pasuje sprawa z nazwą i osobny wpis bez nazwy, wygrywa ta z nazwą.

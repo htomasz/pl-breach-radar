@@ -113,7 +113,7 @@ def _proper(text: str) -> frozenset[str]:
 
 @lru_cache(maxsize=1)
 def _plain() -> frozenset[str]:
-    return frozenset(stem(fold(w)) for w in (*DEFAULT_STOP, *PLACES, *(p for v in NOT_VICTIMS for p in v.split())))
+    return frozenset(stem(fold(w)) for w in (*DEFAULT_STOP, *PLACES, *HOLIDAYS, *(p for v in NOT_VICTIMS for p in v.split())))
 
 
 def _name_words(name: str) -> tuple[str, ...]:
@@ -430,6 +430,9 @@ class Cases:
 PLACES = ("Polska", "Polacy", "Polak", "Polskie", "Rosja", "Rosjanie", "Litwa", "Czechy", "Słowacja", "Europa", "Ukraina", "Gawkowski", "Tusk",
           "Siemoniak", "Balczun", "Fąfara", "Standerski", "Skarb", "RODO", "PESEL", "NIP", "CVV", "MAP", "MRiT", "MSWiA", "KNF", "PAP",
           "Biznes", "Internet", "Google", "Portugalia", "Niemcy", "Francja", "Hiszpania", "Włochy", "Szwajcaria", "Belgia", "Korea")
+
+# święta: „W Wigilię zaatakowali strony parafii” mówi kiedy, a nie kogo
+HOLIDAYS = ("Wigilia", "Wigilię", "Wigilii", "Boże", "Bożego", "Narodzenie", "Wielkanoc", "Sylwester", "Sylwestra")
 
 # formy, których nie mają nazwy firm: „Wprowadzono…”, „Niepokojący…”, „Wyjaśniamy…”, „Zamawiałeś…”, „Twierdzą…”, „Miejskie…”
 _PLAIN_FORM = re.compile(r"(ono|[iw]ano|ąc(y|a|e|ych|ego)|[aei]my|(dz|cz|sz|aj|uj|ej)ą|ł(eś|aś)|[sc]ki(e|ch))$")

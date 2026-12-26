@@ -181,6 +181,18 @@ def test_noise_and_guides_stay_hidden():
     assert ai.hidden(_i("Nowy telefon Google", "Specyfikacja wyciekła", cat="inne", firm="Google"), HIDE)
 
 
+@pytest.mark.parametrize("title,summary,noise", [
+    ("Zastrzegł PESEL, a oszuści i tak ubezpieczyli na niego 11 samochodów", "", True),
+    ("Wzięli kredyt mimo zastrzeżonego numeru PESEL", "", True),
+    ("Zastrzeżenie numeru PESEL nie chroni przed wszystkim", "", True),
+    ("Medora radzi klientom zastrzec PESEL", "", False),                    # tak pisze się po prawdziwym wycieku
+    ("Zastrzegł PESEL, a oszuści i tak wzięli kredyt", "Dane pochodzą z wycieku w Medorze.", False),
+    ("Zastrzeżenie PESEL nie wystarczy. Hakerzy mają dane klientów Medory", "", False),
+])
+def test_gaps_in_pesel_protection_are_not_a_leak(title, summary, noise):
+    assert ai._noise(_i(title, summary)) is noise
+
+
 # ── wzorzec ────────────────────────────────────────
 
 def test_gold_set_is_consistent_and_scored():

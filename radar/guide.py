@@ -13,7 +13,7 @@ from .leak import KINDS
 MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
           "października", "listopada", "grudnia")
 
-CHECKED = "21 grudnia 2026"
+CHECKED = "26 grudnia 2026"
 PUBLISHED = "2026-12-21"
 TITLE = "Co zrobić, jak żyć, gdy wyciekło?"
 DESC = ("Wyciekły Twoje dane? Krok po kroku: sprawdź się w rządowym serwisie, zastrzeż PESEL, zmień hasła, włącz 2FA. "
@@ -31,6 +31,9 @@ CERT_GUIDE_URL = "https://cert.pl/posts/2022/01/kompleksowo-o-haslach/"
 PASSPORT_URL = "https://eli.gov.pl/api/acts/DU/2022/350/text.html"
 LOAN_URL = "https://arslege.pl/weryfikacja-numeru-pesel-konsumenta-w-rejestrze-zastrzezen-numerow-pesel/k592/a147232/"
 BANK_PESEL_URL = "https://eli.gov.pl/api/acts/DU/2023/1394/text.html"
+OC_LAW_URL = ("https://www.inforlex.pl/dok/tresc,DZU.2025.238.0001176,USTAWA-z-dnia-5-sierpnia-2025-r-o-zmianie-ustawy-"
+              "o-ubezpieczeniach-obowiazkowych-Ubezpieczeniowym-Funduszu-Gwarancyjnym-i-Polskim-Biurze.html")
+UFG_URL = "https://www.ufg.pl/"
 BANK_URL = "https://arslege.pl/ustawa-o-uslugach-platniczych/k751/a56363/"
 RF_URL = "https://rf.gov.pl/"
 NPP_URL = "https://www.gov.pl/web/nieodplatna-pomoc/npp"
@@ -39,6 +42,13 @@ SOURCES = [
     ("Gov.pl: zastrzeż swój numer PESEL", PESEL_URL),
     ("Ustawa o kredycie konsumenckim, art. 9b: pożyczka mimo zastrzeżonego numeru PESEL", LOAN_URL),
     ("Ustawa z 7 lipca 2023 r. (Dz.U. poz. 1394): art. 105d Prawa bankowego, banki i SKOK-i", BANK_PESEL_URL),
+    ("Prawo o notariacie, art. 85a: zastrzeżony PESEL u notariusza", "https://arslege.pl/prawo-o-notariacie/k45/a147226/"),
+    ("Prawo komunikacji elektronicznej, art. 297: duplikat karty SIM",
+     "https://arslege.pl/prawo-komunikacji-elektronicznej/k2200/a152198/"),
+    ("Ustawa z 5 sierpnia 2025 r. (Dz.U. poz. 1176): ubezpieczyciel może sprawdzić PESEL przed umową OC", OC_LAW_URL),
+    ("Ubezpieczeniowy Fundusz Gwarancyjny: powiadomienia o polisach na Twoje dane",
+     "https://pap-mediaroom.pl/biznes-i-finanse/ktos-podszywa-sie-pod-ciebie-i-kupuje-ubezpieczenie-oc-posiadacza-pojazdu-na-twoje"),
+    ("Bezprawnik: 11 samochodów ubezpieczonych na zastrzeżony PESEL", "https://bezprawnik.pl/zastrzezenie-pesel-nie-chroni/"),
     ("Gov.pl: kradzież tożsamości, unieważnij dowód", ID_URL),
     ("Ustawa o dokumentach paszportowych, art. 68", PASSPORT_URL),
     ("Ustawa o usługach płatniczych, art. 46: zwrot za cudze transakcje", BANK_URL),
@@ -96,8 +106,14 @@ STEPS = [
      "Pomoc telefoniczna: <b>422 535 460</b>.</p>"
      "<p>Od 1 czerwca 2024 r. banki, SKOK-i i firmy pożyczkowe muszą sprawdzić zastrzeżenie, zanim podpiszą umowę kredytu "
      "lub pożyczki. Jeśli podpiszą ją mimo zastrzeżenia, co do zasady nie mogą żądać od Ciebie spłaty ani sprzedać tego długu. "
-     "Są wyjątki, np. awaria rejestru i niektóre płatności odroczone. Ochrona nie działa wstecz "
-     "i nie obejmuje wszystkiego, np. zakupów w sklepie internetowym.</p>"
+     "Są wyjątki, np. awaria rejestru i niektóre płatności odroczone. Ta zasada chroni konsumentów, a nie kredyt na firmę.</p>"
+     "<p>Przy zastrzeżonym numerze operator nie wyda też duplikatu karty SIM, a notariusz odmówi sprzedaży mieszkania lub działki.</p>"
+     "<p><b>Zastrzeżenie nie blokuje wszystkiego.</b> Nie działa wstecz i nie obejmuje np. zakupów w sklepie internetowym. "
+     "Ubezpieczyciel może sprawdzić zastrzeżenie, zanim sprzeda OC samochodu, ale nie musi. Ktoś może więc kupić polisę na Twoje dane, "
+     f"a wezwanie do zapłaty przyjdzie do Ciebie. Na {_a(UFG_URL, 'ufg.pl')} (Ubezpieczeniowy Fundusz Gwarancyjny) możesz po zalogowaniu bezpłatnie "
+     "włączyć powiadomienia SMS lub e-mail o każdej nowej polisie OC i AC na Twoje dane. "
+     "<a href=\"#oc\">Co zrobić z obcą polisą</a>.</p>"
+     "<p>Mimo tych luk warto zastrzec PESEL: to nadal najlepsza ochrona przed cudzym kredytem na Twoje nazwisko.</p>"
      "<p>Z zastrzeżonym numerem nadal pójdziesz do lekarza, zrealizujesz receptę, zrobisz przelew i wypłacisz "
      "pieniądze z bankomatu. Dużą wypłatę w okienku (ponad trzykrotność minimalnej pensji w ciągu dnia) bank wstrzyma na 12 godzin. Gdy bierzesz kredyt, "
      "cofasz zastrzeżenie, także na wybrany czas.</p>"),
@@ -219,6 +235,10 @@ albo gdy ma uzasadnione podejrzenie oszustwa ze strony klienta i zawiadomi o tym
 Ci umyślność lub rażące niedbalstwo. Jeśli przelew wyszedł od Ciebie, bo ktoś Cię oszukał, zwrot nie jest pewny, ale też zgłoś to od razu. Gdy bank odmówi, bezpłatnie doradzi Ci {_a(RF_URL, "Rzecznik Finansowy")}: <b>22 333 73 25</b>.</li>
 <li><b>Ktoś wziął kredyt lub podpisał umowę na Twoje dane.</b> Napisz do tej firmy, że to nie Ty, i zgłoś sprawę na policję.
 Jeśli PESEL był już wtedy zastrzeżony, napisz o tym.</li>
+<li id="oc"><b>Ktoś ubezpieczył samochód na Twoje dane</b> albo dostajesz wezwanie do zapłaty za auto, którego nie masz.
+Nie wyrzucaj pisma i odpowiedz w terminie. Zgłoś sprawę na policję i weź potwierdzenie. Wyślij je do ubezpieczyciela
+i do {_a(UFG_URL, "Ubezpieczeniowego Funduszu Gwarancyjnego")} z wyjaśnieniem, że to nie Twój samochód i nie Twoja umowa.
+Dane kontaktowe weź z ich oficjalnych stron, a nie z pisma, bo ono też może być fałszywe.</li>
 <li><b>Na policji.</b> Zgłoszenie powinna przyjąć każda jednostka, nie tylko najbliższa. Podszywanie się pod kogoś, żeby mu zaszkodzić, jest ścigane na wniosek
 pokrzywdzonego, więc powiedz, że składasz też wniosek o ściganie. Na Twoją prośbę policja ma obowiązek wydać
 potwierdzenie zgłoszenia. Jest bezpłatne.</li>
