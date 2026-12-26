@@ -292,6 +292,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "iberi": {
+   "name": "Iberia",
+   "sector": "transport",
+   "region": "pl",
+   "v": 3
+  },
   "ikea": {
    "name": "IKEA",
    "sector": "handel",

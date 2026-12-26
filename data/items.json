@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Iberia potwierdza wyciek danych, numery biletów i trasy ujawnione",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRzFvWFFBXzljdjdSVlItc3dDeDFXTmxpQVlOT3BCRWJ2RlJ6TTVDazBhRkxueUo4NzRHZXhLX1NuT00zRE9ocVVyNmpCQ0JiT2drQl9GanFCbkZZUkdkbHNJb0owTmI1WmpFNGVjMXBWTjRuZ0FEY0hsVDZFMjcyMWRZRkZFR3dPQUd2bGJ0VEUtemM?oc=5",
+  "published": "2026-12-26T19:22:15+00:00",
+  "summary": "via Pasquale Pillitteri",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Iberia",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "3e1dae5a9651b793"
+    ]
+   }
+  },
+  "id": "3e1dae5a9651b793",
+  "first_seen": "2026-12-26T20:06:43+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Cyberatak w Kanadzie. Wyciekły nazwiska, adresy, numery telefonów",
