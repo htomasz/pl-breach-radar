@@ -1,0 +1,12 @@
+title: "DIAS (Grecja): wyciek danych z systemu płatności międzybankowych"
+date: 2026-12-24
+source: "komunikat DIAS, za To Vima"
+url: "https://www.tovima.gr/2026/12/24/society/kyvernoepithesi-sti-dias-dierreysan-afm-iban-kai-prosopika-dedomena/"
+summary: >-
+  DIAS, grecki odpowiednik KIR, wykrył 21 grudnia cyberatak z użyciem narzędzi AI. Wyciekły imiona i nazwiska,
+  numery telefonów, greckie numery podatkowe i numery kont. Operator nie podał liczby osób i mówi o ograniczonej skali.
+  Przelewy działają, a pieniądze na kontach są nienaruszone.
+data_leaked: [imię i nazwisko, telefon, numer konta, numer podatkowy]
+incident_dates: "2026-12-21"
+domain: ""
+severity:
