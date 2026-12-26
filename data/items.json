@@ -1,5 +1,51 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Wyciekł kod źródłowy Windows 3.1. W święta ktoś wrzucił do sieci płytę sprzed 30 lat",
+  "url": "https://spidersweb.pl/2026/12/windows-3-1-ibm-os-2-kod-zrodlowy.html",
+  "published": "2026-12-26T05:45:00+00:00",
+  "summary": "Wyciekł kod źródłowy Windows 3.1. W święta ktoś wrzucił do sieci płytę sprzed 30 lat",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "ce106813b125af39",
+  "first_seen": "2026-12-26T06:07:14+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Ruszyli do bankomatów w obawie przed cyberatakami. Lepiej przemyśleć swoje podejście do gotówki",
+  "url": "https://spidersweb.pl/2026/12/zapas-gotowki-awaria-platnosci-bankowych.html",
+  "published": "2026-12-26T05:30:00+00:00",
+  "summary": "Ruszyli do bankomatów w obawie przed cyberatakami. Lepiej przemyśleć swoje podejście do gotówki",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "deb43cf36222ef75",
+  "first_seen": "2026-12-26T06:07:14+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Świąteczna fala cyberataków w Europie. Hakerzy uderzają w sektor finansowy, energetykę i administrację",
