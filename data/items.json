@@ -1052,6 +1052,33 @@
   "first_seen": "2026-12-25T11:33:25+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek gazu do kabiny w popularnych modelach auta. Producent ujawnia nowe szczegóły",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN3V2dVI4NmY4MEN0LWtMNUZVMTY3cERXTjhtSm1YM1hZNmo4ZUEteEFfRk5kR2tyR1pNTVRRejRJR19DOUdwTFdKc1NjeHMzSU1NUzUwNGZ1VUp5SWQyUHk2Rkc4cmRCX1pBMDdDZ2ZtQmhtZV9kTXkwNHN1blZSR2o3NG9wNTNsdmNLSFRSVDE3ZmdjQ2pwSXJnalFHN3paTUcybGl1LVpERG56QzZISWhfVQ?oc=5",
+  "published": "2026-12-25T09:42:49+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "9c5bcb528340bfc4"
+    ],
+    "unsure": true
+   }
+  },
+  "id": "9c5bcb528340bfc4",
+  "first_seen": "2026-12-26T15:06:43+00:00"
+ },
+ {
   "source": "businessinsider-pl",
   "source_name": "Business Insider Polska",
   "title": "Cyberatak na Autopay. KNF ujawnia, czy klienci stracili pieniądze. Ważny komunikat dla posiadaczy kart",
