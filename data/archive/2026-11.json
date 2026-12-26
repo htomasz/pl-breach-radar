@@ -1,5 +1,35 @@
 [
  {
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Urząd Transportu Kolejowego (UTK): Zarząd kolei potwierdza cyberatak i wyciek danych z systemów UTK",
+  "url": "https://mobilitate.eu/autoritatea-feroviara-polonia-12826/",
+  "published": "2026-11-26T00:00:00+00:00",
+  "summary": "L'Urząd Transportu Kolejowego (UTK), l'autorité polonaise de régulation du transport ferroviaire, a subi un incident de cybersécurité le 26 novembre 2026. Des personnes non autorisées ont accédé à une partie des systèmes informatiques et ont extrait des données. Les informations compromises incluen…",
+  "kind": "news",
+  "extra": {
+   "domain": "utk.gov.pl",
+   "victim": "Urząd Transportu Kolejowego (UTK)",
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "UTK",
+    "date": "2026-11-26",
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "8e6481b457ed6e0b"
+    ]
+   },
+   "translated": "google",
+   "orig_title": "Urząd Transportu Kolejowego (UTK): Autoritatea Feroviară din Polonia confirmă un atac cibernetic și scurgerea de date din sistemele UTK"
+  },
+  "id": "8e6481b457ed6e0b",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Wraca sprawa nagrywania dźwięku w ośrodkach dla osób nietrzeźwych. UODO podtrzymał swoje stanowisko",
