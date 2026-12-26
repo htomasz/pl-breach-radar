@@ -1,5 +1,35 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Cyberatak w Kanadzie. Wyciekły nazwiska, adresy, numery telefonów",
+  "url": "https://cyfrowa.rp.pl/bezpieczenstwo/art45684251-cyberatak-w-kanadzie-wyciekly-nazwiska-adresy-numery-telefonow",
+  "published": "2026-12-26T18:24:20+00:00",
+  "summary": "Kanadyjski koncern telekomunikacyjno-medialny Rogers Communications poinformował o incydencie związanym z cyberbezpieczeństwem, którego ofiarą padła część klientów tej spółki.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Rogers Communications",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko"
+    ],
+    "by": "ai",
+    "cases": [
+     "a88293da3e601e82"
+    ]
+   }
+  },
+  "id": "a88293da3e601e82",
+  "first_seen": "2026-12-26T19:07:16+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na Nexi. Wyciek danych kart i kodów CVV",
@@ -28,6 +58,34 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Nexi: wyciek danych kart z CVV. Co z Przelewy24 w Polsce?",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOXVmUTRtbS1MWlZpYUFVdU5YaC1paFJJa2NxOGxiaGRSM1JxellPa3ZRSHNIUnJGM2lnUHlOWW9xZy1Da283bTNjMzBvWnRYMkhCZzlCcnVsWDdjRnJmbGpQQTdRMjBKaENGTDczSFpBbmVhN1A2WUs1WEI1Wkt6ODcwSlFPc19zcklSOGU5OERNVkxDZENwQlRmajVXTjU5RzVFQk5kN01haVJkY2VaSjRXM2k?oc=5",
+  "published": "2026-12-26T16:56:00+00:00",
+  "summary": "via Devstock Academy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "2804e29580c3403b",
+  "first_seen": "2026-12-26T19:07:04+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Kody CVV wyciekły z Nexi. Do włoskiej grupy należą Przelewy24",
   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBKdFRoRzg5Y3Q5NWtlWENmTVc0MTJVZlRwQWpYemVpS0xmYlJEOGJsRlduRTNzYXdEdlVvUUctRjk3dnlmQjRPcHBtUk9fbGRwOTRLTG93SWxXdE9ELTV3?oc=5",
   "published": "2026-12-26T16:04:20+00:00",
@@ -52,6 +110,31 @@
   },
   "id": "78cf5fcec665ba4d",
   "first_seen": "2026-12-26T17:07:32+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Zapytaj HN: Dlaczego sieci telefoniczne nie zostały jeszcze zagrożone?",
+  "url": "https://news.ycombinator.com/item?id=51061126",
+  "published": "2026-12-26T14:04:54+00:00",
+  "summary": "Excuse the naive question, but since everyone and their mum are apparently getting hacked these days, how are traditional phone networks still safe / how haven't we heard of any major incidents yet? Comments URL: https://news.ycombinator.com/item?id=51061126 Points: 117 # Comments: 114",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Ask HN: Why are phone networks not compromised yet?",
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "21b7aca2df56cefd",
+  "first_seen": "2026-12-26T19:07:09+00:00"
  },
  {
   "source": "googlenews",

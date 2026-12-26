@@ -567,6 +567,12 @@
    "region": "pl",
    "v": 3
   },
+  "rogers communications": {
+   "name": "Rogers Communications",
+   "sector": "telekom",
+   "region": "swiat",
+   "v": 3
+  },
   "rolex": {
    "name": "Rolex",
    "sector": "handel",
