@@ -2,6 +2,55 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Dane milionów Polaków mogły trafić w ręce hakerów. Najgłośniejsze wycieki z 2026 roku",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQUJKX2NtM21fVmRVaFNDQ2FnUG4tSFZ2UUdQTGwzZnJUSlpHOXU4R1o4TzBCQTUxVlZPdHdpaXRkby0yaWlOOF9sT0ZRVmtGdzZ4SlpsSlpVMVBuS3ZVam9IcUVPNHB3LU5mMjFVY3NiOHFUb201TW00bG5EQnF1bzBSaEcyZWh1QmJDbmZ6cG9RU25KQjZiY2RTci1NYm1wdUdSR3FhVmx0MnZFT05uYV8zbjl6eHFWOEVQRURpc0hVbDg?oc=5",
+  "published": "2026-12-26T12:53:00+00:00",
+  "summary": "via MyCompanyPolska.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b4250f126f931ff7"
+    ]
+   }
+  },
+  "id": "b4250f126f931ff7",
+  "first_seen": "2026-12-26T13:07:36+00:00"
+ },
+ {
+  "source": "antyweb",
+  "source_name": "Antyweb",
+  "title": "Biała kropka u góry ekranu Androida: co oznacza i czy świadczy o włamaniu?",
+  "url": "https://antyweb.pl/biala-kropka-u-gory-ekranu-androida-co-oznacza-i-czy-swiadczy-o-wlamaniu",
+  "published": "2026-12-26T12:30:49+00:00",
+  "summary": "Czasem na ekranie wyświetlacza naszego smartfona widzimy rzeczy, których się nie spodziewamy. Tak jest dla wielu użytkowników w przypadku białej kropki na wyświetlaczu. Biorąc pod uwagę skojarzenia związane z niebieską oraz zieloną kropką na ekranie - wielu użytkowników obawia się o swoją prywatność. Całe szczęście: bez powodów. Co oznaczają białe kropki na pasku statusu?",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "ee9ff056fcfe2139",
+  "first_seen": "2026-12-26T13:07:31+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych z Yotpo uderza w klientów IKEA, Casio i Barnes & Noble",
   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPaFJ0WDZGV3oya2lmVlNWLVVld0VHNHotWGk0dWdQUXZ0RWVxSi1kS1Q3TFUxZGVrTE1vRlVPLTNfMHNremxsQ0J4RE5OOXRJQ1hXQ3BRbmJCa3NqdzNFTzJUQXF1MzdXRHFUclpfQk5TNHl6cEZmR1BFOWxlZEVLVWVqcmZidzBIcjhpLXhiY1prbHRBdG5MZFFB?oc=5",
   "published": "2026-12-26T10:28:49+00:00",
