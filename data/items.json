@@ -17165,33 +17165,5 @@
   },
   "id": "241dcbe4c5c69ea7",
   "first_seen": "2026-12-18T19:59:57+00:00"
- },
- {
-  "source": "niebezpiecznik",
-  "source_name": "Niebezpiecznik",
-  "title": "Autopay potwierdza, że włamywacz miał dostęp do kodów CVV2",
-  "url": "https://niebezpiecznik.pl/post/autopay-potwierdza-ze-wlamywacz-mial-dostep-do-kodow-cvv2/",
-  "published": "2026-11-26T16:03:49+00:00",
-  "summary": "Jeden z naszych czytelników uzyskał potwierdzenie od Autopay, że atakujący miał dostęp nie tylko do samego numeru karty płatniczej, ale również do pozostałych danych karty, w tym kodu CVV2: Różne banki zaczęły też albo zastrzegać karty klientom albo — jak mBank — tylko ograniczać funkcje kart, blokując na nich obsługę transakcji bez 3DSecure: Jeśli Wasz bank […]",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 5,
-    "typ": "dalej",
-    "cat": "incydent",
-    "firm": "Autopay",
-    "date": null,
-    "attack": "wyciek",
-    "data": [
-     "karta"
-    ],
-    "by": "reczna",
-    "cases": [
-     "f0faba3c8f4914d5"
-    ]
-   }
-  },
-  "id": "5c82c76bd61ce02c",
-  "first_seen": "2026-12-18T19:48:21+00:00"
  }
 ]
