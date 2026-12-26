@@ -82,6 +82,12 @@
    "region": "swiat",
    "v": 3
   },
+  "barnes noble": {
+   "name": "Barnes & Noble",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "big cheese studio": {
    "name": "Big Cheese Studio",
    "sector": "media",
@@ -129,6 +135,12 @@
    "sector": "produkcja",
    "v": 3,
    "region": "pl"
+  },
+  "casio": {
+   "name": "Casio",
+   "sector": "produkcja",
+   "region": "pl",
+   "v": 3
   },
   "ccijp": {
    "name": "CCIJP",
@@ -742,6 +754,12 @@
   },
   "yazio": {
    "name": "Yazio",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
+  "yotpo": {
+   "name": "Yotpo",
    "sector": "it",
    "region": "pl",
    "v": 3

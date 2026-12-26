@@ -2,6 +2,58 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych z Yotpo uderza w klientów IKEA, Casio i Barnes & Noble",
+  "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPaFJ0WDZGV3oya2lmVlNWLVVld0VHNHotWGk0dWdQUXZ0RWVxSi1kS1Q3TFUxZGVrTE1vRlVPLTNfMHNremxsQ0J4RE5OOXRJQ1hXQ3BRbmJCa3NqdzNFTzJUQXF1MzdXRHFUclpfQk5TNHl6cEZmR1BFOWxlZEVLVWVqcmZidzBIcjhpLXhiY1prbHRBdG5MZFFB?oc=5",
+  "published": "2026-12-26T10:28:49+00:00",
+  "summary": "via Pasquale Pillitteri",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Yotpo, IKEA, Casio, Barnes & Noble",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "3467668b5214bc9e"
+    ]
+   }
+  },
+  "id": "3467668b5214bc9e",
+  "first_seen": "2026-12-26T10:33:53+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Coinbase padł ofiarą cyberataku. Analitycy wskazują na podejrzane wypłaty przekraczające 80 mln dolarów",
+  "url": "https://managerplus.pl/coinbase-cyberatak-podejrzane-wyplaty-2026",
+  "published": "2026-12-26T10:02:52+00:00",
+  "summary": "Analitycy wykryli podejrzane wypłaty z Coinbase o wartości ponad 80 mln dolarów. Giełda potwierdziła kradzież własnych środków, ale nie podała kwoty.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Coinbase",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "68475becf90b76bd"
+    ]
+   }
+  },
+  "id": "8232e50b26e2863d",
+  "first_seen": "2026-12-26T10:36:14+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Korea Południowa: ponad 1500 zgłoszeń wycieku danych",
   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ZSGxlSDRtNE80LU9FN1AwTVlzTzVoNG4tcVlXdTVuNzVzSmxIUDdXTWFtdjZZaHRyQkRwU24tUnpkQ0NERjA2WExzWnJqT2FfaENGal93RFN6bHBhdDhuWVhhZEFkSWhWX3p4blJaX0xTYk9ObnhON0t3?oc=5",
   "published": "2026-12-26T09:47:14+00:00",
@@ -24,6 +76,29 @@
   },
   "id": "9ad8952b6166e338",
   "first_seen": "2026-12-26T10:07:06+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "W Korei Południowej liczba zgłoszeń wycieku danych wzrosła ponad trzykrotnie. Hakerzy uderzają przede wszystkim w firmy",
+  "url": "https://managerplus.pl/korea-poludniowa-wycieki-danych-cyberataki-2026",
+  "published": "2026-12-26T09:47:14+00:00",
+  "summary": "Korea Południowa odnotowała 970 zgłoszeń wycieku danych wskutek ataków hakerskich w sektorze prywatnym. Administracja skontrolowała bezpieczeństwo 3613 systemów i zapowiedziała dodatkowe działania do lutego 2027 r.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula"
+   }
+  },
+  "id": "62833275bdce6bfa",
+  "first_seen": "2026-12-26T10:36:14+00:00"
  },
  {
   "source": "googlenews",
