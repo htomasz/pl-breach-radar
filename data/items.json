@@ -214,6 +214,31 @@
   "first_seen": "2026-12-25T16:06:50+00:00"
  },
  {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Zapytaj HN: Cyberataki i naruszenia bezpieczeństwa danych – co robisz?",
+  "url": "https://news.ycombinator.com/item?id=51050386",
+  "published": "2026-12-25T15:19:36+00:00",
+  "summary": "H2 2026 has been crazy in terms of cyberattacks and data breaches. 2027 will be most likely even worse. Have you changed anything in your online activity? Have you removed unused accounts/apps? Comments URL: https://news.ycombinator.com/item?id=51050386 Points: 104 # Comments: 80",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Ask HN: Cyberattacks and data breaches – what do you do?",
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "5b7690be3abe9415",
+  "first_seen": "2026-12-26T01:06:59+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Wigilijny atak hakerski na parafie. Zagrożone dane o sakramentach i intencjach mszalnych",
