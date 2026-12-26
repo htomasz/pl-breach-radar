@@ -10,16 +10,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
-    "cat": "incydent",
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
+    "attack": "inne",
     "data": [],
-    "by": "ai",
-    "cases": [
-     "b4250f126f931ff7"
-    ]
+    "by": "reczna"
    }
   },
   "id": "b4250f126f931ff7",
