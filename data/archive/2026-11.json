@@ -4,7 +4,7 @@
   "source_name": "Google News (UODO)",
   "title": "UODO przyjedzie do Szczecina. Będą konsultacje dla mieszkańców i spotkanie o deepfake’ach",
   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNVTJVOGVjazEzZERzc1kyTVM1TzM2eGd5aDB2bVRPSXExSXNVWFk3V3Vsa0FGRUJfQ2x1WXcwbkt0N2FQSTBET1NwMjRJWkpwTUt1YzRkcElGZFRHdGpxNVJ0UnM3eGliOXNfWHNvYU1NWFNQVGFCWjE3R1ZTY041TG5HSXhuVmpzM2pIOF9LMzVtUmcxQi1MUURTdFYzZTQ0cDA2T2tNTjVoQlJsRGFnSHQwbFZUU3VLNmJnNWRLemt1LXFETlBJcTJUbzNwS3ZBOFBj?oc=5",
-  "published": "2026-11-26T02:39:00+00:00",
+  "published": "2026-11-26T08:00:00+00:00",
   "summary": "via Szczecin.eu",
   "kind": "news",
   "extra": {
@@ -20,6 +20,32 @@
    }
   },
   "id": "a93023cecdd04766",
+  "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "UODO ukarał OMZRiK za naruszenie RODO. 9662 zł kary",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNakpPTERSdzNaTVgwekFPWU9sUW9IVkFhSXg5SlRmemNiTWp2dUxKRl9TRVo3LWdxSFpVWEFBMWlYRUVpNWVoeDEwN3U0U1hGQzM1SkJac2YzZXNEMm9BUVZTbVN6UGVaLXpMZzU2N096YUdDTlRac3k3TWY1a0RDRmdDSXVsZ3F5c2Z1Ymh3?oc=5",
+  "published": "2026-11-26T08:00:00+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": "OMZRiK",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "5f9c775b1f8706ae"
+    ]
+   }
+  },
+  "id": "5f9c775b1f8706ae",
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
  {
