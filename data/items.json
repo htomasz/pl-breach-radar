@@ -2,6 +2,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Cyberatak na Nexi. Wyciek danych kart i kodów CVV",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DSVM3TWVyMURRZmVDOUQ1aXZGMHpvNGhKQktvdGVRN0dOc3Y5YXZIYTNSREJHWjJsNlJSSGZid2h5TXVMNDBnd2tzQzYyaUcxMkwxNTVsZXFEZDI2RnkzM0dkOTVPcUFhMnRxcEJMbThHdlM5WkpfaE1IVQ?oc=5",
+  "published": "2026-12-26T17:35:13+00:00",
+  "summary": "via Bs.net.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi, A2A",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "0e3382ea4e081880",
+  "first_seen": "2026-12-26T17:50:33+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Kody CVV wyciekły z Nexi. Do włoskiej grupy należą Przelewy24",
   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBKdFRoRzg5Y3Q5NWtlWENmTVc0MTJVZlRwQWpYemVpS0xmYlJEOGJsRlduRTNzYXdEdlVvUUctRjk3dnlmQjRPcHBtUk9fbGRwOTRLTG93SWxXdE9ELTV3?oc=5",
   "published": "2026-12-26T16:04:20+00:00",
