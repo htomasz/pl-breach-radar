@@ -165,6 +165,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Cyberatak na Nexi. Wyciekły dane kart płatniczych, w tym kody CVV",
+  "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5USEt3NTZoWjVnbjNXdzloN0swd2tzb0VYWkZPRUtwZW8wNFo5STJ0QXlfZHBqWUtENzRVMGhDUXM4dEN4d1BSTzdlb09tUXI0SE03UFFhUElSTEk?oc=5",
+  "published": "2026-12-26T13:23:00+00:00",
+  "summary": "via Cashless.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi, A2A",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "75e185c1e84455dc",
+  "first_seen": "2026-12-26T21:06:56+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Dane milionów Polaków mogły trafić w ręce hakerów. Najgłośniejsze wycieki z 2026 roku",
   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQUJKX2NtM21fVmRVaFNDQ2FnUG4tSFZ2UUdQTGwzZnJUSlpHOXU4R1o4TzBCQTUxVlZPdHdpaXRkby0yaWlOOF9sT0ZRVmtGdzZ4SlpsSlpVMVBuS3ZVam9IcUVPNHB3LU5mMjFVY3NiOHFUb201TW00bG5EQnF1bzBSaEcyZWh1QmJDbmZ6cG9RU25KQjZiY2RTci1NYm1wdUdSR3FhVmx0MnZFT05uYV8zbjl6eHFWOEVQRURpc0hVbDg?oc=5",
   "published": "2026-12-26T12:53:00+00:00",
