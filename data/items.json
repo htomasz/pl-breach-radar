@@ -2,6 +2,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Korea Południowa: ponad 1500 zgłoszeń wycieku danych",
+  "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ZSGxlSDRtNE80LU9FN1AwTVlzTzVoNG4tcVlXdTVuNzVzSmxIUDdXTWFtdjZZaHRyQkRwU24tUnpkQ0NERjA2WExzWnJqT2FfaENGal93RFN6bHBhdDhuWVhhZEFkSWhWX3p4blJaX0xTYk9ObnhON0t3?oc=5",
+  "published": "2026-12-26T09:47:14+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "9ad8952b6166e338"
+    ]
+   }
+  },
+  "id": "9ad8952b6166e338",
+  "first_seen": "2026-12-26T10:07:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych u operatora dostaw Pyszne.pl. Firma ostrzega klientów przed oszustami",
   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUmdoT0RNaDJuUUZhSzVWVF9mQjE1Ykp0cEd3YWlmdjBJbDZncG5qbXQwZU12R2tEd19CbS11ekxETTZPa29ENjZ4cEdjMVZDcGlERHZlRE5IQVNWMU16UTRvMzhSWGRlU3Q5MW5LVUtybWtQMVpZN3ZaazNRcDF0cXdqVmcyXzZrcHV1c0NSbDdPd0s2aXdBc0s5TXBNazRhZ1oxTDlxSGJtMndkWEE?oc=5",
   "published": "2026-12-26T07:37:07+00:00",
