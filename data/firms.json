@@ -424,6 +424,12 @@
    "region": "pl",
    "v": 3
   },
+  "nhg health": {
+   "name": "NHG Health",
+   "sector": "zdrowie",
+   "region": "swiat",
+   "v": 3
+  },
   "olx": {
    "name": "OLX",
    "sector": "handel",

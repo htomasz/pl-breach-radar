@@ -1,5 +1,83 @@
 [
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Cyberatak na singapurską ochronę zdrowia. Hakerzy uzyskali dostęp do danych 1,1 mln osób",
+  "url": "https://managerplus.pl/cyberatak-nhg-health-singapur-87489",
+  "published": "2026-12-26T06:55:47+00:00",
+  "summary": "Cyberatak na singapurską grupę medyczną NHG Health objął dane około 1,1 mln osób, w tym numery identyfikacyjne i kody chorób przewlekłych. Włamania wykryto po kilku miesiącach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "NHG Health",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "712cff86c2d3a6b5"
+    ],
+    "people": 1100000
+   }
+  },
+  "id": "712cff86c2d3a6b5",
+  "first_seen": "2026-12-26T07:10:00+00:00"
+ },
+ {
+  "source": "bezprawnik",
+  "source_name": "Bezprawnik",
+  "title": "Zastrzegł PESEL, a oszuści i tak ubezpieczyli na niego 11 samochodów",
+  "url": "https://bezprawnik.pl/zastrzezenie-pesel-nie-chroni/",
+  "published": "2026-12-26T06:40:00+00:00",
+  "summary": "Zastrzegł PESEL, a oszuści i tak ubezpieczyli na niego 11 samochodów",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "5e3ef2d899f6544a"
+    ]
+   }
+  },
+  "id": "5e3ef2d899f6544a",
+  "first_seen": "2026-12-26T07:07:27+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Hakerzy mają teraz możliwości wywiadu. Nawet szef Microsoftu bije na alarm",
+  "url": "https://spidersweb.pl/2026/12/ai-cyberataki-satya-nadella-microsoft.html",
+  "published": "2026-12-26T06:15:00+00:00",
+  "summary": "Hakerzy mają teraz możliwości wywiadu. Nawet szef Microsoftu bije na alarm",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "37683de05dedb05e",
+  "first_seen": "2026-12-26T07:07:21+00:00"
+ },
+ {
   "source": "spidersweb",
   "source_name": "Spider's Web",
   "title": "Wyciekł kod źródłowy Windows 3.1. W święta ktoś wrzucił do sieci płytę sprzed 30 lat",
@@ -44,6 +122,33 @@
   },
   "id": "deb43cf36222ef75",
   "first_seen": "2026-12-26T06:07:14+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Fala wycieków danych w Polsce. Można ubiegać się o odszkodowanie",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZy1lYUxlVENwd015YWtjVWNCRFpaUlZUOXlBanFRbXRFNUhIVXVXZ0VOVkUxcXJwZzlrZlM2QmZmQmVNR2xGTjFZc2lPR3BOQWpRblAzZURRcjFsdnhSU2Vpa002MWs5LXU5R0dvcEwwVjdYVDdjVWV3M3pob1REZUpuTUhTY2ZuM1V0UjhWRThqYjZmaE03YTdtLW1FdzdqRl93WEtoM3ExWG5GYk5jSnFn?oc=5",
+  "published": "2026-12-26T05:20:04+00:00",
+  "summary": "via Interia Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "66737f7c230bb258"
+    ],
+    "prob": true
+   }
+  },
+  "id": "0c86cdef0854fac1",
+  "first_seen": "2026-12-26T07:07:29+00:00"
  },
  {
   "source": "managerplus",
@@ -14890,6 +14995,32 @@
   },
   "id": "8730a6a445d45467",
   "first_seen": "2026-12-21T15:05:24+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Media: doszło do wycieku danych światowych przywódców i gwiazd. Na liście między innymi książę Harry",
+  "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQVDhqb2g0RFNlZ0pmTHZuNlNVbEtFTE1WSmtDRmhXYm05TDF2d29QVExiaS1UbXRjdjdPRzRjenY0NjJWSndDMjhZbnJaeTlsMEFDS0lPZ2RwcG1yVTZVVm8tZFRBdzNoSWZ1andfdUgyUE9ybDJpQVhEU2EzcTd3QW4xc1FUNVBXOHNuaWpoSkM0N3g0MnFvam5VQ2NZbVVvZHR1dU9laU01WDA3QWdVaGxiMDBFWUNnVldSeXd6Mzdqc1VScnJPQlZYVzJXOWJCY21Fa3RrSGhIdw?oc=5",
+  "published": "2026-12-11T08:00:00+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "3cbf95c859752a1b"
+    ]
+   }
+  },
+  "id": "3cbf95c859752a1b",
+  "first_seen": "2026-12-26T07:07:29+00:00"
  },
  {
   "source": "kapitanhack",
