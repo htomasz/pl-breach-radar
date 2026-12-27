@@ -292,6 +292,32 @@
   "first_seen": "2026-12-27T15:07:00+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Utrudnienia po ataku hakerskim w Krakowie. Urząd Miasta apeluje do mieszkańców",
+  "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeHQ5S1NCU3NHeHNPT2dGdHdMbVRpclRXN1NXZFFwNkxVWnRMOGd5N01vWlJGY1E1dDlJd2RJeThjS3Z0ODZiRUJibHhrTGVOd0FWZzhNNzVXOEJ2OVpOV0tBVjI3ZFBGamROR0E5WmJ0UTU5QjVuMk1Ta0hrdWw4TlJrM0J3ZGZQOVZsUE5WcjJ3NkJfdl8wOHVERVdwY2Y4dW45bEY5Q2VhQTZ0UFNDUjhzOHlGNWN5OXlXdmhNZXdPYnk3Z1NpWjMzcFRURXM?oc=5",
+  "published": "2026-12-27T14:07:20+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "4666c1e4e94d043a",
+  "first_seen": "2026-12-27T19:59:58+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Cyberatak na jedną z największych firm telekomunikacyjnych. Wyciekła część danych",
