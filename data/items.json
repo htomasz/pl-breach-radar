@@ -31,6 +31,59 @@
   "first_seen": "2026-12-27T10:21:50+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Zhakowano strony polskich parafii. Dostawca usług uspokaja",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOazFRZ25pSTlfRWF6VzA1emZrWUhsMXhIcGM5X3dlLTBuekpxdkljMlF6OFUtbG40Mlowbk5nNkhweWpFbkNSd28tR29hMEk0aU44UlZmUGhxU2hPQy1KNGdsYjRHR3BkZlZqWWNtNkdUalViSlM0cmh4Z3FfWWxsenJYbW0zSW1rMjdFdUd4LWc2RGxwejVHa3IyRThnWWs0enhtejQ5VGRoYmJleWdlSm5oYTcyM3Q3bmc?oc=5",
+  "published": "2026-12-27T10:18:55+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   }
+  },
+  "id": "029feb9a7c5c870e",
+  "first_seen": "2026-12-27T11:07:12+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych HelloFresh: jakie dane ujawniono i co teraz zrobić",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVnNocU84Y3kxS0VGcExtaHQ2LUY5Znhob3FTSkFFSXdKNmNFSkZNd2tkaVVvR3dSdWNCWmE1X1Q2SWdnRkVvOThEeUU3bEJKZkRPMFE4MXpmb1VzRS02eGpFclpXdjVsRUl2YzExZDh1NE50Y0FUN0xwdlEzV0Z1LThkZmhrVXM2NGhWUWpncHhDY2dDSW9ncVJid0ZUTHc3S3BGNmFCWGQzTms?oc=5",
+  "published": "2026-12-27T09:34:00+00:00",
+  "summary": "via Notebookcheck.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "HelloFresh",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "6d6ba6c97df05ece"
+    ]
+   }
+  },
+  "id": "6d6ba6c97df05ece",
+  "first_seen": "2026-12-27T11:07:12+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Hakerzy uderzyli w sektor finansowy. Ponad 50 firm na celowniku",

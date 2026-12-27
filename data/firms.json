@@ -292,6 +292,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "hellofresh": {
+   "name": "HelloFresh",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "iberi": {
    "name": "Iberia",
    "sector": "transport",
