@@ -10,15 +10,15 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Vodafone",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "070182b56ebc229f"
+     "28c08c9a2bd52302"
     ]
    }
   },
@@ -42,7 +42,7 @@
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "28c08c9a2bd52302"
     ]
