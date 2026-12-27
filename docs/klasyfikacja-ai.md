@@ -140,11 +140,13 @@ Najwięcej pomyłek jest we wpisach bez nazwy firmy i „niepewnych” (25–27.
 - Brak odpowiedzi albo „nie wiem”: wpis zostaje na stronie jako „niepewne”.
 - Bez `GEMINI_API_KEY` albo z `judge: false` nic się nie zmienia. Zapytań jest kilka dziennie, w limicie `ai.fallback.max_requests_per_run`.
 
-**Zanim włączysz**, zmierz: Actions → ocena AI → Run workflow → wzór „kontrola”. „Ukryte prawdziwe zdarzenia” ma być 0, a „błędy po” mniej niż „błędy przed”. W logu jest lista wszystkich wpisów z 27.12.
+Wpis, przy którym choć jeden z trzech modeli nie widział zdarzenia, zostaje ze znacznikiem „niepewne”.
+
+**Po zmianie pytania albo modelu** zmierz ponownie: Actions → ocena AI → Run workflow → wzór „kontrola”. „Ukryte prawdziwe zdarzenia” ma być 0, a „błędy po” mniej niż „błędy przed”. W logu jest lista wszystkich wpisów z 27.12.
 
 ## Łączenie bez pytania AI
 
-Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Ocen z `radar/ratings.json` nie zmienia.
+Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”), ten sam artykuł w serwisie i w Google News (ta sama redakcja i minuta), marka z tytułu („właściciel Przelewy24”) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Ocen z `radar/ratings.json` nie zmienia.
 
 Tego nie da się ustalić automatycznie: tytuł typu „Popularna sieć handlowa ostrzega klientów”, bez opisu i bez charakterystycznego szczegółu. Taki wpis stoi osobno, z napisem „nazwa firmy: nie podano”.
 

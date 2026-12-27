@@ -258,7 +258,8 @@ class Judge:
                 else:
                     self._done(i, unsure=True)
             return
-        self._done(i, unsure=verdict == "niewiem")
+        # jeden z trzech modeli nie widział zdarzenia: wpis zostaje, ale ze znacznikiem
+        self._done(i, unsure=verdict == "niewiem" or self._disputed(i))
         target = q.refs[ref - 1] if verdict == "tak" and 1 <= ref <= len(q.refs) else None
         # sprawa mogła właśnie zniknąć albo dołączyć do innej; młodszy wpis bez nazwy dołącza do starszego, a nie odwrotnie
         if (target and target.key != i.id and self.cases.all.get(target.key) is target
@@ -267,6 +268,7 @@ class Judge:
                 and self.cases.may_join(i, target)):
             text = text_of(i)
             _move(case.items, target, self.cases, typ="dalej", cat="incydent", firm=None, prob=True)
+            i.extra["ai"].pop("unsure", None)
             i.extra["ai"]["attack"] = ai.attack_type("dalej", text, target)
             self.stats["dołączone"] += 1
 

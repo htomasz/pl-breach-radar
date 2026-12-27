@@ -4,7 +4,9 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
-- Kontrola przed publikacją (`ai.judge`, na razie wyłączona, `radar/judge.py`): Gemini sprawdza świeże wpisy bez nazwy firmy i „niepewne”: czy to konkretne zdarzenie i czy nie znana sprawa. Wpis znika dopiero po dwóch głosach na „nie”, a bez odpowiedzi zostaje jako „niepewne”. Actions → ocena AI → „kontrola” mierzy to na 85 newsach z 25–27.12.
+- Kontrola przed publikacją (`ai.judge`, `radar/judge.py`): Gemini sprawdza świeże wpisy bez nazwy firmy i „niepewne”: czy to konkretne zdarzenie i czy nie znana sprawa. Wpis znika dopiero po dwóch głosach na „nie”, a bez odpowiedzi zostaje jako „niepewne”. Actions → ocena AI → „kontrola” mierzy to na 85 newsach z 25–27.12.
+- Ten sam artykuł pod innym tytułem w serwisie i w Google News (ta sama redakcja i minuta) trafia do jednej sprawy (Vodafone, Rogers), a „właściciel Przelewy24” do sprawy Nexi, gdy ta marka padła w jej tytułach. Bez pytania AI, zawsze „prawdopodobnie”.
+- „Ponad 1500 zgłoszeń wycieku danych” to statystyka, a nie wyciek.
 - Nowe zdarzenie znanej firmy nie chowa się pod starą sprawą, gdy po wycieku danych ktoś ukradł jej pieniądze albo kryptowaluty (Coinbase). Kradzież pieniędzy nie jest już opisywana jako wyciek danych.
 - Rzadki zwrot z tytułu nie łączy wpisów o różnych miejscach („w Chinach” i Włochy).
 - Poradnik mówi, czego nie blokuje zastrzeżenie PESEL: ubezpieczyciel OC może je sprawdzić, ale nie musi. Doszło, jak włączyć powiadomienia UFG o polisach na swoje dane i co zrobić z obcą polisą.

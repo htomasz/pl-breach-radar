@@ -175,7 +175,7 @@ def by_rule(i: Item, cases: Cases) -> dict | None:
     found = cases.rule(i)
     if found:
         return _follow(i, found, [], "regula")
-    same = cases.same_count(i) or cases.same_traits(i)
+    same = cases.same_story(i)
     return _follow(i, [same], [], "regula", prob=True) if same else None
 
 
@@ -644,7 +644,7 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
                        for x in case.items)):
             continue            # sprawa ma nazwę, karę albo ręczną ocenę
         del cases.all[key]
-        found = cases.same_count(root) or cases.same_traits(root)
+        found = cases.same_story(root)
         if not found or any(cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
             cases.all[key] = case
             continue
@@ -744,7 +744,7 @@ def _names_victim(title: str, victims: tuple) -> bool:
 
 # statystyki zgłoszeń i dyskusja o przepisach: „Rekordowa liczba zgłoszeń do UODO”, „Trzeba zmienić RODO”
 _STATISTICS = re.compile(r"(rekord|lawin|zalan|zalew|powód[źz])\w*\W+(\w+\W+){0,4}(zgłosze|wycieków)"
-                         r"|(zgłosze\w*|wycieków)\W+(\w+\W+){0,6}rekord|\btys\w*\W+zgłosze"
+                         r"|(zgłosze\w*|wycieków)\W+(\w+\W+){0,6}rekord|\btys\w*\W+zgłosze|\b\d[\d \u00a0]{2,}\W*zgłosze\w+ (wyciek|narusz)"
                          r"|\b(rośnie|wzrosła|rekordowa) liczba (cyberatak|wyciek|atak|zgłosze)"
                          r"|\bliczba (cyberatak|wyciek|atak|zgłosze)\w*\W+(\w+\W+){0,4}(wzros|rośnie|spad)|zmieni\w+ RODO", re.I)
 # przeciek o sprzęcie albo grze: „Nowy pad Xbox Elite wyciekł”

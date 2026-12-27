@@ -26,6 +26,8 @@ def load(path: Path = GOLD) -> list[tuple[Item, dict]]:
     for g in json.loads(path.read_text(encoding="utf-8")):
         i = Item("ocena", g["z"], g["t"], f"https://example.org/{g['id']}", g["d"], summary=g.get("s", ""))
         i.id = g["id"]
+        if g.get("via"):            # wpis z Google News: opis to tylko nazwa redakcji
+            i.url, i.summary = f"https://news.google.com/{g['id']}", f"via {g['via']}"
         if g.get("o"):
             i.extra["orig_title"] = g["o"]
         out.append((i, g))
@@ -56,6 +58,8 @@ def runs(rows: list[tuple[Item, dict]]) -> list[list[tuple[Item, dict]]]:
 def _then(i: Item, g: dict, cases: Cases) -> dict:
     """Ocena z tamtego przebiegu, przepuszczona przez dzisiejsze reguły o znanych firmach."""
     b = g["bylo"]
+    if b["by"] == "ai" and (rule := ai.by_rule(i, cases)):
+        return rule             # dziś rozstrzygają to reguły, zanim radar zapyta AI
     old = {**ai._verdict(b["typ"], b.get("attack", "inne"), b.get("cases") or [], b.get("firm"), b.get("data") or [], b["by"],
                          bool(b.get("prob"))), **({"unsure": True} if b.get("unsure") else {})}
     case = cases.of_firm(b["firm"], i.published_dt) if b["typ"] == "dalej" and len(b.get("cases") or []) == 1 and b.get("firm") else None

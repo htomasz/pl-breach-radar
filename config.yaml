@@ -214,8 +214,8 @@ ai:
   # ze znacznikiem „niepewne”. Pusty tekst = wyłącz.
   second: "@cf/google/gemma-4-26b-a4b-it"
   # Kontrola przed publikacją (radar/judge.py): Gemini sprawdza świeże wpisy bez nazwy firmy i „niepewne”, a także znaną firmę
-  # po dwóch dniach ciszy. Potrzebuje GEMINI_API_KEY. Najpierw pomiar: Actions → ocena AI → wzór „kontrola”, potem true.
-  judge: false
+  # po dwóch dniach ciszy. Potrzebuje GEMINI_API_KEY. false = wyłączona. Pomiar: Actions → ocena AI → wzór „kontrola”.
+  judge: true
   batch: 15             # wpisów w jednym zapytaniu (max 25)
   max_per_run: 60       # limit na przebieg — chroni dzienny przydział
   recheck_per_run: 40   # zaległe wpisy (stara wersja oceny, archiwum bez oceny) na przebieg; 0 = wyłącz

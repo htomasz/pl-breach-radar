@@ -16,6 +16,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from functools import lru_cache
 
+from .dedup import _from_google, _outlet
 from .group import DEFAULT_STOP, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
@@ -26,6 +27,7 @@ RARE = 8                            # słowo z najwyżej tylu spraw może wskazy
 REMEMBER = timedelta(days=365)      # starszą wskazujemy tylko wtedy, gdy jej nazwa jest we wpisie
 SAME_WAVE = timedelta(days=2)       # „kolejny atak” na tę samą firmę w dwa dni to jeszcze ta sama fala doniesień
 SAME_COUNT = timedelta(days=5)      # tyle dni ta sama charakterystyczna liczba wskazuje tę samą sprawę
+SAME_MINUTE = timedelta(minutes=1)    # serwis i Google News podają ten sam artykuł z tą samą godziną
 SAME_TRAITS = timedelta(days=3)     # tyle dni dwie zgodne cechy (miasto, liczba, nazwa usługi) wskazują tę samą sprawę
 NAME_LIMIT = 60
 
@@ -38,6 +40,7 @@ _NEW_WAY = re.compile(r"\bnow\w+ (sposób|sposob\w*|metod\w*)", re.I)        # �
 # skradzione pieniądze albo kryptowaluty, a nie dane: „wyprowadzili środki”, „kryptowaluty skradziono”, „podejrzane wypłaty”
 _CASH = r"(środk|pieni[ęą]dz|kryptowalut|bitcoin|(mln|mld|milion\w*|miliard\w*|tys\w*\.?) (zł|euro|dolar|usd))"
 _GAP = r"(?:(?!\bdan(?:e|ych|ymi)\b)[^.?!]){0,40}"
+_OWNER = re.compile(r"\bwłaściciel\w*\s+((?:serwisu|sieci|marki|sklepów|firmy|platformy|aplikacji)\s+)?([^\W_][\w.&-]+)", re.I)
 LOOT = re.compile(rf"\b(skradz|skradł|skradl|ukrad|wyprowadz|kradzież|kradzieży)\w*{_GAP}\b{_CASH}\w*"
                   rf"|\b{_CASH}\w*{_GAP}\b(skradz|skradł|skradl|ukrad|wyprowadz)\w*|\bpodejrzan\w+ wypłat\w*", re.I)
 PENALTY = re.compile(r"\bkar(a|y|ę|ą|ami|om|ach)\b|\bukara|\bgrzywn|\bfined?\b", re.I)
@@ -437,6 +440,29 @@ class Cases:
         # sprawa z nazwą wygrywa z osobnymi wpisami bez nazwy, które opisują to samo i same czekają na dołączenie
         hits = [c for c in hits if c.forms] or hits
         return hits[0] if len(hits) == 1 and not self.strangers(title, hits, place_words(title)) else None
+
+    def same_outlet(self, i: Item) -> Case | None:
+        """Ten sam artykuł pod innym tytułem: serwis i Google News podały go w tej samej minucie. Tylko wpis bez obcej nazwy."""
+        def pair(x: Item) -> bool:
+            return (x.id != i.id and abs(x.published_dt - i.published_dt) <= SAME_MINUTE and _from_google(x) != _from_google(i)
+                    and bool(o := _outlet(i)) and o == _outlet(x))
+        hits = [c for c in self.all.values() if any(pair(x) for x in c.items)]
+        return hits[0] if len(hits) == 1 and _EVENT.search(i.title[:300]) and self.may_join(i, hits[0]) else None
+
+    def same_owner(self, i: Item) -> Case | None:
+        """„Cyberatak na właściciela Przelewy24”: sprawa, w której tytułach ta marka padła w ostatnich dniach, gdy jest tylko jedna."""
+        m = _OWNER.search(title := i.title[:300])
+        if not m or not (m[2][0].isupper() or m[2][0].isdigit()) or not _EVENT.search(title):
+            return None
+        brand = fold(m[2].rstrip(".-&"))
+        hits = [c for c in self.all.values() if c.firm and any(
+            x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_COUNT
+            and any(w[0].isupper() and same_word(brand, fold(w)) for w in _WORD.findall(x.title[:300])) for x in c.items)]
+        return hits[0] if len(hits) == 1 and self.may_join(i, hits[0]) else None
+
+    def same_story(self, i: Item) -> Case | None:
+        """Wszystkie reguły dla wpisu bez nazwy ofiary; wynik to zawsze „prawdopodobnie”."""
+        return self.same_count(i) or self.same_traits(i) or self.same_outlet(i) or self.same_owner(i)
 
     # ── podpowiedzi dla AI ──
 

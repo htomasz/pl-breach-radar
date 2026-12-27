@@ -77,10 +77,14 @@ def test_waiting_is_not_a_vote_against(monkeypatch):
     assert it.extra["ai"]["typ"] == "wyciek" and it.extra["ai"]["unsure"] is True
 
 
-def test_confirmed_item_loses_the_mark_and_is_not_asked_again(monkeypatch):
-    it = _new("Hakerzy uderzyli w kilkadziesiąt firm", unsure=True)
+@pytest.mark.parametrize("disputed", [True, False])
+def test_confirmed_item_stays_and_is_not_asked_again(monkeypatch, disputed):
+    """Sporny wpis zachowuje „niepewne”: jeden z trzech modeli nie widział zdarzenia. Czekający na odpowiedź traci znacznik."""
+    it = _new("Hakerzy uderzyli w kilkadziesiąt firm", **({"unsure": True} if disputed else {}))
+    if not disputed:
+        _check(monkeypatch, [it], GeminiError("limit"))
     _check(monkeypatch, [it], {"Hakerzy": ("TAK", "")})
-    assert "unsure" not in it.extra["ai"] and it.extra["ai"]["cases"] == [it.id]
+    assert bool(it.extra["ai"].get("unsure")) is disputed and it.extra["ai"]["cases"] == [it.id]
     assert _check(monkeypatch, [it], {})[0].asked == []
 
 
@@ -178,6 +182,34 @@ def test_first_pattern_also_sees_stolen_money(typ):
 ])
 def test_loot(text, hit):
     assert bool(LOOT.search(text)) is hit
+
+
+def _google(title, minutes, outlet="S"):
+    it = _i(title, 0, summary=f"via {outlet}")
+    it.url, it.published = "https://news.google.com/rss/articles/x", (NEXI.published_dt + timedelta(minutes=minutes)).isoformat()
+    return it
+
+
+@pytest.mark.parametrize("title,minutes,outlet,joins", [
+    ("Hakerzy wykradli dane kart. Ofiarą gigant płatności", 0.5, "S", True), ("Hakerzy wykradli dane kart. Ofiarą gigant płatności", 5, "S", False),
+    ("Hakerzy wykradli dane kart. Ofiarą gigant płatności", 0.5, "Inna Gazeta", False), ("Cyberatak na Medorę. Wyciekły dane", 0.5, "S", False),
+])
+def test_same_article_with_another_title(title, minutes, outlet, joins):
+    got = ai.by_rule(_google(title, minutes, outlet), Cases([NEXI]))
+    assert (got and (got["cases"], got["prob"])) == (([NEXI.id], True) if joins else None)
+
+
+@pytest.mark.parametrize("title,joins", [
+    ("Cyberatak na właściciela Przelewy24. Wyciekły dane kart", True), ("Cyberatak na właściciela Medory. Wyciekły dane kart", False),
+    ("Cyberatak na właściciela sklepu z butami", False), ("Kolejny cyberatak na Przelewy24", False),
+])
+def test_owner_of_a_brand_without_ai(title, joins):
+    got = Cases([NEXI]).same_owner(_new(title))
+    assert (got and got.key) == (NEXI.id if joins else None)
+
+
+def test_number_of_reports_is_a_statistic():
+    assert ai._noise(_i("Korea Południowa: ponad 1500 zgłoszeń wycieku danych")) and not ai._noise(_i("Wyciek danych 1500 klientów po zgłoszeniu"))
 
 
 def test_follow_up_after_a_leak_stays_in_its_case():
