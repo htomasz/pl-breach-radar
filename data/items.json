@@ -1,5 +1,93 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak za cyberatakiem, wyciek za wyciekiem. Teraz przyznał się gigant telekomunikacyjny",
+  "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTTZoeHViNHp6VmpnRlVLdnhzMjNmY1hvdEQ4R1JqWV9ybHMyQWVWUVpnT2toSDhpeFFIUTVUUXN2eFFxcEdHelpmbms5Z3VBeDVfdExHV0gyLW5QVHZMNlZkUFc0M1ZBN0NKaWQzLTRsb1pPZTZGUFRwWnR3R25xQ01tR0tQOGRfNE1jQ3BNV1VmM201NjFfVHFHci1QenFIZ19RN1RlcEh1bVdnNzhDSHhGNGtBVGR1U0pGenB2TVMwRTFTOFE?oc=5",
+  "published": "2026-12-27T17:29:46+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "070182b56ebc229f"
+    ]
+   }
+  },
+  "id": "070182b56ebc229f",
+  "first_seen": "2026-12-27T17:58:01+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Kolejny wyciek danych. Przyznał się do niego brytyjski gigant telekomunikacyjny",
+  "url": "https://cyfrowa.rp.pl/bezpieczenstwo/art45686381-kolejny-wyciek-danych-przyznal-sie-do-niego-brytyjski-gigant-telekomunikacyjny",
+  "published": "2026-12-27T17:29:00+00:00",
+  "summary": "Brytyjski koncern telekomunikacyjny Vodafone poinformował, że padł 22 grudnia ofiarą cyberataku.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Vodafone",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "28c08c9a2bd52302"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto",
+     "adres",
+     "telefon",
+     "email"
+    ]
+   }
+  },
+  "id": "28c08c9a2bd52302",
+  "first_seen": "2026-12-27T17:58:13+00:00"
+ },
+ {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Cyberatak wciąż paraliżuje krakowski ratusz. Mieszkańcy muszą uzbroić się w cierpliwość",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/90029/cyberatak-w-krakowie-urzad-miasta-wciaz-sparalizowany/news",
+  "published": "2026-12-27T17:27:00+00:00",
+  "summary": "Od poniedziałku 28 grudnia mieszkańcy Krakowa muszą liczyć się z dużymi utrudnieniami w załatwianiu spraw urzędowych. Nie działają liczne usługi elektroniczne, a część spraw może być trudna do załatwienia nawet podczas osobistej wizyty. The post Cyberatak wciąż paraliżuje krakowski ratusz. Mieszkańcy muszą uzbroić się w cierpliwość appeared first on Newsmax Polska – Prawdziwe wiadomości dla prawd…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "d37d64a0480e56ec",
+  "first_seen": "2026-12-27T18:00:27+00:00"
+ },
+ {
   "source": "onet",
   "source_name": "Wiadomości Onet",
   "title": "Cyberatak w Krakowie. Urząd Miasta wydał nowy apel do mieszkańców",
@@ -24,6 +112,34 @@
   },
   "id": "754949f80fbf6660",
   "first_seen": "2026-12-27T16:07:42+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na właściciela Przelewy24. Wyciekły dane kart, a czasem także kody CVV. Czy polscy klienci mają powody do obaw?",
+  "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMWRYeVBSWHZ2NnBReEpNYWpJWkp5VVQ2bDQxWDFrUGx3cVRQSjVaNGhoTC1ENTNxaUlNVEZOYUxlcndzY3dhbTdDOEJORWNTaGtFMV9nR0kzcDR0R2tLLVBxeFd5dDFxTU9uYi1wOElxY3NVZWVjV3RMaU0xc1BDM0dwSE1yclVTR2lZREREN3h6ekRTQjJYUld0SGtNS3hNNXA2S3o2dFp3R0hwczVuak5PM09hZFlPZ0lQYXI0aFd3WjVIU1lVaTBuQ3ZoRWQ2aEw0?oc=5",
+  "published": "2026-12-27T15:59:00+00:00",
+  "summary": "via wrzuc.info",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "519ade7da876e971"
+    ]
+   }
+  },
+  "id": "519ade7da876e971",
+  "first_seen": "2026-12-27T17:58:01+00:00"
  },
  {
   "source": "rp",
@@ -195,11 +311,11 @@
     "cat": "incydent",
     "firm": "Coinbase",
     "date": null,
-    "attack": "wyciek",
+    "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "68475becf90b76bd"
+     "8232e50b26e2863d"
     ]
    }
   },
@@ -271,11 +387,11 @@
     "cat": "incydent",
     "firm": "Coinbase",
     "date": null,
-    "attack": "wyciek",
+    "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "68475becf90b76bd"
+     "8232e50b26e2863d"
     ]
    },
    "lead": {
@@ -633,7 +749,7 @@
      "telefon",
      "nazwisko"
     ],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "a88293da3e601e82"
     ]
@@ -653,9 +769,9 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Rogers Communications",
     "date": null,
     "attack": "wyciek",
     "data": [
@@ -663,9 +779,9 @@
      "telefon",
      "nazwisko"
     ],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "40a3bccac4b21073"
+     "a88293da3e601e82"
     ]
    }
   },
@@ -888,15 +1004,15 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "dalej",
+    "typ": "atak",
     "cat": "incydent",
     "firm": "Coinbase",
     "date": null,
-    "attack": "wyciek",
+    "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "68475becf90b76bd"
+     "8232e50b26e2863d"
     ]
    }
   },
@@ -914,16 +1030,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
-    "cat": "incydent",
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
+    "attack": "inne",
     "data": [],
-    "by": "ai",
-    "cases": [
-     "9ad8952b6166e338"
-    ]
+    "by": "reczna"
    }
   },
   "id": "9ad8952b6166e338",
@@ -8493,7 +8606,7 @@
     "cat": "incydent",
     "firm": "Bank of Maharashtra",
     "date": null,
-    "attack": "wyciek",
+    "attack": "wlamanie",
     "data": [],
     "by": "reczna",
     "cases": [

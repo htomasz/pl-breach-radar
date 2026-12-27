@@ -758,6 +758,12 @@
    "region": "pl",
    "v": 3
   },
+  "vodafone": {
+   "name": "Vodafone",
+   "sector": "telekom",
+   "region": "pl",
+   "v": 3
+  },
   "volkswagen": {
    "name": "Volkswagen",
    "sector": "produkcja",
