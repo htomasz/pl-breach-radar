@@ -54,6 +54,29 @@
   "first_seen": "2026-12-27T13:07:34+00:00"
  },
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Fala cyberataków w Polsce. \"Bezpieczeństwa już nie mamy\"",
+  "url": "https://tvn24.pl/biznes/tech/cyberataki-w-polsce-piotr-konieczny-radzi-jak-chronic-dane-osobowe-przed-wyciekiem-st9406594",
+  "published": "2026-12-27T11:24:47+00:00",
+  "summary": "Należy zakładać, że jeśli nasze dane opuszczają nasze ręce, nasz komputer, trafiają do internetu, nawet do tej najbardziej zaufanej firmy, to one jutro, pojutrze albo za rok mogą być ofiarą ataku - powiedział na antenie TVN24 Piotr Konieczny z portalu niebezpiecznik.pl. Wyjaśnił także, jak się chronić przed skutkami takich wycieków.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "23e8f3b8459db754",
+  "first_seen": "2026-12-27T13:54:25+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Zhakowali Rosjanom choinkę. Ukraińskie drzewko w centrum Petersburga",
