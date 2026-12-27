@@ -17475,6 +17475,29 @@
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "AI w pracy i rekrutacji. Prezes UODO zwraca uwagę na konieczność zmiany przepisów",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE8weWY0aXZwWWZGWWJWZUZ4UUFUTFZHVUhZR3JlNFIxMkdMQm5sS0RnMlBGQlFHOGJXRGYzOW5WazJEa1gtRGc?oc=5",
+  "published": "2026-12-02T07:30:49+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "e1c25546af0ae8af",
+  "first_seen": "2026-12-27T14:07:28+00:00"
+ },
+ {
   "source": "hibp",
   "source_name": "Have I Been Pwned",
   "title": "BreachForums (2026) — 711 462 kont",
