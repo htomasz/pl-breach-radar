@@ -232,6 +232,12 @@
    "v": 3,
    "region": "pl"
   },
+  "electrolux": {
+   "name": "Electrolux",
+   "sector": "produkcja",
+   "region": "swiat",
+   "v": 3
+  },
   "enel med": {
    "name": "ENEL-MED",
    "sector": "zdrowie",

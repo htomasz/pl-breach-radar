@@ -1,5 +1,60 @@
 [
  {
+  "source": "onet",
+  "source_name": "Wiadomości Onet",
+  "title": "Cyberatak w Krakowie. Urząd Miasta wydał nowy apel do mieszkańców",
+  "url": "https://wiadomosci.onet.pl/kraj/cyberatak-na-urzad-miasta-krakowa-mieszkancy-bez-dostepu-do-uslug-online/tw0f8fx",
+  "published": "2026-12-27T16:01:36+00:00",
+  "summary": "Urząd Miasta Krakowa odłączył swoją infrastrukturę od internetu po cyberataku z 23 i 24 grudnia. Większość elektronicznych usług dla mieszkańców jest czasowo niedostępna. Magistrat wydał apel, by od poniedziałku do urzędu przychodzić tylko w pilnych sprawach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "754949f80fbf6660",
+  "first_seen": "2026-12-27T16:07:42+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Electrolux ofiarą cyberataku. Mogły wyciec dane kart płatniczych klientów w Australii",
+  "url": "https://cyfrowa.rp.pl/bezpieczenstwo/art45686141-electrolux-ofiara-cyberataku-mogly-wyciec-dane-kart-platniczych-klientow-w-australii",
+  "published": "2026-12-27T15:34:00+00:00",
+  "summary": "Około 18 tys. klientów mogło zostać poszkodowanych w wyniku cyberataku na pięć australijskich sklepów internetowych należących do Electrolux Group. Szwedzki producent sprzętu AGD poinformował, że osoby nieuprawnione mogły uzyskać dostęp do danych osobowych i danych kart kredytowych klientów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Electrolux",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "367c814a3acf74a4"
+    ],
+    "people": 18000
+   }
+  },
+  "id": "367c814a3acf74a4",
+  "first_seen": "2026-12-27T16:07:25+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Cyberatak w Krakowie. Urząd miasta został odłączony od internetu, usługi nie działają",
