@@ -1,4 +1,6 @@
-{
+{ 
+ "28c08c9a2bd52302": {"typ": "wyciek", "sprawy": ["28c08c9a2bd52302"], "firma": "Vodafone", "tytul": "Kolejny wyciek danych. Przyznał się do niego brytyjski gigant telekomunikacyjny"},
+ "070182b56ebc229f": {"typ": "dalej", "sprawy": ["28c08c9a2bd52302"], "firma": "Vodafone", "tytul": "Cyberatak za cyberatakiem, wyciek za wyciekiem. Teraz przyznał się gigant telekomunikacyjny"},
  "8232e50b26e2863d": {"typ": "atak", "sprawy": ["8232e50b26e2863d"], "firma": "Coinbase", "tytul": "Coinbase padł ofiarą cyberataku. Analitycy wskazują na podejrzane wypłaty przekraczające 80 mln dolarów"},
  "26553d8c1320397e": {"typ": "dalej", "sprawy": ["8232e50b26e2863d"], "firma": "Coinbase", "tytul": "Giełda Coinbase zhakowana. Kryptowaluty skradziono w Boże Narodzenie"},
  "e34ef3c0727a23ca": {"typ": "dalej", "sprawy": ["8232e50b26e2863d"], "firma": "Coinbase", "tytul": "Atak hakerski na giganta kryptowalut. Wyparowało ponad 86 mln dolarów"},
