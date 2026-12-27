@@ -1,5 +1,103 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberatak w Krakowie. Urząd miasta został odłączony od internetu, usługi nie działają",
+  "url": "https://www.rmf24.pl/regiony/krakow/news-cyberatak-w-krakowie-urzad-miasta-zostal-odlaczony-od-intern,nIdn,1031854",
+  "published": "2026-12-27T14:48:00+00:00",
+  "summary": "Cyberatak w Krakowie. Urząd miasta został odłączony od internetu, usługi nie działają",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "4e8f8a7b815fafb6",
+  "first_seen": "2026-12-27T15:07:23+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Utrudnienia po ataku hakerskim w Krakowie. Urząd Miasta apeluje do mieszkańców",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/utrudnienia-po-ataku-hakerskim-w-krakowie-urzad-miasta-apeluje-do-mieszkancow",
+  "published": "2026-12-27T14:07:20+00:00",
+  "summary": "Urząd Miasta Krakowa apeluje o ograniczenie załatwiania spraw urzędowych od 28 grudnia br. Ma związek z odłączeniem infrastruktury od Internetu po ataku hakerskim, jaki miał miejsce z 23 na 24 grudnia.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "d48a4081001a7fb3",
+  "first_seen": "2026-12-27T15:07:00+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Cyberatak na jedną z największych firm telekomunikacyjnych. Wyciekła część danych",
+  "url": "https://tvn24.pl/biznes/tech/kanada-cyberatak-na-giganta-telekomunikacyjnego-rogers-st9407036",
+  "published": "2026-12-27T14:03:41+00:00",
+  "summary": "Kanadyjski gigant telekomunikacyjny Rogers poinformował w sobotę o cyberataku, w wyniku którego osoby nieuprawnione uzyskały dostęp do nazwisk i adresów klientów w trzech prowincjach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "a88293da3e601e82"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "e74db54f24a83c20",
+  "first_seen": "2026-12-27T15:07:22+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na właściciela Przelewy24 i Nets. Wyciekły dane kart płatniczych",
