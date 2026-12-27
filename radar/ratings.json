@@ -1,4 +1,8 @@
 {
+ "d19d96115015998b": {"typ": "dalej", "sprawy": ["cb3166a98eb284e1"], "firma": "Nexi", "tytul": "Cyberatak na właściciela Przelewy24 i Nets. Wyciekły dane kart płatniczych"},
+ "cb3166a98eb284e1": {"typ": "wyciek", "sprawy": ["cb3166a98eb284e1"], "firma": "Nexi, A2A", "tytul": "Świąteczna fala cyberataków w Europie. Hakerzy uderzają w sektor finansowy, energetykę i administrację"},
+ "cb5d646b2a99ad84": {"typ": "nie", "tytul": "Zhakowali Rosjanom choinkę. Ukraińskie drzewko w centrum Petersburga"},
+ "9c5bcb528340bfc4": {"typ": "nie", "tytul": "Wyciek gazu do kabiny w popularnych modelach auta. Producent ujawnia nowe szczegóły"},
  "a98f99fffc8d25b8": {"typ": "nie", "tytul": "Rząd chce zlikwidować departament od hakerów. Akurat teraz wpadł na ten pomysł"},
  "b4250f126f931ff7": {"typ": "nie", "tytul": "Dane milionów Polaków mogły trafić w ręce hakerów. Najgłośniejsze wycieki z 2026 roku"},
  "5e3ef2d899f6544a": {"typ": "nie", "tytul": "Zastrzegł PESEL, a oszuści i tak ubezpieczyli na niego 11 samochodów"},
