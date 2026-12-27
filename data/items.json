@@ -26,6 +26,33 @@
   "first_seen": "2026-12-26T20:06:43+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak na kilkadziesiąt polskich parafii! Przestępcy żądają okupu",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQ0tQMUplWkdMQ1o2UG1mYVRvRF9ObGtfNzhOQUx6VFBxck5wNDlLX0ctRzczcW9MTVZBdUk3aHRqUTRub09Sb0ZhZ2JsWHA2aGV0TnlLVTYzUUttZlpnMjM1Wk1pNlQ5S3ZwN29rME9LX09WandvUWhWcXFIVWFOZ3FMRkFQdE45WW9VTlZyMVplU1FLWlhNNWo2Zw?oc=5",
+  "published": "2026-12-26T19:06:21+00:00",
+  "summary": "via wPolityce.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   }
+  },
+  "id": "07542cd44522ca20",
+  "first_seen": "2026-12-27T05:07:25+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Cyberatak w Kanadzie. Wyciekły nazwiska, adresy, numery telefonów",
