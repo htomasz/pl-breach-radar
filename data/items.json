@@ -28,6 +28,32 @@
   "first_seen": "2026-12-27T12:06:54+00:00"
  },
  {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Atak hakerski na giganta kryptowalut. Wyparowało ponad 86 mln dolarów",
+  "url": "https://next.gazeta.pl/next/7,151243,33194746,atak-hakerski-na-giganta-kryptowalut-wyparowalo-ponad-86-mln.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-27T11:38:00+00:00",
+  "summary": "Hakerzy wykorzystali błąd w systemie giełdy kryptowalut Coinbase i wyprowadzili z niej środki firmowe. Do incydentu doszło w pierwszy dzień świąt Bożego Narodzenia. Choć władze platformy uspokajają, że pieniądze klientów są bezpieczne, a luka została już załatana, analitycy szacują straty na ponad 86 mln dol.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Coinbase",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "68475becf90b76bd"
+    ]
+   }
+  },
+  "id": "e34ef3c0727a23ca",
+  "first_seen": "2026-12-27T13:07:34+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Zhakowali Rosjanom choinkę. Ukraińskie drzewko w centrum Petersburga",
