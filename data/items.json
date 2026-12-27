@@ -2,6 +2,35 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Nexi: wyciek danych kart z 42 tys. transakcji, w tym kodów CVV. Co z Przelewy24 i PeP?",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZEVjaXhQQ1N5OEhjZXdxT1V2V21UQ2xaWEJGcjdIaXV6bmJqRC1XaWVQRDBOUEFNdWlZM21vT0tQc0tsa3F0R2s5OXM4bHhpX3dTMlFFZTFWS2hnRkVBRWQ0a3pkUjZDeW5lTU0tNFVOMTNYODFqa2d3MWxMckNsTVpSYVZNZ3IzZW1nTVZJRHlzeV9yOUJiLXRXc2N0TTNoLUpZY0JqNnBYOFF4TEhPZG52S29QSzBZV3lValNpNU5feHdGcDJEbFlOXzFEQQ?oc=5",
+  "published": "2026-12-27T07:44:32+00:00",
+  "summary": "via Computerworld.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "people": 42000
+   }
+  },
+  "id": "1d438282e0169f8d",
+  "first_seen": "2026-12-27T08:07:13+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciekły nawet kody CVV. Właściciel Przelewy24 potwierdził cyberatak",
   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPU19VQ1l1MjBacndBbE9vTUt0NFRkenAtTnlXOTlXRVpvbEkteHJTSGFhakI1bzZkM0tDTDlXMTVpM0RwblFHbEdBbVdWQWxSeEg1aHozN0xVNVM0UnFJb1E5RTRrc0hMN2F3QUh4YU5iLVJvWUZkMzE1bFR6UmxRSkh6VE9hR3hJX0FoSnBIeEI3a01vcFFQazl5MV9RV1k4UjJxWmtqTVhFWFh3RVJVaml3?oc=5",
   "published": "2026-12-27T06:01:30+00:00",
@@ -54,6 +83,34 @@
   },
   "id": "382058927eb5e045",
   "first_seen": "2026-12-27T06:10:00+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły nawet kody CVV. Właściciel Przelewy24 potwierdził cyberatak",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVzhROWpSeUJLejRiUDBxSFpiVFRCVXNfNFE4blZEYjFQdm9rOTU5YzVmOHNMQ0JLZi04dmY1Wms1cldRSTlwZjdETE9XaFlGSDBhdEdORFBDeWIyb2RsTkFoWnFnWklESU9yQmZxMWFkWUY5eWw3WFl0Umt5aGozU1FUblpRbTZBT0JoaXJFcnlhanM?oc=5",
+  "published": "2026-12-27T06:01:30+00:00",
+  "summary": "via ITHardware",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "d51d8b4d6223bd7a",
+  "first_seen": "2026-12-27T08:07:13+00:00"
  },
  {
   "source": "googlenews",
