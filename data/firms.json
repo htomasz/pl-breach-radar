@@ -70,6 +70,12 @@
    "v": 3,
    "region": "pl"
   },
+  "bank of cyprus": {
+   "name": "Bank of Cyprus",
+   "sector": "finanse",
+   "region": "swiat",
+   "v": 3
+  },
   "bank of maharashtr": {
    "name": "Bank of Maharashtra",
    "sector": "finanse",
@@ -261,6 +267,12 @@
    "sector": "transport",
    "v": 3,
    "region": "pl"
+  },
+  "eztv": {
+   "name": "EZTV",
+   "sector": "media",
+   "region": "pl",
+   "v": 3
   },
   "faktur": {
    "name": "Faktura.pl",

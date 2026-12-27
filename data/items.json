@@ -1,5 +1,65 @@
 [
  {
+  "source": "money",
+  "source_name": "money.pl",
+  "title": "Cypryjski bank zawiesza część usług po cyberataku",
+  "url": "https://www.money.pl/banki/cypryjski-bank-zawiesza-czesc-uslug-po-cyberataku-7366231675783584a.html",
+  "published": "2026-12-27T19:06:13+00:00",
+  "summary": "Bank of Cyprus tymczasowo wyłączył bankowość elektroniczną oraz część innych usług po tym, jak wykrył podejrzaną aktywność mogącą świadczyć o cyberataku. Zespół ds. cyberbezpieczeństwa banku zareagował natychmiast i, jak podała instytucja, skutecznie opanował incydent. O wykryciu cyberataku poinformował też w niedzielę indyjski Axis Bank.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Bank of Cyprus",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "78638ba3c0322e70"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "78638ba3c0322e70",
+  "first_seen": "2026-12-27T19:08:59+00:00"
+ },
+ {
+  "source": "instalki",
+  "source_name": "Instalki.pl",
+  "title": "Hakerzy przejęli popularny serwis z torrentami. Zamiast seriali pobierasz wirusa",
+  "url": "https://www.instalki.pl/demonstracje/internet/atak-hakerow-na-eztv-zamiast-seriali-uzytkownicy-pobieraja-wirusy/",
+  "published": "2026-12-27T18:02:05+00:00",
+  "summary": "Jeśli w ostatnich dniach pobieraliście seriale lub filmy z popularnego serwisu z torrentami EZTV, lepiej sprawdźcie, co trafiło na dyski waszych komputerów. Cyberprzestępcy podmienili linki do pobierania na takie, które prowadzą do złośliwego oprogramowania atakującego użytkowników Windowsa. Skala ataku jest ogromna, na dodatek większość programów antywirusowych nie wykrywała zagrożenia. Hakerzy…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "EZTV",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "a89fc9886d920dd4"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "a89fc9886d920dd4",
+  "first_seen": "2026-12-27T19:08:57+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak za cyberatakiem, wyciek za wyciekiem. Teraz przyznał się gigant telekomunikacyjny",
