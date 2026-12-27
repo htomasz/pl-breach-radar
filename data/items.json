@@ -1,5 +1,55 @@
 [
  {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "Rząd chce zlikwidować departament od hakerów. Akurat teraz wpadł na ten pomysł",
+  "url": "https://ithardware.pl/aktualnosci/prokuratura_likwidacja_departamentu_cyberprzestepczosc-57618.html",
+  "published": "2026-12-27T08:46:20+00:00",
+  "summary": "Ministerstwo Sprawiedliwości chce zlikwidować Departament ds. Cyberprzestępczości i Informatyzacji jako samodzielną jednostkę Prokuratury Krajowej. Zadania związane z cyberprzestępczością mają trafić do departamentu zajmującego się... Pełna wersja strony https://ithardware.pl/aktualnosci/prokuratura_likwidacja_departamentu_cyberprzestepczosc-57618.html",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Ministerstwo Sprawiedliwości",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "a98f99fffc8d25b8"
+    ],
+    "unsure": true
+   }
+  },
+  "id": "a98f99fffc8d25b8",
+  "first_seen": "2026-12-27T09:07:55+00:00"
+ },
+ {
+  "source": "instalki",
+  "source_name": "Instalki.pl",
+  "title": "Jak spowolnić cyberatak? Wystarczy podsunąć sztucznej inteligencji Tetrisa",
+  "url": "https://www.instalki.pl/news/rozrywka/jak-spowolnic-cyberatak-wystarczy-podsunac-sztucznej-inteligencji-tetrisa/",
+  "published": "2026-12-27T08:00:00+00:00",
+  "summary": "Czy Tetris może spowolnić cyberatak? Naukowcy sprawdzili, jak klasyczne gry komputerowe odciągają agentów AI od wykonywania zadań. Artykuł Jak spowolnić cyberatak? Wystarczy podsunąć sztucznej inteligencji Tetrisa pochodzi z serwisu INSTALKI .",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "8f44444346810f47",
+  "first_seen": "2026-12-27T09:07:39+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Nexi: wyciek danych kart z 42 tys. transakcji, w tym kodów CVV. Co z Przelewy24 i PeP?",
@@ -194,6 +244,36 @@
   },
   "id": "a88293da3e601e82",
   "first_seen": "2026-12-26T19:07:16+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Znów wyciekły dane Kanadyjczyków. Nazwiska, adresy, telefony",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQeFpXZFpLeEdnQUtvd2l4MnZ2SkxNeG5FeU83c09qaWFrWGZ3bXAtUDhialZWQ2FwN3ZjY3NELTRLblNTYjNzUk1sN2JKWlBGMHV1ZmlMSm1mTFFMUnpWcWdFOFhKRWpZSVEtRkNNRGVpeUVsV2doNzZkeGZOR0RZRmhvU0R4MlQ1eHA2YTc1OUVwSXRQTEs0QXUxS2U2RTlYTjEyQWFPdlZkdFNHVktHYw?oc=5",
+  "published": "2026-12-26T18:24:00+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "nazwisko"
+    ],
+    "by": "ai",
+    "cases": [
+     "40a3bccac4b21073"
+    ]
+   }
+  },
+  "id": "40a3bccac4b21073",
+  "first_seen": "2026-12-27T09:07:28+00:00"
  },
  {
   "source": "googlenews",
