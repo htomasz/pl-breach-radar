@@ -131,6 +131,17 @@ Najgorsza pomyłka to ukryty prawdziwy wyciek. Dlatego wpisy, które główny mo
 
 Pusta wartość `second: ""` wyłącza sprawdzanie. Actions → ocena AI z pustym polem „model” mierzy cały ten układ, a z wpisaną nazwą tylko podany model.
 
+## Kontrola przed publikacją
+
+Najwięcej pomyłek jest we wpisach bez nazwy firmy i „niepewnych” (25–27.12: 10 błędów na 18, a wśród osobnych wpisów z nazwą 0 na 7). `ai.judge: true` włącza dla nich jeszcze jedno pytanie, do Gemini ([`radar/judge.py`](../radar/judge.py)): czy coś się naprawdę stało i czy to nie znana sprawa. Przy każdej sprawie Gemini widzi też tytuły artykułów. Osobno pyta o znaną firmę po dwóch dniach ciszy: to samo zdarzenie czy nowe.
+
+- Wpis znika tylko dwoma głosami na „nie”: Gemini i główny model, a gdy główny widział zdarzenie, Gemini i `ai.second`.
+- Dołączenie do sprawy sprawdza jeszcze kod: obca nazwa, inne miejsce albo inny rodzaj ofiary je blokuje. Zawsze jest „prawdopodobnie”.
+- Brak odpowiedzi albo „nie wiem”: wpis zostaje na stronie jako „niepewne”.
+- Bez `GEMINI_API_KEY` albo z `judge: false` nic się nie zmienia. Zapytań jest kilka dziennie, w limicie `ai.fallback.max_requests_per_run`.
+
+**Zanim włączysz**, zmierz: Actions → ocena AI → Run workflow → wzór „kontrola”. „Ukryte prawdziwe zdarzenia” ma być 0, a „błędy po” mniej niż „błędy przed”. W logu jest lista wszystkich wpisów z 27.12.
+
 ## Łączenie bez pytania AI
 
 Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Ocen z `radar/ratings.json` nie zmienia.
@@ -178,7 +189,7 @@ Co trafia do AI, a co nie:
 
 - `1`: AI dało w tym przebiegu przynajmniej jeden poprawny wynik (część zapytań mogła się nie udać),
 - `0`: było pytane i nie dało żadnego,
-- `null`: nie było pytane, np. Gemini, gdy Cloudflare działa, albo nie było nic do wysłania.
+- `null`: nie było pytane, np. Gemini, gdy Cloudflare działa i kontrola przed publikacją nie miała czego sprawdzać, albo nie było nic do wysłania.
 
 Ta sama tabela jest na GitHubie: Actions → radar → wybrany przebieg → *Summary*. Pod nią, w „Szczegóły tego przebiegu”,
 jest wynik każdej paczki z powodem niepowodzenia i lista tytułów (✓ przetworzone, ✗ nieprzetworzone):

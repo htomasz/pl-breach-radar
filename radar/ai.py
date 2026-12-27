@@ -42,7 +42,7 @@ import requests
 
 from . import prompt
 from .budget import LimitReached, neurons, tokens
-from .cases import AGAIN, SAME_TRAITS, SAME_WAVE, Case, Cases, clip as _clip, text_of
+from .cases import AGAIN, LOOT, SAME_TRAITS, SAME_WAVE, Case, Cases, clip as _clip, text_of
 from .gemini import MODEL as GEMINI_MODEL, Gemini, GeminiError
 from .group import firm_key, fold, not_victim, same_word, split_firms
 from .journal import NO_KEYS, Journal
@@ -137,8 +137,8 @@ _NO_LEAK = re.compile(r"\b(nie doszło do|nie stwierdzono|bez|wyklucz\w+) (\w+ )
 
 
 def sure(text: str) -> str:
-    """Tekst bez zdań o wycieku, którego nie było albo nikt go jeszcze nie potwierdził."""
-    return _NO_LEAK.sub(" ", text)
+    """Tekst bez zdań o wycieku, którego nie było albo nikt go jeszcze nie potwierdził, i bez kradzieży pieniędzy."""
+    return LOOT.sub(" ", _NO_LEAK.sub(" ", text))
 
 
 def attack_type(typ: str, text: str, case: Case | None = None) -> str:
@@ -217,7 +217,10 @@ def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: s
 
     if a.typ == "dalej":
         found = list((shown or mine).values())
-        if named := cases.mentions(text_of(i, lead), found):
+        named = cases.mentions(text_of(i, lead), found)
+        if any(cases.new_event(i, c, lead) for c in named):         # ta sama firma, ale inne zdarzenie
+            return _verdict("atak", attack_type("atak", _source_text(i)), [i.id], firm or named[0].firm, data, "ai")
+        if named:
             return _follow(i, named, data, "ai", a.prob)
         # model wskazał złą sprawę, ale tytuł sam wymienia znaną i żadnej obcej: „ALAB ma zapłacić 30 mln zł”
         if (named := cases.named(title, when, cases.ACTIVE)) and not cases.strangers(title, named):
@@ -235,7 +238,8 @@ def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: s
 
     known = [c for c in mine.values() if when - c.last <= cases.ACTIVE]
     if names and len(known) == len({firm_key(n) for n in names}):
-        fresh = any(when - c.first > SAME_WAVE and (AGAIN.search(title) or set(data) - set(c.kinds)) for c in known)
+        fresh = any(when - c.first > SAME_WAVE and (AGAIN.search(title) or set(data) - set(c.kinds))
+                    or cases.new_event(i, c, lead) for c in known)
         if not fresh:               # „nowy” wyciek firmy, o której od kilku dni piszą wszyscy
             stats["scalone"] += 1
             return _follow(i, known, data, "ai", firm=firm)

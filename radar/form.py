@@ -264,10 +264,13 @@ def _decide(i: Item, a: Answer, q: Question, cases: Cases, lead: str, stats: Cou
         return {**got, "typ": "dalej"} if old and all(c.typ == "kara" for c in old) else got
 
     everyone = known and (not names or all(c in known for c in hits))      # choć jedna nieznana ofiara = nowe zdarzenie
-    if everyone and not (AGAIN.search(title) and any(when - c.first > SAME_WAVE for c in known)):
+    other = any(cases.new_event(i, c, lead) for c in known)     # Coinbase: najpierw wyciek u dostawcy, potem kradzież z giełdy
+    if everyone and not other and not (AGAIN.search(title) and any(when - c.first > SAME_WAVE for c in known)):
         return ai._follow(i, known, data, "ai", firm=firm)
     meant = _meant(a, q, cases)
     if meant and not known and (not names or any(not c.firm for c in meant)):
         return pass_on("dalej")     # gdy numer sprawy nie pasuje do wpisu, wpis i tak zostaje osobno na wierzchu
     typ = "wyciek" if is_leak(data, text_of(i, lead)) else "atak"
+    if everyone and not firm:
+        firm = ", ".join(c.firm for c in known if c.firm)[:120] or None     # nazwę zna kod, choć AI jej nie podało
     return ai._verdict(typ, ai.attack_type(typ, text_of(i, lead)), [i.id], firm, data, "ai")

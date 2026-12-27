@@ -14,6 +14,8 @@
 │   ├── ai.py           # ocena wpisów: nowy wyciek, dalszy ciąg, kara, nie (Cloudflare), sprawdzanie odpowiedzi
 │   ├── prompt.py       # pytanie do AI (układ dla Cloudflare i Gemini) i czytanie odpowiedzi
 │   ├── cases.py        # lista znanych spraw, reguły bez AI, podpowiedzi „Podobne”
+│   ├── judge.py        # kontrola przed publikacją: Gemini sprawdza wpisy bez nazwy firmy i „niepewne”
+│   ├── replay.py       # pomiar tej kontroli na newsach z 25–27.12 (tests/ocena/kontrola.json)
 │   ├── ratings.py      # ręczne oceny (ratings.json), wygrywają z AI
 │   ├── gemini.py       # zapas dla AI, gdy Cloudflare nie odpowie (Google Gemini)
 │   ├── journal.py      # dziennik wysyłki do AI (data/ai-log.json, podsumowanie w Actions)

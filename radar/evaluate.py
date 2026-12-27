@@ -4,6 +4,7 @@
     python -m radar.evaluate --model @cf/…/…        # inny model, bez zmiany ustawień radaru
     python -m radar.evaluate --model gemini-3.5-flash-lite     # zapas (GEMINI_API_KEY, ok. 7 zapytań)
     python -m radar.evaluate --wzor 2               # nowszy wzór pytania (radar/form.py); „oba” = jeden po drugim
+    python -m radar.evaluate --wzor kontrola        # kontrola przed publikacją (radar/judge.py), ok. 15 zapytań do Gemini
 
 Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN (Gemini: GEMINI_API_KEY). Mierzy zawsze jeden model, bez reguł z radar/cases.py
 i bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów na wzór z dziennego limitu.
@@ -27,7 +28,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import ai, form, gemini
+from . import ai, form, gemini, replay
 from .cases import text_of
 from .group import firm_key, split_firms
 from .models import Item
@@ -203,14 +204,38 @@ def table(results: dict[str, Result]) -> str:
     return "\n".join(out)
 
 
+def _summary(text: str) -> None:
+    """Podsumowanie przebiegu w Actions: same liczby, bez tytułów z internetu."""
+    if path := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(text)
+
+
+def check_judge(cfg: dict) -> int:
+    """Pomiar kontroli przed publikacją. 1 = coś prawdziwego by zniknęło albo Gemini nie na wszystko odpowiedziało."""
+    cfg["_backup"] = gemini.Gemini.build({**(cfg.get("fallback") or {}), "enabled": True, "max_requests_per_run": 60})
+    if cfg["_backup"] is None:
+        print("Brak GEMINI_API_KEY.")
+        return 2
+    r = replay.measure(replay.load(), cfg, requests.Session())
+    head = f"Kontrola: {cfg['_backup'].model}, drugi głos: {cfg.get('second') if ai.credentials() else 'brak kluczy Cloudflare'}"
+    print(head, replay.table(r), sep="\n\n")
+    for name, lines in (("Prawdziwe zdarzenia, które by zniknęły", r.lost), ("Zmienione albo błędne", r.lines), ("Wszystkie wpisy z 27.12", r.today)):
+        print(f"\n{name}:", *(lines or ["brak"]), sep="\n")
+    _summary(f"### Kontrola przed publikacją\n\n{head}\n\n{replay.table(r)}\n")
+    return int(bool(r.lost or r.silent))
+
+
 def main() -> int:
     p = argparse.ArgumentParser(prog="radar.evaluate", description="Trafność AI na wpisach ocenionych ręcznie")
     p.add_argument("-c", "--config", default=str(ROOT / "config.yaml"))
     p.add_argument("--model", default="", help="model Workers AI, np. @cf/meta/llama-3.3-70b-instruct-fp8-fast")
-    p.add_argument("--wzor", default="1", choices=[*PATTERNS, "oba"], help="2 = używany w radarze (radar/form.py), 1 = poprzedni")
+    p.add_argument("--wzor", default="1", choices=[*PATTERNS, "oba", "kontrola"], help="2 = używany w radarze (radar/form.py), 1 = poprzedni")
     a = p.parse_args()
     cfg = dict((yaml.safe_load(Path(a.config).read_text(encoding="utf-8")) or {}).get("ai") or {})
     cfg["enabled"] = True
+    if a.wzor == "kontrola":
+        return check_judge(cfg)
     if a.model:
         cfg["model"] = a.model
         cfg.pop("second", None)     # podany model mierzymy sam; bez niego cały układ z config.yaml
@@ -227,9 +252,7 @@ def main() -> int:
     for k, r in results.items():
         print(f"\nWzór {k}, pomyłki:" if r.wrong else f"\nWzór {k}: bez pomyłek.")
         print("\n".join(f"- {w}" for w in r.wrong))
-    if path := os.getenv("GITHUB_STEP_SUMMARY"):        # same liczby, bez tytułów z internetu
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(f"### Ocena AI\n\n{head}\n\n{table(results)}\n")
+    _summary(f"### Ocena AI\n\n{head}\n\n{table(results)}\n")
     return 0 if all(r.done == r.n for r in results.values()) else 1
 
 

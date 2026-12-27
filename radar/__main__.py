@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import compare, form, ratings
+from . import compare, form, judge, ratings
 from .ai import Hide, classify_items, hidden, needs, recheck_items, rejoin
 from .archive import Archive
 from .article import Reader, domains, openings, read_articles
@@ -160,7 +160,12 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     checked = recheck_items([i for i in store.sorted() if i.extra.get("ai")] + archived_news, ai_cfg, session)
     archive.add([i for i in checked if i.id not in store.items])
     if ai_cfg.get("enabled"):
-        rejoin(store.sorted(), [i for i in archived_news if i.extra.get("ai")])
+        past = [i for i in archived_news if i.extra.get("ai")]
+        rejoin(store.sorted(), past)
+        try:
+            judge.check(store.sorted(), past, ai_cfg, session)
+        except Exception as e:      # dodatek: nie może zatrzymać radaru
+            log.warning("AI: kontrola przed publikacją przerwana (%s)", type(e).__name__)
     hide = Hide.build(ai_cfg.get("hide", ["poradnik", "reklama"]) if ai_cfg.get("enabled") else [], store.sorted())
     # jakie dane wyciekły: początek artykułu z dozwolonych serwisów; zostaje tylko lista rodzajów, nigdy tekst
     try:

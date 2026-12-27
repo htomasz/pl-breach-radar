@@ -35,6 +35,11 @@ _DROP = {"sa", "spolka", "sp", "oo", "grupa", "group", "inc", "ltd", "com", "gov
 AGAIN = re.compile(r"\b(kolejn\w+|ponown\w+|zn[óo]w(u)?|drug(i|a|ie|iego)|nast[ęe]pn\w+|now(y|ego|ym) (cyber)?(atak|wyciek|incydent)\w*"
                    r"|inn(y|a|e|ego|ej|ym)|tym razem|nie tylko|again|another|second)\b", re.I)
 _NEW_WAY = re.compile(r"\bnow\w+ (sposób|sposob\w*|metod\w*)", re.I)        # „nowy sposób na wyłudzenie” to nie nowe zdarzenie
+# skradzione pieniądze albo kryptowaluty, a nie dane: „wyprowadzili środki”, „kryptowaluty skradziono”, „podejrzane wypłaty”
+_CASH = r"(środk|pieni[ęą]dz|kryptowalut|bitcoin|(mln|mld|milion\w*|miliard\w*|tys\w*\.?) (zł|euro|dolar|usd))"
+_GAP = r"(?:(?!\bdan(?:e|ych|ymi)\b)[^.?!]){0,40}"
+LOOT = re.compile(rf"\b(skradz|skradł|skradl|ukrad|wyprowadz|kradzież|kradzieży)\w*{_GAP}\b{_CASH}\w*"
+                  rf"|\b{_CASH}\w*{_GAP}\b(skradz|skradł|skradl|ukrad|wyprowadz)\w*|\bpodejrzan\w+ wypłat\w*", re.I)
 PENALTY = re.compile(r"\bkar(a|y|ę|ą|ami|om|ach)\b|\bukara|\bgrzywn|\bfined?\b", re.I)
 _EVENT = re.compile(r"atak|wyci[eę]k|wykrad|skradz|kradzie|włama|hake|haker|zhak|zhack|incyden|narusz|okup|ransom|breach|hack|dan(e|ych)\b", re.I)
 
@@ -324,6 +329,31 @@ class Cases:
         mine, theirs = kinds(title), case.victim_kinds
         return not mine & theirs and bool(mine & RARE_KINDS or mine and theirs)
 
+    def new_event(self, i: Item, case: Case, lead: str = "") -> bool:
+        """Czy znana firma ma drugie, inne zdarzenie, choć tytuł nie mówi „kolejny”: po wycieku danych ktoś ukradł jej pieniądze.
+        W pierwszych dwóch dniach to jeszcze ta sama fala doniesień."""
+        return (i.published_dt - case.first > SAME_WAVE and bool(LOOT.search(text_of(i, lead)))
+                and not any(x.id != i.id and LOOT.search(text_of(x)) for x in case.items))
+
+    def may_join(self, i: Item, case: Case) -> bool:
+        """Czy wpis bez nazwy ofiary może dołączyć do sprawy, którą wskazało AI (radar/judge.py). Obca nazwa w tytule przeszkadza,
+        chyba że inna nazwa z tytułu padła już w artykułach tej sprawy: „właściciel Przelewy24 i Nets” to Nexi."""
+        title, when = i.title[:300], i.published_dt
+        if not any(x.id != i.id and abs(when - x.published_dt) <= SAME_COUNT for x in case.items):
+            return False
+        if (AGAIN.search(_NEW_WAY.sub(" ", title)) and when - case.first > SAME_WAVE or PENALTY.search(title)
+                or kinds(title) - case.victim_kinds or self.other_victim(title, case) or self.new_event(i, case)):
+            return False
+        if self._elsewhere(i, case):
+            return False
+        if not self.foreign(title, [case]):
+            return True
+        theirs = {fold(w) for x in case.items if x.id != i.id for w in _WORD.findall(facts_of(x))}
+        names = _proper(title)
+        # „Kanadyjczyków” i „w Kanadzie”: ten sam początek słowa
+        met = [n for n in names if any(same_word(n, w) or len(n) >= 5 and n[:5] == w[:5] for w in theirs)]
+        return bool(met) and 2 * len(met) >= len(names)
+
     def rule(self, i: Item) -> list[Case] | None:
         """Dalszy ciąg bez pytania AI: tytuł wymienia tylko znane, bieżące sprawy. None = niech oceni AI."""
         t = i.title[:300]
@@ -331,7 +361,7 @@ class Cases:
             return None
         when = i.published_dt
         hits = self.named(t, when, ACTIVE)
-        if not hits or self.strangers(t, hits):
+        if not hits or self.strangers(t, hits) or any(self.new_event(i, c) for c in hits):
             return None
         # rodzaj danych, którego sprawa jeszcze nie ma: albo nowy fakt do zapisania, albo druga wpadka
         if {k for k, rx in EVIDENCE.items() if rx.search(text_of(i))} - {k for c in hits for k in c.kinds}:
@@ -372,6 +402,12 @@ class Cases:
              + bool((mine := self._special(text)) and mine & set().union(*map(self._special, theirs))))
         return bool((mine := offices(text)) and mine & set().union(*map(offices, theirs))), n, where
 
+    @staticmethod
+    def _elsewhere(i: Item, c: Case) -> bool:
+        """Wpis mówi o innym miejscu niż wszystkie artykuły sprawy: firmy „w Chinach” to nie sprawa z Włoch."""
+        where = places(facts_of(i))
+        return bool(where) and not where & {p for x in c.items if x.id != i.id for p in places(facts_of(x))}
+
     def _same_phrase(self, i: Item, c: Case) -> bool:
         """Rzadki zwrot z tytułu („zapisy rozmów”), który padł tylko w tej sprawie. Oba słowa muszą być niecodzienne: zwykłe to
         te, które powtarzają się w wielu sprawach radaru. Opis się nie liczy, bo powtarza zdania z innych komunikatów."""
@@ -395,7 +431,7 @@ class Cases:
                 continue
             office, n, where = self._shared(i, c, text)
             theirs = c.victim_kinds
-            if ((office or n >= 2 or self._same_phrase(i, c) or same_victim(title, theirs, where))
+            if ((office or n >= 2 or self._same_phrase(i, c) and not self._elsewhere(i, c) or same_victim(title, theirs, where))
                     and (not (new := places(title) - where) or where and new <= COUNTRIES) and kinds(text) <= theirs):
                 hits.append(c)
         # sprawa z nazwą wygrywa z osobnymi wpisami bez nazwy, które opisują to samo i same czekają na dołączenie

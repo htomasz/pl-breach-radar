@@ -4,6 +4,9 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Kontrola przed publikacją (`ai.judge`, na razie wyłączona, `radar/judge.py`): Gemini sprawdza świeże wpisy bez nazwy firmy i „niepewne”: czy to konkretne zdarzenie i czy nie znana sprawa. Wpis znika dopiero po dwóch głosach na „nie”, a bez odpowiedzi zostaje jako „niepewne”. Actions → ocena AI → „kontrola” mierzy to na 85 newsach z 25–27.12.
+- Nowe zdarzenie znanej firmy nie chowa się pod starą sprawą, gdy po wycieku danych ktoś ukradł jej pieniądze albo kryptowaluty (Coinbase). Kradzież pieniędzy nie jest już opisywana jako wyciek danych.
+- Rzadki zwrot z tytułu nie łączy wpisów o różnych miejscach („w Chinach” i Włochy).
 - Poradnik mówi, czego nie blokuje zastrzeżenie PESEL: ubezpieczyciel OC może je sprawdzić, ale nie musi. Doszło, jak włączyć powiadomienia UFG o polisach na swoje dane i co zrobić z obcą polisą.
 - Tekst o lukach w zastrzeżeniu PESEL („Zastrzegł PESEL, a oszuści i tak…”) nie jest już wyciekiem. „Firma radzi zastrzec PESEL” dalej ocenia AI.
 - „W Wigilię”, „w Boże Narodzenie” w tytule to data, a nie obca nazwa, więc taki wpis dołącza do swojej sprawy.
