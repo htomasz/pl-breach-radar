@@ -148,6 +148,31 @@
   "first_seen": "2026-12-27T18:00:27+00:00"
  },
  {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Wyciekł kod źródłowy systemu Windows 3.1",
+  "url": "https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/",
+  "published": "2026-12-27T16:58:30+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Windows 3.1 source code leaked",
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "995d396526e76920",
+  "first_seen": "2026-12-27T22:08:25+00:00"
+ },
+ {
   "source": "onet",
   "source_name": "Wiadomości Onet",
   "title": "Cyberatak w Krakowie. Urząd Miasta wydał nowy apel do mieszkańców",
