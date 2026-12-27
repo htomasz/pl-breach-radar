@@ -1,5 +1,94 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na właściciela Przelewy24 i Nets. Wyciekły dane kart płatniczych",
+  "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1mdENKZEk3YXk4N01JV3pGRjBuZ01oSXFUUUl3MDFlQ1hCNHF1SUMxSTg5bEJXbVdLZVkzMmlMRGh4cVlNdk8zUWpZSDhCZnFSbGZxdmxlSkJtSWlSbWNBX0ZPT2VyREtqRTNjaUVxTGlDX3hQWUVFYUYwenViUQ?oc=5",
+  "published": "2026-12-27T11:46:58+00:00",
+  "summary": "via skandynawiainfo.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "d19d96115015998b"
+    ]
+   }
+  },
+  "id": "d19d96115015998b",
+  "first_seen": "2026-12-27T12:06:54+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Zhakowali Rosjanom choinkę. Ukraińskie drzewko w centrum Petersburga",
+  "url": "https://cyberdefence24.pl/armia-i-sluzby/wojna-w-ukrainie/zhakowali-rosjanom-choinke-ukrainskie-drzewko-w-centrum-petersburga",
+  "published": "2026-12-27T11:21:47+00:00",
+  "summary": "W centrum Petersburga tuż przed Świętami Bożego Narodzenia rozbłysła 20-metrowa choinka w barwach niebiesko-żółtych. Zamiast symbolu „Wielkiej Rosji” pojawiła się „Wielka Ukraina”.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "cb5d646b2a99ad84"
+    ],
+    "unsure": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "cb5d646b2a99ad84",
+  "first_seen": "2026-12-27T12:06:47+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Giełda Coinbase zhakowana. Kryptowaluty skradziono w Boże Narodzenie",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/gielda-coinbase-zhakowana-skradziono-kryptowaluty-w-boze-narodzenie",
+  "published": "2026-12-27T11:13:05+00:00",
+  "summary": "W Boże Narodzenie z giełdy Coinbase skradziono kryptowaluty o równowartości ok. 80 milionów dolarów. Sprawcy wykorzystali podatność na platformie związaną z przetwarzaniem wpłat. Giełda zapewnia, że nie doszło do naruszenia środków klientów; skradzione pieniądze miały pochodzić ze środków firmowych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Coinbase",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "68475becf90b76bd"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "26553d8c1320397e",
+  "first_seen": "2026-12-27T12:06:47+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Zhakowano strony polskich parafii. Dostawca usług uspokaja",
