@@ -2,6 +2,62 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciekły nawet kody CVV. Właściciel Przelewy24 potwierdził cyberatak",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPU19VQ1l1MjBacndBbE9vTUt0NFRkenAtTnlXOTlXRVpvbEkteHJTSGFhakI1bzZkM0tDTDlXMTVpM0RwblFHbEdBbVdWQWxSeEg1aHozN0xVNVM0UnFJb1E5RTRrc0hMN2F3QUh4YU5iLVJvWUZkMzE1bFR6UmxRSkh6VE9hR3hJX0FoSnBIeEI3a01vcFFQazl5MV9RV1k4UjJxWmtqTVhFWFh3RVJVaml3?oc=5",
+  "published": "2026-12-27T06:01:30+00:00",
+  "summary": "via ITHardware",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "8e0966d8e7b61380",
+  "first_seen": "2026-12-27T06:07:29+00:00"
+ },
+ {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "Wyciekły nawet kody CVV. Właściciel Przelewy24 potwierdził cyberatak",
+  "url": "https://ithardware.pl/aktualnosci/nexi_cyberatak_wyciek_danych_kart_przelewy24-57613.html",
+  "published": "2026-12-27T06:01:30+00:00",
+  "summary": "Grupa Nexi, jeden z największych europejskich dostawców usług płatniczych, padła ofiarą cyberataku. Cyberprzestępcy uzyskali dostęp do danych dotyczących transakcji oraz kart płatniczych, a w części przypadków również kodów CVV.... Pełna wersja strony https://ithardware.pl/aktualnosci/nexi_cyberatak_wyciek_danych_kart_przelewy24-57613.html",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "382058927eb5e045",
+  "first_seen": "2026-12-27T06:10:00+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Iberia potwierdza wyciek danych, numery biletów i trasy ujawnione",
   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRzFvWFFBXzljdjdSVlItc3dDeDFXTmxpQVlOT3BCRWJ2RlJ6TTVDazBhRkxueUo4NzRHZXhLX1NuT00zRE9ocVVyNmpCQ0JiT2drQl9GanFCbkZZUkdkbHNJb0owTmI1WmpFNGVjMXBWTjRuZ0FEY0hsVDZFMjcyMWRZRkZFR3dPQUd2bGJ0VEUtemM?oc=5",
   "published": "2026-12-26T19:22:15+00:00",
