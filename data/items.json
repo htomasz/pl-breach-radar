@@ -1,5 +1,66 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Zhakowano strony polskich parafii. Dostawca usług uspokaja",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/zhakowano-strony-polskich-parafii-dostawca-uslug-uspokaja",
+  "published": "2026-12-27T10:18:55+00:00",
+  "summary": "W Wigilię doszło do zhakowania stron internetowych kilkudziesięciu polskich parafii. Sprawca miał wykraść dane i zażądać okupu. Dostawca usług hostingowych uspokaja, że nie doszło do wycieku poufnych danych duchownych i wiernych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "af830bf094731f8c",
+  "first_seen": "2026-12-27T10:21:50+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Hakerzy uderzyli w sektor finansowy. Ponad 50 firm na celowniku",
+  "url": "https://tvn24.pl/biznes/tech/cyberataki-w-chinach-hakerzy-zaatakowali-ponad-50-firm-platniczych-z-uzyciem-ai-st9406575",
+  "published": "2026-12-27T09:07:46+00:00",
+  "summary": "Hakerzy wykorzystujący sztuczną inteligencję włamali się na rachunki rozliczeniowe ponad 50 firm świadczących usługi płatnicze w Chinach - donosi Reuters, powołując się na chiński portal finansowy Caixin. Jedna z firm straciła kilka milionów juanów (równowartość kilkuset tysięcy dolarów).",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "0f7fcabac9e75b73"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "0f7fcabac9e75b73",
+  "first_seen": "2026-12-27T10:22:07+00:00"
+ },
+ {
   "source": "ithardware",
   "source_name": "ITHardware",
   "title": "Rząd chce zlikwidować departament od hakerów. Akurat teraz wpadł na ten pomysł",
@@ -10,17 +71,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "atak",
-    "cat": "incydent",
-    "firm": "Ministerstwo Sprawiedliwości",
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
     "date": null,
-    "attack": "wlamanie",
+    "attack": "inne",
     "data": [],
-    "by": "ai",
-    "cases": [
-     "a98f99fffc8d25b8"
-    ],
-    "unsure": true
+    "by": "reczna"
    }
   },
   "id": "a98f99fffc8d25b8",
