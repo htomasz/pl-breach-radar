@@ -1,5 +1,35 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na Mistral AI. Zagrożone dane użytkowników",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-mistral-ai-zagrozone-dane-uzytkownikow",
+  "published": "2026-12-28T12:25:01+00:00",
+  "summary": "Francuska firma Mistral AI potwierdziła incydent cyberbezpieczeństwa, który objął część jej infrastruktury chmurowej. Doszło do kradzieży systemowych danych uwierzytelniających. Zagrożone mogły być również kody źródłowe, pliki oraz historie sesji użytkowników.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Mistral AI",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b75ee7c37844613e"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "b75ee7c37844613e",
+  "first_seen": "2026-12-28T12:28:23+00:00"
+ },
+ {
   "source": "zero",
   "source_name": "Zero.pl",
   "title": "Cyberatak na Urząd Miasta Krakowa. Magistrat odcięty od internetu, utrudnienia dla mieszkańców",
@@ -639,6 +669,32 @@
   },
   "id": "44fcf015a38f5aa3",
   "first_seen": "2026-12-28T09:07:31+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Chyba największy cyberatak na Kraków ever. \"Większość elektronicznych usług magistratu pozostaje niedostępna\"",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdFRIOFVLSTZaQUxUOW9OWGJsVWY2cmc1dVZMZXJ3YVNsNDQ1bkVYSzViRGZ4SlRlMU14d1lWYnlJS3diOUVMSEN0QUdSb2tNSGRpOHNGR3VVd3NJcm5EdkcyS2FSSUVBUWl1XzA4OFNnMGMxUlAwTVlteWZpQ0tJZDc0ai11MVg1MHFSOW5BTWotTjZSYzNSMHpPVUtNVE9kaEdtLUZiS1k4enRnUGVDLUU4NTFNNDBfcXRBN3FkR3hBb0Fm?oc=5",
+  "published": "2026-12-28T08:15:00+00:00",
+  "summary": "via Sekurak",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "f8c2718a54bd28cc",
+  "first_seen": "2026-12-28T12:28:31+00:00"
  },
  {
   "source": "googlenews",
