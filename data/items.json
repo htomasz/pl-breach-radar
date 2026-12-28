@@ -12,15 +12,14 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Schronisko PTTK Murowaniec",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "b4239471535c45c6"
-    ],
-    "checked": true
+     "987f34b45a1a3a0c"
+    ]
    }
   },
   "id": "b4239471535c45c6",
@@ -317,7 +316,7 @@
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "987f34b45a1a3a0c"
     ]
