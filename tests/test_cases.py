@@ -541,3 +541,46 @@ def test_nameless_headline_is_not_a_highlight_of_the_week(tmp_path):
     _day(tmp_path, [_headline(LOUD), _i("Hakerzy okradli znaną sieć sklepów", typ="wyciek")])
     html = (tmp_path / "weekly.html").read_text(encoding="utf-8")
     assert "Hakerzy okradli" in html and "Potężny" not in html and "<b>2</b> wpisów" in html
+
+
+# ── skrócona nazwa ofiary ──
+
+HUT = _i("Wyciek danych ze Schroniska Murowaniec", 0.2, typ="wyciek", firm="Schronisko PTTK Murowaniec")
+
+
+@pytest.mark.parametrize("title,sure", [
+    ("Schronisko Murowaniec: mogło dojść do wycieku danych osobowych jego gości. Załoga schroniska apeluje", True),
+    ("Wyciek danych w PTTK Murowaniec", True),
+    ("Murowaniec ostrzega gości po wycieku danych", False),                                # samo słowo: „prawdopodobnie”
+])
+def test_shortened_name_finds_its_case(title, sure):
+    got = ai.by_rule(_i(title), Cases([HUT]))
+    assert got["cases"] == [HUT.id] and bool(got.get("prob")) is not sure and got["firm"] == ("Schronisko PTTK Murowaniec" if sure else None)
+
+
+@pytest.mark.parametrize("title,days", [
+    ("Wyciek danych w Schronisku PTTK Samotnia", 0), ("Wyciek danych w Schronisku PTTK", 0), ("Hotel Murowaniec: wyciek danych gości", 0),
+    ("Medora i Schronisko Murowaniec: wyciek danych", 0), ("Schronisko Murowaniec: kolejny wyciek danych", -5),
+    ("Zarząd Medory apeluje po wycieku danych. Załoga schroniska apeluje", 0),
+])
+def test_shortened_name_does_not_hide_another_event(title, days):
+    assert ai.by_rule(_i(title, days), Cases([HUT])) is None
+
+
+@pytest.mark.parametrize("firm,title", [
+    ("KFC Japan", "Wyciek danych w Japan Airlines"), ("Szpital MSWiA w Złocieńcu", "Wyciek danych w Szpitalu Powiatowym w Złocieńcu"),
+    ("Mazowiecki Szpital Wojewódzki", "Wyciek danych w Szpitalu Wojewódzkim"), ("Bank Medora", "Wyciek danych w Medora Travel"),
+])
+def test_name_is_not_shortened_to_a_place_or_a_common_word(firm, title):
+    assert ai.by_rule(_i(title), Cases([_i(f"{firm} ofiarą hakerów", 0.2, typ="wyciek", firm=firm)])) is None
+
+
+def test_word_shared_by_two_victims_is_not_enough():
+    other = _i("Fundacja Murowaniec ofiarą hakerów", 0.3, typ="atak", firm="Fundacja Murowaniec")
+    assert Cases([HUT, other]).same_name(_i("Murowaniec ostrzega po wycieku danych")) is None
+
+
+def test_stored_item_with_a_shortened_name_joins_later():
+    it = _i("Schronisko Murowaniec: mogło dojść do wycieku danych osobowych jego gości. Załoga schroniska apeluje", typ="dalej", checked=True)
+    assert ai.rejoin([HUT, it], []) == [it]
+    assert it.extra["ai"]["cases"] == [HUT.id] and it.extra["ai"]["firm"] == "Schronisko PTTK Murowaniec" and "prob" not in it.extra["ai"]

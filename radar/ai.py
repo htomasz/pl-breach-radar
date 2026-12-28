@@ -646,13 +646,14 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
                        for x in case.items)):
             continue            # kara albo ręczna ocena
         del cases.all[key]
-        found = cases.same_owner(root) if case.forms else cases.same_story(root)
+        sure = None if case.forms else cases.rule(root)         # tytuł sam wymienia ofiarę
+        found = sure[0] if sure and len(sure) == 1 else cases.same_owner(root) if case.forms else cases.same_story(root)
         if not found or any(not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
             cases.all[key] = case
             continue
         for x in case.items:
             old = x.extra["ai"]
-            x.extra["ai"] = {**_follow(x, [found], list(old.get("data") or []), old["by"], prob=True),
+            x.extra["ai"] = {**_follow(x, [found], list(old.get("data") or []), old["by"], prob=x is not root or not sure or len(sure) > 1),
                              **{k: old[k] for k in ("people", "unsure") if k in old}}
             found.add(x)
             changed.append(x)

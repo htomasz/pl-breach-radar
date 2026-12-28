@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Wpis ze skróconą nazwą firmy trafia do jej sprawy: „Schronisko Murowaniec” to „Schronisko PTTK Murowaniec”. Inne schronisko PTTK, „Hotel Murowaniec” i „kolejny wyciek” po kilku dniach zostają osobno. „Załoga schroniska apeluje” nie jest już brana za nazwę obcej firmy. Zapisane wpisy przechodzą same.
 - Wpis z Google News bez nazwy firmy i bez znanej sprawy (sam tytuł) nie stoi już jako osobny nowy wyciek: jest w zwiniętym wierszu „bez nazwy firmy” na końcu swojego dnia, a nie w wyróżnionych wpisach tygodnia. Gdy radar rozpozna firmę albo sprawę, wpis wraca na swoje miejsce. Szukanie i filtry nadal go znajdują.
 - Poradnik i przegląd największych ataków, które AI oceniła na „nie”, nie wracają na stronę przez słowa z tytułu („skąd masz wiedzieć, że Twój sklep został zhakowany?”). „Wyciekły dane klientów. Jak sprawdzić, czy moje?” dalej zostaje.
 - „Wyciekły kody CVV. Co z klientami Przelewy24?” trafia do sprawy Nexi, gdy jej artykuły mówią, że Nexi jest właścicielem tej marki. Podobnie „gigant płatności”, gdy skrót z tytułu (CVV) i branża pasują tylko do jednej głośnej sprawy. Radar przenosi tak też sprawę założoną wcześniej na markę, razem z jej wpisami. „Cyberatak na Przelewy24” zostaje osobno.

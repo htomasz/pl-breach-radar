@@ -142,6 +142,27 @@ def _name_words(name: str) -> tuple[str, ...]:
     return tuple([w for w in words if len(w) >= 3] or words)
 
 
+# czym jest ofiara; takie słowo i skrót bywają w tytule pominięte: „Schronisko PTTK Murowaniec” → „Schronisko Murowaniec”
+_SORT = {stem(fold(w)) for w in (
+    "schronisko", "hotel", "pensjonat", "ośrodek", "szpital", "klinika", "przychodnia", "apteka", "bank", "urząd", "gmina", "starostwo",
+    "szkoła", "przedszkole", "liceum", "uczelnia", "uniwersytet", "politechnika", "sąd", "sklep", "firma", "spółka", "fundacja",
+    "stowarzyszenie", "muzeum", "teatr", "biblioteka", "restauracja", "kancelaria", "wydawnictwo", "portal", "serwis", "klub", "parafia")}
+_ADJECTIVE = re.compile(r"(sk|ck|dzk|ow|n)(i|a|e|y|iego|iej|im|ego|ej|ym)$")        # „Wojewódzki”, „Miejska”: ma je wiele ofiar
+
+
+@lru_cache(maxsize=4096)
+def _core(name: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """(charakterystyczne słowa nazwy, reszta: rodzaj ofiary i skrót). Pusto, gdy nazwy nie wolno skracać: nie ma rodzaju ofiary
+    („KFC Japan”) albo bez reszty zostaje miejsce lub przymiotnik („Szpital MSWiA w Złocieńcu”, „Szpital Wojewódzki”)."""
+    words = [w for w in _WORD.findall(name) if len(w) > 1 and fold(w) not in _DROP]
+    rest = [fold(w) for w in words if stem(fold(w)) in _SORT or w.isupper() and len(w) <= 5]
+    core = [f for w in words if (f := fold(w)) not in rest]
+    if (not core or not any(stem(f) in _SORT for f in rest) or re.search(r"\b(w|we|na|im)\b", name) or places(name)
+            or any(len(f) < 5 or f[0].isdigit() or _ADJECTIVE.search(f) or _COMMON.match(f) or stem(f) in _plain() for f in core)):
+        return (), ()
+    return tuple(core), tuple(rest)
+
+
 def _capitals(text: str) -> list[tuple[str, bool, bool]]:
     """(słowo, które może być nazwą; czy to tylko wielka litera na początku zdania; czy z adresu .gov.pl). Nazwą może być słowo z wielką literą
     w dowolnym miejscu (eToro), z cyfrą na początku (1Password) i główna część domeny (faktura.pl → faktura)."""
@@ -157,6 +178,7 @@ def _capitals(text: str) -> list[tuple[str, bool, bool]]:
     return out
 
 
+_STAFF = re.compile(r"(?:^|[.!?:–—|-]\s+)([^\W\d_]+)\s+([a-ząćęłńóśźż]+)")
 _RUN = re.compile(r"(?:\b[^\W\d_a-ząćęłńóśźż]\w+(?:\s+|\b)){3,}")      # co najmniej trzy słowa z wielkiej litery obok siebie
 
 
@@ -281,7 +303,30 @@ class Cases:
             # „Faktury z wycieku” to nie Faktura.pl: nazwa będąca zwykłym słowem nie liczy się na początku zdania
             if len(words) > 1 or words[0] not in self.common or not hit[0][1] or hit[0][0].isupper():
                 return True
+        return self._short(case, caps, True)
+
+    def _short(self, case: Case, caps: list[tuple[str, bool, bool]], sort: bool) -> bool:
+        """Czy w tekście jest skrócona nazwa: wszystkie jej charakterystyczne słowa, których nie ma w nazwie żadnej innej ofiary.
+        sort: razem z rodzajem ofiary albo skrótem („Schronisko Murowaniec”, a nie samo „Murowaniec”)."""
+        for form in case.forms:
+            core, rest = _core(form)
+            if not core or any(f in self.common for f in core):
+                continue
+            seen = {fold(w) for w, *_ in caps}
+            if (all(any(same_word(n, f) for f in seen) for n in core) and (not sort or any(same_word(n, f) for n in rest for f in seen))
+                    and not any(same_word(n, w) for c in self.all.values() for f in c.forms if firm_key(f) != firm_key(form)
+                                and not set(core) <= set(_name_words(f)) for n in core for w in _name_words(f))):
+                return True
         return False
+
+    def same_name(self, i: Item) -> Case | None:
+        """Samo charakterystyczne słowo nazwy: „Murowaniec ostrzega gości” to „Schronisko PTTK Murowaniec”, ale „Hotel Murowaniec” nie."""
+        title = i.title[:300]
+        if not _EVENT.search(title):
+            return None
+        caps, sorts = _capitals(title), {s for w in _WORD.findall(title) if (s := stem(fold(w))) in _SORT}
+        hits = [c for c in self.all.values() if self._short(c, caps, False) and sorts <= {stem(w) for f in c.forms for w in _name_words(f)}]
+        return hits[0] if len(hits) == 1 and not self.foreign(title, hits) and self.may_join(i, hits[0]) else None
 
     def named(self, text: str, when: datetime, within: timedelta = REMEMBER) -> list[Case]:
         """Sprawy, których firma jest w tekście; najwyżej jedna (najnowsza) na firmę."""
@@ -319,10 +364,13 @@ class Cases:
         mine = {n for c in known for f in c.forms for n in (*_name_words(f), fold(f))}
         plain = _plain()
         domains = {fold(title[a:b]) for *_, a, b, _ in _domains(title)}
+        # „Załoga schroniska apeluje”: pierwsze słowo zdania opisuje ofiarę, której rodzaj stoi zaraz po nim małą literą
+        sorts = {n for n in mine if stem(n) in _SORT}
+        staff = {fold(m[1]) for m in _STAFF.finditer(title) if any(same_word(n, fold(m[2])) for n in sorts)}
         for w, start, _ in _capitals(title):
             f = fold(w)
             # „Drastyczny wzrost…”: zwykłe słowo na początku zdania, z listy albo znane w innej odmianie
-            if start and f not in victims and (stem(f) in self.stems or f in STARTS or _PLAIN_FORM.search(w.lower())):
+            if start and f not in victims and (stem(f) in self.stems or f in STARTS or f in staff or _PLAIN_FORM.search(w.lower())):
                 continue
             if f in ok or w.isdigit() or len(f) < 3 or (f in self.common and f not in domains) or stem(f) in plain or _COMMON.match(f):
                 continue
@@ -509,7 +557,7 @@ class Cases:
 
     def same_story(self, i: Item) -> Case | None:
         """Wszystkie reguły dla wpisu bez nazwy ofiary; wynik to zawsze „prawdopodobnie”."""
-        return self.same_count(i) or self.same_traits(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i)
+        return self.same_count(i) or self.same_traits(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i) or self.same_name(i)
 
     # ── podpowiedzi dla AI ──
 
