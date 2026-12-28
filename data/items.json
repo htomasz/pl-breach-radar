@@ -2,6 +2,170 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Cyberatak na Nexi, właściciela Przelewy24. Wyciekły dane kart i kody CVV",
+  "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5kbHhhUHBwVUVkbFdQVGRwUjlCTlhJQ252ZmlyU1FSRzVDbEpqN3ozd3pFcUdFS1YzOTl1a2NyUVhDYmQ3WHZOcXRkOFoySzZsb3k5eA?oc=5",
+  "published": "2026-12-28T07:42:49+00:00",
+  "summary": "via Nasza Polska",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "054380352ef9467e",
+  "first_seen": "2026-12-28T08:08:07+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na właściciela Przelewy24. Wyciek kodów CVV i danych kart",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONGxqR2ZaaWZ5ZVZzZGtNR0lFbnZRSURIbTZwNzhPM1NaSjdzS08wTmhidDlKQjFfOEQyRjhhaV9veURlWVlKcVJtSmFocFpsX2dLN0w4a25IQXNOdVN3cGhJdWpYd1FsQlFkcGxEdzNaRDBYMWJNd01vcEw3QmRZV2N2UG84b2thb0MwblBDQllENk9PdFhkNW82QXFOc0J2U0QtVU9NWHhSOE0xdER5WjFR?oc=5",
+  "published": "2026-12-28T07:18:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "d46875c488a94548",
+  "first_seen": "2026-12-28T08:08:07+00:00"
+ },
+ {
+  "source": "itwiz",
+  "source_name": "ITwiz",
+  "title": "Największe cyberataki w Polsce w drugiej połowie 2026 roku. Wyciekły dane milionów osób",
+  "url": "https://itwiz.pl/najwieksze-cyberataki-w-polsce-w-drugiej-polowie-2026-roku-wyciekly-dane-milionow-osob/",
+  "published": "2026-12-28T07:16:37+00:00",
+  "summary": "Kradzież danych medycznych milionów pacjentów, wycieki informacji finansowych, włamania do systemów administracji publicznej i ataki na infrastrukturę krytyczną. W drugiej połowie 2026 roku cyberprzestępcy uderzali w polskie firmy i instytucje, a konsekwencje incydentów odczuwali nie tylko bezpośrednio poszkodowani. Zagrożone były dane osobowe, pieniądze, dostęp do usług, a także ciągłość działan…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "d3226f744411aef2",
+  "first_seen": "2026-12-28T08:08:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerski na polskiego operatora płatności. Wyciekły dane",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPQm1XODl1VGh1dmF6TU5DUGE2dHN6eEZkeldiZ0tMV245MWhDczh6RjRzSWwyaVlneExzbjBEZVMtMnJacEtSelk5M3ZSWXRCVWVxOHE4blFFMHRjNDZBc0E4c3BvY29FbVNVZEZldDRpZm9jM1BMeGlKWVFzbm5tUWhRbWlKODlFQ0pRUjc3dXNPRm9XUUhQX09uOWc0T2RvaDVsUkdqM0RUeEJhaFdJcUtXTU12TUZDc0drZDg0WkVkMW1h?oc=5",
+  "published": "2026-12-28T07:09:00+00:00",
+  "summary": "via Newsmax Polska",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ],
+    "by": "ai",
+    "cases": [
+     "ed39710e21ccfc29"
+    ]
+   }
+  },
+  "id": "66a7dbd7b8d80840",
+  "first_seen": "2026-12-28T08:08:07+00:00"
+ },
+ {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Atak hakerski na polskiego operatora płatności. Wyciekły dane",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/90072/cyberatak-wyciek-danych-hakerzy-zdobyli-dane-klientow-i-partnerow-paymove/news",
+  "published": "2026-12-28T07:09:00+00:00",
+  "summary": "Tym razem hakerzy wzięli na cel firmę Paymove - operatora płatności. To kolejny z serii cyberataków na polskie firmy i instytucje. Przestępcom udało się zdobyć dane klientów i partnerów firmy, w tym adresy e-mail, numery rejestracyjne pojazdów i informacje o transakcjach, które mogą zostać wykorzystane przez oszustów do wyłudzania pieniędzy. The post Atak hakerski na polskiego operatora płatności…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ],
+    "by": "ai",
+    "cases": [
+     "ed39710e21ccfc29"
+    ]
+   }
+  },
+  "id": "302c8e195efdf05f",
+  "first_seen": "2026-12-28T08:08:28+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Urząd odłączony od internetu po cyberataku. Apel o ograniczenie wizyt",
+  "url": "https://tvn24.pl/krakow/krakow-cyberatak-na-ratusz-urzednicy-informuja-i-apeluja-st9407347",
+  "published": "2026-12-28T07:02:21+00:00",
+  "summary": "Po cyberataku na krakowski magistrat.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "dbdaad5a6c829834",
+  "first_seen": "2026-12-28T08:08:17+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Przelewy24 a wyciek danych w grupie Nexi. Jest stanowisko w sprawie polskich klientów",
   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNjJvUUNlSm1ISmFNRDUxTHBEM0tYY0t6YVpjRUdoOWNyVjFrQW1QenBSMWMwbmdZS1Zzel9ZY1ZFQ1hTelZoZ1hWazRwSHpzSDlCX2pxNEprVmJITnltcTJmd045SUhTUDBFaUFZOENXdHZ6UnZ2WHljcWV4U2JuSVdqWFIyUWVCZVZadFFuRXdSVlI1cUwzTzJwcTJpenhrazlOTUtSNzJvQWw5emVhS2RVbzExR0RIaVVTcTUwTVQ?oc=5",
   "published": "2026-12-28T06:44:38+00:00",
