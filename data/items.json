@@ -1,5 +1,58 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Przelewy24 a wyciek danych w grupie Nexi. Jest stanowisko w sprawie polskich klientów",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNjJvUUNlSm1ISmFNRDUxTHBEM0tYY0t6YVpjRUdoOWNyVjFrQW1QenBSMWMwbmdZS1Zzel9ZY1ZFQ1hTelZoZ1hWazRwSHpzSDlCX2pxNEprVmJITnltcTJmd045SUhTUDBFaUFZOENXdHZ6UnZ2WHljcWV4U2JuSVdqWFIyUWVCZVZadFFuRXdSVlI1cUwzTzJwcTJpenhrazlOTUtSNzJvQWw5emVhS2RVbzExR0RIaVVTcTUwTVQ?oc=5",
+  "published": "2026-12-28T06:44:38+00:00",
+  "summary": "via Faktura.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "844092614818a084",
+  "first_seen": "2026-12-28T07:08:30+00:00"
+ },
+ {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Cyberatak sparaliżował krakowski magistrat. Jest apel do mieszkańców",
+  "url": "https://biznes.interia.pl/gospodarka/news-cyberatak-na-ratusz-w-krakowie-wystosowano-apel-do-mieszkanc,nId,23593349",
+  "published": "2026-12-28T06:38:16+00:00",
+  "summary": "Krakowski ratusz walczy ze skutkami poważnego incydentu cyberbezpieczeństwa. Magistrat opublikował komunikat, w którym informuje o podjętych działaniach. Wystosowano także apel o maksymalne ograniczenie wizyt w urzędzie.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "8865c5d5db64436d",
+  "first_seen": "2026-12-28T07:08:58+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Zhakowano polskiego operatora płatności. Wyciekły dane klientów",
