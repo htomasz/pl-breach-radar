@@ -1,5 +1,32 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Pyszne.pl ostrzega klientów. Doszło do wycieku danych",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOLVNkQW9TTlZHLTN0VXByQ1hCS0NmRkgtTUJCYVJTSThOeU8zekU2MjJ2NGZwOGR3REx6ckNXc0xBODA3eXduRXNuRE9SN3BVWXQ4QnRzMUlqZVZkY3h1aUFUUlVWLV94cl9jakdCam1fQ0dCdHNxMjVWWGJNaWxuQ1YzLXJjaE54M3UwU0ctenVNOUljWjR6QUtLTDdDR0VJV3c?oc=5",
+  "published": "2026-12-28T12:10:00+00:00",
+  "summary": "via DlaHandlu.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "421ac216d240b523"
+    ],
+    "checked": true
+   }
+  },
+  "id": "1b2e7dbf4551bfdc",
+  "first_seen": "2026-12-28T12:16:53+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Cyberatak na Vodafone. Dane bankowe klientów zagrożone",
@@ -204,14 +231,15 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": "Przelewy24",
+    "firm": null,
     "date": null,
     "attack": "wyciek",
     "data": [],
     "by": "regula",
     "cases": [
-     "b56ac8d76afa6bab"
-    ]
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
    }
   },
   "id": "dc3d3eb8f6d02c71",
@@ -251,7 +279,7 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -261,9 +289,9 @@
     ],
     "by": "ai",
     "cases": [
-     "9477c3820233e32c"
+     "cb3166a98eb284e1"
     ],
-    "checked": true
+    "prob": true
    }
   },
   "id": "9477c3820233e32c",
@@ -282,14 +310,15 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": "Przelewy24",
+    "firm": null,
     "date": null,
     "attack": "wyciek",
     "data": [],
     "by": "regula",
     "cases": [
-     "b56ac8d76afa6bab"
-    ]
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
    }
   },
   "id": "52248b51ae5665ba",
@@ -622,9 +651,9 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Przelewy24",
+    "firm": null,
     "date": null,
     "attack": "wyciek",
     "data": [
@@ -632,8 +661,9 @@
     ],
     "by": "ai",
     "cases": [
-     "b56ac8d76afa6bab"
-    ]
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
    }
   },
   "id": "b56ac8d76afa6bab",
