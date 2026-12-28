@@ -1,4 +1,5 @@
 { 
+ "d2e1a397d2f076fb": {"typ": "dalej", "sprawy": ["cb3166a98eb284e1"], "firma": "Nexi", "tytul": "Potężny wyciek danych finansowych. Dane setek tysięcy kart płatniczych trafiły do sieci!"},
  "1b489e07c50c8277": {"typ": "wyciek", "sprawy": ["1b489e07c50c8277"], "firma": "KFC Japan", "tytul": "Włamanie do KFC Japan ujawniło aż 17,45 mln kont aplikacji"},
  "519ade7da876e971": {"typ": "dalej", "sprawy": ["cb3166a98eb284e1"], "firma": "Nexi", "tytul": "Cyberatak na właściciela Przelewy24. Wyciekły dane kart, a czasem także kody CVV. Czy polscy klienci mają powody do obaw?"},
  "28c08c9a2bd52302": {"typ": "wyciek", "sprawy": ["28c08c9a2bd52302"], "firma": "Vodafone", "tytul": "Kolejny wyciek danych. Przyznał się do niego brytyjski gigant telekomunikacyjny"},
