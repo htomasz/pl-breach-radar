@@ -35,6 +35,12 @@
    "v": 3,
    "region": "pl"
   },
+  "ansible": {
+   "name": "Ansible",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "arimr": {
    "name": "ARiMR",
    "sector": "administracja",
@@ -451,6 +457,12 @@
   "medyc": {
    "name": "Medyc",
    "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "ministerstwo kultur i dziedzictw narodowego": {
+   "name": "Ministerstwo Kultury i Dziedzictwa Narodowego",
+   "sector": "administracja",
    "region": "pl",
    "v": 3
   },

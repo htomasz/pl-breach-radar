@@ -1,5 +1,67 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciekły dane pracowników i kontrahentów Instytutu Łączności",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciekly-dane-pracownikow-i-kontrahentow-instytutu-lacznosci",
+  "published": "2026-12-28T18:53:45+00:00",
+  "summary": "Doszło do wycieku danych m.in. pracowników i kontrahentów Instytut Łączności – Państwowego Instytutu Badawczego, nadzorowanego przez ministra cyfryzacji. Sprawca cyberataku na dostawcę usług instytucji zaszyfrował bazę danych. Incydent miał miejsce we wrześniu, zaś komunikat opublikowano pod koniec grudnia.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto"
+    ]
+   }
+  },
+  "id": "07a7ba760788bde4",
+  "first_seen": "2026-12-28T19:08:26+00:00"
+ },
+ {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "PESEL-e i numery rachunków bankowych. Znamy szczegóły cyberataku na ministerstwo kultury",
+  "url": "https://zero.pl/news/cyberatak-na-ministerstwo-kultury-dane-z-ponad-24-tys-kont-mogly-wyciec?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-28T18:42:27+00:00",
+  "summary": "Numery PESEL, dane dokumentów tożsamości i numery rachunków bankowych – między innymi takie informacje mogły trafić w niepowołane ręce w wyniku październikowego cyberataku na system Ministerstwa Kultury i Dziedzictwa Narodowego. W chwili ataku zarejestrowane w nim były 24 382 konta. Resort wciąż nie jest w stanie określić, ilu osób rzeczywiście dotyczyło naruszenie.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Ministerstwo Kultury i Dziedzictwa Narodowego",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod",
+     "konto"
+    ],
+    "by": "ai",
+    "cases": [
+     "1e87bddb67655823"
+    ]
+   }
+  },
+  "id": "1e87bddb67655823",
+  "first_seen": "2026-12-28T19:09:09+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Schronisko Murowaniec: mogło dojść do wycieku danych osobowych jego gości. Załoga schroniska apeluje",
@@ -56,6 +118,34 @@
   },
   "id": "683641327d8f6ed7",
   "first_seen": "2026-12-28T18:06:34+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Poważne naruszenie oficjalnego rejestru Ansible",
+  "url": "https://lava.security/blog/ansible-galaxy-compromise",
+  "published": "2026-12-28T17:00:54+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Major breach of Ansible's official registry",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Ansible",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "919cf138cf122381"
+    ]
+   }
+  },
+  "id": "919cf138cf122381",
+  "first_seen": "2026-12-28T19:08:40+00:00"
  },
  {
   "source": "googlenews",
