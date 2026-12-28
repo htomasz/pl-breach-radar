@@ -406,6 +406,12 @@
    "region": "pl",
    "v": 3
   },
+  "lasy panstwowe": {
+   "name": "Lasy Państwowe",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
   "lifestance": {
    "name": "LifeStance",
    "sector": "zdrowie",

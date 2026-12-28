@@ -1,5 +1,90 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na Vodafone. Dane bankowe klientów zagrożone",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/cyberatak-na-vodafone-dane-bankowe-klientow-zagrozone",
+  "published": "2026-12-28T11:50:01+00:00",
+  "summary": "Brytyjski oddział Vodafone padł ofiarą cyberataku, w wyniku którego osoby nieuprawnione mogły uzyskać dostęp do danych części klientów. Wśród zagrożonych informacji znalazły się dane bankowe, które w dalszej perspektywie mogą posłużyć przestępcom do podszywania się pod pracowników operatora i wyłudzania pieniędzy.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Vodafone",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "28c08c9a2bd52302"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto",
+     "email"
+    ]
+   }
+  },
+  "id": "d38828f506a267b1",
+  "first_seen": "2026-12-28T12:08:28+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych kart z grupy Nexi. Co sprawdzić i którym radom ekspertki ufać?",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfN2R5cF9WYUIwbXYtVHFvXzJaUWVIZmNXVElqZkV2T0hycUpyRVlqRGhNbmVsYmpLaUlHSVhiR0U4d2N3TVFTYXJmMlBYVUx6MEItTmlvM0dHa2E5dkE3dS1Kc0cyZWM5clE?oc=5",
+  "published": "2026-12-28T11:41:57+00:00",
+  "summary": "via CHF24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi, A2A",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "a163d57dc7adbc36",
+  "first_seen": "2026-12-28T12:08:35+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Wyjaśnienia to nie zgłoszenie naruszenia danych. UODO ukarał Lasy Państwowe",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcFdPRzc3U1NDaGNJaUJ0WGk0bjN0WkxVWERSSVdpajdTQWhwSDJxNVFDSVlkMTVRWWZWTl9ZLTNFZ2tXb1JkNDAyQ01pQTZJVFJXbGlTdHJuVlZBdjFVdmV4dGZXWDNELUFvbkdiVVNfZnZqbjJBMWQtUWlHUGthU0ZDNERZLUNMY0VrdTBiS3RsM0JjRkt4a1lLUTJIR2VndnF0UnNsQ19RTmI4d3U1azdPTjVpUEZQeXhV?oc=5",
+  "published": "2026-12-28T11:07:37+00:00",
+  "summary": "via Prawo.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": "Lasy Państwowe",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f75c83407bb87543"
+    ]
+   }
+  },
+  "id": "f75c83407bb87543",
+  "first_seen": "2026-12-28T12:08:36+00:00"
+ },
+ {
   "source": "ithardware",
   "source_name": "ITHardware",
   "title": "Sony łatało PS5, ale hakerzy potrzebowali 9 dni. Nawet najnowszy firmware padł",
@@ -79,6 +164,32 @@
   },
   "id": "e60e717cc67221f7",
   "first_seen": "2026-12-28T11:08:38+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Dane uczestników konsultacji trafiły do BIP. 5750 zł kary za brak zgłoszenia do UODO",
+  "url": "https://managerplus.pl/uodo-kara-lasy-panstwowe-niezgloszenie-naruszenia-danych-96848",
+  "published": "2026-12-28T10:32:12+00:00",
+  "summary": "W dokumentach z konsultacji społecznych pozostały nazwiska i adresy uczestników. Dyrekcja uznała ryzyko za niskie. Kiedy mimo takiej oceny trzeba powiadomić UODO?",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "e60e717cc67221f7"
+    ]
+   }
+  },
+  "id": "f918dc3b6f7c3d6a",
+  "first_seen": "2026-12-28T12:08:58+00:00"
  },
  {
   "source": "googlenews",
@@ -183,6 +294,35 @@
   },
   "id": "52248b51ae5665ba",
   "first_seen": "2026-12-28T11:08:37+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Potężny wyciek danych finansowych. Dane setek tysięcy kart płatniczych trafiły do sieci!",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOUl9IWDhBQkdZTGtCU1lYcDloX2gxNXJ0MERxVnNzTGJsYTQyZURYMHVQUG9nM3NvV2t5NjBIRXBVYjB4VEpXemhrZ2pkUXc4MEtVRzR1ZWNzWkllWVA5Z1MySlo0OUg3WkdGd29CQ0h0U21DdXRXeTBsNXNkOVE4RllzVGN3V0M0?oc=5",
+  "published": "2026-12-28T10:05:00+00:00",
+  "summary": "via wPolsce24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "d2e1a397d2f076fb"
+    ],
+    "checked": true
+   }
+  },
+  "id": "d2e1a397d2f076fb",
+  "first_seen": "2026-12-28T12:08:35+00:00"
  },
  {
   "source": "googlenews",
