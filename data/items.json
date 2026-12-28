@@ -94,7 +94,7 @@
  {
   "source": "hackernews",
   "source_name": "Hacker News",
-  "title": "Mistral AI discloses breach, asks users to rotate credentials",
+  "title": "Mistral AI ujawnia naruszenie, prosi użytkowników o zmianę danych uwierzytelniających",
   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
   "published": "2026-12-28T18:06:20+00:00",
   "summary": "",
@@ -116,7 +116,9 @@
    "lead": {
     "v": 1,
     "data": []
-   }
+   },
+   "translated": "google",
+   "orig_title": "Mistral AI discloses breach, asks users to rotate credentials"
   },
   "id": "56bbb72aef671192",
   "first_seen": "2026-12-28T22:07:37+00:00"
