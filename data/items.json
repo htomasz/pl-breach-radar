@@ -1,5 +1,190 @@
 [
  {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "Sony łatało PS5, ale hakerzy potrzebowali 9 dni. Nawet najnowszy firmware padł",
+  "url": "https://ithardware.pl/aktualnosci/ps5_jailbreak_elnino_firmware_1442-57634.html",
+  "published": "2026-12-28T10:59:30+00:00",
+  "summary": "Sony wypuściło aktualizację zabezpieczeń dla PlayStation 5, ale nie minęło nawet półtora tygodnia, a hakerzy znaleźli sposób na obejście jej ochrony. Nowy jailbreak o nazwie Elnino pozwala uzyskać uprawnienia administratora na konsoli i... Pełna wersja strony https://ithardware.pl/aktualnosci/ps5_jailbreak_elnino_firmware_1442-57634.html",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "23023557f8d00144",
+  "first_seen": "2026-12-28T11:09:01+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Atak ransomware na Centrum Usług Logistycznych. Zaszyfrowano dane",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-ransomware-na-centrum-uslug-logistycznych-zaszyfrowano-dane",
+  "published": "2026-12-28T10:53:19+00:00",
+  "summary": "Centrum Usług Logistycznych, instytucja gospodarki budżetowej działająca w ramach resortu spraw wewnętrznych i administracji, poinformowało o ataku ransomware. Zaszyfrowano pliki znajdujące się na głównym serwerze CUL. Odpowiedzialność za incydent przypisała sobie jedna z grup cyberprzestępców. Organizacja odpowiada m.in. za zarządzanie obiektami świadczącymi usługi hotelarskie oraz Lotniskiem Wa…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Centrum Usług Logistycznych",
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "89be6ec59ef3356a"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto"
+    ]
+   }
+  },
+  "id": "89be6ec59ef3356a",
+  "first_seen": "2026-12-28T11:08:31+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Dane uczestników konsultacji trafiły do BIP. 5750 zł kary za brak zgłoszenia do UODO",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZWN3YnNyM2FBS1YwWlJyZUlTcmtEaVFoSHRiVklLSjA5d2hKYkFKUXFrUVpDQ3NsREdmTW5SWjJ6OGF4Y00zWkw4WWFhc2xfSUktM1hGU1hpc0FDelQtbmowMHRxak45Y3g2Uy1JbDVjN3hsbjd1OG1GaEhWRTBkcmtVQk9FREdVcVlaQTBn?oc=5",
+  "published": "2026-12-28T10:32:12+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "e60e717cc67221f7"
+    ]
+   }
+  },
+  "id": "e60e717cc67221f7",
+  "first_seen": "2026-12-28T11:08:38+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hakerzy dobrali się do kodów CVV! Wielki wyciek u właściciela Przelewy24",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOX285VG1jZDNyZTlwREs5Q0g2cUxOMXFiczNRT25QNi1EdktIYU0tZG1jVVpfU21XY2Y2TnA0YnNvcmlqMzQtUzN0WjdXME5hd1oxUjdrT3VNdnNPSHpPTVZiaVJmRm9CUEYyazhudlo2aDI0MjhpM2l2VGVYX1NKUE4tNnlYVjlEc002WnVzVkFvY1pCU1NGWUo4QTY1NFUwLU53ZUNiS1I0VFFvWHZ1VGJ2V1B0QzBsWHlYblJ3cw?oc=5",
+  "published": "2026-12-28T10:29:00+00:00",
+  "summary": "via Super Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Przelewy24",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b56ac8d76afa6bab"
+    ]
+   }
+  },
+  "id": "dc3d3eb8f6d02c71",
+  "first_seen": "2026-12-28T11:08:37+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cichy wyciek danych: skąd masz wiedzieć, że Twój sklep właśnie został zhakowany?",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNEY0NGFUV1dpRGtFTFJkUjQ4YlgwRzM3QU9RVEZhYjAwRHNLWW1veEFuUnM0LXkwMUZLRHNYSzBaaFRsRVQ5UGRia3NRWjZQWFZpS3J2SnF4UXdydnlMdWx2QTFfTU15SW1oNXlCNDJkZnllb0k3ci1kVFluTE1KUVRDQ3ZmdGVtVk8xUWRDeTQwLXhXTzhud2xIbS1DYkJvRW9kNXhqVGU5eFNQenBiLUxJZk42U2gx?oc=5",
+  "published": "2026-12-28T10:24:15+00:00",
+  "summary": "via Sosnowiecki.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "8c5add87c71e24be",
+  "first_seen": "2026-12-28T11:08:37+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na giganta płatności. Wyciekły dane kart i kody CVV. Co z polskimi klientami?",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTXk2U05FNlo2SW5TSTFfMWZKNFhDNy1wRkh1VXJIRElUYzZFVU1uY2NjY3R2enlSUmNBQ2NxSm01dkd6ejRCQjBfVko5bko5eGZIVVM2QnVUTGJEdENuR1RaZWlfNUNxbF9Jb0JxZjZUU2REU1lQQWlxUmdjZ3plNkMyY1YzQ1R6LS1CbmpFUFBnUXZlS1J3TTF5a1ZCNmc5V0FoUXU0VzNWVjNBcXpVMVN4a3FIOEpmNEdr?oc=5",
+  "published": "2026-12-28T10:12:00+00:00",
+  "summary": "via Tysol.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "9477c3820233e32c"
+    ],
+    "checked": true
+   }
+  },
+  "id": "9477c3820233e32c",
+  "first_seen": "2026-12-28T11:08:37+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak na właściciela Przelewy24. Wyciek kodów i danych",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPd1g1cERZMTZvcU40SjNSVnljR0UyRXo5VkxBNGVjY25sXzRHeExmOGktTU5faXladDBqOHN2NTdxLVptSGJlXzJqVnIxbGFBN3pPeE5EOHpYaFM4bF94MHJvT25SWElLbGV3NWJ6M3BhaFJNaTEzbFFUbUZOS0lzTldPTTFtNU5Zc2JtRnpRT0VuVUxuMUZN?oc=5",
+  "published": "2026-12-28T10:07:44+00:00",
+  "summary": "via WP Finanse",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Przelewy24",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b56ac8d76afa6bab"
+    ]
+   }
+  },
+  "id": "52248b51ae5665ba",
+  "first_seen": "2026-12-28T11:08:37+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Pracownik kliknął w link lub zgubił laptopa - czynnik ludzki jako najczęstsza przyczyna kar za wyciek danych",
@@ -263,6 +448,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych z Paymove: numery aut i historia parkowania",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdS1FWmpCSG1ub09ycVotM1hlTDFleVQxZFdPa1FEblE1ajY0NE9Sei1YbWFCUnlxZUVkeGJXN0VLODIwbmRIQVRqOFRRaDgwYTJqOEQ0anV0UWpDaHNlakV4T1FCSTVUU0drQ3VJQ0tUYUtiLXByODVWT0FmWjhja3Y2N3BpWjEtRzN0TnNldXJ4UXdvSEhTbTdGTzFBcEZHSVlNemcwUnZMS25oVTBfNk1yMC1iZmM?oc=5",
+  "published": "2026-12-28T08:11:00+00:00",
+  "summary": "via Devstock Academy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ed39710e21ccfc29"
+    ]
+   }
+  },
+  "id": "3b746031d8e4c23f",
+  "first_seen": "2026-12-28T11:08:37+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych kart płatniczych, w tym kodów CVV. Co z klientami Przelewy24?",
   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT1hURVNQQTd0Z0taTk1hbVp1Z1dKaVJTdXNmNFotaTRET2JyR2N1RVM0aEd1UEpKcmUwWnBRdi1fUzM1ZHBPbEUzUUhEc3hITy15MEpheGd3YmFtYU41Nm9vY1VaV01LRTFSRV90U3hKY0piM0RpeV9mMEUtWGtYV1J4X2gtZUdMZFhCc3JjTTI4dVZ1VEdIWmJHUWh2VDhRSnlIdkFMV052N0U?oc=5",
   "published": "2026-12-28T07:44:00+00:00",
@@ -504,6 +715,33 @@
   },
   "id": "8865c5d5db64436d",
   "first_seen": "2026-12-28T07:08:58+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak na urząd miasta w Krakowie. Ratusz nie wyklucza wycieku danych mieszkańców",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNaDFzdFo3T2dfaDRxUkR3YXItM0ZyYW05MjQzWVNfNERxQXBWckFESV9SQmM2dFd0VENhNmt1UFZxa1gxbnY5Tnc3Vkp2NThRbEFUaHljRzZwb1lZSnlHNmliLUhPOEFuZ1pYTVBtSUE4d1RJeVAzMzFwZUdJY3JMUk5kSllvSm9ydnFwQTRzOWVfZVA5OWZmbnE2dlVudTdDcmh0cXl4Y3JFNERjanNxTjZBcERvUmVHVWJuOW9hN0VIQQ?oc=5",
+  "published": "2026-12-28T06:15:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "a42338e2380eba35",
+  "first_seen": "2026-12-28T11:08:37+00:00"
  },
  {
   "source": "cyberdefence24",

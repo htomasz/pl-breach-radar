@@ -154,6 +154,12 @@
    "region": "pl",
    "v": 3
   },
+  "centrum uslug logistycznych": {
+   "name": "Centrum Usług Logistycznych",
+   "sector": "transport",
+   "region": "pl",
+   "v": 3
+  },
   "cisco": {
    "name": "Cisco",
    "sector": "it",
