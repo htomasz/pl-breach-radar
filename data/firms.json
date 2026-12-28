@@ -340,6 +340,12 @@
    "v": 3,
    "region": "pl"
   },
+  "instytut lacznosci": {
+   "name": "Instytut Łączności",
+   "sector": "telekom",
+   "region": "pl",
+   "v": 3
+  },
   "iq dental": {
    "name": "IQ Dental",
    "sector": "zdrowie",
@@ -541,6 +547,12 @@
   "pakk med": {
    "name": "PaKK-MED",
    "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "papercut": {
+   "name": "PaperCut",
+   "sector": "it",
    "region": "pl",
    "v": 3
   },

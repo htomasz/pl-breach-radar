@@ -2,6 +2,65 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Schronisko Murowaniec: mogło dojść do wycieku danych osobowych jego gości. Załoga schroniska apeluje",
+  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSy1XdGE4Wm5DTTU3c2FFTTlXYWpIM2Jmdk82WUxhdjZYMm5Db3BkSFdmM2NHRUZjRjRNdERSSXZXT29ESTFyRDQtc0k5VjZWRlQtYTk0eVVyWHZxZGlISlVCQnJMSk1kNjhVN1dSeWFKMGtwdldxXy1EM2tTU0htem8zZnhJcEcwaDhlNDlnckFNLTU4dkU3eFJKeEppWTlkVXYyQzdaQVZQUjlkQ3VNVnJ0SzRTZTM1TFhGYW5SX1pPdW00ZEEw?oc=5",
+  "published": "2026-12-28T18:00:28+00:00",
+  "summary": "via https://radioalex.com.pl/",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b4239471535c45c6"
+    ],
+    "checked": true
+   }
+  },
+  "id": "b4239471535c45c6",
+  "first_seen": "2026-12-28T18:06:40+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Hakerzy atakują drukarki z pomocą AI. Najbardziej boję się o dokumenty klientów",
+  "url": "https://spidersweb.pl/2026/12/papercut-ai-cyberataki-drukarki.html",
+  "published": "2026-12-28T17:29:00+00:00",
+  "summary": "Hakerzy atakują drukarki z pomocą AI. Najbardziej boję się o dokumenty klientów",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "PaperCut",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "683641327d8f6ed7"
+    ],
+    "checked": true,
+    "unsure": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "683641327d8f6ed7",
+  "first_seen": "2026-12-28T18:06:34+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Cyberatak na właściciela Przelewy24. Hakerzy przejęli kody CVV, co z polskim rynkiem?",
   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU0c4MHBEX3BvbzBLYTh0R1YtUjRSdjZMME5USkR0VXAyald3dFRXZkhlVko5US1YY05nTzRQTmI2empFekNKUGE2bFBwaGFFYkJ6RU9na3VyZXdoZGR5Vi1LN1JPTHJQRXAxS2RIeE9vVVU4OVN3aUZERGZOYlV2Zkhua3NESVRJUl9xeC1EMzhwejdJUnAyOHA0Rl9rSEZTR0ZiS2Fn?oc=5",
   "published": "2026-12-28T16:53:29+00:00",
@@ -1180,19 +1239,18 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Nexi",
     "date": null,
     "attack": "wyciek",
     "data": [
      "karta"
     ],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "d2e1a397d2f076fb"
-    ],
-    "checked": true
+     "cb3166a98eb284e1"
+    ]
    }
   },
   "id": "d2e1a397d2f076fb",
@@ -1731,6 +1789,33 @@
   "first_seen": "2026-12-28T07:08:30+00:00"
  },
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Naruszenie ochrony danych Volkswagen Financial Services – ilustracja AI",
+  "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONk4tc3VlOGNXdjJDNXRPb3ZVNGcyMTNXS0NiTF82Vm1WUEtqU0JfcXNNbzhEVmROQnhqV1BDQ3pyQjZ0LTBxV2NYNnVaX2VfeFdKV0lybXZQUkNiVjdpNHlnTXFYLWs1ZHQxbGJtaDR2U01RUV9BVTR0TVJIRHF6QTh6LVZrZ3hZSndDdWVIYzVKYlYyc1FRdjhORXBLbEdmeUN3ZE9WNUlSNTAxSDBwZC11SW5KcXlXX0toZFdFbHRUalJDS2tPN2dvZVVyNnJQZExzeTU2N2pRdVRYM3c?oc=5",
+  "published": "2026-12-28T06:40:01+00:00",
+  "summary": "via Bs.net.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Volkswagen Financial Services",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ce4cc0fda053acfd"
+    ],
+    "checked": true
+   }
+  },
+  "id": "4f7c9100d3daf861",
+  "first_seen": "2026-12-28T18:06:40+00:00"
+ },
+ {
   "source": "interia-biznes",
   "source_name": "Interia Biznes",
   "title": "Cyberatak sparaliżował krakowski magistrat. Jest apel do mieszkańców",
@@ -1854,6 +1939,40 @@
   },
   "id": "40c56d5af304583c",
   "first_seen": "2026-12-28T05:09:07+00:00"
+ },
+ {
+  "source": "telko",
+  "source_name": "Telko.in",
+  "title": "Wrażliwe dane pracowników, kontrahentów i dostawców Instytutu Łączności mogły trafić w ręce hakerów",
+  "url": "https://www.telko.in/wrazliwe-dane-pracownikow-kontrahentow-i-dostawcow-instytutu-lacznosci-mogly-trafic-w-rece-hakerow",
+  "published": "2026-12-27T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto",
+     "adres",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "a770d49d0b59b3d2",
+  "first_seen": "2026-12-28T18:06:59+00:00"
  },
  {
   "source": "money",
