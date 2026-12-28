@@ -31,7 +31,8 @@ def week_start(dt: datetime) -> datetime:
     return datetime(monday.year, monday.month, monday.day, tzinfo=PL)
 
 
-def summarize(items: list[Item], start: datetime, cfg: dict) -> dict:
+def summarize(items: list[Item], start: datetime, cfg: dict, unnamed: set[str] | frozenset[str] = frozenset()) -> dict:
+    """unnamed: wpisy bez nazwy firmy (pages.unnamed); liczą się w sumie, ale nie trafiają do wyróżnionych."""
     end = start + timedelta(days=7)
     its = [i for i in items if start <= i.published_dt < end and i.kind != "kev"]
     its.sort(key=lambda i: i.published_dt, reverse=True)
@@ -41,7 +42,7 @@ def summarize(items: list[Item], start: datetime, cfg: dict) -> dict:
     sev_cfg = cfg.get("severity") or {}
     members = members_of(its, groups)
     threads = sorted(members.items(), key=lambda kv: (-len(kv[1]), kv[0].lower()))[:5]
-    solo = [i for i in its if i.id not in groups]
+    solo = [i for i in its if i.id not in groups and i.id not in unnamed]
     top = sorted(solo, key=lambda i: (-item_severity(i, sev_cfg), -i.published_dt.timestamp()))[:5]
     iso = start.isocalendar()
     return {
@@ -58,11 +59,12 @@ def summarize(items: list[Item], start: datetime, cfg: dict) -> dict:
     }
 
 
-def weeks(items: list[Item], cfg: dict, n: int = 8, now: datetime | None = None) -> list[dict]:
+def weeks(items: list[Item], cfg: dict, n: int = 8, now: datetime | None = None,
+          unnamed: set[str] | frozenset[str] = frozenset()) -> list[dict]:
     """n ostatnich tygodni, najnowszy pierwszy; [0] to bieżący (w toku)."""
     now = now or datetime.now(timezone.utc)
     cur = week_start(now)
-    return [summarize(items, cur - timedelta(weeks=k), cfg) for k in range(n)]
+    return [summarize(items, cur - timedelta(weeks=k), cfg, unnamed) for k in range(n)]
 
 
 def _fmt(w: dict) -> str:

@@ -20,6 +20,7 @@ Strona ma być zrozumiała bez tej instrukcji. Na wierzchu są: wyszukiwarka fir
 
 - **Nowe od poprzedniego wejścia** — wpisy, które doszły od poprzedniego załadowania strony, mają fioletowy pasek po lewej, wątek dostaje „3 nowe”, a najnowszy dzień i dni z nowymi są rozwinięte; nad listą: „Od Twojej poprzedniej wizyty (5 godz. temu): 7 nowych wpisów. pokaż tylko nowe” (`#new=1`, `:new`). Każde załadowanie (też F5) oznacza wszystko jako widziane — przy następnym zostają tylko świeże. W przeglądarce (localStorage) są tylko dwie liczby — wersja danych i czas wejścia; nic nie jest wysyłane, `:forget` je kasuje. Pierwsze wejście i tryb incognito niczego nie zaznaczają.
 - **Liczba przy dniu** — sprawy, czyli wiersze widoczne pod dniem, a nie artykuły. Zwinięte „wcześniejsze sprawy i kary” mają własną liczbę.
+- **„Bez nazwy firmy”** — zwinięty wiersz na końcu dnia: same tytuły z Google News, z których nie wiadomo, o kogo chodzi. Gdy radar rozpozna firmę albo sprawę, wpis wraca na swoje miejsce.
 - **Najpierw Polska** — domyślnie widać sprawy, które mogą dotyczyć ludzi w Polsce; zagraniczne i luki w programach (CISA KEV) pokazuje przycisk „pokaż wszystko”. Szukanie, wybór źródła i dnia obejmują zawsze wszystko, tak samo RSS, JSON, CSV i archiwum (pole `region`: `pl`, `swiat`, `luki`).
 - **Stare dane** — gdy przez 4 godziny (`schedule.stale_hours`) nie było aktualizacji, u góry jest ostrzeżenie „brak nowych danych”.
 - **Ciche źródła** — pusty kanał albo nic nowego od 45 dni to żółta kropka w panelu *źródła*; po ok. dobie pustego kanału powstaje issue.

@@ -22,7 +22,7 @@ from .meta import quiet
 from .models import Item, parse_iso
 from .page import CSP, ROBOTS, STATIC, TITLE, base_url, breadcrumbs, icons, json_ld, publisher, social, subpage, ver
 from .pages import day as day_name
-from .pages import group_line, item_line, start_section, write_pages
+from .pages import group_line, item_line, start_section, unnamed, write_pages
 from .region import KEV, PL, assign_regions
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
@@ -524,15 +524,16 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
             f'<div class="inner">{inner}</div></details>'
         )
 
-    days: dict[str, tuple[list[str], list[str]]] = {}       # dzień → (na wierzchu, dalszy ciąg i kary)
+    days: dict[str, tuple[list[str], list[str], list[str]]] = {}       # dzień → (na wierzchu, dalszy ciąg i kary, bez nazwy firmy)
+    no_name = unnamed(list(everything.values()))
     done: set = set()
     for i in items:
         day = local(i.published_dt).strftime("%Y-%m-%d")
-        rows = days.setdefault(day, ([], []))
+        rows = days.setdefault(day, ([], [], []))
         mine = threads_of(i, groups)
         if not mine:
             top, badge = stage([i], day, everything)
-            rows[not top].append(art(i, badge=badge))
+            rows[2 if top and i.id in no_name else not top].append(art(i, badge=badge))
         for g in mine:
             if g not in done:
                 done.add(g)
@@ -540,23 +541,26 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                 rows[not top].append(thread(g, badge))
     days = {d: r for d, r in days.items() if any(r)}
 
-    def later(rows: list[str]) -> str:
-        return (f'<details class="later"><summary class="nav"><span class="dchev">▶</span>wcześniejsze sprawy i kary '
+    def later(rows: list[str], label: str = "wcześniejsze sprawy i kary", cls: str = "", why: str = "") -> str:
+        return (f'<details class="later{cls}"><summary class="nav"{why}><span class="dchev">▶</span>{label} '
                 f'<span class="lcnt">({len(rows)})</span></summary>{"".join(rows)}</details>') if rows else ""
+
+    def nameless(rows: list[str]) -> str:
+        return later(rows, "bez nazwy firmy", " noname", ' title="Znamy tylko tytuł. Może to nowa sprawa, a może kolejny tekst o znanej"')
 
     def day_head(d: str) -> str:
         dt = datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=WARSAW)
         return f'<span class="dname" data-day="{d}">{WEEKDAYS[dt.weekday()]}, {day_name(dt, False)}</span>'
 
-    def day_cases(n: int) -> str:
+    def day_cases(n: int, rest: int) -> str:
         """Tyle, ile wierszy widać pod dniem; wcześniejsze sprawy mają własną liczbę."""
-        return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy"
+        return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy" if rest else "tylko bez nazwy firmy"
 
     feed = "".join(
         f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{day_head(d)}'
-        f'<span class="dcnt">{day_cases(len(top))}</span></summary>'
-        f'<div class="dbody">{"".join(top)}{later(rest)}</div></details>'
-        for d, (top, rest) in days.items()
+        f'<span class="dcnt">{day_cases(len(top), len(rest))}</span></summary>'
+        f'<div class="dbody">{"".join(top)}{later(rest)}{nameless(unk)}</div></details>'
+        for d, (top, rest, unk) in days.items()
     )
 
     now = datetime.now(timezone.utc)
@@ -747,7 +751,7 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     hist.update({i.id: i for i in state})
     hist = {k: i for k, i in hist.items() if not hidden(i, ctx.get("hide") or ())}
     ws = weeks(unique(list(hist.values())), ctx.get("cfg") or {"sectors": ctx.get("sectors"),
-                                                       "severity": ctx.get("severity")})
+                                                       "severity": ctx.get("severity")}, unnamed=unnamed(list(hist.values())))
     write_weekly_rss(ws, out_dir / "weekly.xml", site_url)
     subpage(out_dir / "weekly.html", "Wycieki danych w Polsce tydzień po tygodniu",
             f'<p class="dim">Każdy tydzień liczymy od poniedziałku do niedzieli. <a href="weekly.xml">RSS</a></p>{weekly_body(ws)}',

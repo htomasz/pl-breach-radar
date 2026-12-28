@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 
 from . import guide, people, report
 from .companies import Companies, Company
+from .dedup import _from_google
 from .group import fold, headline
 from .leak import KINDS
 from .models import Item
@@ -230,6 +231,18 @@ def _nameless(items: list[Item]) -> bool:
     """Same newsy i żaden nie mówi, czyje dane wyciekły: ani AI nie znalazło nazwy, ani tytuł nie wskazuje ofiary."""
     return all(i.kind == "news" and not i.extra.get("domain") and not (i.extra.get("ai") or {}).get("firm")
                and not places(i.title) and not _POINTS.search(i.title) for i in items)
+
+
+def unnamed(state: list[Item]) -> set[str]:
+    """Wpisy, które są samym tytułem z Google News, bez nazwy ofiary i bez znanej sprawy: często to kolejny tekst o czymś, co już
+    jest na stronie, więc nie stoją jako osobny nowy wyciek. Sprawa z nazwą albo z artykułem prosto z serwisu tu nie trafia,
+    a wpis bez oceny AI zostaje na wierzchu. Liczone od nowa przy każdym przebiegu."""
+    cases: dict[str, list[Item]] = {}
+    for i in state:
+        for k in (i.extra.get("ai") or {}).get("cases") or ():
+            cases.setdefault(k, []).append(i)
+    alone = {k: all(map(_from_google, its)) and _nameless(its) and all(i.extra["ai"].get("typ") != "kara" for i in its) for k, its in cases.items()}
+    return {i.id for k, its in cases.items() for i in its if all(alone[c] for c in i.extra["ai"]["cases"])}
 
 
 def _facts(kinds: list[str], n: int | None, limit: int = 12, nameless: bool = False) -> str:

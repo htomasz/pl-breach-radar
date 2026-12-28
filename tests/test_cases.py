@@ -483,3 +483,61 @@ def test_hostile_text_is_fast_and_harmless():
     q = prompt.build(junk, cases)
     prompt.parse("W1 | " * 5000 + "\n" + "\n" * 5000, 7, Counter())
     assert len(q.text) < 9000 and time.monotonic() - start < 3
+
+
+# ── wpisy bez nazwy firmy, znane tylko z tytułu w Google News ──
+
+def _headline(title, days=0.0, **kw):
+    it = _i(title, days, "via Gazeta", src="googlenews", **{"typ": "wyciek", **kw})
+    it.url = f"https://news.google.com/rss/articles/{it.id}"
+    return it
+
+
+def _day(tmp_path, items):
+    items = sorted(items, key=lambda i: i.published_dt, reverse=True)
+    render_all(items, tmp_path, groups=assign_groups(items, {}, single=True))
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    feed = html[html.index('<section id="feed">'):html.index("</section>", html.index('<section id="feed">'))]
+    top, _, folded = feed.partition('<details class="later noname">')
+    return top, folded
+
+
+LOUD = "Potężny wyciek danych finansowych. Dane setek tysięcy kart trafiły do sieci!"
+
+
+def test_nameless_headline_goes_to_one_folded_row(tmp_path):
+    top, folded = _day(tmp_path, [_headline(LOUD), _headline("Gigantyczny wyciek <b>danych</b>! Hakerzy mają wszystko"), _i("Wyciek w Medorze", typ="wyciek", firm="Medora")])
+    assert "Medorze" in top and "Potężny" not in top and "Gigantyczny" not in top and '<span class="dcnt">1 sprawa</span>' in top
+    assert "bez nazwy firmy" in folded and "(2)" in folded and "Potężny" in folded and "&lt;b&gt;danych" in folded and "<b>danych" not in folded
+
+
+def test_day_with_nameless_headlines_only(tmp_path):
+    top, folded = _day(tmp_path, [_headline(LOUD)])
+    assert "tylko bez nazwy firmy" in top and "Potężny" in folded
+
+
+@pytest.mark.parametrize("make", [
+    lambda: [_headline(LOUD, firm="Medora")],                                       # jest nazwa
+    lambda: [_i(LOUD, typ="wyciek")],                                               # prosto z serwisu
+    lambda: [_headline(LOUD, typ="")],                                              # AI jeszcze nie oceniło
+    lambda: [_headline("Wyciek danych pacjentów szpitala w Łodzi")],                # wiadomo, o kogo chodzi
+    lambda: [root := _headline(LOUD), _i("Wyciek danych finansowych, nowe fakty", typ="dalej", root=root)],     # sprawa z artykułem z serwisu
+    lambda: [NAMED := _i("Wyciek w Medorze", 0.1, typ="wyciek", firm="Medora"), _headline(LOUD, typ="dalej", root=NAMED, prob=True)],
+])
+def test_other_items_stay_where_they_were(tmp_path, make):
+    top, folded = _day(tmp_path, make())
+    assert not folded and "noname" not in top
+
+
+def test_nameless_headline_returns_when_the_firm_is_known(tmp_path):
+    it = _headline(LOUD)
+    assert _day(tmp_path, [it])[1]
+    it.extra["ai"]["firm"] = "Medora"
+    top, folded = _day(tmp_path, [it])
+    assert not folded and "Potężny" in top
+
+
+def test_nameless_headline_is_not_a_highlight_of_the_week(tmp_path):
+    _day(tmp_path, [_headline(LOUD), _i("Hakerzy okradli znaną sieć sklepów", typ="wyciek")])
+    html = (tmp_path / "weekly.html").read_text(encoding="utf-8")
+    assert "Hakerzy okradli" in html and "Potężny" not in html and "<b>2</b> wpisów" in html

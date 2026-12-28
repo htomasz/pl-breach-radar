@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Wpis z Google News bez nazwy firmy i bez znanej sprawy (sam tytuł) nie stoi już jako osobny nowy wyciek: jest w zwiniętym wierszu „bez nazwy firmy” na końcu swojego dnia, a nie w wyróżnionych wpisach tygodnia. Gdy radar rozpozna firmę albo sprawę, wpis wraca na swoje miejsce. Szukanie i filtry nadal go znajdują.
 - Poradnik i przegląd największych ataków, które AI oceniła na „nie”, nie wracają na stronę przez słowa z tytułu („skąd masz wiedzieć, że Twój sklep został zhakowany?”). „Wyciekły dane klientów. Jak sprawdzić, czy moje?” dalej zostaje.
 - „Wyciekły kody CVV. Co z klientami Przelewy24?” trafia do sprawy Nexi, gdy jej artykuły mówią, że Nexi jest właścicielem tej marki. Podobnie „gigant płatności”, gdy skrót z tytułu (CVV) i branża pasują tylko do jednej głośnej sprawy. Radar przenosi tak też sprawę założoną wcześniej na markę, razem z jej wpisami. „Cyberatak na Przelewy24” zostaje osobno.
 - Kontrola przed publikacją (`ai.judge`, `radar/judge.py`): Gemini sprawdza świeże wpisy bez nazwy firmy i „niepewne”: czy to konkretne zdarzenie i czy nie znana sprawa. Wpis znika dopiero po dwóch głosach na „nie”, a bez odpowiedzi zostaje jako „niepewne”. Actions → ocena AI → „kontrola” mierzy to na 85 newsach z 25–27.12.

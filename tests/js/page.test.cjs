@@ -195,3 +195,16 @@ test("najnowszy dzień jest rozwinięty także przy pierwszym wejściu i po F5, 
   }
   w = null;
 });
+
+test("wpisy bez nazwy firmy: osobna zwinięta część, która otwiera się przy szukaniu", () => {
+  page({ body: (b) => b.querySelectorAll("#feed .dbody").forEach((box) => {
+    const d = b.ownerDocument.createElement("details");
+    d.className = "later noname"; d.innerHTML = '<summary class="nav"><span class="lcnt"></span></summary>';
+    d.append(...box.childNodes); box.append(d);
+  }) });
+  assert.equal($("#feed details.dayg:not([hidden]) .dcnt").textContent, "tylko bez nazwy firmy");
+  assert.equal($("#feed .noname").open, false);
+  cmd("grep orlen");
+  assert.equal($("#feed details.dayg:not([hidden]) .noname").open, true);
+  assert.equal($("#feed details.dayg:not([hidden]) .dcnt").textContent, "1 sprawa");
+});

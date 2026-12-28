@@ -159,7 +159,7 @@
       // sprawy, czyli wiersze widoczne pod dniem; zwinięta część ma własną liczbę i dolicza się dopiero otwarta przez filtr
       const rows = ":scope>.dbody>article:not([hidden]),:scope>.dbody>details.grp:not([hidden])";
       const n = $$(looking ? rows + ",:scope>.dbody>.later>article:not([hidden]),:scope>.dbody>.later>details.grp:not([hidden])" : rows, d).length;
-      $(".dcnt", d).textContent = n ? n + " " + cases(n) : "tylko wcześniejsze sprawy";
+      $(".dcnt", d).textContent = n ? n + " " + cases(n) : $(":scope>.dbody>.later:not(.noname):not([hidden])", d) ? "tylko wcześniejsze sprawy" : "tylko bez nazwy firmy";
       // bez filtrów: rozwinięty jest najnowszy dzień i dni z nowymi od poprzedniego wejścia, reszta zwinięta
       if (act) { if (shown.length) d.open = true; } else { d.open = d.classList.contains("has-new") || d === $("#feed details.dayg:not([hidden])"); $$("details.grp", d).forEach((g) => (g.open = false)); }
     });
