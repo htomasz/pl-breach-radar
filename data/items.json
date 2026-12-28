@@ -1,5 +1,46 @@
 [
  {
+  "source": "telko",
+  "source_name": "Telko.in",
+  "title": "Kanadyjski gigant telekomunikacyjny ofiarą cyberataku",
+  "url": "https://www.telko.in/kanadyjski-gigant-telekomunikacyjny-ofiara-cyberataku",
+  "published": "2026-12-27T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "nazwisko"
+    ],
+    "by": "ai",
+    "cases": [
+     "a88293da3e601e82"
+    ],
+    "checked": true,
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "40c56d5af304583c",
+  "first_seen": "2026-12-28T05:09:07+00:00"
+ },
+ {
   "source": "money",
   "source_name": "money.pl",
   "title": "Cypryjski bank zawiesza część usług po cyberataku",
