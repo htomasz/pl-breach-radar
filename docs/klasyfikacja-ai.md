@@ -107,7 +107,8 @@ w config.yaml. W „ocena AI” wybierz wzór 1, 2 albo oba; oba dostają te sam
 **W razie wątpliwości wpis zostaje na liście.** NIE nie ukrywa wpisu, gdy tytuł mówi o ataku i wymienia znaną ofiarę albo coś, co się stało
 („wyciekły dane…”). Starsze oceny (przed wersją 5) mają własne kategorie: „inne”, które mówi wprost o ataku albo kradzieży danych
 (np. narada rządu po cyberataku), nie jest ukrywane. „Poradnik” też nie, gdy jego tytuł mówi o ataku i wymienia znaną już ofiarę, pisze o czymś,
-co się stało („wyciekły dane…”), albo gdy model sam podał przy nim rodzaj ataku.
+co się stało („wyciekły dane…”), albo gdy model sam podał przy nim rodzaj ataku. Pytania („skąd wiedzieć, że sklep został zhakowany?”)
+i przeglądy („największe cyberataki w 2026 roku”) nie liczą się jako zdarzenie.
 
 **Dzienny bezpiecznik.** Radar liczy zużyte neurony (`data/ai-usage.json`, dni w UTC) i przerywa pytania po
 `ai.daily_neurons` (8000 z darmowych 10 000). Zaległe oceny i porównanie modeli zostawiają z tego jeszcze
@@ -146,7 +147,7 @@ Wpis, przy którym choć jeden z trzech modeli nie widział zdarzenia, zostaje z
 
 ## Łączenie bez pytania AI
 
-Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”), ten sam artykuł w serwisie i w Google News (ta sama redakcja i minuta), marka z tytułu („właściciel Przelewy24”) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Ocen z `radar/ratings.json` nie zmienia.
+Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”), ten sam artykuł w serwisie i w Google News (ta sama redakcja i minuta), marka z tytułu („właściciel Przelewy24”, „co z klientami Przelewy24?”), branża ze skrótem („gigant płatności” i CVV) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Przenosi też sprawę założoną na markę, gdy ofiarą był jej właściciel; „Cyberatak na Przelewy24” zostaje osobno. Ocen z `radar/ratings.json` nie zmienia.
 
 Tego nie da się ustalić automatycznie: tytuł typu „Popularna sieć handlowa ostrzega klientów”, bez opisu i bez charakterystycznego szczegółu. Taki wpis stoi osobno, z napisem „nazwa firmy: nie podano”.
 

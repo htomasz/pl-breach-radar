@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Poradnik i przegląd największych ataków, które AI oceniła na „nie”, nie wracają na stronę przez słowa z tytułu („skąd masz wiedzieć, że Twój sklep został zhakowany?”). „Wyciekły dane klientów. Jak sprawdzić, czy moje?” dalej zostaje.
+- „Wyciekły kody CVV. Co z klientami Przelewy24?” trafia do sprawy Nexi, gdy jej artykuły mówią, że Nexi jest właścicielem tej marki. Podobnie „gigant płatności”, gdy skrót z tytułu (CVV) i branża pasują tylko do jednej głośnej sprawy. Radar przenosi tak też sprawę założoną wcześniej na markę, razem z jej wpisami. „Cyberatak na Przelewy24” zostaje osobno.
 - Kontrola przed publikacją (`ai.judge`, `radar/judge.py`): Gemini sprawdza świeże wpisy bez nazwy firmy i „niepewne”: czy to konkretne zdarzenie i czy nie znana sprawa. Wpis znika dopiero po dwóch głosach na „nie”, a bez odpowiedzi zostaje jako „niepewne”. Actions → ocena AI → „kontrola” mierzy to na 85 newsach z 25–27.12.
 - Ten sam artykuł pod innym tytułem w serwisie i w Google News (ta sama redakcja i minuta) trafia do jednej sprawy (Vodafone, Rogers), a „właściciel Przelewy24” do sprawy Nexi, gdy ta marka padła w jej tytułach. Bez pytania AI, zawsze „prawdopodobnie”.
 - „Ponad 1500 zgłoszeń wycieku danych” to statystyka, a nie wyciek.

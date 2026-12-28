@@ -208,6 +208,69 @@ def test_owner_of_a_brand_without_ai(title, joins):
     assert (got and got.key) == (NEXI.id if joins else None)
 
 
+CVV = [NEXI, *(_i(t, d, typ="dalej", firm="Nexi", root=NEXI) for t, d in (
+    ("Cyberatak na Nexi. Wyciekły dane kart płatniczych, w tym kody CVV", 0.9), ("Nexi: wyciek danych kart z CVV", 0.8)))]
+BRAND = "Wyciek danych kart płatniczych, w tym kodów CVV. Co z klientami Przelewy24?"
+GIANT = "Cyberatak na giganta płatności. Wyciekły dane kart i kody CVV. Co z polskimi klientami?"
+
+
+@pytest.mark.parametrize("title,joins", [
+    (BRAND, True), (GIANT, True),
+    # nowy atak na samą markę albo na kogoś innego zostaje osobno
+    ("Cyberatak na Przelewy24. Wyciekły dane kart", False), ("Cyberatak na Przelewy24. Co z klientami Przelewy24?", False),
+    ("Kolejny wyciek danych kart. Co z klientami Przelewy24?", False), ("Wyciek danych kart. Co z klientami Medory?", False),
+    ("Wyciekły dane kart i kody CVV ze znanego sklepu", False), ("Cyberatak na giganta odzieżowego. Wyciekły kody CVV", False),
+    ("Kolejny cyberatak na giganta płatności. Wyciekły kody CVV", False), ("Cyberatak na giganta płatności. Wyciekły numery PESEL", False),
+    ("Cyberatak na Medorę, giganta płatności. Wyciekły kody CVV", False),
+])
+def test_brand_or_trade_leads_to_the_owner(title, joins):
+    cases = Cases(CVV)
+    got = cases.same_owner(_new(title)) or cases.same_detail(_new(title))
+    assert (got and got.key) == (NEXI.id if joins else None)
+
+
+def test_brand_needs_an_article_saying_who_owns_it():
+    other = _i("Nexi: wyciek danych kart. Co z Przelewy24 w Polsce?", 1, typ="wyciek", firm="Nexi")
+    assert Cases([other]).same_owner(_new(BRAND)) is None
+
+
+def test_trade_needs_one_loud_case():
+    shop = _i("Wyciek danych kart ze sklepu Medora, także CVV", 1, typ="wyciek", firm="Medora")
+    assert Cases(CVV[:2]).same_detail(_new(GIANT)) is None and Cases([*CVV, shop]).same_detail(_new(GIANT)) is None
+
+
+def test_case_opened_for_a_brand_moves_to_its_owner_with_followers():
+    brand = _i(BRAND, 0.3, typ="wyciek", firm="Przelewy24")
+    more = _i("Hakerzy dobrali się do kodów CVV! Wielki wyciek u właściciela Przelewy24", 0.1, typ="dalej", root=brand)
+    giant = _i(GIANT, 0.2, typ="wyciek", checked=True)
+    assert {x.id for x in ai.rejoin([brand, more, giant], CVV)} == {brand.id, more.id, giant.id}
+    assert all(x.extra["ai"]["cases"] == [NEXI.id] and x.extra["ai"]["prob"] and x.extra["ai"].get("firm") != "Przelewy24" for x in (brand, more, giant))
+
+
+def test_attack_on_the_brand_itself_is_not_moved():
+    brand = _i("Cyberatak na Przelewy24. Wyciekły dane klientów", 0.3, typ="wyciek", firm="Przelewy24")
+    assert ai.rejoin([brand], CVV) == [] and brand.extra["ai"]["cases"] == [brand.id]
+
+
+def test_named_victim_next_to_its_brand_is_certain():
+    got = ai.by_rule(_new("Cyberatak na Nexi, właściciela Przelewy24. Wyciekły kody CVV"), Cases(CVV))
+    assert got["cases"] == [NEXI.id] and not got.get("prob")
+
+
+# ── poradniki, które bezpiecznik przywracał na stronę ──
+
+@pytest.mark.parametrize("title,hidden", [
+    ("Cichy wyciek danych: skąd masz wiedzieć, że Twój sklep właśnie został zhakowany?", True),
+    ("Cyberataki na zakłady produkcyjne – jak ograniczyć ryzyko i zapewnić ciągłość działania", True),
+    ("Największe cyberataki w Polsce w drugiej połowie 2026 roku. Wyciekły dane milionów osób", True),
+    ("Wyciekły dane klientów. Jak sprawdzić, czy moje też?", False), ("Hakerzy zaatakowali szpital. Co zrobić, gdy byłeś pacjentem?", False),
+    ("Wyciekły dane pacjentów – co robić?", False), ("Hakerzy uderzyli w znane sklepy. Jak się chronić?", False),
+])
+def test_guides_and_reviews_stay_hidden_but_events_do_not(title, hidden):
+    it = _new(title, "nie", cat="poradnik", attack=None)
+    assert ai.hidden(it, ai.Hide.build(("poradnik", "reklama", "inne"), [it])) is hidden
+
+
 def test_number_of_reports_is_a_statistic():
     assert ai._noise(_i("Korea Południowa: ponad 1500 zgłoszeń wycieku danych")) and not ai._noise(_i("Wyciek danych 1500 klientów po zgłoszeniu"))
 

@@ -41,6 +41,19 @@ _NEW_WAY = re.compile(r"\bnow\w+ (sposób|sposob\w*|metod\w*)", re.I)        # �
 _CASH = r"(środk|pieni[ęą]dz|kryptowalut|bitcoin|(mln|mld|milion\w*|miliard\w*|tys\w*\.?) (zł|euro|dolar|usd))"
 _GAP = r"(?:(?!\bdan(?:e|ych|ymi)\b)[^.?!]){0,40}"
 _OWNER = re.compile(r"\bwłaściciel\w*\s+((?:serwisu|sieci|marki|sklepów|firmy|platformy|aplikacji)\s+)?([^\W_][\w.&-]+)", re.I)
+_BELONGS = re.compile(r"\bnależ(?:y|ą|ące|ący|ąca)\s+(?:do\s+\S+\s+)?(?:m\.in\.\s+)?([^\W_][\w.&-]+)", re.I)
+_WHAT_ABOUT = re.compile(r"\bco (?:z|ze)\b(?:\s+(?:polskimi|klientami|klientem|użytkownikami|danymi|pieniędzmi|kontami))*\s+([^\W_][\w.&-]+)", re.I)
+_GIANT = re.compile(r"\b(?:gigant|potentat|operator)\w*\s+([^\W\d_]{5,})", re.I)      # ofiara opisana branżą: „gigant płatności”
+_ACRONYM = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ]{3,6}\b")
+_USUAL = {"PESEL", "RODO", "NIP", "SMS", "DDOS", "SQL", "USA", *(w.upper() for v in NOT_VICTIMS for w in v.split())}    # padają przy wielu sprawach
+
+
+def owned(text: str) -> list[str]:
+    """Marki, o których tekst mówi, że mają właściciela: „właściciel Przelewy24”, „do włoskiej grupy należą Przelewy24”."""
+    found = [*(m[2] for m in _OWNER.finditer(text)), *(m[1] for m in _BELONGS.finditer(text))]
+    return [n.rstrip(".-&") for n in found if n[0].isupper() or n[0].isdigit()]
+
+
 LOOT = re.compile(rf"\b(skradz|skradł|skradl|ukrad|wyprowadz|kradzież|kradzieży)\w*{_GAP}\b{_CASH}\w*"
                   rf"|\b{_CASH}\w*{_GAP}\b(skradz|skradł|skradl|ukrad|wyprowadz)\w*|\bpodejrzan\w+ wypłat\w*", re.I)
 PENALTY = re.compile(r"\bkar(a|y|ę|ą|ami|om|ach)\b|\bukara|\bgrzywn|\bfined?\b", re.I)
@@ -449,20 +462,54 @@ class Cases:
         hits = [c for c in self.all.values() if any(pair(x) for x in c.items)]
         return hits[0] if len(hits) == 1 and _EVENT.search(i.title[:300]) and self.may_join(i, hits[0]) else None
 
-    def same_owner(self, i: Item) -> Case | None:
-        """„Cyberatak na właściciela Przelewy24”: sprawa, w której tytułach ta marka padła w ostatnich dniach, gdy jest tylko jedna."""
-        m = _OWNER.search(title := i.title[:300])
-        if not m or not (m[2][0].isupper() or m[2][0].isdigit()) or not _EVENT.search(title):
-            return None
-        brand = fold(m[2].rstrip(".-&"))
-        hits = [c for c in self.all.values() if c.firm and any(
-            x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_COUNT
-            and any(w[0].isupper() and same_word(brand, fold(w)) for w in _WORD.findall(x.title[:300])) for x in c.items)]
+    def _brand_case(self, i: Item, brand: str, linked: bool) -> Case | None:
+        """Jedyna sprawa innej firmy, w której tytułach marka padła w ostatnich dniach. linked: artykuły sprawy muszą mówić,
+        że ta firma jest jej właścicielem („Do włoskiej grupy należą Przelewy24”)."""
+        def says(x: Item) -> bool:
+            if x.id == i.id or abs(i.published_dt - x.published_dt) > SAME_COUNT:
+                return False
+            if linked:
+                return any(same_word(brand, fold(n)) for n in owned(facts_of(x)))
+            return any(w[0].isupper() and same_word(brand, fold(w)) for w in _WORD.findall(x.title[:300]))
+        hits = [c for c in self.all.values() if c.firm and not any(same_word(brand, w) for f in c.forms for w in _name_words(f))
+                and any(map(says, c.items))]
         return hits[0] if len(hits) == 1 and self.may_join(i, hits[0]) else None
+
+    def same_owner(self, i: Item) -> Case | None:
+        """Wpis o marce, gdy ofiarą jest jej właściciel: „Cyberatak na właściciela Przelewy24”, „Wyciekły kody CVV. Co z klientami
+        Przelewy24?” to sprawa Nexi. „Cyberatak na Przelewy24” zostaje osobno, bo to może być nowy atak na samą markę."""
+        title = i.title[:300]
+        if not _EVENT.search(title):
+            return None
+        if names := owned(title):
+            return self._brand_case(i, fold(names[0]), False)
+        if not AGAIN.search(title) and (m := _WHAT_ABOUT.search(title)) and (m[1][0].isupper() or m[1][0].isdigit()):
+            brand = fold(m[1].rstrip(".-&"))
+            if sum(same_word(brand, fold(w)) for w in _WORD.findall(title)) == 1:      # „Atak na X. Co z klientami X?”: ofiarą jest X
+                return self._brand_case(i, brand, True)
+        return None
+
+    def same_detail(self, i: Item) -> Case | None:
+        """„Cyberatak na giganta płatności. Wyciekły kody CVV”: ofiarę opisuje branża, a skrót z tytułu (CVV) powtarza się w tych
+        dniach w tytułach co najmniej trzech artykułów tylko jednej sprawy. Branża też musi się zgadzać, bo ten sam rodzaj danych
+        mógł wyciec komuś innemu („kody CVV ze znanego sklepu”)."""
+        title = i.title[:300]
+        trade = {fold(m[1])[:5] for m in _GIANT.finditer(title)}
+        mine = {w for w in _ACRONYM.findall(title) if w not in _USUAL}
+        if not trade or not mine or AGAIN.search(title) or PENALTY.search(title):
+            return None
+        near = {c.key: [x for x in c.items if x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_TRAITS] for c in self.all.values()}
+        used = {k: Counter(w for x in xs for w in mine & set(_ACRONYM.findall(x.title[:300]))) for k, xs in near.items()}
+        hits = [self.all[k] for k, n in used.items() if n]
+        if len(hits) != 1 or not hits[0].forms or max(used[hits[0].key].values()) < 3 or self.strangers(title, hits):
+            return None
+        c = hits[0]         # początek słowa, bo „płatności” i „kart płatniczych” to ta sama branża
+        same_trade = trade <= {fold(w)[:5] for x in near[c.key] for w in _WORD.findall(facts_of(x))}
+        return c if same_trade and not self._elsewhere(i, c) and kinds(facts_of(i)) <= c.victim_kinds else None
 
     def same_story(self, i: Item) -> Case | None:
         """Wszystkie reguły dla wpisu bez nazwy ofiary; wynik to zawsze „prawdopodobnie”."""
-        return self.same_count(i) or self.same_traits(i) or self.same_outlet(i) or self.same_owner(i)
+        return self.same_count(i) or self.same_traits(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i)
 
     # ── podpowiedzi dla AI ──
 

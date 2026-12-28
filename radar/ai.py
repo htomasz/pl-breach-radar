@@ -173,6 +173,8 @@ def by_rule(i: Item, cases: Cases) -> dict | None:
     if _noise(i, cases.victims):
         return _verdict("nie", "inne", [], None, [], "regula")
     found = cases.rule(i)
+    if (owner := cases.same_owner(i)) and owner not in (found or ()):       # „atak na właściciela Przelewy24”: ofiarą nie są Przelewy24
+        return _follow(i, [owner], [], "regula", prob=owner not in cases.named(i.title[:TEXT_LIMIT], i.published_dt))
     if found:
         return _follow(i, found, [], "regula")
     same = cases.same_story(i)
@@ -631,21 +633,21 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
 
 def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
     """Wpis bez nazwy ofiary, oceniony wcześniej osobno, dołącza do sprawy, która pasuje dopiero teraz: gdy nazwa firmy albo
-    szczegóły pojawiły się w późniejszych artykułach. Razem z nim idą wpisy, które radar już do niego dołączył. Same reguły,
-    bez pytania AI. Ręcznych ocen nie rusza."""
+    szczegóły pojawiły się w późniejszych artykułach. Tak samo sprawa założona na markę, gdy ofiarą był jej właściciel.
+    Razem z nim idą wpisy, które radar już do niego dołączył. Same reguły, bez pytania AI. Ręcznych ocen nie rusza."""
     news = {i.id: i for i in [*rated, *items] if i.kind == "news" and (i.extra.get("ai") or {}).get("v") == VERSION}
     cases = Cases(list(news.values()))
     newest = max((i.published_dt for i in news.values()), default=None)
     changed = []
     for key, case in sorted(cases.all.items(), key=lambda c: c[1].first):
         root = news.get(key)
-        if (not root or newest - root.published_dt > 2 * SAME_TRAITS or case.forms
+        if (not root or newest - root.published_dt > 2 * SAME_TRAITS
                 or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] or x.extra["ai"]["typ"] == "kara"
                        for x in case.items)):
-            continue            # sprawa ma nazwę, karę albo ręczną ocenę
+            continue            # kara albo ręczna ocena
         del cases.all[key]
-        found = cases.same_story(root)
-        if not found or any(cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
+        found = cases.same_owner(root) if case.forms else cases.same_story(root)
+        if not found or any(not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
             cases.all[key] = case
             continue
         for x in case.items:
@@ -718,6 +720,27 @@ def _happened(title: str) -> bool:
     return bool(_HAPPENED.search(_COUNT.sub(" ", title)))
 
 
+# „Największe cyberataki w drugiej połowie roku. Wyciekły dane milionów osób”: przegląd wielu spraw
+_REVIEW = re.compile(r"\b(największe|najgłośniejsze|najgorsze|najważniejsze|najpoważniejsze) (\w+ )?((cyber)?ataki|wycieki|włamania|incydenty)\b"
+                     r"|\b(podsumowanie|przegląd) (\w+ )?(roku|półrocza|kwartału|miesiąca|cyberataków|wycieków)\b", re.I)
+_CLAUSE = re.compile(r"(?<=[.!?:;])\s+|\s+[–—-]\s+")
+# „skąd masz wiedzieć, że Twój sklep został zhakowany?”: pytanie, a nie wiadomość
+_HOW_TO_KNOW = re.compile(r"\b(jak|skąd|po czym)\b.*\b(wiedzieć|wiesz|poznać|sprawdzić|rozpoznać)\b", re.I)
+_WARNING = re.compile(r"\bprzed (cyber)?atak\w*( na\b)?", re.I)       # „UODO ostrzega przed cyberatakami na infrastrukturę”
+_HOW_TO = re.compile(r"^(jak|co|dlaczego|czy) (\w+ )?\w+[cć]\b", re.I)
+
+
+def _event_title(title: str) -> bool:
+    """Jak _happened(), ale bez poradników i podsumowań. „Wyciekły dane klientów. Jak sprawdzić, czy moje?” to nadal zdarzenie."""
+    if _REVIEW.search(title):
+        return False
+    title = _WARNING.sub(" ", title)
+    parts = [p for p in _CLAUSE.split(title) if not _HOW_TO_KNOW.search(p)]
+    if any(_HOW_TO.search(p) for p in parts):
+        parts = [re.sub(r"\b[Cc]yberataki na (?=[a-ząćęłńóśźż])", " ", p) for p in parts]     # atak w ogóle, bez ofiary z nazwy
+    return any(map(_happened, parts))
+
+
 def _doubtful(i: Item, a: dict, victims: tuple = ()) -> bool:
     """„Inne” o ataku (narada po cyberataku na Orlen) to zwykle dalszy ciąg sprawy. „Poradnik” zostaje na liście,
     gdy tytuł mówi o ataku i: model sam podał rodzaj ataku (sprzeczna odpowiedź), coś się już stało albo pada
@@ -732,7 +755,7 @@ def _doubtful(i: Item, a: dict, victims: tuple = ()) -> bool:
         return bool(_ATTACK.search(text))
     if cat != "poradnik" or not _ATTACK.search(i.title):
         return False
-    if a.get("attack") not in (None, "inne") or _happened(i.title):
+    if a.get("attack") not in (None, "inne") or _event_title(i.title):
         return True
     return _names_victim(i.title, victims)
 
