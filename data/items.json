@@ -1,5 +1,142 @@
 [
  {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Cyberatak na Urząd Miasta Krakowa. Poważne utrudnienia dla mieszkańców",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/90092/cyberatak-w-krakowie-awaria-systemow-po-cyberataku-w-magistracie/news",
+  "published": "2026-12-28T08:41:00+00:00",
+  "summary": "Cyberatak na infrastrukturę informatyczną Urzędu Miasta Krakowa doprowadził do czasowego wyłączenia większości usług elektronicznych. Mieszkańcy muszą liczyć się również z utrudnieniami podczas załatwiania spraw bezpośrednio w magistracie. The post Cyberatak na Urząd Miasta Krakowa. Poważne utrudnienia dla mieszkańców appeared first on Newsmax Polska – Prawdziwe wiadomości dla prawdziwych ludzi .",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "ae3f55fbd2d5f17b",
+  "first_seen": "2026-12-28T09:10:10+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Sieć Electrolux zaatakowana przez hakerów. Wykradziono dane ze sklepów online",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc0tjTkNoR1ZsNUFISm9TakgtOG9zUVY4TmpPY1d2TENhRGY5SHNRNWt6TUgxQVcxeHFXbnU4VTNlOXAxd1p6VFY3dlhpdFZMU2QzYnc2SkwyVEI1Qmg5U0trV2o4aTd0bTJHVUxSNkF1WmxOalNuUVJlZ0w0aDRuRUtYb3dqSXV2M0poSEZMU3NnS1hYdEVGLUFvWFdfSm12YkEwVEZhWUZQS1E0aXc?oc=5",
+  "published": "2026-12-28T08:30:34+00:00",
+  "summary": "via Next Gazeta.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Electrolux",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "367c814a3acf74a4"
+    ]
+   }
+  },
+  "id": "7e030547cf1425a9",
+  "first_seen": "2026-12-28T09:07:40+00:00"
+ },
+ {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Sektor handlowy coraz częściej celem cyberataków. Tym razem wyciekły dane klientów sieci Electrolux",
+  "url": "https://next.gazeta.pl/next/7,151243,33195274,sektor-handlowy-coraz-czesciej-celem-cyberatakow-tym-razem.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-28T08:30:00+00:00",
+  "summary": "Kolejny w ostatnim czasie cyberatak dotknął australijskie sklepy online znanego producenta sprzętu AGD firmę Electrolux Group. Poszkodowanych w incydencie mogło zostać nawet 18 tys. klientów. Od dłuższego czasu Australia doświadcza zmasowanych ataków hakerskich.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Electrolux",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "367c814a3acf74a4"
+    ],
+    "people": 18000
+   }
+  },
+  "id": "d54eec6a434b2df8",
+  "first_seen": "2026-12-28T09:10:07+00:00"
+ },
+ {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Chyba największy cyberatak na Kraków ever. “Większość elektronicznych usług magistratu pozostaje niedostępna”",
+  "url": "https://sekurak.pl/chyba-najwiekszy-cyberatak-na-krakow-ever-wiekszosc-elektronicznych-uslug-magistratu-pozostaje-niedostepna/",
+  "published": "2026-12-28T08:15:17+00:00",
+  "summary": "Do ataku doszło 23-24 grudnia. Wygląda na to, że tylko część systemów została dotknięta, ale prewencyjnie: “w celu ograniczenia skutków ataku, Urząd Miasta Krakowa odłączył swoją infrastrukturę od Internetu” To oznacza niedostępność wielu systemów, a dokładniej: W związku z prowadzonymi działaniami mieszkańcy muszą liczyć się z istotnymi ograniczeniami w dostępie... Artykuł Chyba największy cyber…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "44fcf015a38f5aa3",
+  "first_seen": "2026-12-28T09:07:31+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych kart płatniczych, w tym kodów CVV. Co z klientami Przelewy24?",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT1hURVNQQTd0Z0taTk1hbVp1Z1dKaVJTdXNmNFotaTRET2JyR2N1RVM0aEd1UEpKcmUwWnBRdi1fUzM1ZHBPbEUzUUhEc3hITy15MEpheGd3YmFtYU41Nm9vY1VaV01LRTFSRV90U3hKY0piM0RpeV9mMEUtWGtYV1J4X2gtZUdMZFhCc3JjTTI4dVZ1VEdIWmJHUWh2VDhRSnlIdkFMV052N0U?oc=5",
+  "published": "2026-12-28T07:44:00+00:00",
+  "summary": "via mamNewsa",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Przelewy24",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "b56ac8d76afa6bab"
+    ]
+   }
+  },
+  "id": "b56ac8d76afa6bab",
+  "first_seen": "2026-12-28T09:07:40+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na Nexi, właściciela Przelewy24. Wyciekły dane kart i kody CVV",

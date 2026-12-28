@@ -567,6 +567,12 @@
    "region": "pl",
    "v": 3
   },
+  "przelewy24": {
+   "name": "Przelewy24",
+   "sector": "finanse",
+   "region": "pl",
+   "v": 3
+  },
   "pse": {
    "name": "PSE",
    "sector": "energetyka",
