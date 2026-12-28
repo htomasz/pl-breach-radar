@@ -1,5 +1,157 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Pracownik kliknął w link lub zgubił laptopa - czynnik ludzki jako najczęstsza przyczyna kar za wyciek danych",
+  "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcWdDMHNBc3FTYlRsZnIzbzZBM2VpMGpyQjNSb3AzUVNoenlaSVFlaldQUHFTMVpkREpKbXo3N0dyQW56NFBJZnhvZDB6LTc3ZGZUMFUzb3dHVVhpaG9XTnNzVHd4YXFTOENXM09qOHJvSTZyQkNxQVhwN0xSMmZmUU9DVEQyUTA4b0RadVBfbUEtcG44T2d0WGpGRm1yQklxVlVGQi1nREdLQjJZdks4V0VqZjd4aG5TcFFSaGhBQmFkRU15VndvT1VCT0s0alQzVlFGQVpjY1M?oc=5",
+  "published": "2026-12-28T09:58:00+00:00",
+  "summary": "via Moja Ostrołęka",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ac2cea4ffa2f8b83"
+    ],
+    "unsure": true
+   }
+  },
+  "id": "ac2cea4ffa2f8b83",
+  "first_seen": "2026-12-28T10:08:32+00:00"
+ },
+ {
+  "source": "itwiz",
+  "source_name": "ITwiz",
+  "title": "Cyberataki na zakłady produkcyjne – jak ograniczyć ryzyko nieplanowanych przestojów i chronić dane produkcyjne?",
+  "url": "https://itwiz.pl/cyberataki-na-zaklady-produkcyjne-jak-ograniczyc-ryzyko-nieplanowanych-przestojow-i-chronic-dane-produkcyjne/",
+  "published": "2026-12-28T09:50:30+00:00",
+  "summary": "Integracja systemów informatycznych (IT) i technologii operacyjnych (OT) tworzy nowe punkty dostępu do sieci przemysłowych, co może zwiększać powierzchnię ataku i zagrażać ciągłości produkcji. Jak zabezpieczyć zakład produkcyjny przed cyberatakami, nie ograniczając możliwości wykorzystania przemysłowego Internetu Rzeczy (IIoT)? Cyberbezpieczeństwo w przemyśle a ochrona ciągłości produkcji Nieauto…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "c821a9839c2f6704",
+  "first_seen": "2026-12-28T10:08:31+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Wyjaśnienia nie są tym samym co zgłoszenia naruszenia ochrony danych osobowych",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFAtNEZGWWtVMmptcFB6UFBGbG9GY2VNd2U5WUN4RFJ1Rmo2TGhaNWlOcEhMdnJZbW91OUM4bHhidG9GNE4wUmc?oc=5",
+  "published": "2026-12-28T09:50:21+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "23bdd16e284cc95b",
+  "first_seen": "2026-12-28T10:08:32+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na Urząd Miasta Krakowa. Audytorzy ostrzegali przed zagrożeniem",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-urzad-miasta-krakowa-audytorzy-ostrzegali-przed-zagrozeniem",
+  "published": "2026-12-28T09:43:11+00:00",
+  "summary": "Po cyberataku Urząd Miasta Krakowa ograniczył swoje funkcjonowanie. Infrastruktura Urzędu została odłączona od internetu, a część usług i systemów związanych z obsługą mieszkańców jest czasowo niedostępna. Tymczasem sprawozdania audytorskie magistratu z ostatnich lat wskazują, że nie wszystkie zalecenia dotyczące cyberbezpieczeństwa zostały wdrożone.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "0bee152d77219a74",
+  "first_seen": "2026-12-28T10:08:23+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w Salling Group. Sklepy duńskiego potentata działają bez zakłóceń",
+  "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVDFuaFQ4bEt5Z1hBdEFHTkhfODJBOHoxeEhFNy1xSzc1SXlaaUlUVmVpUnprc0lNcEVhSVdvTndWMWZTT2NNWVRKcmc3dXh6M0p6Y2lrT09SQ1JEekpGQ1BUU1V3SEZKcTZ6Umh4endzdkpzaWhKaURDSHhCYXFPZEFaU0Q2S0pBQ1phYzJUWUdWZnV6OFZpbVdCWmNRbFB5WWpHNHRqbUs5UG5pbmpZSGRMYjhXNnN6NVA5ZS1Ca1lqMGJPWVVPWEhlR2dRaFRlckgzMUpYa25fd2c?oc=5",
+  "published": "2026-12-28T09:27:33+00:00",
+  "summary": "via Omnichannel News",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Salling Group",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "6573628ecd8922d5"
+    ]
+   }
+  },
+  "id": "6573628ecd8922d5",
+  "first_seen": "2026-12-28T10:08:32+00:00"
+ },
+ {
+  "source": "antyweb",
+  "source_name": "Antyweb",
+  "title": "Czekasz na zwykłego iPhone’a 18? Wyciekła data premiery i pierwsze szczegóły",
+  "url": "https://antyweb.pl/czekasz-na-zwyklego-iphonea-18-wyciekla-data-premiery-i-pierwsze-szczegoly",
+  "published": "2026-12-28T09:15:48+00:00",
+  "summary": "Znamy prawdopodobną datę premiery iPhone'a 18, 18e i Air 2. Apple po raz pierwszy dzieli serię na dwa terminy.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula"
+   }
+  },
+  "id": "a8021e78be3f724e",
+  "first_seen": "2026-12-28T10:08:26+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Cyberatak na Urząd Miasta Krakowa. Poważne utrudnienia dla mieszkańców",

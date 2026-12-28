@@ -627,6 +627,12 @@
    "v": 3,
    "region": "pl"
   },
+  "salling": {
+   "name": "Salling Group",
+   "sector": "handel",
+   "region": "swiat",
+   "v": 3
+  },
   "saxo": {
    "name": "Saxo",
    "sector": "finanse",
