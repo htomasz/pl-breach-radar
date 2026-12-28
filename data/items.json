@@ -1,5 +1,31 @@
 [
  {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Cyberatak na Urząd Miasta Krakowa. Magistrat odcięty od internetu, utrudnienia dla mieszkańców",
+  "url": "https://zero.pl/news/cyberatak-na-urzad-miasta-krakowa-wiekszosc-uslug-elektronicznych-niedostepna?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-28T12:20:02+00:00",
+  "summary": "Krakowski magistrat padł ofiarą cyberataku w dniach 23–24 grudnia. Urząd odłączył swoją infrastrukturę informatyczną od internetu, co spowodowało poważne utrudnienia w obsłudze mieszkańców. Miasto nie wyklucza, że incydent mógł objąć dane osobowe Krakowian.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "81f6d2990f33807b",
+  "first_seen": "2026-12-28T12:21:20+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Pyszne.pl ostrzega klientów. Doszło do wycieku danych",
