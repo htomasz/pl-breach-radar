@@ -1,5 +1,115 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na właściciela Przelewy24. Hakerzy przejęli kody CVV, co z polskim rynkiem?",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU0c4MHBEX3BvbzBLYTh0R1YtUjRSdjZMME5USkR0VXAyald3dFRXZkhlVko5US1YY05nTzRQTmI2empFekNKUGE2bFBwaGFFYkJ6RU9na3VyZXdoZGR5Vi1LN1JPTHJQRXAxS2RIeE9vVVU4OVN3aUZERGZOYlV2Zkhua3NESVRJUl9xeC1EMzhwejdJUnAyOHA0Rl9rSEZTR0ZiS2Fn?oc=5",
+  "published": "2026-12-28T16:53:29+00:00",
+  "summary": "via Zero.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "9d398fce61fd8440",
+  "first_seen": "2026-12-28T17:08:35+00:00"
+ },
+ {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Cyberatak na właściciela Przelewy24. Wykradziono dane transakcji i kody CVV",
+  "url": "https://zero.pl/news/cyberatak-na-wlasciciela-przelewy-24-wykradziono-dane-42-tys-transakcji-i-kody-cvv?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-28T16:53:29+00:00",
+  "summary": "Włoska grupa płatnicza Nexi padła ofiarą cyberataku, w wyniku którego wykradziono dane dotyczące około 42 tys. transakcji, w tym kody CVV oraz dane kontaktowe. Spółka zapewnia, że incydent nie dotyczy polskiego rynku.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "8c802e36a5f0bd7e",
+  "first_seen": "2026-12-28T17:09:08+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Galaxy S27 Ultra nie będzie nudny. Wyciekły kolory",
+  "url": "https://www.telepolis.pl/tech/sprzet/samsung-galaxy-s27-ultra-kolory-wyglad-nieoficjalnie",
+  "published": "2026-12-28T16:51:00+00:00",
+  "summary": "Samsung szykuje nowego flagowca, a do sieci trafiła kolejna informacja na jego temat. Tym razem poznaliśmy pięć kolorów, w których ma być dostępny Galaxy S27 Ultra. Galaxy S27 Ultra w pięciu kolorach Informacją podzielił się Evan Blass , jeden z najbardziej znanych i wiarygodnych informatorów zajmujących się przeciekami ze świata technologii. Według jego doniesień Samsung Galaxy S27 Ultra pojawi…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula"
+   }
+  },
+  "id": "1826bda8ea2f4902",
+  "first_seen": "2026-12-28T17:08:28+00:00"
+ },
+ {
+  "source": "android-com-pl",
+  "source_name": "Android.com.pl",
+  "title": "Cyberatak na giganta płatności. Właściciel Przelewy24 ofiarą hakerów",
+  "url": "https://android.com.pl/tech/1120483-cyberatak-wyciek-danych-przelewy24/",
+  "published": "2026-12-28T16:23:00+00:00",
+  "summary": "Włoska grupa płatnicza Nexi, do której należą Przelewy24 i Polskie ePłatności, potwierdziła poważny incydent bezpieczeństwa. Hakerzy sięgnęli po dane kart płatniczych, a firma dopiero po tygodniach ujawniła pełną skalę zdarzenia. Co wiadomo o cyberataku i czy klienci w Polsce mają się czym martwić? Firma zwlekała z ujawnieniem skali incydentu Nieuprawniony dostęp do jednego z systemów […] Artykuł…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta"
+    ]
+   }
+  },
+  "id": "62fdcfd2777e3f14",
+  "first_seen": "2026-12-28T17:08:45+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Dane osobowe w Biuletynie Informacji Publicznej. Jest kara od UODO",
