@@ -1,5 +1,253 @@
 [
  {
+  "source": "therecord",
+  "source_name": "The Record",
+  "title": "Świąteczny cyberatak na Kraków zakłóca płatności parkingowe, usługi miejskie",
+  "url": "https://therecord.media/krakow-poland-cyberattack-outages",
+  "published": "2026-12-28T13:00:00+00:00",
+  "summary": "A cyberattack on city hall in Krakow, Poland’s second-largest city, has disrupted most of the municipal administration’s electronic services, leaving residents struggling to obtain official documents, make payments and access public transportation services.",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Christmas cyberattack on Krakow disrupts parking payments, municipal services",
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "1b31355d54909ee2",
+  "first_seen": "2026-12-28T13:08:11+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Cyberatak na właściciela Przelewy24. Hakerzy wykradli dane 42 tys. transakcji",
+  "url": "https://www.rp.pl/finanse/art45688881-cyberatak-na-wlasciciela-przelewy24-hakerzy-wykradli-dane-42-tys-transakcji",
+  "published": "2026-12-28T12:50:42+00:00",
+  "summary": "Właściciel Przelewy24 i Polskich ePłatności padł ofiarą cyberataku. Hakerzy wykradli dane dotyczące 42 tys. transakcji, w tym kody zabezpieczające CVV kart płatniczych. Włoska grupa Nexi zapewnia, że incydent nie dotyczy polskiego rynku.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta"
+    ]
+   }
+  },
+  "id": "28dbf3fb97aef9c4",
+  "first_seen": "2026-12-28T13:08:21+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Atak na właściciela polskich systemów płatności. Wyciekły dane kart kredytowych",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-na-wlasciciela-polskich-systemow-platnosci-wyciekly-dane-kart-kredytowych",
+  "published": "2026-12-28T12:50:01+00:00",
+  "summary": "Nexi, jeden z największych dostawców usług płatniczych w Europie oraz właściciel Przelewów24 i Polskich ePłatności, padł ofiarą cyberataku. Hakerom udało się przejąć dane dotyczące 42 tysięcy transakcji obejmujących dane kart kredytowych, a także kodów CVV i danych kontaktowych. Firma uspokaja, że incydent obejmuje niewielki procent wszystkich przetwarzanych transakcji.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "people": 42000
+   }
+  },
+  "id": "8a48775ca9961bcf",
+  "first_seen": "2026-12-28T13:08:01+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak na właściciela polskich systemów płatności. Wyciekły dane kart kredytowych",
+  "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOYmlRY1NOaF9jQzVvU1NYcEc3QmJ6MWNubXFqZ3FvRENnajR0UWpHNXluNGV3S3g2eE5TNGRlLUU0amNad3RXT2JJTDAzcG9SNnF1d2s2YTRzdUJobG1zN2ZFYmZZbnozNElfc1otRGtieEFhUFYtZ2hqRkd2SzlzY3N3ZUx0MkJ2MGhHNkY5UFFiN3paUEhpRkJRNlR3V2hEU2JsVllJRHRjWGhHallIWkxLQTJzOUZXQnd5NURGMU1QeFBfYVZsMFd3dXlNak5r?oc=5",
+  "published": "2026-12-28T12:50:01+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "people": 42000
+   }
+  },
+  "id": "5dbec3e34be20eb6",
+  "first_seen": "2026-12-28T13:08:09+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na właściciela Przelewy24. Firma potwierdza wyciek danych",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVRleHh5RXRLQkMxRkZhMUd6NUdHYjMyVHpSZjNuN1l3TGl6UndERjdIWXZCczk2YWY4VGI4OWo0aVBQLVc4a293OTNwZjZiTnpkZlJOQS12dUM5c2ljTDRnelM2dy1GZzNrMmRJaFphb2Q3RWwzVVd0YlNBM1ktRWZOLWgzTU11SWw3aVp0N01uWDFHQkVrM2JCZ0M2YklKZzBCNGVnWWQtazd1Yl9QOHBn?oc=5",
+  "published": "2026-12-28T12:31:55+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta"
+    ]
+   }
+  },
+  "id": "383c0699fd13d239",
+  "first_seen": "2026-12-28T13:08:09+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Cyberatak na właściciela Przelewy24. Firma potwierdza wyciek danych",
+  "url": "https://tvn24.pl/biznes/tech/wlochy-cyberatak-na-wlasciciela-przelewy24-firma-potwierdza-wyciek-danych-st9407846",
+  "published": "2026-12-28T12:31:55+00:00",
+  "summary": "W wyniku cyberataku na Nexi, włoską firmę z sektora fintech, skradziono dane niektórych kart, związane z 42 tysiącami transakcji internetowych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "karta"
+    ]
+   }
+  },
+  "id": "7aff9941a0f8d05e",
+  "first_seen": "2026-12-28T13:08:22+00:00"
+ },
+ {
+  "source": "android-com-pl",
+  "source_name": "Android.com.pl",
+  "title": "Kraków odciął swoje systemy od internetu. Mieszkańcy odczuwają skutki cyberataku",
+  "url": "https://android.com.pl/tech/1120336-cyberatak-na-urzad-miasta-krakowa/",
+  "published": "2026-12-28T12:31:00+00:00",
+  "summary": "Urząd Miasta Krakowa odłączył swoją infrastrukturę informatyczną od internetu po cyberataku z 23-24 grudnia. Większość usług elektronicznych pozostaje niedostępna, a mieszkańcy mają trudności z załatwianiem spraw urzędowych. Magistrat nie wyklucza również, że mogło dojść do naruszenia danych osobowych. Cyberatak w Krakowie. Urząd ograniczył obsługę mieszkańców O sytuacji poinformował urząd w komu…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "7d8be4718b80aa2c",
+  "first_seen": "2026-12-28T13:08:18+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak: wyciek kodów CVV i danych kart – właściciel Przelewy24 ofiarą",
+  "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8tYXh6eEtQaEdKbEx2NUR6WUdDMHNtMlVqX0NFbFJadGVFWElRazI3NVFhbGNUUjlYSzhEek5jZkF2WGNEdHBpVG1fa1hIV0FiWnh5Z3ZSWlBhQTBuN2hIZHY4NWE5dmR0dXZrQ3dvakJ4YmJwbVhOZUdaSGg?oc=5",
+  "published": "2026-12-28T12:30:00+00:00",
+  "summary": "via PC Format",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "9181a625d592950b",
+  "first_seen": "2026-12-28T13:08:09+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Cyberatak na Mistral AI. Zagrożone dane użytkowników",
@@ -81,6 +329,33 @@
   },
   "id": "1b2e7dbf4551bfdc",
   "first_seen": "2026-12-28T12:16:53+00:00"
+ },
+ {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Cyberatak na właściciela Przelewy24. Hakerzy przejęli dane kart",
+  "url": "https://newsmaxpolska.pl/swiat/aktualnosci/90146/atak-hakerski-cyberatak-na-przelewy24-wyciekly-dane-kart-i-kody-cvv/news",
+  "published": "2026-12-28T12:05:00+00:00",
+  "summary": "Włoska grupa Nexi, do której należą m.in. Przelewy24 i Polskie ePłatności, padła ofiarą cyberataku. Hakerzy wykradli dane kart płatniczych powiązane z około 42 tys. transakcji. Wśród przejętych informacji znalazły się również kody zabezpieczające CVV. The post Cyberatak na właściciela Przelewy24. Hakerzy przejęli dane kart appeared first on Newsmax Polska – Prawdziwe wiadomości dla prawdziwych lu…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "71130902994e6672",
+  "first_seen": "2026-12-28T13:08:34+00:00"
  },
  {
   "source": "cyberdefence24",
