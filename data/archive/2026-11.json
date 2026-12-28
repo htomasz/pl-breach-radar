@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "WSA oddalił skargę administratora na karę za niezgłoszenie wycieku danych",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE15c0ZWM1hoUzZXYVVJN3phX3pRZFRFd2lncFR0UnFZSFkteVhnNGtZS3FDRVdWSGREcXNZcXF6d1k1RUprbFE?oc=5",
+  "published": "2026-11-27T08:00:00+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "kara",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "92025874b074a76b"
+    ]
+   }
+  },
+  "id": "92025874b074a76b",
+  "first_seen": "2026-12-28T14:07:44+00:00"
+ },
+ {
   "source": "niebezpiecznik",
   "source_name": "Niebezpiecznik",
   "title": "Autopay potwierdza, że włamywacz miał dostęp do kodów CVV2",

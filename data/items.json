@@ -1,5 +1,62 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na właściciela Przelewy24. Eksperci apelują o ostrożność",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMS12dU05MFgyRmp4Ni1ScU5ibVlQRG0xaXIybnBzcV9XM0F6Mm1mSFZuNHV5MjlkejhXNXpfYjNqSWRiRGFFTERzcENJNFRPV2VxbUctc1FBZ1lZSzJISDRvZm5KUGVSTW1iQjFmNkRuWmhvR3ZrQUl4MjJuRjJPNmFFZHpVTXR4UllYeXdtaDl5am5HWk5xcGYtS1A5RDJHbFRmalJ3RkliZ3lISk02VFZFTQ?oc=5",
+  "published": "2026-12-28T13:38:52+00:00",
+  "summary": "via Fakt",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "621db7ab05c78146",
+  "first_seen": "2026-12-28T14:07:44+00:00"
+ },
+ {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberatak na Urząd Miasta Krakowa. „Celowany i przygotowany z zewnątrz”",
+  "url": "https://www.rmf24.pl/regiony/krakow/news-cyberatak-na-urzad-miasta-krakowa-celowany-i-przygotowany-z-,nIdn,1031978",
+  "published": "2026-12-28T13:29:00+00:00",
+  "summary": "Cyberatak na Urząd Miasta Krakowa. „Celowany i przygotowany z zewnątrz”",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "a667bd49b3e32a35",
+  "first_seen": "2026-12-28T14:07:59+00:00"
+ },
+ {
   "source": "therecord",
   "source_name": "The Record",
   "title": "Świąteczny cyberatak na Kraków zakłóca płatności parkingowe, usługi miejskie",
