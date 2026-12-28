@@ -1,5 +1,35 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Zhakowano polskiego operatora płatności. Wyciekły dane klientów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/zhakowano-polskiego-operatora-platnosci-wyciekly-dane-klientow",
+  "published": "2026-12-28T05:42:09+00:00",
+  "summary": "Wyciekły dane partnerów i klientów polskiego operatora płatności Paymove. Spółka wskazała, do jakich informacji atakujący miał dostęp. O wszystkim zawiadomiono m.in. Centralne Biuro Zwalczania Cyberprzestępczości.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ed39710e21ccfc29"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "ed39710e21ccfc29",
+  "first_seen": "2026-12-28T06:07:34+00:00"
+ },
+ {
   "source": "telko",
   "source_name": "Telko.in",
   "title": "Kanadyjski gigant telekomunikacyjny ofiarą cyberataku",
