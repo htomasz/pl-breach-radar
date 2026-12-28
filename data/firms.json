@@ -412,6 +412,12 @@
    "region": "pl",
    "v": 3
   },
+  "leaked cx": {
+   "name": "Leaked.cx",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "lifestance": {
    "name": "LifeStance",
    "sector": "zdrowie",
@@ -452,6 +458,12 @@
    "name": "Mistral AI",
    "sector": "it",
    "region": "pl",
+   "v": 3
+  },
+  "mouvement reformateur": {
+   "name": "Mouvement Réformateur",
+   "sector": "",
+   "region": "swiat",
    "v": 3
   },
   "mrit": {
@@ -656,6 +668,12 @@
    "sector": "finanse",
    "v": 3,
    "region": "swiat"
+  },
+  "schronisko pttk murowaniec": {
+   "name": "Schronisko PTTK Murowaniec",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3
   },
   "smartspot": {
    "name": "Smartspot",

@@ -1,5 +1,189 @@
 [
  {
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
+  "title": "Leaked.cx — 327 296 kont",
+  "url": "https://haveibeenpwned.com/Breach/LeakedCx",
+  "published": "2026-12-28T14:36:58+00:00",
+  "summary": "Domena: leaked.cx · Wyciek z: 2026-12-27 · Email addresses, Geographic locations, IP addresses, Passwords, Private messages, Usernames",
+  "kind": "news",
+  "extra": {
+   "domain": "leaked.cx",
+   "pwn_count": 327296,
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Leaked.cx",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "haslo",
+     "email"
+    ],
+    "by": "ai",
+    "cases": [
+     "dcf013419fb46195"
+    ],
+    "people": 327296
+   }
+  },
+  "id": "dcf013419fb46195",
+  "first_seen": "2026-12-28T15:07:52+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciek danych ze Schroniska Murowaniec. Podejrzane wiadomości na WhatsApp",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciek-danych-ze-schroniska-murowaniec-podejrzane-wiadomosci-na-whatsapp",
+  "published": "2026-12-28T14:33:21+00:00",
+  "summary": "Mogło dojść do naruszenia ochrony danych osobowych – poinformowało w poniedziałek Schronisko PTTK Murowaniec. Klienci mają otrzymywać wiadomości za pośrednictwem WhatsApp rzekomo wysyłane przez ośrodek. Schronisko zaprzecza, jakoby kontaktowało się tą drogą z odwiedzającymi oraz apeluje o zachowanie ostrożności.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Schronisko PTTK Murowaniec",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "987f34b45a1a3a0c"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "987f34b45a1a3a0c",
+  "first_seen": "2026-12-28T15:07:38+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych ze Schroniska Murowaniec. Podejrzane wiadomości na WhatsApp",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPcUhBSHJKVEdxeG8yU1lOR3Z2QlFrbFpPYUJPU3dDT0dlU1d1VGt4d2Mzbk9GYnVXZkVTQ3pkcEJObXdTc3VUbzcyNEh6ZklsZjg1NGo0c3k2cG91U3hCbmJaUlVleVprenQ0TVZPc1Iya0xwUm84MmEzQVZGanhKT0syVERVN2hsX2tqVXdGRDhfdWRLeGJDS3htU21ESXZudXBoNVhJbF9GeV9VNVZmN0p1WUh0WWNfZkt3ZEV4MXRYZ05nd3ZkLURobWVnUQ?oc=5",
+  "published": "2026-12-28T14:33:21+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Schronisko PTTK Murowaniec",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "987f34b45a1a3a0c"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "a9c6dd394abdb34c",
+  "first_seen": "2026-12-28T15:07:47+00:00"
+ },
+ {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Cyberatak na właściciela Przelewy24. Wykradziono dane z 42 tys. transakcji",
+  "url": "https://next.gazeta.pl/next/7,151243,33195976,cyberatak-na-wlasciciela-przelewy24-wykradziono-dane-z-42-tys.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-28T14:29:00+00:00",
+  "summary": "Hakerzy wykradli dane obejmujące ok. 42 tys. transakcji płatniczych, w tym kart użytkowników systemów Nexi, właściciela serwisów Przelewy24 i Polskie ePłatności. Przestępcy zdobyli m.in. kody zabezpieczające CCV oraz dane kontaktowe klientów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "6320b9a05259f7d5",
+  "first_seen": "2026-12-28T15:08:12+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Europejska duma AI zhakowana. Mistral przyznaje, że nie wie, które dane klientów skopiowano",
+  "url": "https://spidersweb.pl/2026/12/mistral-ai-cyberatak.html",
+  "published": "2026-12-28T14:26:00+00:00",
+  "summary": "Europejska duma AI zhakowana. Mistral przyznaje, że nie wie, które dane klientów skopiowano",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Mistral AI",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b75ee7c37844613e"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "bce2f9f10e4e32fd",
+  "first_seen": "2026-12-28T15:07:40+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Właściciel Przelewy24: wyciek danych kart nie dotyczy Polski",
+  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRzVhUDVYaW5DR2xfNjRKa0twRmx2anN5VnBWZ1h5LXMwRVdjbU13c3VEX2FjZXo5TFZCaExjYXdfVXNmakN1UkdLU2FrTk1ZdUF6a0JLS0lTUTkxdFRBTm9SZ1dYRlExS19CQjdtV3lQOWdrcWtJVWNLcUhqcmRDM3ByQQ?oc=5",
+  "published": "2026-12-28T14:14:00+00:00",
+  "summary": "via PKB24.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "00e1e3d2ba97ce1e",
+  "first_seen": "2026-12-28T15:07:47+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberatak na właściciela Przelewy24. Eksperci apelują o ostrożność",
@@ -121,6 +305,33 @@
   },
   "id": "28dbf3fb97aef9c4",
   "first_seen": "2026-12-28T13:08:21+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Właściciel Przelewy24 padł ofiarą cyberataku. Eksperci zalecają ostrożność",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdDJJTXJYaVZidEZZQ2xqd0NIa1NCZm9tX3MyaGJsTG1UY0hOWFJjS2lNWFR0RVlTUWN5NkZnU3ZwWlR2SGt3S09kZmxPOHlJcUMyNUZSeW05dXVscUhZUFhFU1J3WUpFemVQMnFZSklGdkdnTFV6cGh5ZHlhVF9OZ1ljeThhYWZHallwUDd0TnRXS3hCU3FHQ0RMSEpsYlBhTnRfTGxNblZuWDJ2X0FGeTAzSQ?oc=5",
+  "published": "2026-12-28T12:50:42+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "0aa738e0ba704d2f",
+  "first_seen": "2026-12-28T15:07:47+00:00"
  },
  {
   "source": "cyberdefence24",
@@ -303,6 +514,42 @@
   },
   "id": "9181a625d592950b",
   "first_seen": "2026-12-28T13:08:09+00:00"
+ },
+ {
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
+  "title": "Mouvement Réformateur — 57 678 kont",
+  "url": "https://haveibeenpwned.com/Breach/MR",
+  "published": "2026-12-28T12:28:49+00:00",
+  "summary": "Domena: mr.be · Wyciek z: 2026-12-25 · Bank account numbers, Dates of birth, Email addresses, Names, Phone numbers, Physical addresses, Political views",
+  "kind": "news",
+  "extra": {
+   "domain": "mr.be",
+   "pwn_count": 57678,
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Mouvement Réformateur",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "konto",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "ai",
+    "cases": [
+     "bd3dada8b617fe71"
+    ],
+    "people": 57678
+   }
+  },
+  "id": "bd3dada8b617fe71",
+  "first_seen": "2026-12-28T15:07:52+00:00"
  },
  {
   "source": "cyberdefence24",
@@ -13441,6 +13688,35 @@
   },
   "id": "52f3f43fcbf1de4d",
   "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Centrum Usług Logistycznych: Centrum Usług Logistycznych",
+  "url": "https://cul.com.pl",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Le Centrum Usług Logistycznych (CUL), une entité du secteur des finances publiques spécialisée dans l'hôtellerie, la restauration et le service de traiteur, a été victime d'une cyberattaque par ransomware. L'incident, survenu le 18 décembre 2026, a entraîné le chiffrement des fichiers et des donnée…",
+  "kind": "news",
+  "extra": {
+   "domain": "cul.com.pl",
+   "victim": "Centrum Usług Logistycznych",
+   "translated": "google",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Centrum Usług Logistycznych",
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f19841d65aaf96f2"
+    ]
+   }
+  },
+  "id": "f19841d65aaf96f2",
+  "first_seen": "2026-12-28T15:07:53+00:00"
  },
  {
   "source": "googlenews",
