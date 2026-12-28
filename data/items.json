@@ -1,5 +1,105 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Dane osobowe w Biuletynie Informacji Publicznej. Jest kara od UODO",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/dane-osobowe-w-biuletynie-informacji-publicznej-jest-kara-od-uodo",
+  "published": "2026-12-28T15:37:44+00:00",
+  "summary": "Prezes Urzędu Ochrony Danych Osobowych nałożył karę w wysokości 5750 zł na Regionalną Dyrekcję Lasów Państwowych w Krośnie. Po opublikowaniu plików z danymi osobowymi w Biuletynie Informacji Publicznej instytucja uznała, że nie było potrzeby zgłoszenia incydentu do UODO. Szef organu nadzorczego wskazał jednak, że brak zgłoszenia jest możliwy tylko wtedy, gdy nie ma ryzyka dla osób, których dane u…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Regionalna Dyrekcja Lasów Państwowych w Krośnie",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f75c83407bb87543"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "df981ca14b16caf0",
+  "first_seen": "2026-12-28T16:08:02+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Dane osobowe w Biuletynie Informacji Publicznej. Jest kara od UODO",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOb0dtMlhPdS1zS29YS1lDQ0V6eHJsaVBBb3lpVm9ma2J1dGc5dVZfeGVjTkE1NVA2NEg2cmpMdWlYTVVsV2k0Q05BSGNKSmZYZ0NSeVBuNWM1cWoyTnV3V0ZpelJOYkxlNTBuajBJeG1uRDVlZlUzRUdtUjhZbm5tdHBmV1RUS3NMZlZGMmFQVWJNWW9SOE51RWxKaExkcS1tVGo1TTByYjJ2N0p6c3Vtcnl3b2hseUU0OFRBTndDdF9OWkJS?oc=5",
+  "published": "2026-12-28T15:37:44+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Regionalna Dyrekcja Lasów Państwowych w Krośnie",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f75c83407bb87543"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "bf2112f0ed442266",
+  "first_seen": "2026-12-28T16:08:10+00:00"
+ },
+ {
+  "source": "instalki",
+  "source_name": "Instalki.pl",
+  "title": "Korzystasz ze sztucznej inteligencji? Hakerzy mogli dobrać się do Twoich danych",
+  "url": "https://www.instalki.pl/news/internet/korzystasz-ze-sztucznej-inteligencji-hakerzy-mogli-dobrac-sie-do-twoich-danych/",
+  "published": "2026-12-28T15:16:54+00:00",
+  "summary": "Część klientów Mistral AI dostała w Wigilię niepokojące wiadomości. Jak się okazuje, do ataku doszło jeszcze na początku listopada. Francuska firma znana jest przede wszystkim z własnych, otwartych modeli językowych oraz alternatywy dla ChatGPT w postaci Le Chat. Jednak w jej ofercie znajdziemy również agentów AI skierowanych do programistów (Vibe Code) oraz osób wykonujących prace […] Artykuł Ko…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Mistral AI",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b75ee7c37844613e"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo"
+    ]
+   }
+  },
+  "id": "07c0b4641054a216",
+  "first_seen": "2026-12-28T16:08:19+00:00"
+ },
+ {
   "source": "hibp",
   "source_name": "Have I Been Pwned",
   "title": "Leaked.cx — 327 296 kont",
