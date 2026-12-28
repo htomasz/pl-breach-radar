@@ -1,5 +1,35 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberatak u dostawcy Instytutu Łączności. Dane mogły zostać odczytane lub skopiowane",
+  "url": "https://www.rmf24.pl/fakty/polska/news-cyberatak-u-dostawcy-instytutu-lacznosci-dane-mogly-zostac-o,nIdn,1032028",
+  "published": "2026-12-28T21:57:00+00:00",
+  "summary": "Cyberatak u dostawcy Instytutu Łączności. Dane mogły zostać odczytane lub skopiowane",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "c9217b8e81d566f6",
+  "first_seen": "2026-12-28T22:07:48+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Wyciekły dane pracowników i kontrahentów Instytutu Łączności",
@@ -60,6 +90,36 @@
   },
   "id": "1e87bddb67655823",
   "first_seen": "2026-12-28T19:09:09+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Mistral AI discloses breach, asks users to rotate credentials",
+  "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+  "published": "2026-12-28T18:06:20+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Mistral AI",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b75ee7c37844613e"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "56bbb72aef671192",
+  "first_seen": "2026-12-28T22:07:37+00:00"
  },
  {
   "source": "googlenews",
@@ -2014,6 +2074,54 @@
   },
   "id": "ed39710e21ccfc29",
   "first_seen": "2026-12-28T06:07:34+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-152654 — SonicWall SMA1000 Appliances: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+  "published": "2026-12-28T00:00:00+00:00",
+  "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when S…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-152654",
+   "ransomware_use": false,
+   "vendor": "SonicWall"
+  },
+  "id": "fe58b6acde62ee51",
+  "first_seen": "2026-12-28T22:07:38+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-139968 — Six Apart Movable Type: Six Apart Movable Type Code Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+  "published": "2026-12-28T00:00:00+00:00",
+  "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-139968",
+   "ransomware_use": false,
+   "vendor": "Six Apart"
+  },
+  "id": "51a3dc8899387ce4",
+  "first_seen": "2026-12-28T22:07:38+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-155261 — Rocket Software Rocket Terminal Emulator: Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+  "published": "2026-12-28T00:00:00+00:00",
+  "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-155261",
+   "ransomware_use": false,
+   "vendor": "Rocket Software"
+  },
+  "id": "b00665d20cca611b",
+  "first_seen": "2026-12-28T22:07:38+00:00"
  },
  {
   "source": "telko",
