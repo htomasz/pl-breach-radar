@@ -258,6 +258,33 @@
   "first_seen": "2026-12-28T17:08:45+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak w firmie Tauron i wyciek danych. Mieszkańcy ostrzegani przed zagrożeniami",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcGVWWDJvZTktRDQxSFVKemQzbDZ1UHNJT2NuekRfWGpfbmdYaW5aYS1ZMTh2ekIyS1k4Qm96aDc1NUpWcEpZMC1QOG11Y3pfRkFaQkFlRkhRYy1BOVRubHNyS3AyZGtkS1FBS1ZtNTlBa3dtOXhTUE83dWpSMmRKTDdNZ19DM1l3UERfdHd0T0l1YmJVWVpRRWV6ajlCU0Q2aWp5N01aRkp6djBFdHZrRGRHbkUtcmpsRlZB?oc=5",
+  "published": "2026-12-28T16:06:37+00:00",
+  "summary": "via MojaOlesnica.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ],
+    "checked": true
+   }
+  },
+  "id": "c28564a35163a79c",
+  "first_seen": "2026-12-28T20:08:21+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Dane osobowe w Biuletynie Informacji Publicznej. Jest kara od UODO",
