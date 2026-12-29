@@ -162,6 +162,32 @@
   "first_seen": "2026-12-29T12:52:19+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Państwowy instytut poinformował o ataku hakerów. Możliwy wyciek danych ⬇⬇",
+  "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPLVFLbWczOGhRaVhTN0xmemNSNEZDYXFMck9sWWFiRnh3ZGQwYy1wRHZkMTc0aUZYMkRocVN1bXNvXzVwNlUxeWZzWjBCdDg0c1diM3BEUkxWZXAwMlFfTnBJbEQ2alNFcVdpUnktUEsybXU1cXRKQVhyTHNZbVIyRkt5cEg0b01kcUQxUVhtWnNLUnN2cDRud1RDUkkyV0dsZ0dCRmZncXNLSUVMVGNQQlFzWXB1ay1PbGhvNVc1TDFmZVNfaDZoZmJEc0lnbDd6VWNkeE9WekRFRUFhQkNzYQ?oc=5",
+  "published": "2026-12-29T12:22:18+00:00",
+  "summary": "via Facebook",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   }
+  },
+  "id": "fba3d4320fb7eb8d",
+  "first_seen": "2026-12-29T15:08:33+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
