@@ -35,7 +35,7 @@ test("na starcie trzy dni i nagłówki pozostałych; pierwszy ruch dobiera wpisy
 });
 
 test("filtr z adresu i szukanie sięgają starszych dni, także ukrytych wpisów z zagranicy", async () => {
-  page({ hash: "#q=numer 5" });
+  page({ hash: "#q=szósty" });
   assert.match($("#older").textContent, /starszych dniach/);
   assert.equal($("#nores").hidden, true);             // jeszcze nie wiadomo
   await until(() => !lazy());
@@ -67,13 +67,13 @@ test("nowe wpisy w starszych dniach są oznaczone od razu", async () => {
 
 test("bez sieci: komunikat i ponowna próba", async () => {
   let ok = false;
-  page({ hash: "#q=numer", fetch: (u) => (ok ? file(u) : Promise.reject(new Error("offline"))) });
+  page({ hash: "#q=wyciek", fetch: (u) => (ok ? file(u) : Promise.reject(new Error("offline"))) });
   await until(() => $("#older button"));
   assert.match($("#older").textContent, /Nie udało się/);
   assert.equal(visible().length, 3);
   ok = true; $("#older button").click();
   await until(() => !lazy());
-  assert.equal(visible().length, 6);
+  assert.equal(visible().length, 7);
 });
 
 test("pominięte wpisy dochodzą po rozwinięciu panelu, bez wstrzyknięć", async () => {

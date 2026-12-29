@@ -2,6 +2,7 @@
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -29,8 +30,15 @@ items = [
     item(8, "sekurak", "Cyberatak na szpital w Szwajcarii", hours=3),
 ]
 if "starsze" in sys.argv:      # sześć kolejnych dni: pełne są trzy, reszta w starsze.html
-    items = [item(20 + n, "zts", f"Wyciek numer {n} {EVIL}", hours=24 * n, summary=EVIL) for n in range(6)]
-    items += [item(30, "sekurak", "Wyciek w szpitalu w Szwajcarii", hours=24 * 5)]
+    # Słowa zamiast cyfr: szukanie widzi też godzinę wpisu, więc „5” pasowało do każdego wpisu z 13:05.
+    # Starsze dni w południe: zawsze sześć różnych dni, także przy zmianie czasu.
+    noon = datetime.now(ZoneInfo("Europe/Warsaw")).replace(hour=12, minute=0, second=0, microsecond=0)
+    items = [item(20 + n, "zts", f"Wyciek {word} {EVIL}", summary=EVIL)
+             for n, word in enumerate(("pierwszy", "drugi", "trzeci", "czwarty", "piąty", "szósty"))]
+    items.append(item(30, "sekurak", "Wyciek w szpitalu w Szwajcarii"))
+    for i, n in zip(items, (0, 1, 2, 3, 4, 5, 5)):
+        if n:
+            i.published = (noon - timedelta(days=n)).astimezone(timezone.utc).isoformat()
 sources = [{"id": s, "name": s, "type": "rss"} for s in ("sekurak", "zts", "rw", "zly")]
 render_all(items, Path(sys.argv[1]), groups=assign_groups(items, {}),
            ctx={"sources": sources, "status": {"zly": {"ok": False, "error": EVIL}},

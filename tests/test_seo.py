@@ -11,6 +11,7 @@ from radar import ai, guide
 from radar.models import Item
 from radar.page import clip, json_ld, redirect
 from radar.render import render_all
+from radar.weekly import PL
 
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
 SITE = "https://radar.example/r/"
@@ -101,7 +102,8 @@ def test_without_site_url_no_absolute_addresses(tmp_path):
 
 
 def test_home_is_light_and_older_days_are_not_indexed_twice(tmp_path):
-    items = [Item("s", "S", f"Wyciek {n}", f"https://x.pl/{n}", (NOW - timedelta(days=n)).isoformat(), "opis", "news", {})
+    noon = datetime.now(PL).replace(hour=12, minute=0, second=0, microsecond=0)      # sześć różnych dni, także przy zmianie czasu
+    items = [Item("s", "S", f"Wyciek {n}", f"https://x.pl/{n}", (noon - timedelta(days=n)).isoformat(), "opis", "news", {})
              for n in range(6)]
     pages = _pages(tmp_path, items)
     home = pages["index.html"]
