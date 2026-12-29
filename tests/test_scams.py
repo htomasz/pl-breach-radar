@@ -176,9 +176,28 @@ def test_without_ai_rules_show_only_the_obvious(tmp_path):
 
 
 def test_ai_no_hides_what_rules_would_show(tmp_path):
-    box = _box(tmp_path, [_i("Oszuści podszywają się pod PGE. Obiecują zwrot pieniędzy")])
-    _ask(box, "W1 | NIE")
+    box = _box(tmp_path, [_i("Oszuści podszywają się pod PGE. Obiecują zwrot pieniędzy", "Sprawa z 2019 roku wraca do sądu"),
+                          _i("Oszuści podszywają się pod Netflix")])
+    _ask(box, "W1 | NIE\nW2 | NIE")
     assert box.scams() == []
+
+
+def test_plain_title_beats_a_no_from_ai(tmp_path):
+    """29.12: AI odrzuciła PZU i e-Urząd Skarbowy, choć widziała tylko tytuł, który mówi wszystko."""
+    box = _box(tmp_path, [_i("Oszuści podszywają się pod PZU. Wysyłają fałszywe oferty pakietów medycznych", "via Alert Medyczny"),
+                          _i("Oszuści podszywają się pod e-Urząd Skarbowy!", "via SATinfo24.pl")])
+    _ask(box, "W1 | NIE\nW2 | NIE")
+    assert sorted(s.who[0] for s in box.scams()) == ["PZU", "Urząd skarbowy"] and box.pending() == []
+
+
+@pytest.mark.parametrize("title, who", [
+    ("Fałszywe SMS-y po cyberataku na Kraków. Magistrat apeluje o ostrożność", ["Kraków"]),
+    ("Cyberatak na krakowski magistrat. Mieszkańcy dostają fałszywe SMS-y", ["Kraków"]),
+    ("Fałszywi kontrolerzy fotowoltaiki znów pukają do drzwi. URE ostrzega", ["Fałszywi kontrolerzy fotowoltaiki"]),
+    ("Fałszywi policjanci dzwonią do seniorów", ["Fałszywi policjanci"]),
+    ("Fałszywe SMS-y w Krakowie. Policja ostrzega", []), ("Fałszywe SMS-y od znajomych", [])])
+def test_name_missing_from_the_answer_is_found_in_the_title(title, who):
+    assert _ai("W1 | TRWA | - | SMS | INNE | - | - | -", title)["who"] == who
 
 
 def test_injection_is_asked_alone_and_never_shown_by_rules(tmp_path):

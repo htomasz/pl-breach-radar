@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- „Trwające oszustwa” po pierwszym przebiegu: pokazują się też fałszywe SMS-y po ataku na Kraków i fałszywi kontrolerzy fotowoltaiki (AI nie podała nazwy, więc radar bierze ją z tytułu), a „Oszuści podszywają się pod PZU” nie znika, gdy AI widziała sam tytuł. Zapisane ostrzeżenia AI oceni jeszcze raz.
+
 ## [1.1.0] – 2026-12-29
 
 - Nowa podstrona „Trwające oszustwa” (`oszustwa.html`, pomarańczowy przycisk na górze strony głównej): pod jakie firmy i urzędy podszywają się teraz oszuści, jaką drogą, co wyłudzają, co zrobić i kto ostrzega. Ostrzeżenia pochodzą z polskich źródeł radaru i z nowego zapytania Google News. AI odsiewa porady, statystyki, rozbite gangi i sprawy z innych krajów, a teksty kilku redakcji o tym samym oszustwie są w jednym wierszu. Ta sama firma z oszustwem przez e-mail i przez telefon to dwa wiersze. Po 14 dniach bez nowego ostrzeżenia wiersz przechodzi do „wcześniejszych”. Gdy AI nie odpowiada, strona pokazuje to, co wynika wprost z tytułu.

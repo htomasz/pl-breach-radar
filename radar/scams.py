@@ -32,7 +32,7 @@ from .store import Store
 
 log = logging.getLogger(__name__)
 
-VERSION = 1             # extra["scam"]["v"]; podniesienie = AI ocenia zapisane ostrzeżenia od nowa
+VERSION = 2             # extra["scam"]["v"]; podniesienie = AI ocenia zapisane ostrzeżenia od nowa
 STAGE = "trwające oszustwa"
 ACTIVE_DAYS, KEEP_DAYS, BATCH, MAX_PER_RUN = 14, 60, 10, 30
 ARTICLES, LEAD_LIMIT, ARTICLE_SECONDS = 6, 1200, 60
@@ -48,10 +48,12 @@ Dla każdego wpisu ustal, czy to ostrzeżenie przed konkretnym oszustwem, które
 TRWA = artykuł ostrzega: oszuści rozsyłają wiadomości, dzwonią, chodzą po domach albo prowadzą fałszywą stronę.
 NIE = wszystko inne: oszustwo w innym kraju, rozbity gang, zatrzymanie, wyrok, jedna zamknięta sprawa, statystyka, sondaż, ogólny \
 poradnik, przegląd wielu zagrożeń, reklama, wyciek danych bez opisanego oszustwa. Gdy nie masz pewności, wybierz NIE.
+Czasem jest tylko tytuł bez opisu. To wystarczy: „Oszuści podszywają się pod X” i „Mieszkańcy dostają fałszywe SMS-y” to TRWA, \
+także gdy fałszywe wiadomości są skutkiem wcześniejszego ataku na urząd lub firmę.
 
 Dla TRWA podaj:
 1. kto: pod kogo podszywają się oszuści (firma, urząd, bank, policja), w mianowniku, najwyżej 4 nazwy po przecinku. \
-To nie ten, kto ostrzega. Gdy artykuł tego nie mówi: -
+To nie ten, kto ostrzega. Gdy ktoś podaje się za urząd miasta, wpisz nazwę miasta, np. Urząd Miasta Lublin. Gdy artykuł tego nie mówi: -
 2. droga: {", ".join(R.WAYS)} (najwyżej 2, albo -)
 3. przynęta: jedno z: {", ".join(R.LURES)}
 4. łup: co chcą zdobyć: {", ".join(R.LOOT)} (najwyżej 3, albo -)
@@ -112,6 +114,7 @@ def checked(a: dict | None, text: str) -> dict:
     who = [w for part in a["who"].split(",")[:6] if (w := R.valid_who(part, text))]
     ways, lures, loot = (R.seen(t, text) for t in (R.WAYS, R.LURES, R.LOOT))
     lure = next((x for x in a["lure"] if x in lures), "INNE")
+    who = who or R.who_else(text)
     return {"v": VERSION, "yes": True, "by": "ai", "who": R.specific(who), "way": R.tidy_ways([w for w in a["way"] if w in ways]),
             "lure": lure, "loot": [x for x in a["loot"] if x in loot][:3], "hook": R.valid_hook(a["hook"], text),
             "page": "STRONA" in ways}
@@ -310,6 +313,9 @@ class Scams:
                     v = {**(R.by_rule(i.title, clip(i.summary, 600)) or {"yes": False}), "v": VERSION}
                     if INJECTION.search(f"{i.title} {i.summary}"):
                         v = {"v": VERSION, "yes": False}
+                elif got[n] is None and not clip(i.summary, 600) and i.id not in leads and not suspicious(i) and R.says_plainly(i.title):
+                    # sam tytuł, w którym wszystko już jest: „nie” od AI to pomyłka, bo nic więcej nie widziała
+                    v = {**(R.by_rule(i.title) or {"yes": False}), "v": VERSION}
                 else:
                     v = checked(got[n], source_text(i, leads.get(i.id, "")))
                     if (k := (got[n] or {}).get("ref")) and k <= len(known):

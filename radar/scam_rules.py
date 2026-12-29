@@ -9,6 +9,7 @@ import re
 from dataclasses import dataclass
 
 from .group import fold, same_word
+from .traits import places
 
 # ───────────────────────────── które wpisy zbieramy ─────────────────────────────
 
@@ -96,9 +97,9 @@ LURES = {       # kolejność = pierwszeństwo, gdy decydują same reguły
     "FAKTURA": Lure("Rzekoma faktura lub dokument", "zawiera rzekomą fakturę albo ważny dokument",
                     "Nie otwieraj załącznika. Rachunek sprawdź na swoim koncie u tej firmy.",
                     _rx(r"faktur|załącznik|\brachun|dokument"), "Fałszywe faktury"),
-    "POMOC": Lure("Rzekoma pomoc", "oferuje pomoc, na przykład przy świadczeniu, koncie albo badaniach",
+    "POMOC": Lure("Rzekoma pomoc", "oferuje pomoc, na przykład przy świadczeniu albo koncie",
                   "Nie płać i nie podawaj danych. Zapytaj w urzędzie lub firmie, dzwoniąc pod numer z ich strony.",
-                  _rx(r"\bpomoc|pomaga|świadcze|dofinansow|zasił|pakiet\w* medyczn")),
+                  _rx(r"\bpomoc|pomaga|świadcze|dofinansow|zasił")),
     "ZAKUPY": Lure("Fałszywa oferta lub sklep", "kusi okazją, która nie istnieje",
                    "Sprawdź opinie o sklepie i płać tylko w sposób, który pozwala odzyskać pieniądze.",
                    _rx(r"sklep|zakup|okazj|promocj|\bofert|\bolx|vinted|\bbilet"), "Fałszywe sklepy"),
@@ -129,6 +130,7 @@ BRANDS: tuple[tuple[str, re.Pattern], ...] = tuple((n, re.compile(p)) for n, p i
     ("Tauron", r"\b(Tauron|TAURON)"), ("Enea", r"\bEne[aięą]\b|\bENEA\b"), ("Energa", r"\bEnerg(a|i|ę|ą)\b"), ("E.ON", r"\bE\.ON\b"),
     ("PGNiG", r"\bPGNiG"), ("Orlen", r"\b(Orlen|ORLEN)"),
     ("ZUS", r"\bZUS|Zakład\w* Ubezpieczeń Społecznych"), ("NFZ", r"\bNFZ|Narodow\w+ Fundusz\w* Zdrowia"), ("KRUS", r"\bKRUS"),
+    ("ARiMR", r"\bARiMR|Agencj\w+ Restrukturyzacji i Modernizacji Rolnictwa"),
     ("PZU", r"\bPZU"),
     ("Urząd skarbowy", r"[Uu]rz[ęą]d\w* [Ss]karbow|\bKAS\b|[Ss]karbówk|Krajow\w+ Administracj\w+ Skarbow|podatki\.gov\.pl"),
     ("mObywatel", r"\bm[Oo]bywatel"), ("gov.pl", r"(?<![\w.])gov\.pl"), ("ePUAP", r"\bePUAP|[Pp]rofil\w* [Zz]aufan"),
@@ -207,6 +209,31 @@ def specific(names: list[str]) -> list[str]:
     names = list(dict.fromkeys(names))
     kinds = {n for n, _ in KINDS}
     return ([n for n in names if n not in kinds] or names)[:4]
+
+
+_CITY_HALL = re.compile(r"magistra[tc]|urz[ęą]d\w* (miasta|miejsk)|miejski\w* (urz|stron)", re.I)
+_FAKE = re.compile(r"\b(fałszywi (?!członk)[^\W\d_]{4,20}(?:rzy|cy|ci|dzy|ni|erzy))\b(?: ([^\W\d_]{4,20}(?:ki|ii|ów|owej|owni))\b)?", re.I)
+
+
+def who_else(text: str) -> list[str]:
+    """Gdy AI nie podała nazwy, a tekst ją ma: miasto, za którego urząd podają się oszuści, albo „Fałszywi kontrolerzy”."""
+    if m := _FAKE.search(text):
+        extra = f" {m[2]}" if m[2] and m[2].lower() != "znów" else ""
+        return [m[1][0].upper() + m[1][1:] + extra]
+    city = places(text)
+    return [next(iter(city))] if len(city) == 1 and _CITY_HALL.search(text) else []
+
+
+# nazwy, które niemal zawsze oznaczają oszustwo na ludzi w Polsce; DHL czy Netflix bywają w tekstach o innych krajach
+_POLISH = {"PGE", "Tauron", "Enea", "Energa", "PGNiG", "Orlen", "ZUS", "NFZ", "KRUS", "ARiMR", "PZU", "Urząd skarbowy", "mObywatel", "gov.pl",
+           "ePUAP", "UODO", "GUS", "PKP Intercity", "InPost", "Poczta Polska", "PKO BP", "Bank Pekao", "mBank", "Alior Bank", "Allegro"}
+_NOW = re.compile(r"\b(?:podszywa(?:ją)? się|podszywają) pod (.{2,45})", re.I)
+
+
+def says_plainly(title: str) -> bool:
+    """„Oszuści podszywają się pod PZU”: tytuł sam mówi, że oszustwo trwa i pod kogo."""
+    m = _NOW.search(title)
+    return bool(m and candidate(title) and _POLISH & set(brands(re.split(r"[.!?:](?:\s|$)", m[1])[0])))
 
 
 def by_rule(title: str, summary: str = "") -> dict | None:
