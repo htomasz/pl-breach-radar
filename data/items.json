@@ -26,6 +26,29 @@
   "first_seen": "2026-12-29T11:16:08+00:00"
  },
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Cyberataki przyspieszają. \"Nic nie jest absolutnie bezpieczne\"",
+  "url": "https://tvn24.pl/biznes/tech/ai-przyspiesza-cyberataki-michal-sajdak-haker-moze-zlecic-atak-i-pojsc-na-kawe-st9409117",
+  "published": "2026-12-29T11:05:47+00:00",
+  "summary": "Sztuczna inteligencja znacząco przyspiesza cyberataki i skraca czas na reakcję - ostrzegł na antenie TVN24 ekspert do spraw cyberbezpieczeństwa Michał Sajdak. Jego zdaniem już w najbliższych miesiącach możemy być świadkami starć autonomicznych systemów, w których sztuczna inteligencja będzie wykorzystywana zarówno do atakowania, jak i obrony.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "473e279f2891888d",
+  "first_seen": "2026-12-29T11:26:43+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Po cyberataku Urząd Miasta Krakowa ostrzega przed fałszywymi SMS-ami",
@@ -160,15 +183,15 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Instytut",
+    "firm": "Instytut Łączności",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "a47369318a5139e4"
+     "a770d49d0b59b3d2"
     ]
    }
   },
@@ -296,17 +319,16 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Instytut Łączności",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "05eea1c2de977ac2"
-    ],
-    "checked": true
+     "a770d49d0b59b3d2"
+    ]
    }
   },
   "id": "05eea1c2de977ac2",
@@ -444,17 +466,16 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Instytut Łączności",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "7b14c6054dfd9b18"
-    ],
-    "checked": true
+     "a770d49d0b59b3d2"
+    ]
    }
   },
   "id": "7b14c6054dfd9b18",
@@ -2836,7 +2857,7 @@
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "a770d49d0b59b3d2"
     ]
