@@ -2,6 +2,129 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych przyspieszył zastrzeganie numerów Pesel",
+  "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNFVkUHp1SEJfbnVXRG1ySUxTSmtWXy1YUTU0R1B1Z2JhaUh2VjJFY0xVMmxoOHZEUmdxRFlWd3c4UjV6M0pscno0UVI4SFA0ZWx3bXo2X3hGVS1rRlRDQ0RvTGVFWXZUeWtvVEluWVRCdjk2M29VbVpSS1VyMDZVZFItZERnelBHVFE?oc=5",
+  "published": "2026-12-29T06:20:36+00:00",
+  "summary": "via Kurier Nakielski",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c1fc4ec3bb062a93"
+    ],
+    "checked": true,
+    "unsure": true
+   }
+  },
+  "id": "c1fc4ec3bb062a93",
+  "first_seen": "2026-12-29T07:07:52+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciekły dane kilkunastu tysięcy pacjentów polskich przychodni",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciekly-dane-kilkunastu-tysiecy-pacjentow-polskich-przychodni",
+  "published": "2026-12-29T06:20:01+00:00",
+  "summary": "Na jednym z forów hakerskich opublikowano post o kradzieży danych pacjentów polskich przychodni, dotyczący spółki FAMAR, blisko współpracującej z Grupą Arnica. Wyciek obejmuje prawie 13 tysięcy osób, głównie z Mławy – mowa o tamtejszych trzech placówkach oraz jednym zakładzie opiekuńczo-leczniczym. Firma odniosła się do incydentu w odpowiedzi na nasze pytania prasowe. Zdarzenie najprawdopodobniej…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "FAMAR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "74eb4d71e17e425a"
+    ],
+    "people": 13000
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "zdrowie"
+    ]
+   }
+  },
+  "id": "74eb4d71e17e425a",
+  "first_seen": "2026-12-29T07:07:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane kilkunastu tysięcy pacjentów polskich przychodni",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSE5WVG5hXzR1ZXZEOEdYdXpCRG1KNnBIdlpJalBlM3lONnpSTXJqeXZBOEdBZTBvX2NzcDRQRHNfYTl4bTRON3gzOEk2bVlwd3d3eFlkLWtLQkdBb04xYnRXNDZlcDJpaEtyd1N5TUhpekJUa1U1WDNPVkhCZXo1d2RYTVpaRXNQRkV4WFNsN2I3bDV6VzBtXzY5WHVYTHFlZVBOdkdEaVFQVHQxa3NOTGVpSzR6cF9EWFF1aE1XR3k?oc=5",
+  "published": "2026-12-29T06:20:01+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "FAMAR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "74eb4d71e17e425a"
+    ],
+    "people": 13000
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "zdrowie"
+    ]
+   }
+  },
+  "id": "5cfc5c3bf4cd1fa3",
+  "first_seen": "2026-12-29T07:07:52+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Doniesienia o kolejnym cyberataku. Wyciek danych objął także informacje o wynagrodzeniach",
+  "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNQ2hpY3F2SFYtVXJYOGxSUVFHYmxCS3dFV0ZHUE4xbk9ubGpkdVdpUjJLMktOZG5NVjk5cGJyTlJyZE1feUJZaWtGNUdmcllWUXQ3Wjc5d2w0eWpTWmkzVVZEZVFlZDcySUVPTUQ0WXRKa3d3YTRUOUp2X0x3OWR4cUZQWGZILXdBZzNnNXBrQ1QxSmNNTGVYbkpud2ZyZGV4blRodmRoaEI5YUs1dXYxRjlyTy1lcnhFQTQ1eE1GOVhFN0hkV2tZQzhZekRsMFMz?oc=5",
+  "published": "2026-12-29T06:09:00+00:00",
+  "summary": "via PulsHR.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "7b14c6054dfd9b18"
+    ],
+    "checked": true
+   }
+  },
+  "id": "7b14c6054dfd9b18",
+  "first_seen": "2026-12-29T07:07:52+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Atak hakerski na Instytut Łączności w Warszawie. Te dane mogły trafić w ręce przestępców",
   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUE9SdFFQVy0zNlNuTm9kSnE2ZTNlcGJZNTUtMVQ0NWIwMm1MWVFVa294RGYxSU0ya0RmUTk0MUVobFh3Yy1xZUdGd0tzTmcwcmVpY1JTN1ZPZDh1d0lNSVVfblVoX3RyQTVaN21SaTM2UDE5c29JMnpNSEhEeDZNU2REVlJlZDVEaHYwLUI2aVpzT29FT1U0MndsaGZCNVdSUUYwdEVIS2x5SWhvS3licHI1bHpTZw?oc=5",
   "published": "2026-12-29T06:03:13+00:00",
@@ -195,6 +318,38 @@
   },
   "id": "07a7ba760788bde4",
   "first_seen": "2026-12-28T19:08:26+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane pracowników i kontrahentów Instytutu Łączności",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR2Q3MnZiTWVvM2R1SUUxaWtxTkh6d1lEbk0tSktQY2xQOEdESmZFeDhnaURMVHU2MVdVQmY5cXBGbEhwaFpLMFR0bFZmVVZncXZhY19Wenc1emdwdlpPbjJyd2xnMU5tbnNvUC1IV2J3S2tKVWhwbFcxYTBzaF95MkJndmsxVUZDSGFJMG9TMi1HTlcxUUpQMjhlZU9oR1pYNEFNR1ZhNkVJNk90LTgwYndzZUpTX3BCV0kyNzhB?oc=5",
+  "published": "2026-12-28T18:53:45+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto"
+    ]
+   }
+  },
+  "id": "30d88a6a6a2717f6",
+  "first_seen": "2026-12-29T07:07:52+00:00"
  },
  {
   "source": "zero",
@@ -16744,6 +16899,32 @@
   },
   "id": "35117da120b62cb5",
   "first_seen": "2026-12-18T20:42:02+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na Vienna Life. Wyciekły dane osobowe klientów",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYzAwaldXZG5JdWdvUDBxN2diQl9UdGVjWDlNWmtlVTkxTEhYY2RmaDRWUGJJZExfckZrYXVQTVVQLV96Wk94elFNVlhPQTM1Um41czZzNGpVWDJuRWxLbFpwZXFwY0ZsWW13QzFkQlM2WExXcG11UFNfWXJPV2gwUFZlcGhESnJucmI4NVMySmRZeEgxdFB2U1MyWEFtQTU4dThXQllKcUxiNlJORnZkNUVLSVRZQ3EzYk1fVWF6Q01US2Jv0gGfAUFVX3lxTE12SFRWRzVqWHI5NmtucGY0ek9fYVEyYjZ5TUs5c2JiV3JXX01YMWFTYU9Wci1tb0pLbFYxZm5qbFNFRE80U2pueVp0RTl6MTBPeVBLbTZRblVkeEZvYzJTem91cjJDTEVZdVJDT1Z3U3drOGhPRHhKQkRjVGJXZ2VQN1Y1MkdwN2JuTXJtUDFNLTl6VjVIbDk1MVRwWDJoVQ?oc=5",
+  "published": "2026-12-16T08:00:00+00:00",
+  "summary": "via Biznes Wprost",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
+   }
+  },
+  "id": "e057d66c7aee50aa",
+  "first_seen": "2026-12-29T07:07:52+00:00"
  },
  {
   "source": "kapitanhack",

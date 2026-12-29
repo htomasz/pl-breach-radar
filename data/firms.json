@@ -292,6 +292,12 @@
    "v": 3,
    "region": "pl"
   },
+  "famar": {
+   "name": "FAMAR",
+   "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
   "fio bank": {
    "name": "Fio banka",
    "sector": "finanse",
