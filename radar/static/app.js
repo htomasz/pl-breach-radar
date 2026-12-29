@@ -31,13 +31,14 @@
     return n === 1 ? "1 dzień temu" : n + " dni temu";
   };
   const fullDate = new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "medium" });   // jeden na stronę: tworzenie jest drogie
-  $$(".t[data-ts]").forEach((el) => {
+  const times = (root) => $$(".t[data-ts]", root).forEach((el) => {
     const ts = +el.dataset.ts;
     el.title = fullDate.format(ts * 1000);
     if (NOW - ts < 7 * 86400 && !el.closest("table")) {
       const r = document.createElement("span"); r.className = "rel"; r.textContent = rel(ts); el.appendChild(r);
     }
   });
+  times(document);
   // „dzisiaj” i „wczoraj” zamiast dnia tygodnia; dni liczymy w czasie polskim, jak serwer
   const isoDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" });
   const today = isoDay.format(NOW * 1000), yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
@@ -72,15 +73,18 @@
   const isNew = (a) => !!seenBase && +a.dataset.fs > seenBase && +a.dataset.ts > seenBase - FRESH;
   const nowe = (n) => n === 1 ? "nowy wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe wpisy" : "nowych wpisów";
   let newTotal = 0;
-  $$("#feed article").forEach((a) => { if (isNew(a)) { a.classList.add("is-new"); newTotal++; } });
-  $$("#feed details.grp, #feed details.later").forEach((g) => {
+  const markNew = (root) => {
+   $$("article", root).forEach((a) => { if (isNew(a)) { a.classList.add("is-new"); newTotal++; } });
+   $$("details.grp, details.later", root).forEach((g) => {
     // część zwinięta: artykuł o dwóch firmach raz i bez spraw ukrytych na starcie (zagranica, luki)
     const later = g.classList.contains("later");
     const n = $$("article.is-new", g).filter((a) => !later || (!a.hasAttribute("data-dup") && a.dataset.region === "pl")).length;
     if (!n) return;
     const b = document.createElement("span"); b.className = "gnew"; b.textContent = nowe(n).split(" ")[0]; b.prepend(n + " ");
     b.title = n + " od Twojej poprzedniej wizyty"; const gn = $(later ? ".lcnt" : ".gname", g); if (gn) gn.after(b);
-  });
+   });
+  };
+  markNew($("#feed"));
 
   /* ── stan filtrów (↔ URL hash) ───────────────────────── */
   const q = $("#q"), sel = $("#s");
@@ -95,6 +99,43 @@
   const single = (list) => list.filter((a) => !a.hasAttribute("data-dup")).length;   // artykuł o dwóch firmach liczymy raz
   const freshCount = () => single($$("#feed article.is-new").filter(inScope));
 
+  /* ── starsze dni ──────────────────────────────────────
+     W index.html są trzy najnowsze dni, a ze starszych same nagłówki. Ich wpisy dochodzą z starsze.html (nasza strona,
+     te same wiersze) przy pierwszym ruchu na stronie albo od razu, gdy są potrzebne: filtr, zagranica, nowe wpisy. */
+  const oldNew = !!seenBase && +R.older > seenBase;
+  let older = $$("#feed details.dayg[data-lazy]").length ? "wait" : "done";      // wait → load → done albo error
+  const lazyHidden = new Set($$("#feed details.dayg[data-lazy][hidden]"));       // same wpisy z zagranicy
+  let olderJob = null;
+  const getRows = (url) => fetch(url + "?v=" + GEN).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((t) => { const box = new DOMParser().parseFromString(t, "text/html").getElementById("rows"); if (!box) throw new Error("brak wpisów"); return box; });
+  function loadOlder() {
+    if (older === "done") return Promise.resolve();
+    if (older === "load") return olderJob;
+    older = "load"; olderLine();
+    olderJob = getRows("starsze.html").then((box) => {
+      const got = new Map($$(".dayg", box).map((d) => [$(".dname", d).dataset.day, d]));
+      const added = [];
+      $$("#feed details.dayg[data-lazy]").forEach((d) => {
+        const src = got.get($(".dname", d).dataset.day);
+        if (!src) { d.remove(); return; }                  // strona w pamięci przeglądarki starsza niż starsze.html
+        // wymieniamy tylko zawartość: kursor, fokus i to, czy dzień jest otwarty, zostają
+        $(".dbody", d).replaceChildren(...[...$(".dbody", src).childNodes].map((n) => document.importNode(n, true)));
+        delete d.dataset.lazy; times($(".dbody", d)); markNew(d); added.push(d);
+      });
+      older = "done"; apply(added); olderLine();
+    }).catch(() => { older = "error"; olderLine(); });
+    return olderJob;
+  }
+  function olderLine() {
+    const p = $("#older"); if (!p) return;
+    p.textContent = older === "load" && isActive() ? "Szukam też w starszych dniach…" : "";
+    if (older === "error") {
+      const b = document.createElement("button"); b.type = "button"; b.className = "seenbtn"; b.textContent = "Spróbuj jeszcze raz";
+      b.onclick = () => loadOlder(); p.append("Nie udało się wczytać starszych dni. ", b);
+    }
+    p.hidden = !p.textContent;
+  }
+
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get("world") === "1") world = true;
@@ -102,7 +143,7 @@
     st.rw = h.get("rw") === "1"; st.sev = +(h.get("sev") || 0); st.day = h.get("day") || ""; st.threads = h.get("threads") === "1";
     st.sector = Object.prototype.hasOwnProperty.call(SECT, h.get("sector") || "") ? h.get("sector") : "";
     st.attack = Object.prototype.hasOwnProperty.call(ATK, h.get("attack") || "") ? h.get("attack") : "";
-    st.fresh = h.get("new") === "1" && newTotal > 0;
+    st.fresh = h.get("new") === "1" && (newTotal > 0 || oldNew);
     q.value = st.q; sel.value = st.src;
   }
   function writeHash() {
@@ -135,24 +176,27 @@
   const cases = (n) => n === 1 ? "sprawa" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "sprawy" : "spraw";
   const plural = (n) => n === 1 ? "wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "wpisy" : "wpisów";
 
-  function apply() {
-    const act = isActive();
+  // added: dni, które właśnie doszły. Wtedy nie zwijamy ani nie rozwijamy niczego, co było na stronie wcześniej.
+  function apply(added) {
+    const act = isActive(), mine = (d) => !added || added.some((x) => x.contains(d));
+    if (older === "wait" && (act || world || oldNew)) loadOlder();
     let any = 0;
     $$("#feed article").forEach((a) => { a.hidden = !match(a); if (!a.hidden && !a.closest("details.grp")) any++; });
     $$("#feed details.grp").forEach((d) => {
       const vis = $$("article:not([hidden])", d).length;
       d.hidden = !vis; if (vis) any++;
       $(".cnt", d).textContent = vis + " " + plural(vis);
-      if (act && vis && (st.q || st.day)) d.open = true;   // w trybie "tylko wątki" zostają zwinięte — lista spraw
+      if (act && vis && (st.q || st.day) && mine(d)) d.open = true;   // w trybie "tylko wątki" zostają zwinięte — lista spraw
     });
     // dalszy ciąg znanych spraw: zwinięty, chyba że ktoś czegoś szuka (sam zakres czasu to za mało)
     const looking = !!(st.q || st.src || st.sev || st.rw || st.threads || st.sector || st.attack || st.fresh);
     $$("#feed details.later").forEach((d) => {
       const vis = $$(":scope>article:not([hidden]),:scope>details.grp:not([hidden])", d).length;
-      d.hidden = !vis; d.open = looking && !!vis;
+      d.hidden = !vis; if (mine(d)) d.open = looking && !!vis;
       $(".lcnt", d).textContent = "(" + vis + ")";
     });
     $$("#feed details.dayg").forEach((d) => {
+      if (d.dataset.lazy !== undefined) { d.hidden = act || lazyHidden.has(d); return; }      // jeszcze bez wpisów
       const shown = $$("article:not([hidden])", d);
       d.hidden = !shown.length;
       d.classList.toggle("has-new", shown.some((a) => a.classList.contains("is-new")));
@@ -161,7 +205,8 @@
       const n = $$(looking ? rows + ",:scope>.dbody>.later>article:not([hidden]),:scope>.dbody>.later>details.grp:not([hidden])" : rows, d).length;
       $(".dcnt", d).textContent = n ? n + " " + cases(n) : $(":scope>.dbody>.later:not(.noname):not([hidden])", d) ? "tylko wcześniejsze sprawy" : "tylko bez nazwy firmy lub niepewne";
       // bez filtrów: rozwinięty jest najnowszy dzień i dni z nowymi od poprzedniego wejścia, reszta zwinięta
-      if (act) { if (shown.length) d.open = true; } else { d.open = d.classList.contains("has-new") || d === $("#feed details.dayg:not([hidden])"); $$("details.grp", d).forEach((g) => (g.open = false)); }
+      if (!mine(d)) return;
+      if (act) { if (shown.length) d.open = true; } else if (added) { if (d.classList.contains("has-new")) d.open = true; } else { d.open = d.classList.contains("has-new") || d === $("#feed details.dayg:not([hidden])"); $$("details.grp", d).forEach((g) => (g.open = false)); }
     });
     $$(".hm[data-day]").forEach((c) => c.classList.toggle("sel", c.dataset.day === st.day));
     $$(".sb[data-sector], .sect[data-sector]").forEach((c) => c.classList.toggle("sel", c.dataset.sector === st.sector));
@@ -169,8 +214,8 @@
     const ar = $("#arch"); if (ar) ar.href = "archive.html" + (st.q ? "#q=" + encodeURIComponent(st.q) : "");
     const on = { all: !act, "24h": st.since === 86400, threads: st.threads, rw: st.rw };
     $$(".tile[data-act]").forEach((t) => t.classList.toggle("on", !!on[t.dataset.act]));
-    $("#nores").hidden = !!any || !$("#feed article");
-    chips(); scopeLine(); seenLine(); writeHash(); fixCursor();
+    $("#nores").hidden = !!any || !$("#feed article") || older === "load";
+    chips(); scopeLine(); seenLine(); olderLine(); writeHash(); fixCursor();
   }
 
   function chips() {
@@ -225,6 +270,20 @@
   }
 
   function clearAll() { Object.assign(st, { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh: false }); q.value = ""; sel.value = ""; apply(); }
+
+  // pierwszy ruch na stronie: starsze dni dochodzą, zanim ktoś do nich dojdzie (także przed Ctrl+F)
+  const GO = ["scroll", "pointerdown", "keydown", "focusin"];
+  const wake = () => { GO.forEach((t) => window.removeEventListener(t, wake)); if (older === "wait") loadOlder(); };
+  if (older === "wait") GO.forEach((t) => window.addEventListener(t, wake, { passive: true }));
+  $$("#feed details.dayg[data-lazy]").forEach((d) => d.addEventListener("toggle", () => { if (d.open && older !== "done") loadOlder(); }));
+  // pominięte wpisy: wiersze dochodzą po rozwinięciu panelu; bez skryptu zostaje link do tej samej strony
+  const skipped = $("#p-ai"), rows = $("#p-ai .rows[data-from]");
+  if (rows) skipped.addEventListener("toggle", () => {
+    if (!skipped.open || rows.dataset.done) return;
+    rows.dataset.done = "1";
+    getRows("pominiete.html").then((box) => { rows.replaceChildren(...[...box.childNodes].map((n) => document.importNode(n, true))); times(rows); })
+      .catch(() => { delete rows.dataset.done; });       // zostaje link
+  });
 
   q.addEventListener("input", () => { st.q = q.value.trim(); apply(); });
   sel.addEventListener("change", () => { st.src = sel.value; apply(); });
@@ -447,9 +506,10 @@
     fn(rest.join(" "));
   }
 
-  function checkDomain(raw) {
+  async function checkDomain(raw) {
     const d = (raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
     if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return err("użycie: :check domena.pl");
+    if (older !== "done") { say("sprawdzam…"); await loadOlder(); if (older !== "done") return err("nie udało się wczytać starszych dni, spróbuj jeszcze raz"); }
     const hits = $$("#feed article").filter((a) => {
       const dom = (a.dataset.domain || "").replace(/^www\./, "");
       return (dom && (dom === d || dom.endsWith("." + d))) || a.textContent.toLowerCase().includes(d);

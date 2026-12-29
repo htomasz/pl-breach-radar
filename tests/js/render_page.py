@@ -28,6 +28,10 @@ items = [
     item(7, "kev", "CVE-2026-1 — Foo Bar", kind="kev"),
     item(8, "sekurak", "Cyberatak na szpital w Szwajcarii", hours=3),
 ]
+if "starsze" in sys.argv:      # sześć kolejnych dni: pełne są trzy, reszta w starsze.html
+    items = [item(20 + n, "zts", f"Wyciek numer {n} {EVIL}", hours=24 * n, summary=EVIL) for n in range(6)]
+    items += [item(30, "sekurak", "Wyciek w szpitalu w Szwajcarii", hours=24 * 5)]
 sources = [{"id": s, "name": s, "type": "rss"} for s in ("sekurak", "zts", "rw", "zly")]
 render_all(items, Path(sys.argv[1]), groups=assign_groups(items, {}),
-           ctx={"sources": sources, "status": {"zly": {"ok": False, "error": EVIL}}})
+           ctx={"sources": sources, "status": {"zly": {"ok": False, "error": EVIL}},
+                "filtered": [item(40, "zly", f"Reklama {EVIL}", summary=EVIL)] if "starsze" in sys.argv else []})

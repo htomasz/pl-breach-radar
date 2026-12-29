@@ -291,7 +291,7 @@ def test_single_article_gets_a_header_only_with_a_known_firm(tmp_path):
     assert dict(g) == {items[0].id: "Medora"}
     render_all(items, tmp_path, groups=g)
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert html.count('<span class="gname">') == 1 and '<span class="gname">Medora</span>' in html
+    assert html.count('<span class="gname" role="heading" aria-level="3">') == 1 and '<span class="gname" role="heading" aria-level="3">Medora</span>' in html
     assert 'class="grp solo"' in html and "&lt;Medora&gt;" in html and "<Medora>" not in html
 
 
@@ -363,7 +363,7 @@ def test_report_joins_news_about_the_same_victim_and_names_the_case(tmp_path):
     g = assign_groups(items, {}, single=True)
     assert {g.get(i.id) for i in [r, *news]} == {"krakow.pl"} and not any(g.get(i.id) == "krakow.pl" for i in other)
     render_all(items, tmp_path, groups=g)
-    assert '<span class="gname">krakow.pl</span>' in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert '<span class="gname" role="heading" aria-level="3">krakow.pl</span>' in (tmp_path / "index.html").read_text(encoding="utf-8")
 
 
 def test_report_alone_gets_a_header_and_a_later_one_stays_separate():

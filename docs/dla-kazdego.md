@@ -40,3 +40,9 @@ i nie ma ich w `sitemap.xml`. Narzędzia SEO mogą to wytknąć, ale to celowe.
 
 **Ograniczenia adresu `github.io/pl-breach-radar/`:** `robots.txt` działa tylko w katalogu głównym domeny (repo `htomasz.github.io`),
 a Google pokazuje [jedną ikonę na całą domenę](https://developers.google.com/search/docs/appearance/favicon-in-search), czyli tę ze strony głównej `htomasz.github.io`.
+
+**Czego audyty SEO nie zaliczą na github.io:** subdomena zamiast własnej domeny, przekierowanie `www`, mało linków z innych stron.
+Dużo linków zewnętrznych jest celowe: każdy wpis prowadzi do źródła.
+
+**Lekka strona główna:** `FULL_DAYS` w `radar/render.py` mówi, ile dni jest od razu w `index.html`.
+Reszta jest w `starsze.html` (`noindex`), skąd bierze ją `app.js`.

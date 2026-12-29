@@ -6,9 +6,9 @@ const os = require("node:os");
 const path = require("node:path");
 const { JSDOM } = require("jsdom");
 
-function renderSite() {
+function renderSite(...args) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "radar-"));
-  execFileSync(process.env.PYTHON || "python3", [path.join(__dirname, "render_page.py"), dir], { stdio: "inherit" });
+  execFileSync(process.env.PYTHON || "python3", [path.join(__dirname, "render_page.py"), dir, ...args], { stdio: "inherit" });
   return dir;
 }
 

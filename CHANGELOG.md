@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Strona główna waży trzy razy mniej: trzy najnowsze dni są w niej od razu, a wpisy ze starszych dochodzą przy pierwszym ruchu, szukaniu lub filtrze (`starsze.html`). Pominięte wpisy wczytują się po rozwinięciu panelu (`pominiete.html`). Nadal jest pełne 30 dni.
+- Nagłówkiem dla Google i czytników ekranu jest nazwa sprawy, a nie każdy artykuł w środku. Nazwa strony w nagłówku to zwykłe „PL Breach Radar”.
 - Poprawki po pomiarze obu AI z 29.12: „Krajowa Izba Rozliczeniowa” od AI pasuje do wpisu, w którym stoi tylko „KIR”; wyciek gazu lub ropy i przegląd największych wycieków roku odpadają bez pytania AI; dokument tożsamości wymieniony obok numeru PESEL nie ginie. Pomiar „kontrola” liczy KFC Japan tak, jak robi to radar.
 - Mniej błędnych wpisów i trafniejsze łączenie spraw (przegląd 625 newsów z 15–29.12):
   - dobra odpowiedź AI nie przepada przez zwykłe słowo na początku zdania („Chyba największy cyberatak na Kraków”, „Drugie co do wielkości miasto…”),

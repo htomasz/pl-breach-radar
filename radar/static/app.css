@@ -42,6 +42,8 @@ box-shadow:0 0 0 1px rgba(var(--acc-rgb),.04),0 20px 60px -30px rgba(0,0,0,.8)}
 .thead{padding:12px 20px}
 .prompt{font:13px var(--mono);color:var(--mut)}.prompt b{color:var(--acc);font-weight:500}.prompt em{color:var(--acc2);font-style:normal}
 h1{margin:0 0 4px;font:700 26px/1.2 var(--mono);letter-spacing:-.01em}h1 span{color:var(--acc)}
+.hl h1{text-transform:uppercase}.hl h1 small{text-transform:none}
+.us{position:relative}.us:before{content:"_";content:"_"/"";position:absolute;left:0}   /* tekst nagłówka to zwykłe „PL Breach Radar” */
 .sub{margin:0;color:var(--mut);font-size:13px;line-height:1.5}.rwtxt{color:var(--red)}
 .hl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:0 0 4px}.hl h1{margin:0}h1 small{font:500 14px/1.4 var(--sans);letter-spacing:0;color:var(--mut);margin-left:4px}
 .live{display:inline-flex;align-items:center;gap:6px;font:13px var(--sans);color:var(--acc)}

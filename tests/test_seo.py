@@ -100,6 +100,18 @@ def test_without_site_url_no_absolute_addresses(tmp_path):
         assert "canonical" not in h and "og:" not in h and not LD.search(h)
 
 
+def test_home_is_light_and_older_days_are_not_indexed_twice(tmp_path):
+    items = [Item("s", "S", f"Wyciek {n}", f"https://x.pl/{n}", (NOW - timedelta(days=n)).isoformat(), "opis", "news", {})
+             for n in range(6)]
+    pages = _pages(tmp_path, items)
+    home = pages["index.html"]
+    assert home.count("<article") == 3 and home.count("data-lazy") == 3 and pages["starsze.html"].count("<article") == 3
+    assert "noindex" in _meta(pages["starsze.html"], "robots") and "starsze" not in (tmp_path / "sitemap.xml").read_text()
+    h1 = re.sub("<[^>]+>", "", re.search("<h1>(.*?)<small>", home).group(1)).strip()
+    assert h1 == "PL Breach Radar" and f"{h1} zbiera" in home                # nazwa z nagłówka jest też w treści
+    assert "starsze.html" not in _pages(tmp_path, items[:3])                 # stary plik nie zostaje
+
+
 def test_clip_and_redirect(tmp_path):
     assert clip("a  b\nc") == "a b c"
     long = clip("słowo " * 60)

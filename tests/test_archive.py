@@ -1,5 +1,6 @@
 """Żaden zebrany wpis nie przepada: archiwum z kompletem pól, odrzucone osobno, tydzień z całości."""
 import json
+import re
 from datetime import datetime, timedelta, timezone
 
 import radar.__main__ as M
@@ -85,7 +86,10 @@ def test_page_shows_whole_month_and_archive_has_everything(tmp_path):
     state = [_i(f"Wpis {n}", n * 29 / 400) for n in range(400)] + [_i("Reklama <b>x</b>", 2, ai={"cat": "reklama"})]
     shown = state[:-1]
     render_all(shown, tmp_path / "out", ctx={"archive": a, "state": state, "hide": ["reklama"]})
-    assert (tmp_path / "out" / "index.html").read_text().count("<article") == 400
+    home, old = [(tmp_path / "out" / f).read_text() for f in ("index.html", "starsze.html")]
+    assert home.count("<article") + old.count("<article") == 400 and 0 < home.count("<article") < 60
+    days = re.findall(r'class="dname" data-day="([^"]+)"', home)
+    assert len(days) >= 29 and days[3:] == re.findall(r'class="dname" data-day="([^"]+)"', old)      # nagłówki wszystkich dni
     d = tmp_path / "out" / "archive"
     idx = json.loads((d / "index.json").read_text())["months"]
     assert sum(m["count"] for m in idx) == 402 and idx == sorted(idx, key=lambda m: m["month"], reverse=True)

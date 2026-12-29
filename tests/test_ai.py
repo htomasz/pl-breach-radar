@@ -138,8 +138,10 @@ def test_filtered_panel_is_escaped_and_out_of_feeds(tmp_path):
     bad = _i("Promocja <script>alert(1)</script> antywirusa", cat="reklama")
     render_all(shown, tmp_path, groups=assign_groups(shown, {}), ctx={"filtered": [bad]})
     html = (tmp_path / "index.html").read_text()
-    assert 'id="p-ai"' in html and "reklama 1" in html
-    assert "<script>alert(1)" not in html and "&lt;script&gt;alert(1)" in html
+    page = (tmp_path / "pominiete.html").read_text()
+    assert 'id="p-ai"' in html and "reklama 1" in html and "antywirusa" not in html
+    assert "<script>alert(1)" not in html + page and "&lt;script&gt;alert(1)" in page
+    assert 'content="noindex"' in page
     assert "antywirusa" not in (tmp_path / "feed.xml").read_text()
     assert "antywirusa" not in (tmp_path / "items.json").read_text()
 

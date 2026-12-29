@@ -39,6 +39,7 @@ JARGON = {"ransomware": "ransomware", "ddos": "DDoS", "phishing": "phishing"}
 WEEKDAYS = ("poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela")
 ASSETS = ("app.css", "app.js", "archive.js", "page.js", "report.js", "favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png",
           "icon-512.png", "og.png")
+FULL_DAYS = 3       # tyle najnowszych dni jest od razu w index.html; resztę app.js dobiera z starsze.html
 SPARK = "▁▂▃▄▅▆▇█"
 
 
@@ -255,9 +256,10 @@ def in_scope(region: str) -> bool:
 
 def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None = None,
              names: dict[str, str] | None = None, skip: tuple[str, ...] | set[str] = (), line: str = "",
-             region: str = PL, dup: bool = False, badge: str = "") -> str:
+             region: str = PL, dup: bool = False, badge: str = "", inner: bool = False) -> str:
     """badge: znacznik ze stage().
     skip: znaczniki już widoczne w nagłówku wątku — w środku ich nie powtarzamy.
+    inner: wpis w sprawie albo w panelu; nagłówkiem jest wtedy nazwa sprawy, a nie każdy tytuł z osobna.
     dup: ten sam wpis w drugim wątku (artykuł o kilku firmach), nieliczony w sumach."""
     sect, names = sect or [], names or {}
     attack = attack_of(i)
@@ -271,6 +273,7 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     if orig := i.extra.get("orig_title"):
         summary += f'<div class="orig">{escape(orig)}</div>'
     domain = i.extra.get("domain") or ""
+    tag = "span" if inner else "h3"
     return (
         f'<article class="nav{kind_cls}" data-id="{escape(i.id)}" data-src="{escape(i.source)}" '
         f'data-srcname="{escape(i.source_name)}" data-kind="{escape(i.kind)}" data-sev="{sev}" '
@@ -281,8 +284,8 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
         f'<span class="tag">{escape(i.source_name)}</span>{_sev_badge(sev)}'
         + ("" if in_scope(region) else f'<span class="reg">{"luka w programie" if region == KEV else "zagranica"}</span>')
         + _stage_badge(badge) + _tags(shown_attack, [s for s in sect if s not in skip], names)
-        + '<h3 class="ti">' + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(_title(i))}</a>'
-                               if i.url else f'<a>{escape(_title(i))}</a>') + "</h3>" +
+        + f'<{tag} class="ti">' + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(_title(i))}</a>'
+                               if i.url else f'<a>{escape(_title(i))}</a>') + f"</{tag}>" +
         f"{line}{summary}</div></article>"
     )
 
@@ -380,16 +383,20 @@ def _attack_panel(items: list[Item]) -> str:
             f'Ataki z żądaniem okupu to także niepotwierdzone wpisy ze stron przestępców.</div>')
 
 
-def _filtered_panel(items: list[Item], sev_cfg: dict, backup: bool = False) -> str:
-    """Wpisy, które AI uznało za poradnik, reklamę albo rzecz nie na temat — ukryte z listy, ale do podejrzenia (AI się myli)."""
+def _filtered_panel(items: list[Item], sev_cfg: dict, out: Path, site: str = "", backup: bool = False) -> str:
+    """Panel i pominiete.html, z którego app.js bierze wiersze po rozwinięciu. Wpisy, które AI uznało za poradnik, reklamę albo rzecz nie na temat — ukryte z listy, ale do podejrzenia (AI się myli)."""
+    page = out / "pominiete.html"
     if not items:
+        page.unlink(missing_ok=True)
         return ""
     cats = Counter((i.extra.get("ai") or {}).get("cat") or "bez oceny" for i in items)
     what = " · ".join(f"{escape(c)} {n}" for c, n in cats.most_common())
-    rows = "".join(_article(i, item_severity(i, sev_cfg), show_date=True) for i in items)
+    rows = "".join(_article(i, item_severity(i, sev_cfg), show_date=True, inner=True) for i in items)
+    subpage(page, "Pominięte wpisy", f'<div id="rows">{rows}</div>', crumb="pominięte wpisy", site=site, loc=page.name, noindex=True,
+            desc="Wpisy, które model AI uznał za poradniki, reklamy albo teksty nie na temat. Może się mylić.")
     return (f'<div class="panels"><details class="panel" id="p-ai"><summary class="nav"><span class="dchev">▶</span>'
             f'pominięte wpisy <span class="dim">AI uznała, że to nie wycieki: {what}</span></summary>'
-            f'<div class="pbody">{rows}<div class="dim">Ocenia model AI (Cloudflare Workers AI{", zapasowo Google Gemini" if backup else ""}) '
+            f'<div class="pbody"><div class="rows" data-from="{page.name}"><p><a href="{page.name}">Zobacz pominięte wpisy</a></p></div><div class="dim">Ocenia model AI (Cloudflare Workers AI{", zapasowo Google Gemini" if backup else ""}) '
             f'i może się mylić.</div></div></details></div>')
 
 
@@ -493,7 +500,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     home = [i for i in items if in_scope(regions[i.id])]
     companies = ctx.get("companies") or Companies().build(state, ctx.get("cfg"))
     art = lambda x, show_date=False, skip=(), in_group=False, dup=False, badge="": _article(  # noqa: E731
-        x, sev[x.id], show_date, sectors.get(x.id), names, skip, item_line(x, companies, in_group), regions[x.id], dup, badge)
+        x, sev[x.id], show_date, sectors.get(x.id), names, skip, item_line(x, companies, in_group), regions[x.id], dup, badge, in_group)
 
     srcs = sorted({(i.source, i.source_name) for i in items}, key=lambda x: x[1].lower())
     opts = "".join(f'<option value="{escape(sid)}">{escape(n)}</option>' for sid, n in srcs)
@@ -515,7 +522,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         return (
             f'<details class="grp{"" if len(grp) > 1 else " solo"}" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
             f'<span class="t" data-ts="{_ts(grp[0].published)}">{local(grp[0].published_dt):%H:%M}</span><span class="c">'
-            f'<span class="gh"><span class="chev">▶</span><span class="gname">{escape(g)}</span>'
+            f'<span class="gh"><span class="chev">▶</span><span class="gname" role="heading" aria-level="3">{escape(g)}</span>'
             f'<span class="cnt">{len(grp)} {_pl(len(grp))}</span>{_sev_badge(gsev)}'
             f'{_stage_badge(badge)}{_tags(gatk, gsect, names)}'
             f'<span class="gsrc">{nsrc} {_pl(nsrc, "źródło", "źródła", "źródeł")}</span>'
@@ -524,6 +531,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
             f'<div class="inner">{inner}</div></details>'
         )
 
+    seen_rows: Counter = Counter()      # (dzień, część) → ile wierszy widać bez zagranicy i luk; tak samo liczy app.js
+    newest: dict[str, int] = {}         # dzień → kiedy radar zobaczył jego najświeższy wpis
     days: dict[str, tuple[list[str], list[str], list[str]]] = {}       # dzień → (na wierzchu, dalszy ciąg i kary, bez nazwy firmy)
     no_name = unnamed(list(everything.values()))
     done: set = set()
@@ -533,12 +542,18 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         mine = threads_of(i, groups)
         if not mine:
             top, badge = stage([i], day, everything)
-            rows[2 if top and i.id in no_name else not top].append(art(i, badge=badge))
+            part = 2 if top and i.id in no_name else int(not top)
+            rows[part].append(art(i, badge=badge))
+            seen_rows[day, part] += in_scope(regions[i.id])
+            newest[day] = max(newest.get(day, 0), _fs(i))
         for g in mine:
             if g not in done:
                 done.add(g)
                 top, badge = stage(members[g], day, everything)
-                rows[2 if top and all(i.id in no_name for i in members[g]) else not top].append(thread(g, badge))
+                part = 2 if top and all(x.id in no_name for x in members[g]) else int(not top)
+                rows[part].append(thread(g, badge))
+                seen_rows[day, part] += any(in_scope(regions[x.id]) for x in members[g])
+                newest[day] = max(newest.get(day, 0), *map(_fs, members[g]))
     days = {d: r for d, r in days.items() if any(r)}
 
     def later(rows: list[str], label: str = "wcześniejsze sprawy i kary", cls: str = "", why: str = "") -> str:
@@ -556,12 +571,24 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         """Tyle, ile wierszy widać pod dniem; wcześniejsze sprawy mają własną liczbę."""
         return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy" if rest else "tylko bez nazwy firmy lub niepewne"
 
-    feed = "".join(
-        f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{day_head(d)}'
-        f'<span class="dcnt">{day_cases(len(top), len(rest))}</span></summary>'
-        f'<div class="dbody">{"".join(top)}{later(rest)}{nameless(unk)}</div></details>'
-        for d, (top, rest, unk) in days.items()
-    )
+    def day_box(d: str, full: bool = True) -> str:
+        """full=False: sam nagłówek dnia. Wpisy tego dnia są w starsze.html i dochodzą, zanim ktoś ich potrzebuje."""
+        top, rest, unk = days[d]
+        n = [seen_rows[d, part] for part in range(3)]
+        attrs = "" if full else " data-lazy" + ("" if any(n) else " hidden")      # sama zagranica: dzień schowany, jak w app.js
+        body = f'{"".join(top)}{later(rest)}{nameless(unk)}' if full else '<p class="dim"><a href="starsze.html">Zobacz starsze dni</a></p>'
+        return (f'<details class="dayg"{attrs}><summary class="day nav"><span class="dchev">▶</span>{day_head(d)}'
+                f'<span class="dcnt">{day_cases(n[0], n[1])}</span></summary><div class="dbody">{body}</div></details>')
+
+    old_days = list(days)[FULL_DAYS:]
+    feed = "".join(day_box(d, d not in old_days) for d in days)
+    old_page = path.parent / "starsze.html"
+    if old_days:
+        subpage(old_page, "Starsze dni", f'<h2 class="vh">Dzień po dniu</h2><div id="rows">{"".join(day_box(d) for d in old_days)}</div>', crumb="starsze dni",
+                site=base_url(ctx.get("site_url") or ""), loc=old_page.name, noindex=True,
+                desc="Starsze wpisy z ostatnich 30 dni o wyciekach danych i cyberatakach w Polsce, dzień po dniu.")
+    else:
+        old_page.unlink(missing_ok=True)
 
     now = datetime.now(timezone.utc)
     generated = f"{day_name(now, False)}, {local(now):%H:%M}"
@@ -593,6 +620,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                             "retention": ctx.get("retention", 30),
                             "sectors": names, "attacks": ATTACKS,
                             "generated": int(now.timestamp()),
+                            # kiedy radar pierwszy raz zobaczył najświeższy wpis ze starszych dni: czy może tam być coś nowego
+                            "older": max((t for d, t in newest.items() if d in old_days), default=0),
                             "schedule": ctx.get("schedule") or {}})
 
     site = base_url(ctx.get("site_url") or "")
@@ -616,8 +645,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <section class="term">
 <div class="tbar"><i></i><i></i><i></i><span class="motto">Sprawdź, czyje dane ostatnio wyciekły w Polsce</span><nav class="tnav" aria-label="Na skróty"><a class="tip" href="zglos.html" title="Wiesz o wycieku danych? Zgłoś go">Bądź 60: zgłoś, co masz</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav></div>
 <div class="thead">
-<div class="hl"><h1>PL<span>_</span>BREACH<span>_</span>RADAR <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
-<p class="sub">Zbieramy w jednym miejscu to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić. <a href="#about">Skąd to wiemy?</a></p>
+<div class="hl"><h1>PL<span class="us"> </span>Breach<span class="us"> </span>Radar <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
+<p class="sub">PL Breach Radar zbiera to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić. <a href="#about">Skąd to wiemy?</a></p>
 </div>
 </section>
 {start_section(companies, now, sev_cfg, regions)}
@@ -635,6 +664,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 </div></details>
 <div id="chips"></div>
 {feed or '<p class="empty">Brak wpisów.</p>'}</section>
+<p class="seen" id="older" role="status" hidden></p>
 <p class="nores" id="nores" hidden>Nic nie znaleziono. <a href="#" id="clr">Pokaż wszystkie wpisy</a> albo <a href="archive.html" id="arch">szukaj w archiwum</a>.</p>
 
 <section class="more"><h2 class="fh2">Liczby i wykresy</h2>
@@ -645,7 +675,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <details class="panel" id="p-rw"><summary class="nav"><span class="dchev">▶</span>ataki z żądaniem okupu <span class="dim">co o polskich firmach piszą przestępcy</span></summary><div class="pbody">{_rw_panel(state)}</div></details>
 <details class="panel" id="p-status"><summary class="nav"><span class="dchev">▶</span>źródła <span class="dim">skąd są wpisy i czy wszystko działa</span><i class="dot {"ok" if okc == len(sources_cfg) else "bad"}"></i></summary><div class="pbody">{status_html}</div></details>
 </div>
-{_filtered_panel(filtered, sev_cfg, bool(ctx.get("ai_backup")))}
+{_filtered_panel(filtered, sev_cfg, path.parent, site, bool(ctx.get("ai_backup")))}
 {f'<div class="term"><div class="stats">{phish}</div></div>' if phish else ""}
 </section>
 
