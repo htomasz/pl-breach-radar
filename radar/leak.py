@@ -71,6 +71,12 @@ def _hashes(kinds: set[str], text: str) -> set[str]:
     return kinds
 
 
+# PESEL i dokument w jednym wyliczeniu; „zastrzeż PESEL i dowód” to porada
+_WITH_ID = re.compile(r"\bpesel\w*(,| i| oraz)[^.!?]{0,40}(dokument\w* tożsamo|dow(ód|od)\w* (osobist|tożsamo)|numer\w* dowod|paszport)"
+                      r"|(dokument\w* tożsamo\w*|dow(ód|od)\w* osobist\w*|paszport\w*)(,| i| oraz)[^.!?]{0,30}\bpesel", re.I)
+_ADVICE = re.compile(r"zastrze[gż]|\bnie (wyciek|objął|obejmuje|dotyczy|zawiera)|bezpieczne", re.I)
+
+
 def validate(value, text: str) -> list[str]:
     """Rodzaje z odpowiedzi modelu („pesel, adres” albo lista): tylko z KINDS i tylko wymienione w tekście."""
     if isinstance(value, str):
@@ -79,6 +85,8 @@ def validate(value, text: str) -> list[str]:
         return []
     asked = {v.strip().lower() for v in value[:40] if isinstance(v, str)}
     found = _hashes({k for k in KINDS if k in asked and EVIDENCE[k].search(text)}, text)
+    if "pesel" in found and any(_WITH_ID.search(s) and not _ADVICE.search(s) for s in re.split(r"(?<=[.!?])\s", text)):
+        found.add("dowod")          # AI bywa, że z „numery PESEL i dane dokumentów tożsamości” przepisze tylko pierwsze
     return [k for k in KINDS if k in found]
 
 

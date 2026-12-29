@@ -5,7 +5,7 @@ import pytest
 from test_cases import _day, _i
 from test_judge import _check
 
-from radar import ai, form, judge, prompt
+from radar import ai, form, judge, leak, prompt
 from radar.cases import Cases
 from radar.gemini import GeminiError
 
@@ -165,3 +165,27 @@ def test_long_ago_ignores_live_cases():
     it = _i("Medora: skutki ataku", typ="atak", firm="Medora")
     assert judge._long_ago(it, Cases([live, it])) is None
     assert timedelta(days=14) == Cases.ACTIVE
+
+
+# ── po pomiarze na żywych modelach, 29.12.2026 ──
+
+def test_full_name_from_ai_becomes_the_acronym_from_the_entry():
+    it = _i("Atak hakerski na KIR. Wyciekły dane części użytkowników")
+    assert ai.valid_firm("Krajowa Izba Rozliczeniowa", it) == "KIR"
+    assert ai.valid_firm("Krajowa Izba Gospodarcza", it) is None
+    assert ai.valid_firm("Centralne Biuro Zwalczania Cyberprzestępczości", _i("CBZC zatrzymało hakera")) is None
+
+
+@pytest.mark.parametrize("title,noise", [
+    ("Wyciek gazu do kabiny w popularnych modelach auta", True), ("Wyciek ropy na budowie. Droga zamknięta", True),
+    ("Dane milionów Polaków w rękach hakerów. Najgłośniejsze wycieki z 2026 roku", True),
+    ("Wyciek danych klientów dostawcy gazu", False), ("Cyberatak na wodociągi, doszło do wycieku wody", False),
+    ("Hakerzy wywołali wyciek paliwa w rafinerii", False), ("Jeden z największych wycieków w historii. Dane milionów klientów", False)])
+def test_gas_leak_and_yearly_review_need_no_ai(title, noise):
+    assert ai._noise(_i(title)) is noise
+
+
+def test_id_listed_next_to_pesel_is_not_lost():
+    assert leak.validate("pesel", "Wyciekły numery PESEL i dane dokumentów tożsamości.") == ["pesel", "dowod"]
+    assert leak.validate("pesel", "Wyciekł PESEL. Zastrzeż PESEL i dowód osobisty.") == ["pesel"]
+    assert leak.validate("telefon", "Wyciekły numery PESEL i dowody osobiste, telefony.") == ["telefon"]

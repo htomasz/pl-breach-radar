@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Poprawki po pomiarze obu AI z 29.12: „Krajowa Izba Rozliczeniowa” od AI pasuje do wpisu, w którym stoi tylko „KIR”; wyciek gazu lub ropy i przegląd największych wycieków roku odpadają bez pytania AI; dokument tożsamości wymieniony obok numeru PESEL nie ginie. Pomiar „kontrola” liczy KFC Japan tak, jak robi to radar.
 - Mniej błędnych wpisów i trafniejsze łączenie spraw (przegląd 625 newsów z 15–29.12):
   - dobra odpowiedź AI nie przepada przez zwykłe słowo na początku zdania („Chyba największy cyberatak na Kraków”, „Drugie co do wielkości miasto…”),
   - bez pytania AI łączą się: instytut bez nazwy z jego sprawą, właściciel z marką (Salling Group i Netto), dostawca z klientem (Yotpo i IKEA), kara z nazwą ukaranego po kwocie oraz ten sam opis innymi słowami w tym samym miejscu,

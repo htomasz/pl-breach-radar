@@ -42,7 +42,7 @@ import requests
 
 from . import prompt
 from .budget import LimitReached, neurons, tokens
-from .cases import AGAIN, COMPARED, LOOT, SAME_TRAITS, SAME_WAVE, Case, Cases, clip as _clip, text_of
+from .cases import AGAIN, COMPARED, LOOT, SAME_TRAITS, SAME_WAVE, Case, Cases, _initials as initials, clip as _clip, text_of
 from .gemini import MODEL as GEMINI_MODEL, Gemini, GeminiError
 from .group import firm_key, fold, not_victim, same_word, split_firms
 from .journal import NO_KEYS, Journal
@@ -96,7 +96,9 @@ def valid_firm(firm, i: Item, lead: str = "") -> str | None:
     words = [fold(w) for w in _WORDS.findall(firm)]
     words = [w for w in words if len(w) >= 3] or words
     if not words or not all(any(same_word(w, t) for t in tokens) for w in words):
-        return None
+        # AI rozwinęło skrót, który zna z innego wpisu: w tekście stoi „KIR”, a w odpowiedzi „Krajowa Izba Rozliczeniowa”
+        short = initials(firm)
+        return next((w for w in _WORDS.findall(text_of(i, lead)) if w in short and not not_victim(w)), None)
     return firm
 
 
@@ -804,10 +806,18 @@ _PESEL_GAP = re.compile(r"\bzastrzeg(ł|ła|łeś|łaś|łem|łam|li) (swój |nu
 _BREACH = re.compile(r"wycie[kc]|wykrad|skrad|kradzie\w+ dan|atak|hake|haker|włama|zhak|naruszeni|incyden|baz[ayęy] danych", re.I)
 
 
+# „Wyciek gazu do kabiny”, „wyciek ropy na budowie”
+_SPILL = re.compile(r"\bwyciek\w* (\w+ )?(gazu|ropy|wody|paliwa|oleju|amoniaku|chloru|benzyny|metanu|ścieków|substancji|chemikaliów|spalin)\b", re.I)
+
+
 def _noise(i: Item, victims: tuple = ()) -> bool:
     """Zastępczo, do czasu oceny AI: oczywiście nie na temat. Trafia do panelu „odfiltrowane”, a gdy AI wróci,
     decyduje jego ocena. Tytuł z nazwą znanej ofiary, karą albo faktem („wyciekły dane z…”) zostaje na liście."""
     t = i.title[:TEXT_LIMIT]        # wzorce są wolne na sztucznie długim tytule
+    if _SPILL.search(t) and not _PEOPLE.search(_SPILL.sub(" ", f"{t} {_clip(i.summary)}")):
+        return True
+    if _REVIEW.search(t) and not _names_victim(t, victims):
+        return True
     if _GADGET.search(t) and _LEAKED.search(t) and not _PEOPLE.search(t):
         return True
     if _PESEL_GAP.search(t) and not _BREACH.search(f"{t} {_clip(i.summary)}") and not _names_victim(t, victims):

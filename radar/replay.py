@@ -63,7 +63,8 @@ def _then(i: Item, g: dict, cases: Cases) -> dict:
     old = {**ai._verdict(b["typ"], b.get("attack", "inne"), b.get("cases") or [], b.get("firm"), b.get("data") or [], b["by"],
                          bool(b.get("prob"))), **({"unsure": True} if b.get("unsure") else {})}
     case = cases.of_firm(b["firm"], i.published_dt) if b["typ"] == "dalej" and len(b.get("cases") or []) == 1 and b.get("firm") else None
-    if case and i.id not in b["cases"] and (case.key not in b["cases"] or cases.new_event(i, case)):
+    moved = b["typ"] == "dalej" and b.get("firm") and len(b.get("cases") or []) == 1 and i.id not in b["cases"] and not case     # „KFC Japan” to dziś osobna sprawa
+    if moved or case and i.id not in b["cases"] and (case.key not in b["cases"] or cases.new_event(i, case)):
         q = prompt.Question(prompt.Prompt("", ""), [i], [])
         return form.resolve(i, form.Answer("zdarzenie", firm=b["firm"], data=",".join(b.get("data") or [])), q, cases)
     return old
