@@ -646,6 +646,33 @@
   "first_seen": "2026-12-28T22:07:48+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerski spowodował wyciek danych osobowych. Państwowy instytut apeluje o ostrożność",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWk5mM2NPVmozREZPTzNFVUQzcDk1eGh2enF2TXpxSG91NVNlTmFacEJYWDNHMm5jYUtNdnpxVWdqWTY4c1VDVDVTb1dGeUVER2htWjVzekhrSlJQTTRva0N3U0dHM045ZzZTcHFRNmxrcDVjOGtyeVloazRKcFpIQUk3RjcyZlpPYnhZVm9yR3VWRm1faVFRVTdvdS03NEY1MWIwV1hTd3lfUGNQalQ1Q2Y3TnpETWRZc0J0NUtRYjJmMjg?oc=5",
+  "published": "2026-12-28T21:10:00+00:00",
+  "summary": "via wnp.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ],
+    "prob": true
+   }
+  },
+  "id": "d6faa4f0a08833b2",
+  "first_seen": "2026-12-29T11:33:41+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Wyciekły dane pracowników i kontrahentów Instytutu Łączności",
