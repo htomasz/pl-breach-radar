@@ -1,5 +1,117 @@
 [
  {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-161211 — Validator Nu.Validator: Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-161211",
+   "ransomware_use": false,
+   "vendor": "Validator"
+  },
+  "id": "143d119f83394805",
+  "first_seen": "2026-12-29T19:11:47+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-52728 — pluginsGLPI GenericObject: pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-52728",
+   "ransomware_use": false,
+   "vendor": "pluginsGLPI"
+  },
+  "id": "c04dea6c3f9cdbb6",
+  "first_seen": "2026-12-29T19:11:47+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2020-15175 — GLPI Project / Teclib GLPI: Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files incl…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2020-15175",
+   "ransomware_use": false,
+   "vendor": "GLPI Project / Teclib"
+  },
+  "id": "958ed86e79085d8e",
+  "first_seen": "2026-12-29T19:11:47+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-149358 — CAREL boss Supervisors: CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-149358",
+   "ransomware_use": false,
+   "vendor": "CAREL"
+  },
+  "id": "0b1415a131112312",
+  "first_seen": "2026-12-29T19:11:47+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-152654 — SonicWall SMA1000 Appliances: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+  "published": "2026-12-28T00:00:00+00:00",
+  "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when S…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-152654",
+   "ransomware_use": false,
+   "vendor": "SonicWall"
+  },
+  "id": "fe58b6acde62ee51",
+  "first_seen": "2026-12-28T22:07:38+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-139968 — Six Apart Movable Type: Six Apart Movable Type Code Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+  "published": "2026-12-28T00:00:00+00:00",
+  "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-139968",
+   "ransomware_use": false,
+   "vendor": "Six Apart"
+  },
+  "id": "51a3dc8899387ce4",
+  "first_seen": "2026-12-28T22:07:38+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-155261 — Rocket Software Rocket Terminal Emulator: Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+  "published": "2026-12-28T00:00:00+00:00",
+  "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-155261",
+   "ransomware_use": false,
+   "vendor": "Rocket Software"
+  },
+  "id": "b00665d20cca611b",
+  "first_seen": "2026-12-28T22:07:38+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Jak minął dzień: Chwalińska w Shenzhen, atak hakerski na parafie, nowe fakty ws. tragedii w Krzczonowie",
@@ -25,6 +137,102 @@
   },
   "id": "af079e847cb114d1",
   "first_seen": "2026-12-25T20:07:29+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-156442 — Quantum CatDV: Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-156442",
+   "ransomware_use": false,
+   "vendor": "Quantum"
+  },
+  "id": "4cb3b36621e747a4",
+  "first_seen": "2026-12-23T22:06:54+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-156441 — Quantum CatDV: Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-156441",
+   "ransomware_use": false,
+   "vendor": "Quantum"
+  },
+  "id": "5cbba082294e43a7",
+  "first_seen": "2026-12-23T22:06:54+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-125615 — Six Apart Movable Type: Six Apart Movable Type OS Command Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-125615",
+   "ransomware_use": false,
+   "vendor": "Six Apart"
+  },
+  "id": "2a20004da432d0b1",
+  "first_seen": "2026-12-23T22:06:54+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-144980 — Six Apart Movable Type: Six Apart Movable Type Observable Discrepancy Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+  "published": "2026-12-23T00:00:00+00:00",
+  "summary": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-144980",
+   "ransomware_use": false,
+   "vendor": "Six Apart"
+  },
+  "id": "8ff3fb6a326834d8",
+  "first_seen": "2026-12-23T22:06:54+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-138442 — ServiceNow ServiceNow AI Platform: ServiceNow AI Platform Unsafe Reflection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+  "published": "2026-12-22T00:00:00+00:00",
+  "summary": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-138442",
+   "ransomware_use": false,
+   "vendor": "ServiceNow"
+  },
+  "id": "03da5e1a82be732c",
+  "first_seen": "2026-12-22T21:02:18+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-145459 — Apple iOS and iPadOS: Apple iOS and iPadOS SQL Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+  "published": "2026-12-22T00:00:00+00:00",
+  "summary": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-145459",
+   "ransomware_use": false,
+   "vendor": "Apple"
+  },
+  "id": "02695a13cdadbe42",
+  "first_seen": "2026-12-22T21:02:18+00:00"
  },
  {
   "source": "googlenews",
@@ -67,6 +275,598 @@
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
  {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-152070 — Acronis Acronis Backup: Acronis Backup Improper Authorization Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-152070",
+   "ransomware_use": false,
+   "vendor": "Acronis"
+  },
+  "id": "cd6ee4f63cb4a145",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-152079 — Acronis Acronis Backup: Acronis Backup OS Command Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-152079",
+   "ransomware_use": false,
+   "vendor": "Acronis"
+  },
+  "id": "79661c01de9464c0",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-146888 — Mitel MiCollab: Mitel MiCollab OS Command Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-146888",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "a228ddf7f38658b5",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-146879 — Mitel MiCollab: Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploi…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-146879",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "a2c40dd824dcfd66",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-146868 — Mitel MiCollab and MiVoice: Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validat…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-146868",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "4c6312377439fb9d",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-146859 — Mitel MiCollab: Mitel MiCollab OS Command Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-con…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-146859",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "4b399dbff893a883",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-146857 — Mitel MiCollab: Mitel MiCollab SQL Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-146857",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "557b52738726e58c",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-155117 — Mitel MiCollab: Mitel MiCollab Untrusted Search Path Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-155117",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "c07c7ad7a3f6c6bb",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-155111 — Mitel MiCollab: Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploi…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-155111",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "815de9216eea6164",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-155112 — Mitel MiCollab: Mitel MiCollab OS Command Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-155112",
+   "ransomware_use": false,
+   "vendor": "Mitel"
+  },
+  "id": "52f3f43fcbf1de4d",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-151754 — Barracuda Networks Email Security Gateway (ESG): Barracuda Email Security Gateway OS Command Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
+  "published": "2026-12-17T00:00:00+00:00",
+  "summary": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-151754",
+   "ransomware_use": false,
+   "vendor": "Barracuda Networks"
+  },
+  "id": "5f9eac6d621aeefb",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-154269 — Drupal Core: Drupal Core Missing Authorization Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
+  "published": "2026-12-17T00:00:00+00:00",
+  "summary": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be res…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-154269",
+   "ransomware_use": false,
+   "vendor": "Drupal"
+  },
+  "id": "b31336a0b80f216b",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-133146 — Ping Identity PingAM: Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+  "published": "2026-12-17T00:00:00+00:00",
+  "summary": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service regist…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-133146",
+   "ransomware_use": false,
+   "vendor": "Ping Identity"
+  },
+  "id": "549ea2e5d4c9fd71",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2022-32793 — Apple Multiple Products: Apple Multiple Products Out-of-Bounds Write Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2022-32793",
+   "ransomware_use": false,
+   "vendor": "Apple"
+  },
+  "id": "2a02a15b304f28e2",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2022-26771 — Apple Multiple Products: Apple Multiple Products Out-of-Bounds Write Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2022-26771",
+   "ransomware_use": false,
+   "vendor": "Apple"
+  },
+  "id": "0f731787a29b1fff",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2024-3157 — Google Chromium: Google Chromium Out-of-Bounds Write Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromi…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2024-3157",
+   "ransomware_use": false,
+   "vendor": "Google"
+  },
+  "id": "846f3acb0d104629",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-120017 — SAP NetWeaver AS ABAP and ABAP Platform: SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-120017",
+   "ransomware_use": false,
+   "vendor": "SAP"
+  },
+  "id": "520c88bbbf9d2089",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2025-29927 — Vercel Next.js: Vercel Next.js Improper Authorization Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2025-29927",
+   "ransomware_use": false,
+   "vendor": "Vercel"
+  },
+  "id": "bb4f55c437f45f8e",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-86934 — Claris FileMaker Server: Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-86934",
+   "ransomware_use": false,
+   "vendor": "Claris"
+  },
+  "id": "5427cf537344fb9a",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-58072 — Veeam Service Provider Console: Veeam Service Provider Console Path Traversal Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-58072",
+   "ransomware_use": false,
+   "vendor": "Veeam"
+  },
+  "id": "83019e2e573ba1c8",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-58073 — Veeam Service Provider Console: Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-58073",
+   "ransomware_use": false,
+   "vendor": "Veeam"
+  },
+  "id": "4838910f916052ef",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-41225 — F5 BIG-IP: F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-41225",
+   "ransomware_use": false,
+   "vendor": "F5"
+  },
+  "id": "6a299b07c7101452",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2025-54249 — Adobe Experience Manager: Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2025-54249",
+   "ransomware_use": false,
+   "vendor": "Adobe"
+  },
+  "id": "87e85b57a7393564",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2025-4576 — Liferay Portal and DXP: Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s browser.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2025-4576",
+   "ransomware_use": false,
+   "vendor": "Liferay"
+  },
+  "id": "3d7fd68f46cce24c",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2025-4123 — Grafana Grafana: Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser. If the Grafana Image Renderer plu…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2025-4123",
+   "ransomware_use": false,
+   "vendor": "Grafana"
+  },
+  "id": "7da3b9434a82ad09",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2025-4388 — Liferay Portal and DXP: Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user’s browser.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2025-4388",
+   "ransomware_use": false,
+   "vendor": "Liferay"
+  },
+  "id": "b383867a65177d6c",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2025-46337 — ADOdb ADOdb: ADOdb SQL Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2025-46337",
+   "ransomware_use": false,
+   "vendor": "ADOdb"
+  },
+  "id": "00ffb54b36738ea6",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2024-38474 — Apache HTTP Server: Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI.…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2024-38474",
+   "ransomware_use": false,
+   "vendor": "Apache"
+  },
+  "id": "7359311e654598b0",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2024-25608 — Liferay Portal and DXP: Liferay Portal and DXP Open Redirect Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2024-25608",
+   "ransomware_use": false,
+   "vendor": "Liferay"
+  },
+  "id": "4990250770242d9e",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2024-37152 — Argo Project Argo CD: Argo Project Argo CD Improper Authentication Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2024-37152",
+   "ransomware_use": false,
+   "vendor": "Argo Project"
+  },
+  "id": "14fef82b566704a9",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2023-45648 — Apache Tomcat: Apache Tomcat Improper Input Validation Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-45648",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2023-45648",
+   "ransomware_use": false,
+   "vendor": "Apache"
+  },
+  "id": "07d9ece68d6061e0",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2022-0342 — Zyxel Multiple Firewalls: Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administ…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2022-0342",
+   "ransomware_use": false,
+   "vendor": "Zyxel"
+  },
+  "id": "a530433f1d74cead",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-142383 — Fortinet FortiWeb: Fortinet FortiWeb Path Traversal Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-142383",
+   "ransomware_use": false,
+   "vendor": "Fortinet"
+  },
+  "id": "acb8aa587192bf80",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-131524 — Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software: Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-131524",
+   "ransomware_use": false,
+   "vendor": "Cisco"
+  },
+  "id": "d4855f4b064e6090",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-145705 — Microsoft Windows: Microsoft Windows Out-of-bounds Read Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+  "published": "2026-12-16T00:00:00+00:00",
+  "summary": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-145705",
+   "ransomware_use": false,
+   "vendor": "Microsoft"
+  },
+  "id": "54f4c34892cac39c",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-142119 — ONLYOFFICE Workspace: ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+  "published": "2026-12-15T00:00:00+00:00",
+  "summary": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-142119",
+   "ransomware_use": false,
+   "vendor": "ONLYOFFICE"
+  },
+  "id": "f5158196084b6aae",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-123903 — Broadcom VMware vCenter Server: Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+  "published": "2026-12-15T00:00:00+00:00",
+  "summary": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowi…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-123903",
+   "ransomware_use": false,
+   "vendor": "Broadcom"
+  },
+  "id": "135baa98ecafc6b5",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Logo-UODO.png",
@@ -105,5 +905,197 @@
   },
   "id": "726d9ebc5b620121",
   "first_seen": "2026-12-20T08:05:23+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-140097 — Vite Vite: Vite Improper Encoding or Escaping of Output Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+  "published": "2026-12-11T00:00:00+00:00",
+  "summary": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-140097",
+   "ransomware_use": false,
+   "vendor": "Vite"
+  },
+  "id": "306c2caf8413ea70",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-136858 — JetBrains TeamCity: JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+  "published": "2026-12-10T00:00:00+00:00",
+  "summary": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept bui…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-136858",
+   "ransomware_use": false,
+   "vendor": "JetBrains"
+  },
+  "id": "4d33b7a20521cf5f",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-147577 — Fortinet FortiAnalyzer and FortiManager: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+  "published": "2026-12-10T00:00:00+00:00",
+  "summary": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-147577",
+   "ransomware_use": false,
+   "vendor": "Fortinet"
+  },
+  "id": "d74d9cea15ba7daf",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-0342 — Palo Alto Networks PAN-OS: Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+  "published": "2026-12-10T00:00:00+00:00",
+  "summary": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-0342",
+   "ransomware_use": false,
+   "vendor": "Palo Alto Networks"
+  },
+  "id": "d24d50b1cd5380b1",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-105519 — Microsoft Windows: Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+  "published": "2026-12-10T00:00:00+00:00",
+  "summary": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configurat…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-105519",
+   "ransomware_use": false,
+   "vendor": "Microsoft"
+  },
+  "id": "8b5bcb8e86fabdd8",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-23871 — Meta Platforms WhatsApp: Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+  "published": "2026-12-09T00:00:00+00:00",
+  "summary": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thre…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-23871",
+   "ransomware_use": false,
+   "vendor": "Meta Platforms"
+  },
+  "id": "88edd262170e5761",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-52910 — Linux Kernel: Linux Kernel BPF Reuseport Race Condition Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+  "published": "2026-12-09T00:00:00+00:00",
+  "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerab…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-52910",
+   "ransomware_use": false,
+   "vendor": "Linux"
+  },
+  "id": "e332fd43c5e4c1e9",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-142748 — Microsoft .NET Framework: Microsoft .NET Framework Code Injection Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+  "published": "2026-12-09T00:00:00+00:00",
+  "summary": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-142748",
+   "ransomware_use": true,
+   "vendor": "Microsoft"
+  },
+  "id": "96ef5712670e26c0",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-145717 — F5 BIG-IP APM: F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+  "published": "2026-12-09T00:00:00+00:00",
+  "summary": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the T…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-145717",
+   "ransomware_use": false,
+   "vendor": "F5"
+  },
+  "id": "871b42cefa774c58",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-144435 — F5 AI Guardrails and Red Team: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+  "published": "2026-12-09T00:00:00+00:00",
+  "summary": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP request…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-144435",
+   "ransomware_use": false,
+   "vendor": "F5"
+  },
+  "id": "d79d9076e64a67ff",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-131530 — Cisco Secure Email Gateway: Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+  "published": "2026-12-09T00:00:00+00:00",
+  "summary": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-131530",
+   "ransomware_use": false,
+   "vendor": "Cisco"
+  },
+  "id": "1069bca95b93692d",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-145693 — Microsoft Exchange Server: Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+  "published": "2026-12-07T00:00:00+00:00",
+  "summary": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, all…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-145693",
+   "ransomware_use": false,
+   "vendor": "Microsoft"
+  },
+  "id": "1c3222dc6889e87f",
+  "first_seen": "2026-12-18T20:42:06+00:00"
  }
 ]
