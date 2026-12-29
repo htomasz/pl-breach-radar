@@ -1,5 +1,35 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na Springer Nature. Naukowcy z ograniczonym dostępem do wiedzy",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-springer-nature-naukowcy-z-ograniczonym-dostepem-do-wiedzy",
+  "published": "2026-12-29T13:13:53+00:00",
+  "summary": "Springer Nature, jedno z największych wydawnictw naukowych na świecie, padło ofiarą cyberataku. Firma zdecydowała się na wyłączenie części swojej infrastruktury informatycznej. Problemy dotknęły głównie środowisko akademickie, ograniczając dostęp do publikacji i zakłócając proces wydawania nowych prac naukowych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Springer Nature",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "90b2acf55dfcfa83"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "90b2acf55dfcfa83",
+  "first_seen": "2026-12-29T13:20:44+00:00"
+ },
+ {
   "source": "interia-biznes",
   "source_name": "Interia Biznes",
   "title": "Milionowe straty po cyberatakach w Chinach. Władze ostrzegają",
