@@ -24,6 +24,7 @@ from .journal import Journal
 from .meta import Stats, Status, safe_error
 from .notify import notify
 from .render import render_all
+from .scams import Scams
 from .models import Item, parse_iso
 from .sector import sector_names
 from .sources import fetch_source, fetch_stat, load_reported, passes_filter, set_excludes
@@ -61,9 +62,10 @@ def cron_minutes(workflow: Path) -> list[int] | None:
 
 def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     session = requests.Session()
-    session.headers["User-Agent"] = cfg.get("user_agent", "pl-breach-radar/1.0")
+    session.headers["User-Agent"] = cfg.get("user_agent", "pl-breach-radar/1.1")
     set_excludes(cfg)
     store = Store(state)
+    scams = Scams(state.parent, cfg.get("scams"))        # trwające oszustwa: osobny stan i osobna podstrona
     status = Status(state.parent / "status.json")
     stats = Stats(state.parent / "stats.json")
     first_run = not store.items
@@ -107,6 +109,12 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
             items = fetch_source(src, cfg, session)
             new = store.add(items)
             new_total += new
+            warned = src.pop("_scams", [])
+            n_warned = scams.add(warned)
+            if src.get("scams") == "only":      # panel źródeł pokazuje to, po co jest to źródło
+                status.ok(src, len(warned), n_warned, feed=src.pop("_feed", None))
+                log.info("%-20s ostrzeżeń %3d, nowych %3d", src["id"], len(warned), n_warned)
+                continue
             status.ok(src, len(items), len(new), feed=src.pop("_feed", None))
             log.info("%-20s pobrano %3d, nowych %3d", src["id"], len(items), len(new))
         except Exception as e:  # jedno padnięte źródło nie blokuje reszty
@@ -179,6 +187,11 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
                    sector_names(cfg.get("sectors")), session)
     firms.save()
     cfg["_firms"] = firms
+    for step in (lambda: scams.ask(ai_cfg, session, reader), scams.save):
+        try:
+            step()
+        except Exception as e:      # dodatek: nie może zatrzymać radaru
+            log.warning("trwające oszustwa: %s", type(e).__name__)
     store.save()
     rejected.drop({i.id for i in back})     # dopiero po zapisaniu stanu
     status.save()
@@ -198,7 +211,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
                     "ai_backup": backup is not None, "severity": cfg.get("severity") or {}, "sources": active,
                     "retention": cfg.get("retention_days", 30), "state": state_all, "hide": hide,
                     "sectors": cfg.get("sectors"), "firms": firms, "cfg": cfg, "archive": archive,
-                    "companies_path": state.parent / "companies.json",
+                    "companies_path": state.parent / "companies.json", "scams": scams,
                     "schedule": {**(cfg.get("schedule") or {}),
                                  **({"minutes": mins} if (mins := cron_minutes(
                                      Path(__file__).resolve().parent.parent / ".github/workflows/radar.yml")) else {})}})

@@ -4,6 +4,10 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+## [1.1.0] – 2026-12-29
+
+- Nowa podstrona „Trwające oszustwa” (`oszustwa.html`, pomarańczowy przycisk na górze strony głównej): pod jakie firmy i urzędy podszywają się teraz oszuści, jaką drogą, co wyłudzają, co zrobić i kto ostrzega. Ostrzeżenia pochodzą z polskich źródeł radaru i z nowego zapytania Google News. AI odsiewa porady, statystyki, rozbite gangi i sprawy z innych krajów, a teksty kilku redakcji o tym samym oszustwie są w jednym wierszu. Ta sama firma z oszustwem przez e-mail i przez telefon to dwa wiersze. Po 14 dniach bez nowego ostrzeżenia wiersz przechodzi do „wcześniejszych”. Gdy AI nie odpowiada, strona pokazuje to, co wynika wprost z tytułu.
+- Nowe zrzuty ekranu w README.
 - Komunikat na stronie samej ofiary, podany przez Hacker News, trafia do jej sprawy: „Nieautoryzowana eksfiltracja ze środowiska testowego” z blog.google to sprawa Google. Zawsze „prawdopodobnie”, a strony, na których pisze każdy (GitHub, Medium), się nie liczą. Adresy z opisów Hacker News nie psują już rozpoznawania nazw, więc druga sprawa Google też dołącza do pierwszej.
 - W pominiętych, a nie na liście, są też: usługi wyłączone tylko zapobiegawczo (banki w Holandii i Belgii), rozbicie gangu oszustów bez włamania i wycieku (Kijów) oraz „cyberataki na sektor…” bez konkretnej ofiary (Nowa Zelandia). Gdy tekst mówi o włamaniu, wycieku albo ataku na kogoś, wpis zostaje i ocenia go AI.
 - „Kraków przywraca kolejne usługi po cyberataku” nie zakłada już drugiej sprawy: „kolejne usługi”, „kolejne szczegóły” czy „strona znów działa” to dalszy ciąg, a nie kolejny atak. Sprawa założona po raz drugi dla tej samej firmy dołącza sama do wcześniejszej. „Kolejny atak”, kradzież pieniędzy i ręczne oceny dalej zostają osobno.
@@ -118,4 +122,5 @@ Pierwsze oznaczone wydanie.
 - Testy z wrogimi danymi (XSS, SSRF, `.onion`) oraz skany CodeQL, Bandit, pip-audit, Gitleaks, zizmor i OpenSSF Scorecard.
 - Licencja GPL-3.0-or-later.
 
+[1.1.0]: https://github.com/htomasz/pl-breach-radar/compare/v1.0.0...main
 [1.0.0]: https://github.com/htomasz/pl-breach-radar/releases/tag/v1.0.0

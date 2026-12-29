@@ -221,7 +221,7 @@ def write_sitemap(companies: Companies, path: Path, site: str) -> None:
         if mod:
             ET.SubElement(u, "lastmod").text = mod
     today = datetime.now(PL).strftime("%Y-%m-%d")
-    for p in ("", "firmy.html", "weekly.html", "archive.html"):     # zmieniają się przy każdym przebiegu
+    for p in ("", "oszustwa.html", "firmy.html", "weekly.html", "archive.html"):     # zmieniają się przy każdym przebiegu
         add(p, today)
     add("zglos.html", report.CHANGED)
     add("co-zrobic.html", guide.checked_iso())

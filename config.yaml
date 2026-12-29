@@ -5,7 +5,7 @@ retention_days: 30
 # Bezpiecznik rozmiaru strony (przy normalnym ruchu nieosiągany)
 max_items: 2000
 # User-Agent przy pobieraniu
-user_agent: "pl-breach-radar/1.0 (+https://github.com/)"
+user_agent: "pl-breach-radar/1.1 (+https://github.com/)"
 timeout: 20
 
 # Strony firm (firma/<nazwa>.html). Nazwy, które AI bierze za poszkodowaną firmę, a nią nie są, dopisz do exclude.
@@ -195,6 +195,15 @@ articles:
   DoorDash: uslugi      # dostawy jedzenia
   BreachForums: ""      # forum przestępców, nie firma
 
+# Podstrona „Trwające oszustwa” (oszustwa.html, radar/scams.py): ostrzeżenia z polskich źródeł i z Google News (googlenews-oszustwa).
+# Źródło z `scams: false` nie daje ostrzeżeń, z `scams: only` daje tylko je (bez wpisów na liście wycieków).
+scams:
+  enabled: true
+  active_days: 14       # tyle dni bez nowego ostrzeżenia i oszustwo przechodzi do „wcześniejszych”
+  keep_days: 60         # potem na stałe do data/scams/RRRR-MM.json
+  max_per_run: 30       # nowych ostrzeżeń wysyłanych do AI na przebieg; nowe wycieki mają pierwszeństwo w limicie
+  hide: []              # nazwy, których nie pokazywać, np. [Firma X]
+
 # Grupowanie wpisów o tym samym podmiocie (np. Orlen) w zwijaną listę na stronie
 grouping:
   enabled: true
@@ -356,6 +365,15 @@ sources:
     gnews: true          # rozdziela "Tytuł - Wydawca"
     filter: true
     exclude_title: ["poranny briefing", "co zrobić w przypadku"]
+    enabled: true
+
+  # Google News — ostrzeżenia przed trwającymi oszustwami, tylko na podstronę oszustwa.html
+  - id: googlenews-oszustwa
+    name: Google News (oszustwa)
+    type: rss
+    url: https://news.google.com/rss/search?q=%28%22podszywaj%C4%85+si%C4%99%22+OR+%22fa%C5%82szywe+SMS%22+OR+%22fa%C5%82szywe+maile%22+OR+phishing%29+when%3A7d&hl=pl&gl=PL&ceid=PL:pl
+    gnews: true
+    scams: only
     enabled: true
 
   # Google News — decyzje i kary UODO za naruszenia ochrony danych (często jedyny ślad wycieku)

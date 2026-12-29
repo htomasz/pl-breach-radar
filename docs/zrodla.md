@@ -27,6 +27,7 @@ Aktualna lista z adresami i filtrami jest zawsze w [`config.yaml`](../config.yam
 | 🔓 | Have I Been Pwned | API `/v3/breaches` | nowe wycieki, globalnie |
 | 🌍 | BleepingComputer · The Record · The Hacker News · SecurityWeek · Help Net Security · Security Affairs · Krebs on Security · Dark Reading · Cybernews · DataBreaches.net | RSS | tylko o Polsce → tłumaczone |
 | 🟧 | Hacker News (hnrss) | RSS | ≥100 pkt + słowa EN → tłumaczone |
+| 🎣 | Google News (oszustwa): „podszywają się”, „fałszywe SMS”, „fałszywe maile”, phishing | RSS | tylko na podstronę „Trwające oszustwa” (`scams: only`) |
 | 📰 | Google News (zapytanie PL) | RSS | słowa w tytule — money.pl, rp.pl, BI i inne bez RSS |
 | 📰 | Google News (UODO) | RSS | kary i decyzje UODO za naruszenia danych |
 | 💀 | ransomware.live (media) | API `/v2/countrycyberattacks/PL` | ataki opisane w prasie |
@@ -36,3 +37,7 @@ Aktualna lista z adresami i filtrami jest zawsze w [`config.yaml`](../config.yam
 > [!WARNING]
 > Wpisy z **ransomware.live** to *deklaracje grup przestępczych* z ich leak site'ów, a nie potwierdzone incydenty.
 > Pojawiają się z opóźnieniem (dni–tygodnie) albo wcale, np. gdy okup zapłacono lub sprawcą jest aktor państwowy.
+
+## Ostrzeżenia przed oszustwami
+
+Każde polskie źródło RSS daje też ostrzeżenia na podstronę `oszustwa.html`, bez dodatkowego pobierania: radar wybiera je z tego samego kanału, zanim zadziałają słowa kluczowe. Wzorce są w `radar/scam_rules.py`. `scams: false` przy źródle je wyłącza, a `scams: only` oznacza źródło tylko do tej podstrony.

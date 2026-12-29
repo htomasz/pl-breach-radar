@@ -5,6 +5,7 @@ Strona ma odpowiadać na dwa pytania: „czy to dotyczy mnie?” i „co mam zro
 | Co | Gdzie | Skąd dane |
 |---|---|---|
 | Wyszukiwarka firm i sprawy z ostatnich 7 dni | początek `index.html` | `firmy.json`, liczone przy każdym przebiegu |
+| Trwające oszustwa | `oszustwa.html` | `radar/scams.py`, ostrzeżenia z polskich źródeł i Google News |
 | Poradnik | `co-zrobic.html` | `radar/guide.py`, tekst pisany ręcznie |
 | Strona firmy | `firma/<nazwa>.html` | bieżące wpisy i całe archiwum |
 | Formularz „Zgłoś wyciek” | `zglos.html` | `radar/report.py`; otwiera na GitHubie gotowe zgłoszenie (issue) |

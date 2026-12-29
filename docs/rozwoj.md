@@ -21,6 +21,9 @@
 │   ├── journal.py      # dziennik wysyłki do AI (data/ai-log.json, podsumowanie w Actions)
 │   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)
 │   ├── sector.py       # lista branż; słowa kluczowe, gdy firma nieznana
+│   ├── scams.py        # trwające oszustwa: stan, pytanie do AI, łączenie w wiersze
+│   ├── scam_rules.py   # reguły, zamknięte listy i gotowe zdania dla oszustw
+│   ├── scam_page.py    # podstrona oszustwa.html
 │   ├── archive.py      # trwałe pliki miesięczne: data/archive/, data/rejected/
 │   ├── weekly.py       # tydzień w wyciekach (weekly.html / weekly.xml)
 │   ├── alerts.py       # issue o padniętym źródle (tylko stdlib, osobny job)
@@ -34,7 +37,7 @@
 │   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy)
 ├── reported/           # Twoje zgłoszenia (*.yaml), wzór: _WZOR.yaml
 ├── config.yaml
-├── data/               # items.json · status.json · stats.json · firms.json · ai-log.json · archive/ · rejected/ — commitowane przez bota
+├── data/               # items.json · status.json · stats.json · firms.json · ai-log.json · scams.json · scams/ · archive/ · rejected/ — commitowane przez bota
 └── .github/workflows/radar.yml
 ```
 

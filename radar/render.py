@@ -23,6 +23,7 @@ from .models import Item, parse_iso
 from .page import CSP, ROBOTS, STATIC, TITLE, base_url, breadcrumbs, icons, json_ld, publisher, social, subpage, ver
 from .pages import day as day_name
 from .pages import group_line, item_line, start_section, unnamed, write_pages
+from . import scam_page
 from .region import KEV, PL, assign_regions
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
@@ -643,7 +644,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div id="boot" hidden><pre id="bootlog"></pre></div>
 <main>
 <section class="term">
-<div class="tbar"><i></i><i></i><i></i><span class="motto">Sprawdź, czyje dane ostatnio wyciekły w Polsce</span><nav class="tnav" aria-label="Na skróty"><a class="tip" href="zglos.html" title="Wiesz o wycieku danych? Zgłoś go">Bądź 60: zgłoś, co masz</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav></div>
+<div class="tbar"><i></i><i></i><i></i><span class="motto">Sprawdź, czyje dane ostatnio wyciekły w Polsce</span><nav class="tnav" aria-label="Na skróty"><a class="tip" href="zglos.html" title="Wiesz o wycieku danych? Zgłoś go">Bądź 60: zgłoś, co masz</a><a href="oszustwa.html">Trwające oszustwa</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav></div>
 <div class="thead">
 <div class="hl"><h1>PL<span class="us"> </span>Breach<span class="us"> </span>Radar <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
 <p class="sub">PL Breach Radar zbiera to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić. <a href="#about">Skąd to wiemy?</a></p>
@@ -687,7 +688,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 </div>
 </section>
 
-<footer><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a href="zglos.html">Zgłoś wyciek</a><a href="weekly.html">Tydzień po tygodniu</a><a href="archive.html">Archiwum</a>
+<footer><a href="oszustwa.html">Trwające oszustwa</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a href="zglos.html">Zgłoś wyciek</a><a href="weekly.html">Tydzień po tygodniu</a><a href="archive.html">Archiwum</a>
 <details class="adv" id="adv"><summary>Dla zaawansowanych</summary><div>
 <button id="bcmd" type="button" title="Klawisz :">komendy</button><button id="bhelp" type="button" title="Klawisz ?">skróty klawiszowe</button>
 <a href="feed.xml">RSS</a><a href="weekly.xml">RSS tygodniowy</a><a href="items.json">JSON</a><a href="items.csv">CSV</a><a href="https://github.com/htomasz/pl-breach-radar">kod źródłowy</a>
@@ -775,6 +776,8 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     write_pages(companies, out_dir, site_url, ATTACKS, attack_of)
     companies.save()
     site = base_url(site_url)
+    scams = ctx.get("scams")
+    scam_page.write(scams.scams() if scams else [], out_dir, site, **({"active_days": scams.active} if scams else {}))
     write_archive(archive, out_dir, state, site)
     # tydzień: cały stan + archiwum z ostatnich miesięcy (8 tygodni wychodzi poza retencję)
     hist = {i.id: i for i in (archive.items(archive.months()[-4:]) if archive else [])}

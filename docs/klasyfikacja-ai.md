@@ -155,6 +155,17 @@ Tak samo łączą się: „polski instytut” z jedyną bieżącą sprawą insty
 
 Tego nie da się ustalić automatycznie: tytuł typu „Popularna sieć handlowa ostrzega klientów”, bez opisu i bez charakterystycznego szczegółu. Taki wpis stoi osobno, z napisem „nazwa firmy: nie podano”.
 
+## Trwające oszustwa
+
+Osobne pytanie (`radar/scams.py`) dla podstrony `oszustwa.html`, zadawane po ocenie wycieków i z zostawieniem im rezerwy `ai.reserve_new`. AI odpowiada kodami z zamkniętych list: czy oszustwo trwa i dotyczy ludzi w Polsce, pod kogo podszywają się oszuści, jaką drogą, czym wabią, co wyłudzają i czy to oszustwo już znane.
+
+- Nazwa, droga, przynęta i łup liczą się tylko wtedy, gdy potwierdzają je słowa z artykułu. Krótki opis w wierszu może mieć wyłącznie słowa z artykułu, bez adresów i numerów. Inaczej wchodzi gotowa nazwa z listy.
+- „Jak działa” i „Co zrobić” to gotowe zdania z `radar/scam_rules.py`, a nie tekst od AI.
+- Jeden wiersz to ta sama nazwa i ta sama droga. Teksty bez podanej drogi dołączają do najbliższego w czasie.
+- Tytuł powtórzony w Google News ma jedno pytanie, a oceniony wpis nie jest wysyłany drugi raz.
+- Bez odpowiedzi AI widać tylko wpisy, które wprost mówią „podszywają się pod” i podają znaną nazwę. Pytanie wraca w następnym przebiegu.
+- Pytania nie zmierzono jeszcze na żywych modelach.
+
 ## Zapas: Google Gemini
 
 Gdy Cloudflare nie odpowie (np. wyczerpany przydział, kod `4006`, awaria) albo zadziała dzienny bezpiecznik neuronów,

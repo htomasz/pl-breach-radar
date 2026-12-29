@@ -54,6 +54,7 @@ Raz zebrany wpis nie jest kasowany. Zanim zniknie z jednego pliku, musi być zap
 | `data/items.json` | ostatnie 30 dni (`retention_days`), komplet pól | strona główna, RSS, JSON, CSV, tydzień, archiwum |
 | `data/archive/RRRR-MM.json` | wszystko starsze, na stałe, komplet pól (ocena AI, tłumaczenie) | `archive.html`, `weekly.html` |
 | `data/rejected/RRRR-MM.json` | wpisy odrzucone po zmianie słów kluczowych lub wykluczeń | nigdzie; wracają same, gdy filtr znów je przepuszcza |
+| `data/scams.json`, potem `data/scams/RRRR-MM.json` | ostrzeżenia przed oszustwami: 60 dni (`scams.keep_days`), starsze na stałe | `oszustwa.html` |
 
 Uszkodzony plik miesiąca nie jest nadpisywany: wpisy czekają w `items.json`, a w logu jest błąd `archiwum: …`.
 Wyjątek: usunięcie pliku z `reported/` usuwa zgłoszenie ze strony (treść zostaje w historii gita).

@@ -20,6 +20,7 @@ import feedparser
 import requests
 
 from .models import Item, clean_chars, is_onion, parse_iso, sane_date
+from .scam_rules import candidate
 
 log = logging.getLogger(__name__)
 
@@ -110,6 +111,8 @@ def parse_rss(content: bytes | str, src: dict, keywords: list[str]) -> list[Item
         raise ValueError(f"niepoprawny feed: {feed.bozo_exception}")
     dates = [d for e in feed.entries if (d := _struct_to_iso(e.get("published_parsed") or e.get("updated_parsed")))]
     src["_feed"] = {"entries": len(feed.entries), "newest": max(dates, default=None)}     # przed filtrem → status.json
+    src["_scams"] = scams = []        # ostrzeżenia przed oszustwami → radar/scams.py; słowa kluczowe radaru ich nie łapią
+    warn = src.get("lang", "pl") == "pl" and src.get("scams", True)
     items: list[Item] = []
     for e in feed.entries:
         title = clean_text(e.get("title", ""), 300)
@@ -119,7 +122,9 @@ def parse_rss(content: bytes | str, src: dict, keywords: list[str]) -> list[Item
         if src.get("gnews") and " - " in title:  # Google News: "Tytuł - Wydawca"
             title, publisher = title.rsplit(" - ", 1)
             summary = f"via {publisher}"
-        if not passes_filter(title, summary, src, keywords, e.get("link", "")):
+        keep = src.get("scams") != "only" and passes_filter(title, summary, src, keywords, e.get("link", ""))
+        scam = warn and candidate(title, "" if src.get("gnews") else summary)
+        if not keep and not scam:
             continue
         published = (
             _struct_to_iso(e.get("published_parsed"))
@@ -127,17 +132,11 @@ def parse_rss(content: bytes | str, src: dict, keywords: list[str]) -> list[Item
             or _naive_date_iso(e.get("published") or e.get("updated"), src)
             or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         )
-        items.append(
-            Item(
-                source=src["id"],
-                source_name=src["name"],
-                title=title,
-                url=e.get("link", ""),
-                published=published,
-                summary=summary,
-                kind="news",
-            )
-        )
+        # osobne obiekty: ocena oszustwa nie miesza się z oceną wycieku
+        for wanted, out in ((keep, items), (scam, scams)):
+            if wanted:
+                out.append(Item(source=src["id"], source_name=src["name"], title=title, url=e.get("link", ""),
+                                published=published, summary=summary, kind="news"))
     return items
 
 
@@ -483,8 +482,9 @@ def fetch_source(src: dict, cfg: dict, session: requests.Session) -> list[Item]:
     url, headers = source_request(src)
     with time_limit(SOURCE_SECONDS):
         items = _parse(src, _get(session, url, cfg.get("timeout", 20), headers), cfg)
-    for i in items:
+    for i in (*items, *src.get("_scams", ())):
         i.published = sane_date(i.published)
+    del src.get("_scams", [])[MAX_ITEMS:]
     if len(items) > MAX_ITEMS:
         log.warning("%s: %d wpisów naraz, biorę %d najnowszych", src["id"], len(items), MAX_ITEMS)
         items = sorted(items, key=lambda i: i.published_dt, reverse=True)[:MAX_ITEMS]
