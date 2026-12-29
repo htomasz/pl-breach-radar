@@ -370,6 +370,24 @@
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak na dostawcę Instytutu Łączności. Jest ostrzeżenie przed wyłudzeniami",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUE9SdFFQVy0zNlNuTm9kSnE2ZTNlcGJZNTUtMVQ0NWIwMm1MWVFVa294RGYxSU0ya0RmUTk0MUVobFh3Yy1xZUdGd0tzTmcwcmVpY1JTN1ZPZDh1d0lNSVVfblVoX3RyQTVaN21SaTM2UDE5c29JMnpNSEhEeDZNU2REVlJlZDVEaHYwLUI2aVpzT29FT1U0MndsaGZCNVdSUUYwdEVIS2x5SWhvS3licHI1bHpTZw?oc=5",
+  "published": "2026-12-29T06:03:13+00:00",
+  "summary": "via Polskie Radio 24",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "08ac818ad772fd08",
+  "first_seen": "2026-12-29T22:08:56+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Oszuści podszywają się pod PZU. Wysyłają fałszywe oferty pakietów medycznych",
@@ -766,7 +784,13 @@
   "published": "2026-12-25T15:23:42+00:00",
   "summary": "via KarloBag.eu",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "786050ad00385878",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -778,7 +802,23 @@
   "published": "2026-12-25T10:15:58+00:00",
   "summary": "Menedżery haseł to jedne z tych aplikacji, z których warto korzystać - bo chyba nikt nie jest w stanie zapamietać losowych kombinacji dla dziesiątek serwisów i usług. Nic więc dziwnego, że ich użytkownicy znaleźli się na celowniku cyberprzestępców. Twórcy popularnego LastPass ostrzegają przed nową kampanią phishingową, w ramach której oszuści próbują uzyskać dostęp do wszystkich przechowywanych p…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "LastPass"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "KONTO",
+    "loot": [],
+    "hook": "Fałszywe powiadomienia o bezpieczeństwie konta",
+    "page": false
+   }
+  },
   "id": "379ea5ae56004022",
   "first_seen": "2026-12-29T21:18:54+00:00"
  },
@@ -790,7 +830,13 @@
   "published": "2026-12-24T10:58:46+00:00",
   "summary": "via KarloBag.eu",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "46c537ec8e64fd32",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -802,7 +848,26 @@
   "published": "2026-12-24T10:36:00+00:00",
   "summary": "via Informator Stolicy",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kurierzy",
+     "Bank"
+    ],
+    "way": [
+     "SMS",
+     "TELEFON"
+    ],
+    "lure": "DOPLATA",
+    "loot": [],
+    "hook": "Fałszywe SMS-y o paczkach",
+    "page": false,
+    "ref": "4ddda790c87f4ce2"
+   }
+  },
   "id": "38d754b8660518a9",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -814,7 +879,13 @@
   "published": "2026-12-24T10:33:19+00:00",
   "summary": "W Kijowie służby rozbiły oszukańcze call center, które wyłudzało pieniądze od obywateli europejskich państw. W sumie SBU zlikwidowało niemal 100 takich miejsc w ostatnich miesiącach.",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "526e0c395f3820a6",
   "first_seen": "2026-12-29T21:18:52+00:00"
  },
@@ -826,7 +897,21 @@
   "published": "2026-12-24T09:06:03+00:00",
   "summary": "via TVN24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "INNE",
+    "loot": [
+     "PIENIADZE"
+    ],
+    "hook": "",
+    "page": false
+   }
+  },
   "id": "951a3e39b98f5658",
   "first_seen": "2026-12-29T21:18:59+00:00"
  },
@@ -838,7 +923,24 @@
   "published": "2026-12-24T05:12:06+00:00",
   "summary": "via GP24",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kurierzy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "DOPLATA",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "4ddda790c87f4ce2"
+   }
+  },
   "id": "0dbe4d0cfa829ac7",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -850,7 +952,13 @@
   "published": "2026-12-23T16:47:46+00:00",
   "summary": "via Money.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "33f3f66ff92e118c",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -862,7 +970,13 @@
   "published": "2026-12-23T15:10:00+00:00",
   "summary": "via Portal spożywczy",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "3207c7a41e27d152",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -874,7 +988,26 @@
   "published": "2026-12-23T12:24:00+00:00",
   "summary": "via RMF FM",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PKP Intercity"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "INNE",
+    "loot": [
+     "DANE"
+    ],
+    "hook": "Próba wyłudzenia danych",
+    "page": false,
+    "ref": "3bed45a8aa7e4e10"
+   }
+  },
   "id": "a31dd21760a6ac98",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -886,7 +1019,13 @@
   "published": "2026-12-23T12:14:44+00:00",
   "summary": "via WP Turystyka",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "a47e28667241feb0",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -898,7 +1037,19 @@
   "published": "2026-12-23T11:23:20+00:00",
   "summary": "via skarzysko24.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Próba oszustwa metodą „na lekarza”",
+    "page": false
+   }
+  },
   "id": "234e067076a1e9b1",
   "first_seen": "2026-12-29T21:47:51+00:00"
  },
@@ -910,7 +1061,22 @@
   "published": "2026-12-23T11:04:03+00:00",
   "summary": "via Gazeta Prawna",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PKP Intercity"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "3bed45a8aa7e4e10"
+   }
+  },
   "id": "644dbfe106a8c007",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -922,7 +1088,22 @@
   "published": "2026-12-23T10:53:23+00:00",
   "summary": "via XYZ",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PKP Intercity"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Oszuści podszywają się pod PKP Intercity",
+    "page": false,
+    "ref": "3bed45a8aa7e4e10"
+   }
+  },
   "id": "3bed45a8aa7e4e10",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -934,7 +1115,13 @@
   "published": "2026-12-23T10:10:00+00:00",
   "summary": "via wiadomosci.com",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "73565221cfb0a0a0",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -946,7 +1133,24 @@
   "published": "2026-12-23T09:37:30+00:00",
   "summary": "via Pasquale Pillitteri",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "LastPass"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [
+     "KOD"
+    ],
+    "hook": "Atak phishingowy na użytkowników LastPass",
+    "page": false,
+    "ref": "379ea5ae56004022"
+   }
+  },
   "id": "6062f44909411fa2",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -958,7 +1162,24 @@
   "published": "2026-12-23T09:07:18+00:00",
   "summary": "via WM112.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kurierzy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "DOPLATA",
+    "loot": [],
+    "hook": "Fałszywe SMS-y o przesyłkach kurierskich",
+    "page": false,
+    "ref": "4ddda790c87f4ce2"
+   }
+  },
   "id": "4ddda790c87f4ce2",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -970,7 +1191,13 @@
   "published": "2026-12-23T07:50:00+00:00",
   "summary": "via Gramwzielone.pl",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
   "id": "80d6068cdf3ea4e4",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -982,7 +1209,24 @@
   "published": "2026-12-23T05:11:00+00:00",
   "summary": "via Spider's Web",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "gov.pl"
+    ],
+    "way": [
+     "TELEFON"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "6118e209ab78243c"
+   }
+  },
   "id": "6118e209ab78243c",
   "first_seen": "2026-12-29T21:19:00+00:00"
  },
@@ -994,7 +1238,28 @@
   "published": "2026-12-16T14:50:19+00:00",
   "summary": "CERT Orange Polska namierzył nową kampanię phishingową, która podszywa się pod naszą firmę. Dzięki czujności jednej z internautek nasi eksperci mogli ją przeanalizować. Oszuści wykorzystują znany, ale rzadko spotykany motyw „oferty pracy w Orange” i proszą o dane logowania do konta Mój Orange, żeby je przejąć. Sprawdź, na co uważać. Wg opisu zgłaszającej, która szybko […] The post Udają, że rekru…",
   "kind": "news",
-  "extra": {},
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Orange"
+    ],
+    "way": [
+     "KOMUNIKATOR",
+     "SOCIAL"
+    ],
+    "lure": "PRACA",
+    "loot": [
+     "LOGIN",
+     "KOD"
+    ],
+    "hook": "Oferta pracy w Orange",
+    "page": true,
+    "ref": "61598718a24fd586"
+   }
+  },
   "id": "61598718a24fd586",
   "first_seen": "2026-12-29T21:19:08+00:00"
  }
