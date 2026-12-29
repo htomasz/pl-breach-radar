@@ -1,5 +1,67 @@
 [
  {
+  "source": "android-com-pl",
+  "source_name": "Android.com.pl",
+  "title": "Cyberatak na Google. Haker wykradł kod dwóch modeli Gemini 4",
+  "url": "https://android.com.pl/tech/1121218-cyberatak-na-google-haker-wykradl-kod/",
+  "published": "2026-12-29T17:08:00+00:00",
+  "summary": "Google potwierdziło cyberatak na odizolowane chmurowe środowisko testowe, do którego doszło 24 i 25 grudnia. Napastnik wykorzystał problem z danymi logowania pracownika i wykradł kopie kodu modeli Gemini 4 Hydrogen oraz Gemini 4 Carbon. Firma zapewnia, że dane użytkowników i zbiory treningowe są bezpieczne, a sprawę bada policja i inne służby. Świąteczne włamanie do chmury […] Artykuł Cyberatak n…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo"
+    ]
+   }
+  },
+  "id": "56dceb0f017b4b11",
+  "first_seen": "2026-12-29T17:08:25+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
+  "url": "https://cyfrowa.rp.pl/sztuczna-inteligencja/art45696861-hakerzy-wykradli-kod-modeli-sztucznej-inteligencji-google-gemini",
+  "published": "2026-12-29T16:59:39+00:00",
+  "summary": "Koncern Google potwierdził, że padł ofiarą cyberataku, w wyniku którego przestępcy zdobyli kopie kodu dwóch modeli AI z rodziny Gemini: 4 Hydrogen i 4 Carbon.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "5d08082aa87f81a6",
+  "first_seen": "2026-12-29T17:08:27+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Cyberatak na Google. Wyciekł kod dwóch modeli AI",
