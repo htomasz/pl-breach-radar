@@ -1,0 +1,946 @@
+[
+ {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "AmcaStealer omija zabezpieczenia Google Chrome. Nowe złośliwe oprogramowanie kradnie hasła",
+  "url": "https://ithardware.pl/aktualnosci/amcastealer_windows_google_chrome_kradziez-57684.html",
+  "published": "2026-12-29T19:41:40+00:00",
+  "summary": "Badacze odkryli nowe złośliwe narzędzie AmcaStealer, które podszywa się pod usługę Windowsa i potrafi omijać zabezpieczenia Google Chrome. Oprogramowanie pozwala na kradzież zapisanych haseł, danych płatniczych, portfeli kryptowalut oraz... Pełna wersja strony https://ithardware.pl/aktualnosci/amcastealer_windows_google_chrome_kradziez-57684.html",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "2e0da0ad36e870ac",
+  "first_seen": "2026-12-29T21:19:33+00:00"
+ },
+ {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Dwa oszustwa, ponad 558 tys. zł strat. Tak przestępcy wyłudzili pieniądze",
+  "url": "https://businessinsider.com.pl/wiadomosci/uwierzyla-ze-ratuje-corke-przekazala-oszustowi-115-tys-zl/zq6n7sd",
+  "published": "2026-12-29T13:43:00+00:00",
+  "summary": "Jedna uwierzyła, że jej córka potrzebuje pieniędzy na leczenie. Druga była przekonana, że nawiązała znajomość z amerykańskim żołnierzem. Dwie mieszkanki Dolnego Śląska padły ofiarą oszustów. Łącznie straciły ponad 558 tys. zł.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "72806b4ec2a1f558",
+  "first_seen": "2026-12-29T21:19:11+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na firmę obsługującą Instytut Łączności. Ostrzeżenie przed oszustami",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPREtudEVjSDBCLVBXQWpYOExnUnc3b3dZNC02Mm1NZnV5ek5pbkYyU25WQlljZk9aNktpOFBuSFNwd3RKWGVYQm9zcXRKZ2dXV2dCY29vVXVrem1BM2tneU5yNTlzaUxVeWtWZmN5a0x5SjB2UUcwcERqUDZtaDRlQlJzVGFXd0gwbTNHc1ZleGdVV3lqTVdtNDdZUHpHWkV2VmROclRNVmtLVWYzRjR5ZzZjUVJMNDVZOWpib3ZhaVdPUXdyU3l3Mk40Wms?oc=5",
+  "published": "2026-12-29T13:39:00+00:00",
+  "summary": "via Radio ESKA",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "d466bd582673e78e",
+  "first_seen": "2026-12-29T21:18:59+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerów na Instytut Łączności. Mogą wykorzystać dane z faktur do oszustw",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSXhOb2M1anhGeUl6MTBUX3JxTXNlakZnMi1WVWhRbzJ5bzdnaFcxeXlqUVNIcW5MWjN5RHJ1RmlGamhWUHNWY050U2ljVUFGVjUtY3FmbDRkVjB6SWg4dzdXZnR4X0NwRVRlSnlhNk1pdUR2OUlFcElQdnBGaUg3QjV2NkQwaEc3WEhWalVLVGh1TV9Dak5XclFaaFdQbV9QemhJUG9WdmRMdzBKMmU3VnZGZERMdE91SXc?oc=5",
+  "published": "2026-12-29T13:35:00+00:00",
+  "summary": "via Super Biznes",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "085c98c3d5e48cbd",
+  "first_seen": "2026-12-29T21:18:59+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Fałszywe maile z fakturami mogą zainstalować złośliwe oprogramowanie: jak je rozpoznać",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcVNEUFZhUWJvTmhvdTdLbDd2dndTMmVDQkwtV1Y5eEJGOHl2cVVack5lQjhqS1ZXdnhpV19ZT0ZpUG9BMlB0NWhPU3A3R19sUUhXSGk3WXhrb1pibk85Ml84M2ZNWUJ0WDNNWFRXRjFOYUtjS3oycHVFZ3dTX3YtRlhNay1wTjdEYVdQMS1qQU4xaE5LZXZUckJueGhBaW5wUXBqYVZDYzNkcnlTU2dxTC03VHBta3JZOXc?oc=5",
+  "published": "2026-12-29T13:25:33+00:00",
+  "summary": "via upday News",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "3f05f1ee14ad4565",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod PGE - obiecują zwrot pieniędzy za prąd",
+  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVjFjTXNKU3QxbWpUb0d4NS1OU2FkQ2R3LTcxR1UySkFsRU84UTU5TDBqNzZhWTRkUHBuSjNlb2dHRGhIYVhwdUI5TjhrbEU5LWl0ZTZzdF9LNThCUlpFeFRKa3NidkdNTkpWY0hvSnNJVWZ3OTFad1pNQm02a0NHUTVHUmlEQk1XTjU3dGMyRVJCbEdySDQteg?oc=5",
+  "published": "2026-12-29T13:05:06+00:00",
+  "summary": "via GSMonline",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PGE"
+    ],
+    "way": [],
+    "lure": "ZWROT",
+    "loot": [
+     "PIENIADZE"
+    ],
+    "hook": "",
+    "page": false,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "8405888f609ca664",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "ZUS ostrzega przed oszustami. Podszywają się pod pracowników i oferują pomoc",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxORXZBa1IyTEM2WXVTTlg2cTh4eHVSd2F1SVZrQ0h5TlNMYVlWMGs0XzBSMzA0OVpBdUhZNHNWVVlMZ2duV1REVzdLZkp5X1IwMjIzR1dIeGU3MEQ1RW5vM0xFZGtfeTVUdnpWeGR5b3c1OE94ZkRDNFYzTVBFcUFHOU9lY0V0elFYQ0dOZVkydXdZX3FGMjNDanRNbi1ITXNnWXNZb0lvVC1sbkZLNVNFdFlscWJHWUNCX1Vsb2RpTVlFbWFu?oc=5",
+  "published": "2026-12-29T12:51:30+00:00",
+  "summary": "via Tygodnik Nadwiślański",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "ZUS"
+    ],
+    "way": [],
+    "lure": "POMOC",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "998d79d806f81fb3"
+   }
+  },
+  "id": "998d79d806f81fb3",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Fałszywe SMS-y po cyberataku na Kraków. Magistrat apeluje o ostrożność",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMVZOeFVUdjBGVkRFMHdkWTMxc3pIUG00R0tlWkotUWt2RHFFNWg5Q0xMeEQ1TzNWZUs0aElvTS1WMXdMNlVPMVh3d3NrUFpLNkZBV2Y0ZTZMSTZCem5yc05kcVNpY1FiWXRSNkx3NGxQaWszU3QweUg4Ym1TOTJhVjRZdy1fZnRSYzM3U1NxX0lsRHZqNG1qMUtHUkxPWTNrZUZtdklJSzVUOWxpWG54dGxfX3FieXg5b3lzUEl5cnJfV2c?oc=5",
+  "published": "2026-12-29T11:58:00+00:00",
+  "summary": "via Portal Samorządowy",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe SMS-y po cyberataku",
+    "page": false
+   }
+  },
+  "id": "746a885425f68308",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Taki list w skrzynce pocztowej to sygnał alarmowy. Oszuści stosują nową metodę",
+  "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBRZXh1YW1hWVdBSEswenp5dUJ1ZW1oNmNDRjViamVCTEZ5ZER2ZjFuVm1YMnYyY2xVajlCOHVIOGVkNGZVcVNhSVpkdnJzWUFSTi1NRjlXaXlqbnVqekZMQXE0MVI3Um9CbVY3bVNXajh3aW1uZjlRcVcyTVBlQQ?oc=5",
+  "published": "2026-12-29T11:57:00+00:00",
+  "summary": "via Polski Obserwator DE",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [
+     "LIST"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false
+   }
+  },
+  "id": "57c6c3ebaec20f26",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Podszywają się pod policjantów i dzwonią do mieszkańców powiatu parczewskiego",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQXFrWUFRd2pjeXhXc3k2YVN2bmNZM3Z5MTN5RFhNd0lTTm1fak5CcXNkMGxWNFZLcllFcVNmUzhJUEMzUHlGQWNWT0tsSXR0TVBJTWVYVFJnUmtXQUE4dklEb2ZYTHZhb1J5SzFLSGFXQ0Jfd3ZydEJ0TmRmZ0VpemNtQm0wc1lOLVFGcW5hS0gzbWxqeFk5ZlZodG15TWZQaEdTOXRR?oc=5",
+  "published": "2026-12-29T11:02:34+00:00",
+  "summary": "via Lublin112",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Policja"
+    ],
+    "way": [
+     "TELEFON"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "fb7c8822385fcfb1"
+   }
+  },
+  "id": "fb7c8822385fcfb1",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Cyberatak na krakowski magistrat. Mieszkańcy dostają fałszywe SMS-y",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPeDRIZHVQNFlLYk52UUFXMGVmNElCQkNtRTBZNDh5aUozeEE3alBTS0VtbzdfUVc1ZF9UcmFCSVNzTUl5LTFWVFM0NWZxb09mSkpsb0lXdjJmR0Uyb0JYTG1xcVpaNXRFVG1ET2ZLajhPejRtc0wwU0ZCMmJuVUE0QVVQc3RrYzZSTE5jMEZtMjR3enRVRzZ1S3dFUXZRaU9ZVU92dTN3V0VOVHNUU2laZGlR?oc=5",
+  "published": "2026-12-29T09:57:00+00:00",
+  "summary": "via Super Express",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "aee57abe57f30e0f",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Krakowianie dostają fałszywe SMS-y. Chodzi o atak hakerski na urząd",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSThpeUt6RXo2eTJpMzdwX1ZfT1paWHZQZ3pyRnY5ODIxZUtuak9yNE9YQlY2OER4TFdRUTNwZ01oVlhCcmFMY094NFBWcEJDV09SYkFac3R0S2pQUkg3Q1R6aDB1aWpnRXpidmVST3NqcEUyWm9xazZaemhLMGhxVy1LVWk1Y1JrczkzUHA4U2hjWm1pUFhGV2VuTzlEcHRWQ1RJNDlyeW1BZzF3YkNCUElB?oc=5",
+  "published": "2026-12-29T09:53:00+00:00",
+  "summary": "via Kraków Radio ESKA",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "7d8f8d56bade8793",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Uwaga na fałszywe SMS-y! Oficjalne informacje tylko na miejskich stronach",
+  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNay1RZHNhclJRV1d0XzgzR2FvWHNvT3FyZzlJVGRfSjVOSkgtODd6TFhPUDV3MGNLS3Zxc2Y0aXJQSXYyUURuY2YtWk9LU3JQQS1SNkFHemhBTlFxRFExLUFfa2o2QVNpbjhjeERzdE1RdzRsNENNS1FoemRfcjBsZTJZU0xURlRMSW5sMHgyOTNGNGlIc091Y3NDQTltRHNMUEtuY1lXX3NxTko2N0ZRTlQ5SHFtTm9JU0xScjczRGlqOEp2dWVZ?oc=5",
+  "published": "2026-12-29T09:52:01+00:00",
+  "summary": "via Magiczny Kraków",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "342e61f883db2209",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Oszuści podszywają się pod PGE. Obiecują zwrot pieniędzy",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/oszusci-podszywaja-sie-pod-pge-obiecuja-zwrot-pieniedzy",
+  "published": "2026-12-29T08:36:34+00:00",
+  "summary": "Cyberprzestępcy rozsyłają fałszywe wiadomości e-mail, w których podszywają się pod Polską Grupę Energetyczną. Pod pretekstem zwrotu nadpłaty za energię elektryczną próbują wyłudzić dane logowania oraz dane kart płatniczych.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PGE"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "ZWROT",
+    "loot": [
+     "LOGIN",
+     "KARTA"
+    ],
+    "hook": "Zwrot nadpłaty za energię",
+    "page": true,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "019984b46655f9d6",
+  "first_seen": "2026-12-29T21:18:52+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod PGE. Obiecują zwrot pieniędzy",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeFlnQ0NmbXZYc3R5d2JyazJSMS1ZV183cFVZREdLTjdTX3h1T0d5QW96OHBSQTl6VGFJNU9WaWktRGFvMWlBbzlpVUU3NEpYcFFiYW1RaXByXzlWVFpCakEyUGVzSkxlcVBpblh1ZmtTbHYwaWg1dnB5eXBTWTJvcEhXVVVuZWhmdEQ5VlNPRV9ueFE2Wm1NMTJaamlTSUkweFlXeDJ6SGctZFd1alZRQjln?oc=5",
+  "published": "2026-12-29T08:36:34+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PGE"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "ZWROT",
+    "loot": [
+     "LOGIN",
+     "KARTA"
+    ],
+    "hook": "Zwrot nadpłaty za energię",
+    "page": true,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "cf951b660e039a50",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod PZU. Wysyłają fałszywe oferty pakietów medycznych",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaG1LS0cxU3Y0d0VRTm5Ub1RjdkdRT3d3RHByRWhuX3lDMm9MMmdZQVVzS0d1aXZEV3NWTWZfY291NFRldEFWLWotcnN0cUJfSy13RFNnbmZSVjdoaVNxRHJFVzNmWVpHZTd6OFBja2g1Y3dHLXFXZy04OWpLRUZsVGd2SUJyUm1TZmYyamNvTnB0Z1Jna2xSTWVRYlRzZnlKTnJB?oc=5",
+  "published": "2026-12-29T06:02:00+00:00",
+  "summary": "via Alert Medyczny",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "680da40f0bcbbee7",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Uwaga na fałszywe wiadomości o nadpłacie za prąd. Oszuści podszywają się pod PGE",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNanFaMG5UejhFSmpuYmljRGdVQnBYWXdpcWtBMldzQlYtX3JKUFpDdlNoS0dHRHhVb053bWVxRXpNZUxtYUgyYktIc05OckNUUXplTWtIQTV1Ulc5TG5qdW13SVNQdWpVdDJlQkV0Vjk0andiUzBiUWV3eTJkOEZTS0p0bXZLSnFoaVlaZUhfVi1GZV9oaU1BRkhNQk1LajRFSm1JY3BCTEVhNVpiXy1uSzZQVmtMN3FxODdXRGRFTzltZw?oc=5",
+  "published": "2026-12-28T19:37:10+00:00",
+  "summary": "via Malopolskie24info -",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PGE"
+    ],
+    "way": [],
+    "lure": "ZWROT",
+    "loot": [],
+    "hook": "Nadpłata za prąd",
+    "page": false,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "656c55f00a17ee88",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod e-Urząd Skarbowy!",
+  "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5sNWR1eXU0ZmROMnVpbl9OWUwwalJuR3ZCcV9ueFdaNTl1RkF6VkpjUHgyaG9STTY3SDJRemFBWm9YLWhIM2FkNzBLQ1RzZklDajNYVGVFZTBWVHhqR0FOaXE2WllhU191eXBOb2RqWGZNbDg?oc=5",
+  "published": "2026-12-28T15:25:26+00:00",
+  "summary": "via SATinfo24.pl",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "aef4dde12157a0f2",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod PGE, informując o rzekomej nadpłacie za prąd",
+  "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZEhaMzZhR3d4dFdySWdqcXdEN2dGQmFpcmRBNXpOX0xlMmhWZF9NTzZ4cW9PQ25yNjhPdl9mVkRrTzBFbEEzMHJUNTE2TTBLZm5pTF9KbHV5OGVfQlNucElJS2d0V0tXM3dpVGgwR2tTaEQxa2FYOUYtZzJiZzdaQ2U2S0d1STIzODJGdWJMMVdSc0JtMjB3T01oVEQ3Zw?oc=5",
+  "published": "2026-12-28T13:46:34+00:00",
+  "summary": "via WM112.pl",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PGE"
+    ],
+    "way": [],
+    "lure": "ZWROT",
+    "loot": [],
+    "hook": "Nadpłata za prąd",
+    "page": false,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "00e3f39104e1959e",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod PGE. Kuszą zwrotem nadpłaty za prąd",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQT3dLNFlwY3lnejYyd1kxeHdmaURXMllPSXNKUFRJdWhhZlVXOWFhT0ZKZXhiVXZKNEN5UnVuSFJVSXpQTHVzOWNZTUdlTGI1S0pfMWhfckk3a0JXR2tiaGJKQ3JCZmFvX3pBRkhGWWVYS2VualJYcGNlRUNUY3ZCWG5CVl9qX2MwSHAzOUhiSlQ?oc=5",
+  "published": "2026-12-28T13:43:34+00:00",
+  "summary": "via Lublin112",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PGE"
+    ],
+    "way": [],
+    "lure": "ZWROT",
+    "loot": [],
+    "hook": "Zwrot nadpłaty za prąd",
+    "page": false,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "06efdfa9cdcb077b",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na Vodafone. Dane bankowe klientów zagrożone",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/cyberatak-na-vodafone-dane-bankowe-klientow-zagrozone",
+  "published": "2026-12-28T11:50:01+00:00",
+  "summary": "Brytyjski oddział Vodafone padł ofiarą cyberataku, w wyniku którego osoby nieuprawnione mogły uzyskać dostęp do danych części klientów. Wśród zagrożonych informacji znalazły się dane bankowe, które w dalszej perspektywie mogą posłużyć przestępcom do podszywania się pod pracowników operatora i wyłudzania pieniędzy.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "d38828f506a267b1",
+  "first_seen": "2026-12-29T21:18:52+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Uwaga! Ktoś podszywa się pod ARiMR i wysyła rolnikom fałszywe SMS-y! - AgroNews - Wiadomości rolnicze",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOTlJWkhoOURLdWlCUE5jSW1ib0pZZEF6YWF3UGRrLVJzSzJTWjl6c0RJbm1GYllBZGlROFc4U2dMa2NBT3E5b0JLaTdEWXI0STd2NmlIa1haMmdtOUJYQXcwY1NrN3c0WXBwZ0xfY29RdGxPVWlSUmZiZDMteXdrMjBKaHJMZGh0d3RhYm1CRDVmUUh2NjJUV3N5amdYQ3dn?oc=5",
+  "published": "2026-12-28T08:46:55+00:00",
+  "summary": "via Ceny rolne",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "ARiMR"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe SMS-y do rolników",
+    "page": false
+   }
+  },
+  "id": "ade087ab3c196866",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Uwaga rolnicy! Oszuści podszywają się pod ARiMR – trwa fala niebezpiecznych wiadomości - AgroNews - Wiadomości rolnicze",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYmRuRXlHVWdGY0NmNHJhQmFLUTM2bWlkWm1UcDA2Mno4c3M1THdmREtzZDdZM0doeFFQMS0ycklKdUhVcmJqUWRJbms3eFk3RkhXREJGa3RhaGFTVERBSFQ4aFh3Z0hDQ3E5TkF6RkpwVHZfa3UtbWxCZTMxcmJsRzMyVG8tNXJvbDhHZ0lJWG9pMmFKakoxbE9JSDR2Sk5oZGR6LUxqSnNma1dmN0pBMjc5eVNOT3c?oc=5",
+  "published": "2026-12-28T08:00:16+00:00",
+  "summary": "via Ceny rolne",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "ARiMR"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false
+   }
+  },
+  "id": "1e82f26ea67baa3d",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "„Produkują” scam na skalę przemysłową. Tak działa globalny biznes oszustw internetowych",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/produkuja-scam-na-skale-przemyslowa-tak-dziala-globalny-biznes-oszustw-internetowych",
+  "published": "2026-12-28T07:18:55+00:00",
+  "summary": "Za oszustwami w internecie coraz rzadziej stoją działający w pojedynkę przestępcy. To często rozbudowane struktury przypominające korporacje, z własnym zapleczem technologicznym, podziałem obowiązków i wielomiliardowymi przychodami. W procederze uczestniczą nie tylko cyberprzestępcy, ale również osoby zmuszane do pracy w zamkniętych centrach oszustw. Walka z tym zjawiskiem wymaga współpracy bankó…",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "aa7b64dbadcef4e7",
+  "first_seen": "2026-12-29T21:18:52+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod urząd skarbowy. Mieszkańcy regionu otrzymują niepokojące SMS-y",
+  "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOC1VbjQ2bnBVSEctWVl6YWVCN1VHUFlWZS0zSEFxZlFxWUdoZWFKT3UySW9EdmlZaF9HREFKSDM3Z2VGa0xPbnVyUFVobzhXV3V5Sy1TODNMVXZWa2s1SG9UaXg0MWd3WVh1MFQ3OWQzV3QxNmhuVzdQeXZ0dUR4MXl0VjFwMWx5WmhOX2d3Mzl1dzhmV1J1T1lwZy1pUldEQ0VoVXdVbGFhSmF3Zi1nZkFVWHc3a3pIaThxcnBTTFJCLXUwdXRieER1bUpiemY3cnVlblFwQ2lLUQ?oc=5",
+  "published": "2026-12-28T05:19:17+00:00",
+  "summary": "via WP",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Urząd skarbowy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "2f1a5c0e7f5ca725"
+   }
+  },
+  "id": "2f1a5c0e7f5ca725",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszustwa związane z biletami lotniczymi: utrata pieniędzy na biletach, a następnie wpadnięcie w pułapkę próby ich odzyskania.",
+  "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbVNyQ3labjlZeXVQemlSeTNJMjQ0Y0o3azQ4S0RqOTI3TDBmdVZOOVU0MkFoOFVidTR4X29SOEF1VkhoU0FMSUJhcGVOSW1wSlhwWlhDcjMwVW14MlRCWjlQXzFpa3dZVmVJYXgxeUh6OC04ZG4wSlBSMEhrSXhMVmZ6NWRybDRTUHpCVEhtY3lWM0pv?oc=5",
+  "published": "2026-12-28T02:16:43+00:00",
+  "summary": "via Vietnam.vn",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "58877320f222d301",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod córki i proszą o pieniądze. Mieszkańcy stracili tysiące złotych",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdUdoSi1zZ0lVWXVOcjlhRVViVjhhcm5ZbVNGSGtGR2RJX0huS0NoeHB6WkRKX3BCRlBpa3hIZ0s1ZHAwWTNmQko0czlXakRLaS1uX2c0WkFlRTFqRTlrTG5pbC1Yb0dmaWJWNHZPWXVLeVJSM3QtbmpoSUpoVUVzcUZ4S0EteXBIcVVGT0tjQjBFRGx2UXU1UmJGYWhvaF9lTzVRU1poWkd5S1JIMGFtLTZLN1k1SG1Bb0RZRmRES1pNUQ?oc=5",
+  "published": "2026-12-27T15:25:00+00:00",
+  "summary": "via mamNewsa",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Fałszywy członek rodziny"
+    ],
+    "way": [],
+    "lure": "BLISKI",
+    "loot": [
+     "PIENIADZE"
+    ],
+    "hook": "",
+    "page": false,
+    "ref": "7884ef0f871927c4"
+   }
+  },
+  "id": "7884ef0f871927c4",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Obiecują wymianę punktów na gotówkę. To nowy sposób na wyłudzenie danych",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYTF2dnhCMUNnYm0tTlkyclJGSmwzaVZwN2Q5Wkt5eFhyQUZqRDNzdUdmMnNvWkxTX3JLa0F6djhXekVFWExCdDAwQUFZUGhvWEs3cEtxQWh1UGdMa2I1X29yTW5UZEhodV91eE9zSEMyQmZyOThLaHpfRDhXc2pqQ2NIaHBJVmJFYVFWRkVaXzVPQ0Ztd0xMTlpOS1JPQS1PaE1LMnhFcjAzV3hRcjhBS1VZRHBjS1Rq?oc=5",
+  "published": "2026-12-27T11:00:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "NAGRODA",
+    "loot": [
+     "DANE"
+    ],
+    "hook": "Wymiana punktów na gotówkę",
+    "page": false
+   }
+  },
+  "id": "1d121e1268bd696f",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Fałszywi kontrolerzy fotowoltaiki znów pukają do drzwi. URE ostrzega: to może być próba oszustwa - AgroNews - Wiadomości rolnicze",
+  "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbzZiSEM3NDQ3N3ZyaXRfU0NSaXdxR1V4YUY2S2F3aURKN0k5ZTVqWnRfN1pONXdud2dETjdSeDVTUUd3bUJGYmZ3T05aZWJzYmdub0oycDU0UVdGX3BtS0NMZTAwNnhqN3B2UzBwTmJLN0d2YmxLcnROVG1qYW1JZ3NhSlQxR0RrQXJJR3pKdjZMZmwxMFo4QnB5NW40ckxDQU1qRUFsdUlJUzZfVU9pRG4yOU5FQktwbDJiRDZaVzVQcm5RUmc?oc=5",
+  "published": "2026-12-26T05:46:09+00:00",
+  "summary": "via Ceny rolne",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [
+     "DOM"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywi kontrolerzy",
+    "page": false
+   }
+  },
+  "id": "6e87e4363d96ba93",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Chwila nieuwagi może słono kosztować. Uważaj na oszustów podczas zakupów - OPI Ostrowski Portal Internetowy",
+  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE11LXpDSTByVlZQcWdEUjlpSzVBWWhVN2N6ellaS1JuT0F0bnBXeUpiaU8xWGxfZFlkTjhGRGNIMEVaSzVsY1NxWmhYZUxDQXF6SDg5MGpn?oc=5",
+  "published": "2026-12-25T18:04:00+00:00",
+  "summary": "via Ostrów Mazowiecka",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "f4bc715a860a4d51",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Iberia ofiarą cyberataku na system bagażowy. Ujawniono dane pasażerów, grozi phishing",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObkFMX0taWUU2RjhuaW0xeWlzTDBSWXRSaDlmY0x5Uy1XQmdWWHZYaW1nQVVtdzE3UjJkOTBOR1lHR1Y4b0JfZ0NnY195TzNjOG1TYklVQldXUHE5RjBGX0NSY085bGV1ZTZOc1ZyVWRtQm01Z3AzWGlhNm1HN1h4Y05CSDNCaEdYTHd1bnlaQWJNLThOUWNfYTRGRU4xbWlKa0NwNkd0NlpINlFhTGJESHdvMDJJTnhjc2c?oc=5",
+  "published": "2026-12-25T16:26:24+00:00",
+  "summary": "via Euronews.com",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 1,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "f9c658e368b8a089",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Phishing DHL: jak działa oszustwo z narzędziem Kylin",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObjduTjhjcTVqWFVLTm9nTUZ4NFMzVXNhYUZoVGdqSEU5Vjg1S00xaHhuTS1lVFVuQlpLUEFSODJJcDhqckREbEZWVTlMc3dTUGtpNFAzcmswWjV6MjJVMXBhdVdGbHloSTMySXMxa1EtUDJ3NnRKMUtGa08tUzFLWGcwVkxURFVUcFhzRVdkekp1akZUdUhqcnJGWDVaN2tCUlR0aVpNYTR6dG9Gc2E2TDRWNWkyVk9IbWtsUTk2bw?oc=5",
+  "published": "2026-12-25T15:23:42+00:00",
+  "summary": "via KarloBag.eu",
+  "kind": "news",
+  "extra": {},
+  "id": "786050ad00385878",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "antyweb",
+  "source_name": "Antyweb",
+  "title": "Nie daj się nabrać, bo stracisz wszystkie swoje hasła. O tym musisz pamiętać",
+  "url": "https://antyweb.pl/nie-daj-sie-nabrac-bo-stracisz-wszystkie-swoje-hasla-o-tym-musisz-pamietac",
+  "published": "2026-12-25T10:15:58+00:00",
+  "summary": "Menedżery haseł to jedne z tych aplikacji, z których warto korzystać - bo chyba nikt nie jest w stanie zapamietać losowych kombinacji dla dziesiątek serwisów i usług. Nic więc dziwnego, że ich użytkownicy znaleźli się na celowniku cyberprzestępców. Twórcy popularnego LastPass ostrzegają przed nową kampanią phishingową, w ramach której oszuści próbują uzyskać dostęp do wszystkich przechowywanych p…",
+  "kind": "news",
+  "extra": {},
+  "id": "379ea5ae56004022",
+  "first_seen": "2026-12-29T21:18:54+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Wyciek danych IKEA przez Yotpo. Jak rozpoznać phishing?",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMTBxcWZINlN5N0djSXV1M1JBM2k4dUxnVXBremFncXFjVFFPMUZjVEpqRjF6Z1RjczR0YUFNUy12YzFEdUJiTmNQTTF0UWdmSDZDOGtnVHoxQnpWWlRqOXEzd0hZZW5hVGpnYV9YcjFDQk1lZGV5cWtKQzY4ejN5MHIybGNydU1ENU9wTUpPR0NzWjlxYXJDYlFrXzV0U05aTWc5MG1wMVdrU0w1Q1dKenZMNEQzbENNSVJOVTB3?oc=5",
+  "published": "2026-12-24T10:58:46+00:00",
+  "summary": "via KarloBag.eu",
+  "kind": "news",
+  "extra": {},
+  "id": "46c537ec8e64fd32",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszustwa poświąteczne w sieci i przez telefon – fałszywe SMS-y o paczkach, wyłudzenia na BLIK i podszywanie się pod bank",
+  "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZDBqZjZlM1RzS3hZdjJyNUVsN2JzQ3lVeDQtaGs1R3N5a2xKMnR0LUNuT1JzbDBhYjhIX1B2TW93QnE2SzJFcENLd204RHA5NjBjMXJOOWVVeFpiZWxGN19PbFJnMEZmRm5GWjdQU0o5UTRVdnhldUxjcHRReG0wdS1SVlllMVU4dFBxUGFTR0pzNm5teEhBcER1cm9iTXNPcU4wckd4Z1ZRRG94NlE3bDlEV05vV095ZTVxdWpRY2x5bm1PM1VEWkIwc3NOb01wUVZJWmRFM2FqTGhrWUFOaWFXZTJHX0ZKTlVN?oc=5",
+  "published": "2026-12-24T10:36:00+00:00",
+  "summary": "via Informator Stolicy",
+  "kind": "news",
+  "extra": {},
+  "id": "38d754b8660518a9",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Służby rozbiły ukraińskie call center. Oszukiwano Europejczyków",
+  "url": "https://cyberdefence24.pl/armia-i-sluzby/sluzby-rozbily-ukrainskie-call-center-oszukiwano-europejczykow",
+  "published": "2026-12-24T10:33:19+00:00",
+  "summary": "W Kijowie służby rozbiły oszukańcze call center, które wyłudzało pieniądze od obywateli europejskich państw. W sumie SBU zlikwidowało niemal 100 takich miejsc w ostatnich miesiącach.",
+  "kind": "news",
+  "extra": {},
+  "id": "526e0c395f3820a6",
+  "first_seen": "2026-12-29T21:18:52+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane klientów restauracji. Oszuści żądają pieniędzy",
+  "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUkU2Z0RQam00MGNnMlNwV3U2TFZOM0JoRDNhWk10RmtWQVhuX2xkN3dLTjB1djhmM3AxMjdjQk9KWFpIdFdLaW9PS0ZZaFF5cnJ5VDEzSXBXS2ZZbGhnQmtxVDAwREpZVFVQSFZQNEVxVDlXekhHMTZyZ2M0M0lQLUhDQTJYc0JIa2QyR2dCNjI1NDZHVS1KWno2Ykc4Q2tfNEFsQlRyVFVWN192OWVFQWhMS1Q4LUg2QjBlM0IxaGlTbmZ0N1lWV2tXSzVMY0RnNXNDcVBB?oc=5",
+  "published": "2026-12-24T09:06:03+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {},
+  "id": "951a3e39b98f5658",
+  "first_seen": "2026-12-29T21:18:59+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRTdvUzRUaDJFcENqTWtSZUdmVjRRcVZtQjFQU0IzUGRIRHQwc0todEpka2ZCREpuMjE3M1VyOEo0VGNsWklLSWJnVVozc2xLd215QjdXYjl4blVHeUQ4NXVlX3FERWRoY3ltc3VEdWk0a1YxZUR1ZXo3cW5wWE5CWERlWjRrOTRPbGRwMEZmTUdkclU3RFNhRXFRbHdIRUF1YkZaMmNqd3pMZw?oc=5",
+  "published": "2026-12-24T05:12:06+00:00",
+  "summary": "via GP24",
+  "kind": "news",
+  "extra": {},
+  "id": "0dbe4d0cfa829ac7",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Cyberoszustwa: mniej prób, ale coraz mniejsza wiedza",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNGhKSGpoY2p2dzdkQ1A3amhsQWI5S0pub3JuNDJIREZ0N0JmTTd3ekUwMXhVQ2hBRzZGYUx2ZldmVWlUbFVxTXFwdG5Fd21yc2hWRmlUeElFc0tFY0ljd0VmNWdJeV9YVjVNRll4N3lSbnZOYl9vMTBpRzVPNXBsRGtIYjZ2ZGI1YnZ2THdrNmRxYWxscTA4cDZXSW9KYl9BZlc0?oc=5",
+  "published": "2026-12-23T16:47:46+00:00",
+  "summary": "via Money.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "33f3f66ff92e118c",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Pięć internetowych zagrożeń w święta. Fałszywe sklepy to dopiero wierzchołek \"góry lodowej\"",
+  "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQOHNuUzVMSmR3ZXBUeVhKTWdsQjlHT1RHenRxVENhVlgtZ3dHbHIzRHNtc0Y4VS1CbjBZenlwbGFPQjZZUllxMGV0UUszalFoeGdLbGQ1Tnk0T1R0djFqQXFjYmdfNE5kMVdWSFBVaEI5WUxITGdzd2lXUTNnWXRqN0NVb2FCME1tbWV6RUNkc051blNvM3UySUp2UU45ZnJ5Y2hHS3VZTnRxcWNUdktqRGtYVnBlcVlWTkU3RVU5cmlrUG84ekZGOTNVOXEwYW9BUTAxTEl5VHl6VjltV040OEhuWHZkU0xTeG1vSy13?oc=5",
+  "published": "2026-12-23T15:10:00+00:00",
+  "summary": "via Portal spożywczy",
+  "kind": "news",
+  "extra": {},
+  "id": "3207c7a41e27d152",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Dostałeś takiego maila z PKP Intercity? Uważaj, to próba wyłudzenia danych",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPS183bzlicTg1TWxjQjlKRFU3bkg3SmIzXy1JdElLUGRmdnF5Q0xveUt1d0dUeVlRWFp5bmxCUG9jNUsxQlV1cDQ4QkRHdFBzbl9qVjlwNWlHazRoQWdXOWw3SVpqSUQyZmFpVTlfczI1d3JGSHVJbUtRYmxxWlUyUXZkN0YwYkxTQmZWTWVSTkhaRHRKU2hCMXpnY09TX1VVcUxLaGtSRDcwTXloWmMwdG5pdWFzSDhsQmNTTGpB?oc=5",
+  "published": "2026-12-23T12:24:00+00:00",
+  "summary": "via RMF FM",
+  "kind": "news",
+  "extra": {},
+  "id": "a31dd21760a6ac98",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści atakują pasażerów kolei. PKP Intercity ostrzega",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPLXo4Y21ybkx4bEJuRGtqdVFFT0hiWVJjdE1BMDBRTnNkMVY2UnlPYWtlYlYyM0JHbVphbU5wbzZ6U01jUjlfRV8ya0VmUkpaaXBHV3RENXFyMXFlVk50U1U5b2JxM3ozeVBpTXdDVXBvYmEwaGZ0R0RGakxLR3M4cFU4aWxhdEs2aS1FN2xqdHRaaExnTTU3V3ZEalY?oc=5",
+  "published": "2026-12-23T12:14:44+00:00",
+  "summary": "via WP Turystyka",
+  "kind": "news",
+  "extra": {},
+  "id": "a47e28667241feb0",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Masz punkty w programie PKP Intercity? Uważaj na fałszywe wiadomości",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNR196QnItODRsX1lfSGVPeWtNbWFNc01XUEtNakF4ZE5zME5oaFA2ZnFxRVBLQVI3Qk5ER2h4UTR6aEJETncyWEV6MHY3a0pvSFdpelBUOWZRTzY3b2JGY09DUGthS3Vrc0RoOVIzQTgzSzhFZG1CRmxHTU80WjBQQ0ZZLVo4UmRWbjhxVGJlWE1zdGV1SmU5Z2Mxek00bXltd2ROYTBGNmhuRDZNRkMzejZfWmhTcGNTdDlv?oc=5",
+  "published": "2026-12-23T11:04:03+00:00",
+  "summary": "via Gazeta Prawna",
+  "kind": "news",
+  "extra": {},
+  "id": "644dbfe106a8c007",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod PKP Intercity. Przewoźnik ostrzega klientów",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWlBiNTdaWGhEQ2lqd203amJ2a3RvaGswTnNnRXF2MlJmUzBMZ05ZSWRtdVZmVnp5b0xrYkVzSFJULUw3MkxsazNNOVVHem9ZLXk3bUZXSHRubmhMUTVwVGJESFpKSTFxal9qbE1oOG1LeVctNW9PSUZjdEl2SjIzTVlHWkY2SDQ2QmdSbmNrRE0yZFc3UGlYNC1pLXM5YTlBWGc?oc=5",
+  "published": "2026-12-23T10:53:23+00:00",
+  "summary": "via XYZ",
+  "kind": "news",
+  "extra": {},
+  "id": "3bed45a8aa7e4e10",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Fałszywe SMS-y od loterii na Florydzie. Nie klikaj w linki",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcGp1dlBDbUVjNDd0VTVHNlF6cm5jWUFSeGJzLWxmbUh0NmdKZWFzMXdXdW1jVkRicDdNSFdqa1VYZ0ItOGlyRlAzcjhSa2hCWFloQ3JqY0NOdVlVTmExYUJLa0JHZnZ6UXpZVjJHUTVPeEh5MWJpNXlpS1FJS2xvUHVPZXNPRk5I?oc=5",
+  "published": "2026-12-23T10:10:00+00:00",
+  "summary": "via wiadomosci.com",
+  "kind": "news",
+  "extra": {},
+  "id": "73565221cfb0a0a0",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Atak phishingowy LimoLane na użytkowników LastPass poluje na hasła główne i kody MFA",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPN1RibllnaVFrRWZCbzQ4MkNNY0FKWVVuVnFScjBOVzlQUGFPU2htaHNGNW1jX3ljWjc0TDVSYjExLTlmbE1rLUp3SHBRVGE4clFVT1ZzTmhHRlRSY2dVX0pXSVd6RTRWSkI5TFFfR2g0OWNaVkRWT0F0cGxmanBjOUdlcTRRa2xKY2s3MnJteU9SS0htZEE3NGNfdUlnSlh1a3c?oc=5",
+  "published": "2026-12-23T09:37:30+00:00",
+  "summary": "via Pasquale Pillitteri",
+  "kind": "news",
+  "extra": {},
+  "id": "6062f44909411fa2",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Przed świętami uważaj na fałszywe SMS-y o przesyłkach kurierskich",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOb3ItTDE5OXNOZmM5UkpHdEZiemRNdF9EcVJtVWxTczhqUjlMNnQ4b295cXd5TW5iYjJuLTNRVEpsVzdvMl95NjJvUVdyNXkwTE5LTnFLMlZFUjJBY1prYWlvMGJldHl1Z05XYlZGT2I0a3g1anlRdDk2bWE0NDQ4blpJdEgwbjVBTkJ1Ynp5ZzIxX0xOT1JkaGJvdDJETDBFc0pXY3hoZUw?oc=5",
+  "published": "2026-12-23T09:07:18+00:00",
+  "summary": "via WM112.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "4ddda790c87f4ce2",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Fałszywy rachunek za prąd, phishing i deepfake. Jak nie dać się oszukać w sieci?",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNUEJlM1FtNDVZU2YzdndyRUNKZFM0MlpxZ1JUM0h0UVB2X3pZaThLdnkyV013Z0R5UE9aTl9XTm96UXRSSTdoQ3U0WFZ2OVhkN1JyeUFvWENCN2paXzRLU2pCWmxkNEVqUzVMczlmODRSWHROX19zeVNmRENnSmZ5UDViQ2tGT0VMRFBtRWpRcHJuZmh3MmY0VTJ3ZDVTaFRac2RhQjZxZklKZV92MTJzLXFBaF81U3ZkR21hMVNn?oc=5",
+  "published": "2026-12-23T07:50:00+00:00",
+  "summary": "via Gramwzielone.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "80d6068cdf3ea4e4",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod gov.pl. Tego telefonu nigdy bym nie wykonał",
+  "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5QZWJFSThRNVVta25RemQ0WTZjWE9WVlkteTVJSUhQS0ZjS3p3MDBzUUhueXVNMzBlOTZIbVVYTHNOZHB1aTFPTzhVa013ckN2Vk5TYlF4MHUwaGdhejNHWE9obzF4eENqSWpsVUQ0S1hVQUFBcElYLQ?oc=5",
+  "published": "2026-12-23T05:11:00+00:00",
+  "summary": "via Spider's Web",
+  "kind": "news",
+  "extra": {},
+  "id": "6118e209ab78243c",
+  "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "cert-orange",
+  "source_name": "CERT Orange Polska",
+  "title": "Udają, że rekrutują do pracy w Orange. Wyłudzają loginy i hasła",
+  "url": "https://cert.orange.pl/ostrzezenia/falszywa-rekrutacja-orange-wyludzenie-konta/",
+  "published": "2026-12-16T14:50:19+00:00",
+  "summary": "CERT Orange Polska namierzył nową kampanię phishingową, która podszywa się pod naszą firmę. Dzięki czujności jednej z internautek nasi eksperci mogli ją przeanalizować. Oszuści wykorzystują znany, ale rzadko spotykany motyw „oferty pracy w Orange” i proszą o dane logowania do konta Mój Orange, żeby je przejąć. Sprawdź, na co uważać. Wg opisu zgłaszającej, która szybko […] The post Udają, że rekru…",
+  "kind": "news",
+  "extra": {},
+  "id": "61598718a24fd586",
+  "first_seen": "2026-12-29T21:19:08+00:00"
+ }
+]

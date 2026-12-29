@@ -1098,7 +1098,7 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -1106,9 +1106,9 @@
     "data": [],
     "by": "ai",
     "cases": [
-     "bff2a76c86f2ed51"
+     "a770d49d0b59b3d2"
     ],
-    "checked": true
+    "prob": true
    },
    "judge_again": true
   },
