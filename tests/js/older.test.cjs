@@ -76,6 +76,29 @@ test("bez sieci: komunikat i ponowna próba", async () => {
   assert.equal(visible().length, 7);
 });
 
+test("link „pominięte wpisy” rozwija panel, a filtr i adres zostają", async () => {
+  page({ hash: "#q=wyciek" });
+  const link = $('#about a[href="#p-ai"]');
+  link.click();
+  await until(() => $("#p-ai article"));
+  assert.equal($("#p-ai").open, true);
+  assert.equal(w.document.activeElement, $("#p-ai>summary"));
+  assert.equal(w.location.hash, "#q=wyciek");
+  $("#p-ai").open = false; link.click();             // drugi raz też działa
+  assert.equal($("#p-ai").open, true);
+});
+
+test("adres z #p-ai otwiera panel od razu; #about nie rusza paneli, a obcy # nic nie robi", async () => {
+  page({ hash: "#p-ai" });
+  await until(() => $("#p-ai article"));
+  assert.equal($("#p-ai").open, true);
+  w.close(); page({ hash: "#about" });
+  assert.equal(w.document.activeElement.id, "about");
+  w.close(); page({ hash: "#p-status" });            // nie ma do niego linku na stronie
+  assert.equal($("#p-status").open, false);
+  assert.deepEqual(injected(w), []);
+});
+
 test("pominięte wpisy dochodzą po rozwinięciu panelu, bez wstrzyknięć", async () => {
   page();
   assert.equal($("#p-ai article"), null);

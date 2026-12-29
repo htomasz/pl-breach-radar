@@ -312,3 +312,4 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 .sc{display:grid;grid-template-columns:110px 1fr;gap:7px 14px;margin:0;padding:12px 16px 14px 118px;border-top:1px dashed var(--line);font:14.5px/1.5 var(--sans)}
 .sc dt{color:var(--dim);font-size:13.5px}.sc dd{color:var(--fg)}.sc .w{color:var(--red);font-weight:600}
 @media(max-width:640px){.scam>summary{grid-template-columns:1fr}.sc{grid-template-columns:1fr;gap:1px;padding:10px 14px}.sc dd{margin-bottom:8px}}
+#about:focus{outline:none}

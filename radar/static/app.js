@@ -301,7 +301,21 @@
     st[k] = st[k] === c.dataset[k] ? "" : c.dataset[k]; apply();
     if (c.classList.contains("sb")) toFeed();
   });
-  addEventListener("hashchange", () => { readHash(); apply(); });
+  /* linki do miejsc na tej stronie (#p-ai, #about): rozwijają zwinięty panel i do niego przewijają.
+     Adres po # należy do filtrów, dlatego takie kliknięcie go nie zmienia i nie czyści filtrów. */
+  const spot = (hash) => (/^#[a-z][a-z-]*$/.test(hash) && $(`a[href="${hash}"]`) ? document.getElementById(hash.slice(1)) : null);
+  function goTo(el, now) {
+    for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    const f = $(":scope>summary", el) || el;
+    if (f === el) el.tabIndex = -1;
+    f.focus({ preventScroll: true });              // klawiatura i czytnik ekranu idą dalej od tego miejsca
+    el.scrollIntoView({ block: "start", behavior: reduced || now ? "auto" : "smooth" });
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]'), el = a && !(e.ctrlKey || e.metaKey || e.shiftKey) && spot(a.getAttribute("href"));
+    if (el) { e.preventDefault(); goTo(el); }
+  });
+  addEventListener("hashchange", () => { const el = spot(location.hash); if (el) { writeHash(); goTo(el); } else { readHash(); apply(); } });
 
   /* ── wyszukiwarka firm na starcie ─────────────────────
      firmy.json pobierany raz, przy pierwszym użyciu pola. Wpisany tekst nie opuszcza przeglądarki,
@@ -683,6 +697,8 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 
   /* ── start ───────────────────────────────────────────── */
+  const target = spot(location.hash);
   readHash();
   apply();       // też bez filtrów: chowa zagranicę i luki, rozwija najnowszy dzień
+  if (target) goTo(target, true);      // adres z #p-ai albo #about
 })();
