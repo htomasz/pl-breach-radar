@@ -1,5 +1,59 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Fala cyberataków na amerykańskie urzędy. Wyoming ogłasza stan wyjątkowy",
+  "url": "https://www.rp.pl/spoleczenstwo/art45697591-fala-cyberatakow-na-amerykanskie-urzedy-wyoming-oglasza-stan-wyjatkowy",
+  "published": "2026-12-29T18:56:45+00:00",
+  "summary": "Władze Wyoming wprowadziły stan wyjątkowy po serii ataków na stanowe agencje i systemy finansowe. Część rządowych stron i aplikacji pozostanie wyłączona do czasu przeprowadzenia audytu bezpieczeństwa.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "4fb062d70082dcba"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "9153d8a3cfcc8ce1",
+  "first_seen": "2026-12-29T19:06:25+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych zmobilizował Polaków do urzędów i smartfonów. W blisko 7 tygodni przybyło ponad 3 mln osób",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQN1VUbHRwSzBJaHVlRjBkaUZzelJ3b3ctQ1AzbjlFeVJMTXh6MjBzWjNjXy1SejZmYU1sMDZtSXFGT1BiNXhrQUNqNWFQd25lS3FsQXhqb1lZZzRMQWJzTk9NWkdibUJ6bk9jYUxoYmx5a3cwV093b1Jsc2Fjd2o0Uk12a0dsUVdJbndRM0ZKNUY3TThIbWpNWFZQVktFR3JYVkE3QnVDaGwxTFl4cHhNaDJFSlhya25uNzl2Q0dGQ2ZMRzVlb0tCS1k2X2c?oc=5",
+  "published": "2026-12-29T18:41:14+00:00",
+  "summary": "via Warszawa w Pigułce",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "347176dff36eda66",
+  "first_seen": "2026-12-29T19:06:13+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Google ofiarą hakerów. Cyberprzestępcy wykradli kody modeli AI",
@@ -87,6 +141,36 @@
   "first_seen": "2026-12-29T18:08:49+00:00"
  },
  {
+  "source": "instalki",
+  "source_name": "Instalki.pl",
+  "title": "Cyberatak na Google. Haker dobrał się do modeli Gemini",
+  "url": "https://www.instalki.pl/news/bezpieczenstwo/cyberatak-na-google-haker-dobral-sie-do-modeli-gemini/",
+  "published": "2026-12-29T17:48:14+00:00",
+  "summary": "Lista firm, które w grudniu padły ofiarą cyberprzestępców, robi się coraz dłuższa. Tym razem zaatakowany został Google. Podczas świąt Bożego Narodzenia haker uzyskał dostęp do infrastruktury testowej amerykańskiego giganta i wykradł kod dwóch modeli sztucznej inteligencji. Chodzi o Gemini 4 Hydrogen oraz Gemini 4 Carbon. Cyberatak na Google podczas świąt Bożego Narodzenia Do włamania doszło […] A…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "f44b2f2612c6d02c",
+  "first_seen": "2026-12-29T19:06:24+00:00"
+ },
+ {
   "source": "antyweb",
   "source_name": "Antyweb",
   "title": "Ktoś postanowił sprawić sobie nietypowy prezent na święta. Google potwierdza włamanie",
@@ -127,17 +211,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "atak",
-    "cat": "incydent",
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wlamanie",
+    "attack": "inne",
     "data": [],
-    "by": "ai",
-    "cases": [
-     "5f0a31636093ceb7"
-    ],
-    "checked": true
+    "by": "reczna"
    }
   },
   "id": "5f0a31636093ceb7",
@@ -299,17 +379,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "atak",
-    "cat": "incydent",
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wlamanie",
+    "attack": "inne",
     "data": [],
-    "by": "ai",
-    "cases": [
-     "61faed87cde9e6ca"
-    ],
-    "checked": true
+    "by": "reczna"
    }
   },
   "id": "61faed87cde9e6ca",
@@ -530,7 +606,8 @@
    "lead": {
     "v": 1,
     "data": []
-   }
+   },
+   "judge_again": true
   },
   "id": "d0fdb87b751a5541",
   "first_seen": "2026-12-29T12:52:15+00:00"
