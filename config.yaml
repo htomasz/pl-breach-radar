@@ -508,15 +508,6 @@ sources:
     # url_auth: https://api-pro.ransomware.live/...
     enabled: true
 
-  # CISA KEV — podatności aktywnie wykorzystywane w atakach (globalnie, ostatnie 14 dni)
-  - id: cisa-kev
-    name: CISA KEV
-    type: cisa_kev
-    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
-    max_age_days: 14
-    min_interval_minutes: 180
-    enabled: true
-
   # Lista Ostrzeżeń CERT Polska — tylko statystyka (liczba domen phishingowych), bez wpisów
   - id: certpl_hole
     name: CERT Polska — Lista Ostrzeżeń

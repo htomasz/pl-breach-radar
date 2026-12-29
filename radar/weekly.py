@@ -34,7 +34,7 @@ def week_start(dt: datetime) -> datetime:
 def summarize(items: list[Item], start: datetime, cfg: dict, unnamed: set[str] | frozenset[str] = frozenset()) -> dict:
     """unnamed: wpisy bez nazwy firmy (pages.unnamed); liczą się w sumie, ale nie trafiają do wyróżnionych."""
     end = start + timedelta(days=7)
-    its = [i for i in items if start <= i.published_dt < end and i.kind != "kev"]
+    its = [i for i in items if start <= i.published_dt < end]
     its.sort(key=lambda i: i.published_dt, reverse=True)
     groups = assign_groups(its, {**(cfg.get("grouping") or {}), "_keywords": cfg.get("keywords", [])})
     sectors = assign_sectors(its, cfg.get("sectors"), cfg.get("_firms"), groups)

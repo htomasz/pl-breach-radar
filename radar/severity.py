@@ -46,8 +46,6 @@ def item_severity(i: Item, cfg: dict | None = None) -> int:
     score = 1
     if i.kind == "ransomware":
         score += 2
-    if i.kind == "kev":
-        score += 1 + (1 if i.extra.get("ransomware_use") else 0)
     if _has(text, cfg["sensitive_data"]):
         score += 1
     if _has(text, cfg["critical_entities"]):

@@ -26,7 +26,6 @@ items = [
     item(4, "rw", "Firma Testowa", kind="ransomware", extra={"domain": "firma-testowa.pl", "group": "akira"}),
     item(5, "zly", f"Wyciek w zla.pl {EVIL}", name=f"Zły {EVIL}", summary=EVIL, extra={"domain": f"zla.pl{EVIL}"}),
     item(6, "zly", "Wyciek z linkiem js", name=f"Zły {EVIL}", url="javascript:alert(1)"),
-    item(7, "kev", "CVE-2026-1 — Foo Bar", kind="kev"),
     item(8, "sekurak", "Cyberatak na szpital w Szwajcarii", hours=3),
 ]
 if "starsze" in sys.argv:      # sześć kolejnych dni: pełne są trzy, reszta w starsze.html

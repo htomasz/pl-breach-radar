@@ -104,13 +104,11 @@ def sector_names(cfg: dict | None = None) -> dict[str, str]:
 
 def assign_sectors(items: list[Item], cfg: dict | None = None, firms: Firms | None = None,
                    groups: dict[str, str] | None = None) -> dict[str, list[str]]:
-    """{item.id: [sektor, …]} — tylko wpisy z co najmniej jednym sektorem (bez CISA KEV)."""
+    """{item.id: [sektor, …]} — tylko wpisy z co najmniej jednym sektorem."""
     table = _compile(cfg)
     names, groups = {sid for sid, _, _ in table}, groups or {}
     out: dict[str, list[str]] = {}
     for i in items:
-        if i.kind == "kev":
-            continue
         known = firms.of_item(i, groups.get(i.id)) if firms else None
         if known is not None and (not known or names & set(known)):
             if hits := [s for s in known if s in names]:

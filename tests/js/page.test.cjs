@@ -83,20 +83,20 @@ test("znacznik nowych: pierwsze wejście nic, stare wejście oznacza świeże wp
   w.close();
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
-  assert.equal(w.document.querySelectorAll(".is-new").length, 7);   // bez wpisu sprzed 200 h
-  assert.match($("#seen").textContent, /5 nowych wpisów/);           // ukryte (zagranica, luki) się nie liczą
+  assert.equal(w.document.querySelectorAll(".is-new").length, 6);   // bez wpisu sprzed 200 h
+  assert.match($("#seen").textContent, /5 nowych wpisów/);           // ukryte (zagranica) się nie liczą
 });
 
 test("domyślnie tylko Polska; przycisk pokazuje resztę i strona to pamięta", () => {
   page();
   assert.equal(visible().length, 6);
-  assert.match($("#scope").textContent, /1 wpis z zagranicy i 1 luka/);
+  assert.match($("#scope").textContent, /1 wpis z zagranicy\. /);
   $("#world").click();
-  assert.equal(visible().length, 8);
+  assert.equal(visible().length, 7);
   assert.equal(w.location.hash, "#world=1");
   assert.equal(w.localStorage.getItem("radar.world"), "true");
   cmd("clear");
-  assert.equal(visible().length, 8);
+  assert.equal(visible().length, 7);
   $("#world").click();
   assert.equal(visible().length, 6);
 });
@@ -104,10 +104,10 @@ test("domyślnie tylko Polska; przycisk pokazuje resztę i strona to pamięta", 
 test("szukanie, źródło i adres z world=1 znajdują też ukryte wpisy", () => {
   page({ hash: "#q=szwajcarii" });
   assert.equal(visible().length, 1);
-  w.close(); page({ hash: "#src=kev" });
-  assert.equal(visible().length, 1);
+  w.close(); page({ hash: "#src=sekurak" });
+  assert.equal(visible().length, 2);
   w.close(); page({ hash: "#world=1" });
-  assert.equal(visible().length, 8);
+  assert.equal(visible().length, 7);
 });
 
 test("stare dane: ostrzeżenie zamiast zielonej aktualizacji", () => {
@@ -133,7 +133,7 @@ test("„głośne sprawy” pomijają wiersz firmy z jednym artykułem (solo)", 
 
 test("dalszy ciąg spraw: zwinięty, otwiera się przy szukaniu, znika bez pasujących wpisów", () => {
   const fold = (b) => {
-    const a = b.querySelector("#feed .dbody > article:not([data-region=kev])"), d = b.ownerDocument.createElement("details");
+    const a = b.querySelector("#feed .dbody > article"), d = b.ownerDocument.createElement("details");
     d.className = "later"; d.innerHTML = '<summary class="nav"><span class="lcnt"></span></summary>';
     a.before(d); d.append(a);
   };

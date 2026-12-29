@@ -1,4 +1,4 @@
-"""Czy sprawa może dotyczyć ludzi w Polsce: "pl", "swiat" (zagranica) albo "luki" (CISA KEV).
+"""Czy sprawa może dotyczyć ludzi w Polsce: "pl" albo "swiat" (zagranica).
 
 Strona główna domyślnie pokazuje "pl", resztę po kliknięciu; w danych, RSS i archiwum jest wszystko.
 W razie wątpliwości "pl": zbędny wpis przeszkadza mniej niż przegapiona sprawa. Kolejność:
@@ -15,7 +15,7 @@ import re
 from .ai import _clip
 from .models import Item
 
-PL, WORLD, KEV = "pl", "swiat", "luki"
+PL, WORLD = "pl", "swiat"
 
 _POLAND = re.compile(
     r"\bpolsk|\bpolak|\bpolac|\bpolek\b|\bpolki\b|\bpoland\b|\bpolish\b|\bwarsz?aw|\bpesel|\buodo\b|\bknf\b|\bksef\b|\bnfz\b|\bzus\b"
@@ -31,8 +31,6 @@ _ABROAD = re.compile(
 
 
 def region_of(i: Item, firms=None, group: str | None = None) -> str:
-    if i.kind == "kev":
-        return KEV
     if i.kind != "news":                # ransomware.live jest pytane tylko o Polskę, zgłoszenia są nasze
         return PL
     title = " ".join([i.title, str(i.extra.get("orig_title") or "")])

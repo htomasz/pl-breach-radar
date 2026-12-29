@@ -19,7 +19,7 @@ grouping:
 sources:
   - id: moje-zrodlo
     name: Moje źródło
-    type: rss                   # rss | ransomware_live | ransomware_live_attacks | hibp | cisa_kev | stat_lines
+    type: rss                   # rss | ransomware_live | ransomware_live_attacks | hibp | stat_lines
     url: https://example.pl/feed/
     filter: true                # tylko wpisy pasujące do keywords
     filter_on: title            # title (domyślnie) | all = tytuł + opis

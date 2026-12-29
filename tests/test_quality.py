@@ -254,3 +254,23 @@ def test_hostile_title_does_not_slow_down_the_noise_rule():
     start = time.monotonic()
     ai._noise(_i("zgłosze" * 20_000))
     assert time.monotonic() - start < 1
+
+
+@pytest.mark.parametrize("title,summary,noise", [
+    ("CVE-2026-12345 w routerach Acme", "Atakujący może przejąć urządzenie.", True),
+    ("Luka CVE-2026-12345 wykorzystywana w atakach", "", True),
+    ("Podatność w oprogramowaniu Acme Gate", "CERT Polska koordynował proces ujawnienia informacji.", True),
+    ("Krytyczna luka w bramie pocztowej Acme", "Producent wydał aktualizację.", True),
+    ("Acme łata lukę w przeglądarce", "", True),
+    ("Włamanie do Medory przez CVE-2026-12345", "", False),
+    ("Krytyczna luka w Acme doprowadziła do wycieku danych klientów", "", False),
+    ("Poważna luka w aplikacji Medora", "Każdy mógł zobaczyć dane klientów.", False),
+    ("Krytyczna luka w Acme", "Hakerzy włamali się do kilkudziesięciu firm.", False),
+    ("Hakerzy wykorzystali lukę i ukradli pieniądze", "", False),
+])
+def test_bare_vulnerability_notice_is_not_a_breach(title, summary, noise):
+    assert ai._noise(_i(title, summary)) is noise
+
+
+def test_vulnerability_at_known_victim_stays():
+    assert not ai._noise(_i("Orlen: CVE-2026-12345 w systemie"), (("orlen",),))

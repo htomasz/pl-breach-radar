@@ -24,7 +24,7 @@ from .page import CSP, ROBOTS, STATIC, TITLE, base_url, breadcrumbs, icons, json
 from .pages import day as day_name
 from .pages import group_line, item_line, start_section, unnamed, write_pages
 from . import scam_page
-from .region import KEV, PL, assign_regions
+from .region import PL, assign_regions
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
 from .weekly import PL as WARSAW
@@ -196,7 +196,7 @@ def write_rss(items: list[Item], path: Path, site_url: str = "",
     ET.SubElement(ch, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
     for i in items:
         e = ET.SubElement(ch, "item")
-        prefix = {"ransomware": "[ransomware] ", "kev": "[KEV] ", "reported": "[zgłoszone] "}.get(i.kind, "")
+        prefix = {"ransomware": "[ransomware] ", "reported": "[zgłoszone] "}.get(i.kind, "")
         ET.SubElement(e, "title").text = f"{prefix}{i.title}"
         ET.SubElement(e, "link").text = i.url
         ET.SubElement(e, "guid", isPermaLink="false").text = i.id
@@ -268,7 +268,7 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     shown_attack = "" if i.kind == "ransomware" or attack in skip else attack
     dt = local(i.published_dt)
     when = dt.strftime("%d.%m %H:%M" if show_date else "%H:%M")
-    kind_cls = {"ransomware": " rw", "kev": " kev", "reported": " reported"}.get(i.kind, "")
+    kind_cls = {"ransomware": " rw", "reported": " reported"}.get(i.kind, "")
     text = "" if i.summary.startswith("Article URL:") else i.summary  # stare wpisy z hnrss
     summary = f'<div class="sum">{escape(text)}</div>' if text else ""
     if orig := i.extra.get("orig_title"):
@@ -283,7 +283,7 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
         + (" data-dup" if dup else "") + ">"
         f'<div class="t" data-ts="{_ts(i.published)}">{when}</div><div class="c">'
         f'<span class="tag">{escape(i.source_name)}</span>{_sev_badge(sev)}'
-        + ("" if in_scope(region) else f'<span class="reg">{"luka w programie" if region == KEV else "zagranica"}</span>')
+        + ("" if in_scope(region) else '<span class="reg">zagranica</span>')
         + _stage_badge(badge) + _tags(shown_attack, [s for s in sect if s not in skip], names)
         + f'<{tag} class="ti">' + (f'<a href="{escape(i.url)}" target="_blank" rel="noopener noreferrer nofollow">{escape(_title(i))}</a>'
                                if i.url else f'<a>{escape(_title(i))}</a>') + f"</{tag}>" +
@@ -597,8 +597,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     n_rw = sum(1 for i in items if i.kind == "ransomware")
     status_html, okc = _status_panel(status, sources_cfg)
     n_threads = sum(len(m) > 1 and any(in_scope(regions[x.id]) for x in m) for m in members.values())
-    n_kev = sum(regions[i.id] == KEV for i in items)
-    n_world = len(items) - len(home) - n_kev
+    n_world = len(items) - len(home)
     stats_tiles = (
         f'<button class="tile" data-act="all" title="Sprawy, które mogą dotyczyć ludzi w Polsce, z ostatnich 30 dni (czyści filtry)"><b>{len(home)}</b>{_pl(len(home))}</button>'
         f'<button class="tile g" data-act="24h" title="Tylko ostatnie 24 godziny"><b>{last24}</b>ostatnia doba</button>'
@@ -617,7 +616,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         ai_note = (f'<div><h3>Kto wybiera</h3><p>Model AI ({ai_name}). Może się mylić, dlatego zostają '
                    f'<a href="#p-ai">pominięte wpisy</a> ({len(filtered)}).{pause}</p></div>')
     boot_info = json.dumps({"items": len(items), "threads": len(members), "rw": n_rw,
-                            "sources": len(sources_cfg), "ok": okc, "world": n_world, "kev": n_kev,
+                            "sources": len(sources_cfg), "ok": okc, "world": n_world,
                             "retention": ctx.get("retention", 30),
                             "sectors": names, "attacks": ATTACKS,
                             "generated": int(now.timestamp()),
@@ -692,7 +691,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <details class="adv" id="adv"><summary>Dla zaawansowanych</summary><div>
 <button id="bcmd" type="button" title="Klawisz :">komendy</button><button id="bhelp" type="button" title="Klawisz ?">skróty klawiszowe</button>
 <a href="feed.xml">RSS</a><a href="weekly.xml">RSS tygodniowy</a><a href="items.json">JSON</a><a href="items.csv">CSV</a><a href="https://github.com/htomasz/pl-breach-radar">kod źródłowy</a>
-<span>dane: ZTS · Niebezpiecznik · Sekurak · CyberDefence24 · ransomware.live · HIBP · CISA KEV · CERT Polska i inne</span></div></details></footer>
+<span>dane: ZTS · Niebezpiecznik · Sekurak · CyberDefence24 · ransomware.live · HIBP · CERT Polska i inne</span></div></details></footer>
 </main>
 
 <div id="palette" hidden><div class="pbox"><div class="prow"><span>:</span><input id="pin" autocomplete="off" spellcheck="false" placeholder="help · src sekurak · since 24h · rw · sev 4 · sector zdrowie · attack wyciek · theme amber · check domena.pl"></div><div id="pout"></div></div></div>
@@ -708,7 +707,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <dl><dt>:src &lt;id&gt;</dt><dd>źródło (all = wszystkie)</dd><dt>:since 24h</dt><dd>okno czasu (h/d/w, all)</dd>
 <dt>:sev 4</dt><dd>minimalna waga 1–5</dd><dt>:rw</dt><dd>tylko deklaracje przestępców</dd>
 <dt>:day 2026-12-18</dt><dd>jeden dzień</dd><dt>:sector zdrowie</dt><dd>branża (all = wszystkie)</dd><dt>:attack wyciek</dt><dd>typ ataku (all = wszystkie)</dd><dt>:theme amber</dt><dd>green · amber · blue</dd>
-<dt>:world</dt><dd>pokaż / ukryj zagranicę i luki</dd><dt>:new</dt><dd>tylko nowe od poprzedniego wejścia</dd><dt>:forget</dt><dd>zapomnij, co widziałeś</dd>
+<dt>:world</dt><dd>pokaż / ukryj zagranicę</dd><dt>:new</dt><dd>tylko nowe od poprzedniego wejścia</dd><dt>:forget</dt><dd>zapomnij, co widziałeś</dd>
 <dt>:check domena.pl</dt><dd>czy domena jest w danych</dd><dt>:export csv</dt><dd>csv · json</dd>
 <dt>:open · :close</dt><dd>rozwiń / zwiń wszystko</dd><dt>:status · :boot</dt><dd>panel źródeł · intro</dd></dl></div>
 <div class="dim">// filtry lądują w URL — link z #q=tauron&amp;src=sekurak otwiera ten sam widok</div>

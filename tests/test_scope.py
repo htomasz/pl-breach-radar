@@ -37,7 +37,6 @@ def test_region_rules():
         ("UODO ukarał lekarza za wyjazd do USA", None, "pl"), ("Rosyjscy hakerzy zaatakowali elektrownię", None, "pl"),
         ("Wyciek z firma.pl i serwisów w Niemczech", None, "pl"), ("Atak na Rolex i IKEA", "Rolex, IKEA", "pl")]:
         assert region_of(news(1, title, firm), f) == want, title
-    assert region_of(news(2, "CVE-2026-1", kind="kev"), f) == "luki"
     assert region_of(news(3, "Firma w Niemczech — akira", kind="ransomware"), f) == "pl"
 
 
@@ -60,14 +59,14 @@ def test_ai_gives_region_once_and_config_wins():
 
 
 def test_nothing_disappears_from_data(tmp_path):
-    items = [news(1, "Rolex zhakowany", "Rolex"), news(2, "Wyciek w Orlenie", "Orlen"), news(3, "CVE", kind="kev")]
+    items = [news(1, "Rolex zhakowany", "Rolex"), news(2, "Wyciek w Orlenie", "Orlen")]
     render_all(items, tmp_path, ctx={"firms": firms(rolex="swiat")})
     d = json.loads((tmp_path / "items.json").read_text(encoding="utf-8"))["items"]
-    assert [i["region"] for i in d] == ["swiat", "pl", "luki"]
+    assert [i["region"] for i in d] == ["swiat", "pl"]
     page = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert all(f'data-id="{i.id}"' in page for i in items)
     assert "Rolex" not in page.split('id="start"')[1].split("</section>")[0]      # „najważniejsze”: tylko Polska
-    assert (tmp_path / "feed.xml").read_text(encoding="utf-8").count("<item>") == 3
+    assert (tmp_path / "feed.xml").read_text(encoding="utf-8").count("<item>") == 2
 
 
 def test_item_about_two_firms_is_in_both_threads(tmp_path):

@@ -839,6 +839,14 @@ _REAL = re.compile(r"\b(cyber)?atak(u|iem|owi)?\b|zaatak|wycie[kc]|wykrad|skrad|
                    r"|nieuprawnion|nieautoryzowan|dan(e|ych) (klientów )?mogły", re.I)
 
 
+# sucha informacja o luce w programie („CVE-2026-1234 w routerach X”, „Krytyczna podatność w Y”), a nie o ofierze.
+# Numer CVE wystarcza, dopóki tytuł nie mówi o włamaniu lub wycieku; bez numeru także opis musi o tym milczeć
+_CVE = re.compile(r"\bCVE-\d{4}-\d+", re.I)
+_VULN = re.compile(r"\bpodatnoś(ć|ci|cią|ciami|ciach)\b.{0,40}\b(w|we)\b|\b(krytyczn|poważn|groźn|niezałatan)\w* (\w+ )?luk[aięą]\b"
+                   r"|\b(łata|załatał\w*|naprawi\w*|usuw\w*|usunął|usunęł\w*) (\w+ )?luk[ięa]?\b", re.I)
+_VICTIM = re.compile(r"wycie[kc]|wykrad|skrad|okrad|kradzie|włama|zhak|zhack|zaatakowan|ofiar|okup", re.I)
+
+
 def _noise(i: Item, victims: tuple = ()) -> bool:
     """Zastępczo, do czasu oceny AI: oczywiście nie na temat. Trafia do panelu „odfiltrowane”, a gdy AI wróci,
     decyduje jego ocena. Tytuł z nazwą znanej ofiary, karą albo faktem („wyciekły dane z…”) zostaje na liście."""
@@ -852,6 +860,9 @@ def _noise(i: Item, victims: tuple = ()) -> bool:
     if _PESEL_GAP.search(t) and not _BREACH.search(f"{t} {_clip(i.summary)}") and not _names_victim(t, victims):
         return True
     whole = f"{t} {_clip(i.summary)}"
+    if not _names_victim(t, victims) and (_CVE.search(t) and not _VICTIM.search(t)
+                                          or _VULN.search(t) and not (_REAL.search(whole) or _PEOPLE.search(whole))):
+        return True
     if (_JUST_IN_CASE.search(whole) or _BUSTED.search(whole) and _SWINDLE.search(whole)) and not _REAL.search(whole) and not _names_victim(t, victims):
         return True
     return bool(_STATISTICS.search(t)) and not (

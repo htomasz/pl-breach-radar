@@ -10,7 +10,7 @@ from radar.render import render_all
 from radar.sector import assign_sectors, sector_names
 from radar.store import Store
 from radar.translate import translate_items
-from radar.weekly import summarize, week_html, week_start, weeks, write_weekly_rss
+from radar.weekly import week_html, week_start, weeks, write_weekly_rss
 
 
 def _i(title, src="s", when="2026-12-17T10:00:00+00:00", **kw):
@@ -41,11 +41,6 @@ def test_sectors_title_beats_summary_and_config_override():
     lux = _i("Wyciek w LuxMed"), _i("Atak na gminę Kórnik")
     s = assign_sectors(list(lux), cfg)
     assert s[lux[0].id] == ["zdrowie"] and s[lux[1].id] == ["administracja", "samorzad"]
-
-
-def test_sectors_skip_kev():
-    kev = Item("cisa-kev", "CISA KEV", "Microsoft bank vuln", "https://x.pl/k", "2026-12-17T10:00:00+00:00", kind="kev")
-    assert assign_sectors([kev]) == {}
 
 
 def test_render_sector_filter_markup_is_escaped(tmp_path):
@@ -131,12 +126,6 @@ def test_weekly_summary_rss_and_escaping(tmp_path):
     xml = (tmp_path / "w.xml").read_text()
     assert xml.count("<item>") == 1 and "2026-W50" in xml     # bieżący tydzień nie trafia do RSS
     assert "<script>" not in xml
-
-
-def test_weekly_skips_kev():
-    kev = Item("k", "K", "KEV", "https://x.pl/kk", "2026-12-09T10:00:00+00:00", kind="kev")
-    ws = summarize([kev], week_start(datetime(2026, 12, 9, tzinfo=timezone.utc)), {})
-    assert ws["total"] == 0
 
 
 # ── alarm źródeł ─────────────────────────────────────

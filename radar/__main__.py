@@ -33,6 +33,8 @@ from .translate import translate_items
 
 log = logging.getLogger("radar")
 
+RETIRED = {"kev"}       # rodzaje wpisów, których radar już nie zbiera (katalog CVE z CISA); zapisane czekają w data/rejected/
+
 
 def cron_minutes(workflow: Path) -> list[int] | None:
     """Minuty z crona w workflow (np. "17,47 * * * *" → [17, 47]) — jedno źródło prawdy dla licznika."""
@@ -128,9 +130,9 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     kw = cfg.get("keywords", [])
 
     def rejected_now(i: Item) -> bool:
-        return (i.kind == "news" and i.source in srcs
-                and not passes_filter(i.extra.get("orig_title", i.title),
-                                      i.extra.get("orig_summary", i.summary), srcs[i.source], kw, i.url))
+        return i.kind in RETIRED or (i.kind == "news" and i.source in srcs
+                                       and not passes_filter(i.extra.get("orig_title", i.title),
+                                                             i.extra.get("orig_summary", i.summary), srcs[i.source], kw, i.url))
 
     # nic nie przepada: ze stanu usuwamy tylko to, co jest już zapisane w data/rejected/ albo data/archive/
     rejected = Archive(state.parent / "rejected")
@@ -138,7 +140,10 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     back = [i for i in rejected.items() if i.source in srcs and not rejected_now(i)]   # filtr poluzowany
     store.add(back)
     refiltered = store.remove(rejected.add([i for i in store.items.values() if rejected_now(i)]))
-    # krótsza retencja dla wybranych źródeł (np. CISA KEV) i ogólna retencja → archiwum
+    # wycofany rodzaj znika też z archiwum na stronie: najpierw zapis w rejected/, dopiero potem usunięcie z archive/
+    if retired := [i for i in archive.items() if i.kind in RETIRED]:
+        archive.drop(rejected.add(retired))
+    # krótsza retencja dla wybranych źródeł i ogólna retencja → archiwum
     now = datetime.now(timezone.utc)
     max_age = {s["id"]: s["max_age_days"] for s in cfg["sources"] if s.get("max_age_days")}
     old = {i.id: i for i in store.expired(cfg.get("retention_days", 30))}

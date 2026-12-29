@@ -128,7 +128,6 @@ article:hover{background:rgba(255,255,255,.025);border-left-color:var(--acc2)}
 .rel{display:block;font-family:var(--sans);font-size:11px;line-height:1.2;color:var(--dim)}
 .tag{font:12.5px var(--sans);color:var(--acc2);margin-right:8px}
 .rw{border-left-color:rgba(255,77,94,.55)}.rw:hover{border-left-color:var(--red)}.rw .tag{color:var(--red)}.rw .tag:before{content:"⚠ niepotwierdzone, tak twierdzą przestępcy · "}
-.kev .tag{color:var(--amb)}.kev .tag:before{content:"⛓ "}
 .reported{border-left-color:rgba(199,146,234,.6)}.reported .tag{color:var(--new)}.reported .tag:before{content:"✉ "}
 article a{text-decoration:none;font-weight:600;font-size:15.5px;color:var(--fg)}
 article a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}

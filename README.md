@@ -38,7 +38,7 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 ```console
 radar@pl-breach:~$ ./radar --whoami
 [+] 64 źródła           : polskie serwisy security, portale tech, Google News, zagraniczne media,
-                         ransomware.live, HIBP, CISA KEV, CERT Polska
+                         ransomware.live, HIBP, CERT Polska
 [+] deduplikacja       : po znormalizowanym URL (bez utm_*, fbclid, końcowych /); ten sam artykuł
                          z serwisu i z Google News = jeden wpis
 [+] filtr              : słowa kluczowe w tytule + wykluczenia poradników i promocji
@@ -108,7 +108,7 @@ Własny cron, LXC i uruchamianie lokalne: **[docs/wdrozenie.md](docs/wdrozenie.m
              (htomasz.github.io)                  (data/items.json)         / webhook
 ```
 
-Źródła to polskie serwisy security i media, Google News, ransomware.live, Have I Been Pwned, CISA KEV
+Źródła to polskie serwisy security i media, Google News, ransomware.live, Have I Been Pwned
 i CERT Polska. Pełna lista z filtrami: **[docs/zrodla.md](docs/zrodla.md)**.
 
 > [!WARNING]

@@ -191,7 +191,7 @@ Co trafia do AI, a co nie:
   spraw (nazwa, data, rodzaje danych), czyli to, co jest na stronie; prompt i format: [`radar/prompt.py`](../radar/prompt.py),
 - **trafia** też początek publicznego artykułu z serwisu z listy `articles.domains`, gdy wpis nie ma opisu (do 300 znaków)
   albo nie wiadomo, jakie dane wyciekły,
-- **nie trafia**: wpisy z leak site'ów ransomware, CISA KEV i Twoje zgłoszenia z `reported/`,
+- **nie trafia**: wpisy z leak site'ów ransomware i Twoje zgłoszenia z `reported/`,
   żadne sekrety ani dane z repo,
 - strona mówi o tym wprost: gdy AI cokolwiek oceniło, w nagłówku jest informacja z linkiem do panelu
   „pominięte wpisy”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (typ, sprawa, firma, dane, typ ataku).

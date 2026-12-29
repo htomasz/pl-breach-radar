@@ -76,7 +76,7 @@
   const markNew = (root) => {
    $$("article", root).forEach((a) => { if (isNew(a)) { a.classList.add("is-new"); newTotal++; } });
    $$("details.grp, details.later", root).forEach((g) => {
-    // część zwinięta: artykuł o dwóch firmach raz i bez spraw ukrytych na starcie (zagranica, luki)
+    // część zwinięta: artykuł o dwóch firmach raz i bez spraw ukrytych na starcie (zagranica)
     const later = g.classList.contains("later");
     const n = $$("article.is-new", g).filter((a) => !later || (!a.hasAttribute("data-dup") && a.dataset.region === "pl")).length;
     if (!n) return;
@@ -89,7 +89,7 @@
   /* ── stan filtrów (↔ URL hash) ───────────────────────── */
   const q = $("#q"), sel = $("#s");
   const st = { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh: false };
-  let world = LS.get("world", false) === true;      // zagranica i luki; wybór zostaje w przeglądarce
+  let world = LS.get("world", false) === true;      // zagranica; wybór zostaje w przeglądarce
   const fmtSince = (s) => s % 604800 === 0 ? s / 604800 + "w" : s % 86400 === 0 ? s / 86400 + "d" : s / 3600 + "h";
   const parseSince = (a) => { const m = /^(\d+)\s*([hdw])$/i.exec(a || ""); return m ? +m[1] * { h: 3600, d: 86400, w: 604800 }[m[2].toLowerCase()] : null; };
   const isActive = () => !!(st.q || st.src || st.since || st.rw || st.sev || st.day || st.threads || st.sector || st.attack || st.fresh);
@@ -241,10 +241,10 @@
 
   // linia pod paskiem: co jest schowane i przycisk, żeby to pokazać
   function scopeLine() {
-    const p = $("#scope"), n = +R.world || 0, k = +R.kev || 0; if (!p) return;
-    p.textContent = ""; p.hidden = !(n + k) || (!world && !!(st.q || st.src || st.day));
+    const p = $("#scope"), n = +R.world || 0; if (!p) return;
+    p.textContent = ""; p.hidden = !n || (!world && !!(st.q || st.src || st.day));
     if (p.hidden) return;
-    const what = [n && `${n} ${plural(n)} z zagranicy`, k && `${k} ${k === 1 ? "luka" : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? "luki" : "luk"} w programach`].filter(Boolean).join(" i ");
+    const what = `${n} ${plural(n)} z zagranicy`;
     p.append(world ? `Widać wszystko, także ${what}. ` : `Pokazujemy sprawy ważne dla Polski. Ukryte: ${what}. `);
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn"; btn.id = "world";
     btn.textContent = world ? "tylko Polska" : "pokaż wszystko";
@@ -451,7 +451,7 @@
     ["rw", "tylko deklaracje przestępców"], ["day YYYY-MM-DD", "jeden dzień"], ["sector <nazwa|all>", "branża: " + Object.values(SECT).join(", ")], ["attack <typ|all>", "typ ataku: " + Object.values(ATK).join(", ")],
     ["grep <tekst>", "szukaj"], ["theme green|amber|blue", "motyw"], ["check <domena>", "czy domena jest w danych"],
     ["open · close", "rozwiń / zwiń"], ["export csv|json", "pobierz dane"], ["status", "panel źródeł"],
-    ["world", "pokaż / ukryj zagranicę i luki"], ["threads", "tylko sprawy z wielu artykułów"], ["new", "tylko nowe od poprzedniego wejścia"], ["forget", "zapomnij, co widziałeś (localStorage)"],
+    ["world", "pokaż / ukryj zagranicę"], ["threads", "tylko sprawy z wielu artykułów"], ["new", "tylko nowe od poprzedniego wejścia"], ["forget", "zapomnij, co widziałeś (localStorage)"],
     ["clear", "wyczyść filtry"], ["boot", "intro jeszcze raz"],
   ];
   const CMDS = {
@@ -704,6 +704,6 @@
   /* ── start ───────────────────────────────────────────── */
   const target = spot(location.hash);
   readHash();
-  apply();       // też bez filtrów: chowa zagranicę i luki, rozwija najnowszy dzień
+  apply();       // też bez filtrów: chowa zagranicę, rozwija najnowszy dzień
   if (target) goTo(target, true);      // adres z #p-ai albo #about
 })();

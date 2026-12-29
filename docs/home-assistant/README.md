@@ -69,7 +69,7 @@ content: |
   {% for r in rows %}
   {% set mins = ((now() - as_datetime(r.published)).total_seconds() / 60) | int %}
   {% set ago = (mins ~ ' min') if mins < 60 else ((mins // 60) ~ ' h') if mins < 1440 else ((mins // 1440) ~ ' d') %}
-  {{ '💀' if r.kind == 'ransomware' else '⛓️' if r.kind == 'kev' else '✉️' if r.kind == 'reported' else icon.get(r.severity, '▫️') }} {% if r.group %}**{{ r.group }}** ×{{ r.count }} · {% endif %}{% if r.url %}[{{ r.title }}]({{ r.url }}){% else %}{{ r.title }}{% endif %}
+  {{ '💀' if r.kind == 'ransomware' else '✉️' if r.kind == 'reported' else icon.get(r.severity, '▫️') }} {% if r.group %}**{{ r.group }}** ×{{ r.count }} · {% endif %}{% if r.url %}[{{ r.title }}]({{ r.url }}){% else %}{{ r.title }}{% endif %}
   <br><small>{{ r.source }}{% if r.sources > 1 %} +{{ r.sources - 1 }}{% endif %} · {{ ago }} temu</small>
 
   {% endfor %}
@@ -84,7 +84,7 @@ content: |
 Wskazówki:
 - Karta jest wąska → dobrze wygląda w kolumnie; w widoku *Sections* ustaw jej szerokość na 2 kolumny.
 - Chcesz mniej wierszy? W pierwszej pętli zamień `{% for r in rows %}` na `{% for r in rows[:5] %}`.
-- Ikony wagi: 🟥 S5 · 🟧 S4 · 🟨 S3 · ▫️ niższe · 💀 ransomware · ⛓️ podatność CISA KEV · ✉️ Twoje zgłoszenie.
+- Ikony wagi: 🟥 S5 · 🟧 S4 · 🟨 S3 · ▫️ niższe · 💀 ransomware · ✉️ Twoje zgłoszenie.
 
 ## Co dostajesz
 
@@ -93,7 +93,7 @@ Wskazówki:
 | | |
 |---|---|
 | stan | liczba wpisów z ostatnich 24 h |
-| `rows` | 10 wierszy: `title`, `url`, `source`, `kind` (news/ransomware/kev), `severity` 1–5, `group`, `count`, `sources`, `published` |
+| `rows` | 10 wierszy: `title`, `url`, `source`, `kind` (news/ransomware/reported), `severity` 1–5, `group`, `count`, `sources`, `published` |
 | `max_severity_24h` · `rw_24h` · `generated` | do automatyzacji i kolorowania |
 
 Przykładowy warunek do automatyzacji (np. powiadomienie przy poważnym incydencie):

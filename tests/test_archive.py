@@ -74,10 +74,20 @@ def test_corrupted_month_is_not_overwritten(tmp_path, monkeypatch):
 
 
 def test_short_retention_source_goes_to_archive(tmp_path, monkeypatch):
-    src = [{"id": "kev", "name": "KEV", "type": "rss", "url": "https://x", "max_age_days": 14}]
-    (tmp_path / "items.json").write_text(json.dumps([_i("CVE-1", 15, "kev", "kev").to_dict()]))
+    src = [{"id": "krotkie", "name": "K", "type": "rss", "url": "https://x", "max_age_days": 14}]
+    (tmp_path / "items.json").write_text(json.dumps([_i("Wyciek A", 15, "krotkie").to_dict()]))
     assert _run(tmp_path, monkeypatch, [], sources=src) == set()
-    assert [i.title for i in Archive(tmp_path / "archive").items()] == ["CVE-1"]
+    assert [i.title for i in Archive(tmp_path / "archive").items()] == ["Wyciek A"]
+
+
+def test_retired_cve_entries_leave_state_and_archive_but_stay_in_data(tmp_path, monkeypatch):
+    fresh, old = _i("CVE-2026-1", 2, "cisa-kev", "kev"), _i("CVE-2026-2", 20, "cisa-kev", "kev")
+    (tmp_path / "items.json").write_text(json.dumps([fresh.to_dict(), _i("Wyciek A", 1).to_dict()]))
+    Archive(tmp_path / "archive").add([old, _i("Wyciek B", 40)])
+    for _ in range(2):      # drugi przebieg niczego nie zmienia
+        assert _run(tmp_path, monkeypatch, []) == {"Wyciek A"}
+        assert [i.title for i in Archive(tmp_path / "archive").items()] == ["Wyciek B"]
+        assert {i.title for i in Archive(tmp_path / "rejected").items()} == {"CVE-2026-1", "CVE-2026-2"}
 
 
 def test_page_shows_whole_month_and_archive_has_everything(tmp_path):

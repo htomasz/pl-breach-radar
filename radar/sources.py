@@ -255,28 +255,6 @@ def parse_rw_attacks(data, src: dict) -> list[Item]:
     return items
 
 
-def parse_kev(data: dict, src: dict, max_age_days: int = 14) -> list[Item]:
-    """CISA Known Exploited Vulnerabilities — podatności aktywnie wykorzystywane w atakach."""
-    cutoff = datetime.now(timezone.utc).timestamp() - max_age_days * 86400
-    items = []
-    for v in _dicts(data.get("vulnerabilities")):
-        added = _to_iso(v.get("dateAdded", ""))
-        if parse_iso(added).timestamp() < cutoff:
-            continue
-        cve = v.get("cveID", "")
-        rw = (v.get("knownRansomwareCampaignUse") or "").lower() == "known"
-        items.append(Item(
-            source=src["id"], source_name=src["name"],
-            title=f"{cve} — {v.get('vendorProject', '')} {v.get('product', '')}: {v.get('vulnerabilityName', '')}".strip(),
-            url=f"https://nvd.nist.gov/vuln/detail/{cve}",
-            published=added,
-            summary=clean_text(v.get("shortDescription", ""), 300),
-            kind="kev",
-            extra={"cve": cve, "ransomware_use": rw, "vendor": v.get("vendorProject", "")},
-        ))
-    return items
-
-
 def count_lines(text: str) -> int:
     return sum(1 for line in text.splitlines() if line.strip() and not line.startswith("#"))
 
@@ -500,6 +478,4 @@ def _parse(src: dict, body: bytes, cfg: dict) -> list[Item]:
         return parse_hibp(json.loads(body), src, cfg.get("retention_days", 30))
     if src["type"] == "ransomware_live_attacks":
         return parse_rw_attacks(json.loads(body), src)
-    if src["type"] == "cisa_kev":
-        return parse_kev(json.loads(body), src, src.get("max_age_days", 14))
     raise ValueError(f"nieznany typ źródła: {src['type']}")

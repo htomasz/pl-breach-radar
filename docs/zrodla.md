@@ -31,7 +31,6 @@ Aktualna lista z adresami i filtrami jest zawsze w [`config.yaml`](../config.yam
 | 📰 | Google News (zapytanie PL) | RSS | słowa w tytule — money.pl, rp.pl, BI i inne bez RSS |
 | 📰 | Google News (UODO) | RSS | kary i decyzje UODO za naruszenia danych |
 | 💀 | ransomware.live (media) | API `/v2/countrycyberattacks/PL` | ataki opisane w prasie |
-| ⛓ | CISA KEV | JSON | aktywnie wykorzystywane CVE, ostatnie 14 dni |
 | 🎣 | CERT Polska — Lista Ostrzeżeń | TXT | tylko statystyka: liczba domen phishingowych + sparkline |
 
 > [!WARNING]

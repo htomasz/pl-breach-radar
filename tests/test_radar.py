@@ -224,15 +224,9 @@ def test_excludes():
     set_excludes({})
 
 
-def test_kev_and_attacks_and_stats(tmp_path):
-    from radar.sources import parse_kev, parse_rw_attacks, count_lines
+def test_attacks_and_stats(tmp_path):
+    from radar.sources import parse_rw_attacks, count_lines
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    kev = parse_kev({"vulnerabilities": [
-        {"cveID": "CVE-2026-1", "vendorProject": "Acme", "product": "Gate", "vulnerabilityName": "RCE",
-         "dateAdded": now, "shortDescription": "x", "knownRansomwareCampaignUse": "Known"},
-        {"cveID": "CVE-2020-1", "dateAdded": "2020-01-01"}]}, {"id": "kev", "name": "KEV"})
-    assert len(kev) == 1 and kev[0].kind == "kev" and kev[0].extra["ransomware_use"]
-    assert kev[0].url.endswith("CVE-2026-1")
     at = parse_rw_attacks([{"victim": "Orlen", "title": "Cyberattack", "url": "https://news.pl/a", "date": now},
                            {"victim": "X", "url": "http://y.onion/z"}], {"id": "a", "name": "A"})
     assert [i.title for i in at] == ["Orlen: Cyberattack"]
