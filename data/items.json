@@ -1,5 +1,66 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Poważny cyberincydent w Belgii. Powołano sztab kryzysowy",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/powazny-cyberincydent-w-belgii-powolano-sztab-kryzysowy",
+  "published": "2026-12-29T09:47:43+00:00",
+  "summary": "Federacja Walonia-Bruksela zmaga się z incydentem cyberbezpieczeństwa, który zakłócił funkcjonowanie administracji publicznej. Władze powołały sztab kryzysowy, a specjaliści pracują nad ustaleniem przyczyn zdarzenia i zabezpieczeniem infrastruktury informatycznej.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Federacja Walonia-Bruksela",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "55782fcbb60fc33b"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "55782fcbb60fc33b",
+  "first_seen": "2026-12-29T10:07:40+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Kraków mierzy się ze skutkami cyberataku. Nowy komunikat urzędu miasta",
+  "url": "https://www.rp.pl/spoleczenstwo/art45693301-krakow-mierzy-sie-ze-skutkami-cyberataku-nowy-komunikat-urzedu-miasta",
+  "published": "2026-12-29T09:21:00+00:00",
+  "summary": "Krakowski magistrat wciąż zmaga się ze skutkami cyberataku, do którego doszło w okresie świątecznym. Większość systemów informatycznych i usług elektronicznych Urzędu Miasta Krakowa pozostaje niedostępna. Urzędnicy nie wykluczają również, że w wyniku incydentu mogło dojść do ujawnienia danych osobowych mieszkańców.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "2a2cabb9f22543ea",
+  "first_seen": "2026-12-29T10:07:59+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Niedawny wyciek danych zrobił swoje. Polacy ruszyli zastrzegać numery PESEL",

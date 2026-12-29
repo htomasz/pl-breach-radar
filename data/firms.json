@@ -304,6 +304,12 @@
    "region": "pl",
    "v": 3
   },
+  "federacj waloni bruksel": {
+   "name": "Federacja Walonia-Bruksela",
+   "sector": "administracja",
+   "region": "swiat",
+   "v": 3
+  },
   "fio bank": {
    "name": "Fio banka",
    "sector": "finanse",
