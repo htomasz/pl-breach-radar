@@ -6,6 +6,17 @@
     if (["green", "amber", "blue"].includes(t)) document.documentElement.dataset.theme = t;
   } catch (e) { /* tryb prywatny */ }
 
+  // oszustwa.html#od=… ze strony głównej: zaznacza ostrzeżenia, które doszły od poprzedniego wejścia. Po F5 znacznik gaśnie.
+  const from = /^#od=(\d{9,11})$/.exec(location.hash);
+  if (from) {
+    history.replaceState(null, "", location.pathname + location.search);
+    document.querySelectorAll("details.scam[data-fs]").forEach((d) => {
+      if (+d.dataset.fs <= +from[1] || +d.dataset.ts <= +from[1] - 172800 || d.closest(".later")) return;      // 48 h jak w app.js
+      const b = document.createElement("span"); b.className = "gnew"; b.textContent = "nowe";
+      d.classList.add("is-new"); d.querySelector(".gname").after(b);
+    });
+  }
+
   // zaznaczanie myszką tekstu nagłówka nie rozwija ani nie zwija wiersza; dwuklik zaznacza słowo i zostawia wiersz, jak był
   document.addEventListener("click", (e) => {
     const s = e.target.closest("summary"), sel = getSelection();

@@ -622,6 +622,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                             "generated": int(now.timestamp()),
                             # kiedy radar pierwszy raz zobaczył najświeższy wpis ze starszych dni: czy może tam być coś nowego
                             "older": max((t for d, t in newest.items() if d in old_days), default=0),
+                            # trwające oszustwa: [pierwszy raz w radarze, ostatni artykuł], do liczby nowych na przycisku
+                            "scams": ctx.get("scam_times") or [],
                             "schedule": ctx.get("schedule") or {}})
 
     site = base_url(ctx.get("site_url") or "")
@@ -643,7 +645,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div id="boot" hidden><pre id="bootlog"></pre></div>
 <main>
 <section class="term">
-<div class="tbar"><i></i><i></i><i></i><span class="motto">Sprawdź, czyje dane ostatnio wyciekły w Polsce</span><nav class="tnav" aria-label="Na skróty"><a class="tip" href="zglos.html" title="Wiesz o wycieku danych? Zgłoś go">Bądź 60: zgłoś, co masz</a><a href="oszustwa.html">Trwające oszustwa</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a></nav></div>
+<div class="tbar"><i></i><i></i><i></i><nav class="tnav" aria-label="Na skróty"><a href="#feed" id="leaks">Wycieki</a><a href="oszustwa.html" id="scams">Trwające oszustwa</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a class="tip" href="zglos.html" title="Wiesz o wycieku danych? Zgłoś go">Bądź 60: zgłoś, co masz</a></nav></div>
 <div class="thead">
 <div class="hl"><h1>PL<span class="us"> </span>Breach<span class="us"> </span>Radar <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
 <p class="sub">PL Breach Radar zbiera to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić. <a href="#about">Skąd to wiemy?</a></p>
@@ -764,7 +766,9 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     history.update({i.id: i for i in state})
     companies = Companies(ctx.get("companies_path")).build(
         unique([i for i in history.values() if not hidden(i, ctx.get("hide") or ())]), ctx.get("cfg"))
-    ctx = {**ctx, "companies": companies, "regions": regions, "site_url": site_url}
+    scams = ctx.get("scams")
+    scam_rows, scam_days = (scams.scams(), scams.active) if scams else ([], scam_page.ACTIVE_DAYS)
+    ctx = {**ctx, "companies": companies, "regions": regions, "site_url": site_url, "scam_times": scam_page.times(scam_rows, scam_days)}
     write_json(items, out_dir / "items.json", groups, sev, sectors, companies.kinds_of, regions)
     write_csv(items, out_dir / "items.csv", groups, sev, sectors, companies.kinds_of, regions)
     write_ha(items, out_dir / "ha.json", groups, ctx.get("severity") or {})
@@ -775,8 +779,7 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     write_pages(companies, out_dir, site_url, ATTACKS, attack_of)
     companies.save()
     site = base_url(site_url)
-    scams = ctx.get("scams")
-    scam_page.write(scams.scams() if scams else [], out_dir, site, **({"active_days": scams.active} if scams else {}))
+    scam_page.write(scam_rows, out_dir, site, scam_days)
     write_archive(archive, out_dir, state, site)
     # tydzień: cały stan + archiwum z ostatnich miesięcy (8 tygodni wychodzi poza retencję)
     hist = {i.id: i for i in (archive.items(archive.months()[-4:]) if archive else [])}

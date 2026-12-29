@@ -37,6 +37,17 @@ def _link(i: Item, text: str) -> str:
             if i.url else escape(text))
 
 
+def _seen(s: Scam) -> tuple[int, int]:
+    """Kiedy radar pierwszy raz zobaczył to oszustwo i kiedy ukazał się ostatni artykuł."""
+    return min(int(datetime.fromisoformat(i.first_seen).timestamp()) for i in s.items), int(s.last.timestamp())
+
+
+def times(scams: list[Scam], active_days: int = ACTIVE_DAYS, now: datetime | None = None) -> list[tuple[int, int]]:
+    """Dla strony głównej: same liczby, z których app.js liczy nowe oszustwa. Tylko wiersze z górnej listy."""
+    since = (now or datetime.now(timezone.utc)) - timedelta(days=active_days)
+    return [_seen(s) for s in scams if s.last >= since]
+
+
 def _row(s: Scam) -> str:
     texts = [f"{i.title}. {clip(i.summary, 600)}" for i in s.items]
     ways, src = s.way_list(), _sources(s)
@@ -52,7 +63,8 @@ def _row(s: Scam) -> str:
     if apt:
         facts.append(("Kto za tym stoi", "Według źródła zorganizowana grupa hakerów. Takie grupy często działają na zlecenie obcego państwa.", ""))
     facts.append(("Kto ostrzega", says, ""))
-    return (f'<details class="grp scam"><summary class="nav"><span class="t">{day(s.last, False)}</span><span class="c">'
+    first, last = _seen(s)
+    return (f'<details class="grp scam" data-fs="{first}" data-ts="{last}"><summary class="nav"><span class="t">{day(s.last, False)}</span><span class="c">'
             f'<span class="gh"><span class="chev">▶</span><span class="gname">{escape(", ".join(s.who[:4]))}</span>'
             + "".join(f'<span class="sect">{R.WAYS[w].label}</span>' for w in ways) + (_APT if apt else "")
             + f'</span><span class="last">{escape(s.hook())}</span></span></summary><dl class="sc">'

@@ -70,7 +70,8 @@
   const forgetSeen = () => {
     ["seenGen", "seenAt"].forEach((k) => { try { localStorage.removeItem("radar." + k); } catch (e) { /* tryb prywatny */ } });
   };
-  const isNew = (a) => !!seenBase && +a.dataset.fs > seenBase && +a.dataset.ts > seenBase - FRESH;
+  const isFresh = (fs, ts) => !!seenBase && +fs > seenBase && +ts > seenBase - FRESH;
+  const isNew = (a) => isFresh(a.dataset.fs, a.dataset.ts);
   const nowe = (n) => n === 1 ? "nowy wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe wpisy" : "nowych wpisów";
   let newTotal = 0;
   const markNew = (root) => {
@@ -253,8 +254,31 @@
   }
   function setWorld(on) { world = on; LS.set("world", on); apply(); }
 
+  /* ── liczba nowych w rogu przycisku na górze ─────────
+     Ta sama reguła co wyżej: doszło od poprzedniego wejścia, po F5 gaśnie. Zero = bez liczby. */
+  function badge(a, n) {
+    if (!a) return;
+    $$(".nb", a).forEach((b) => b.remove());
+    if (!n) { a.removeAttribute("title"); return; }
+    a.title = n + " od Twojej poprzedniej wizyty";
+    const b = document.createElement("span"); b.className = "nb"; b.textContent = n > 99 ? "99+" : n;
+    const v = document.createElement("span"); v.className = "vh"; v.textContent = " nowe: ";      // dla czytnika ekranu
+    b.prepend(v); a.append(b);
+  }
+  const leaks = $("#leaks"), scams = $("#scams");
+  const leakCount = () => single($$("#feed article.is-new").filter((a) => world || !a.dataset.region || a.dataset.region === "pl"));
+  const newScams = (Array.isArray(R.scams) ? R.scams : []).filter((s) => Array.isArray(s) && isFresh(s[0], s[1])).length;
+  badge(scams, newScams);
+  // podstrona nie ma własnej pamięci: dostaje w adresie, od kiedy zaznaczać nowe
+  if (scams && newScams) scams.href = "oszustwa.html#od=" + Math.floor(seenBase);
+  // „Wycieki”: gdy są nowe, pokazuje tylko nowe; do listy przewija wspólna obsługa linków do miejsc na stronie
+  if (leaks) leaks.addEventListener("click", (e) => {
+    if (!(e.ctrlKey || e.metaKey || e.shiftKey) && leakCount()) clearAll(true);
+  });
+
   // linia pod paskiem: ile doszło od Twojej wizyty (tylko textContent — bez HTML z danych)
   function seenLine() {
+    badge(leaks, leakCount());
     const p = $("#seen"); if (!p) return;
     p.textContent = ""; p.hidden = false;
     if (!seenBase) { p.textContent = "Przy następnej wizycie zaznaczymy, co doszło."; return; }
@@ -269,7 +293,7 @@
     p.append(btn);
   }
 
-  function clearAll() { Object.assign(st, { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh: false }); q.value = ""; sel.value = ""; apply(); }
+  function clearAll(fresh = false) { Object.assign(st, { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh }); q.value = ""; sel.value = ""; apply(); }
 
   // pierwszy ruch na stronie: starsze dni dochodzą, zanim ktoś do nich dojdzie (także przed Ctrl+F)
   const GO = ["scroll", "pointerdown", "keydown", "focusin"];

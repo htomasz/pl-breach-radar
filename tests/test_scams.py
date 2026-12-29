@@ -298,3 +298,11 @@ def test_whole_run(tmp_path, monkeypatch):
     assert status["g"]["fetched"] == 1 and status["a"]["fetched"] == 1
     home, page = ((out / f).read_text(encoding="utf-8") for f in ("index.html", "oszustwa.html"))
     assert home.count('href="oszustwa.html"') == 2 and "PGE" in page and "PGE" not in home
+
+
+def test_home_page_gets_only_numbers_of_active_scams():
+    old, new = _i("a", who=["PGE"], way=["MAIL"], days=2), _i("b", who=["PGE"], way=["MAIL"])
+    old.first_seen, new.first_seen = "2026-12-01T10:00:00+00:00", "2026-12-02T10:00:00+00:00"
+    rows = scam_page.times(merge([old, new, _i("c", who=["ZUS"], way=["DOM"], days=20)]))
+    # nowy artykuł o znanym oszustwie nie robi z niego nowego; „wcześniejsze ostrzeżenia” się nie liczą
+    assert rows == [(int(datetime(2026, 12, 1, 10, tzinfo=timezone.utc).timestamp()), int(new.published_dt.timestamp()))]

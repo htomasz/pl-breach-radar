@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from radar.group import assign_groups  # noqa: E402
 from radar.models import Item  # noqa: E402
 from radar.render import render_all  # noqa: E402
+from radar.scams import VERSION, merge  # noqa: E402
 
 EVIL = '"><img src=x onerror=alert(1)><script>alert(1)</script>'
 
@@ -38,7 +39,24 @@ if "starsze" in sys.argv:      # sześć kolejnych dni: pełne są trzy, reszta 
     for i, n in zip(items, (0, 1, 2, 3, 4, 5, 5)):
         if n:
             i.published = (noon - timedelta(days=n)).astimezone(timezone.utc).isoformat()
+
+
+def scam(n: int, who: str, seen: int, **kw) -> Item:
+    """Ostrzeżenie, które radar pierwszy raz zobaczył `seen` godzin temu."""
+    i = item(n, "zts", f"Oszuści podszywają się pod {who}", **kw, extra={"scam": {
+        "v": VERSION, "yes": True, "who": [who], "way": ["MAIL"], "lure": "INNE", "loot": [], "hook": EVIL, "page": False}})
+    i.first_seen = (datetime.now(timezone.utc) - timedelta(hours=seen)).replace(microsecond=0).isoformat()
+    return i
+
+
+class Box:      # nowe: PGE i wrogi; stare: ZUS (znany od 5 h, mimo świeżego artykułu) i KRUS (dopiero dodany artykuł sprzed 10 dni)
+    active = 14
+
+    def scams(self):
+        return merge([scam(50, "PGE", 0), scam(51, EVIL[:40], 0), scam(52, "ZUS", 5, hours=6), scam(53, "ZUS", 0), scam(54, "KRUS", 0, hours=240)])
+
+
 sources = [{"id": s, "name": s, "type": "rss"} for s in ("sekurak", "zts", "rw", "zly")]
 render_all(items, Path(sys.argv[1]), groups=assign_groups(items, {}),
-           ctx={"sources": sources, "status": {"zly": {"ok": False, "error": EVIL}},
+           ctx={"sources": sources, "scams": Box(), "status": {"zly": {"ok": False, "error": EVIL}},
                 "filtered": [item(40, "zly", f"Reklama {EVIL}", summary=EVIL)] if "starsze" in sys.argv else []})

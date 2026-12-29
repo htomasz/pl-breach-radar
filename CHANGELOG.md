@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Zamiast zdania „Sprawdź, czyje dane ostatnio wyciekły w Polsce” na górze strony jest przycisk „Wycieki”. „Wycieki” i „Trwające oszustwa” mają w rogu liczbę nowych od poprzedniego wejścia. Po F5 liczba gaśnie, a gdy nic nie doszło, jej nie ma. Nowe oszustwa są też zaznaczone na podstronie.
 - Koniec z numerami CVE: źródło CISA KEV (sam katalog luk w programach) jest usunięte, a jego wpisy znikają ze strony, RSS, JSON, CSV i archiwum. Zapisane wcześniej zostają w `data/rejected/`. Suchy komunikat o luce z innego źródła („CVE-… w routerach X”, „Krytyczna podatność w Y”) idzie do pominiętych bez pytania AI. Włamanie albo wyciek przez lukę zostaje na liście.
 - Nagłówek sprawy i wiersz na podstronie oszustw da się zaznaczyć myszką i skopiować. Zaznaczanie nie rozwija ani nie zwija wiersza, zwykłe kliknięcie działa jak dotąd.
 - Atak na władze stanu USA to jedna sprawa pod nazwą „Władze stanu Wyoming”, a nie osobne wiersze z uciętym tytułem. Radar zna nazwy stanów, więc Missouri nie trafi do sprawy Wyoming. Z dwóch spraw bez nazwy młodsza dołącza do starszej.

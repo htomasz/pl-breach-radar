@@ -233,3 +233,46 @@ for (const [file, script] of [["index.html", "app.js"], ["index.html", "page.js"
     assert.equal(click(1), true);                       // zaznaczenie gdzie indziej
   });
 }
+
+const nums = () => [...w.document.querySelectorAll(".tnav .nb")].map((b) => b.lastChild.textContent);
+
+test("przyciski na górze: liczba nowych w rogu, bez liczby przy pierwszym wejściu i po F5", () => {
+  page();
+  assert.deepEqual(nums(), []);
+  w.close();
+  const hourAgo = Math.floor(Date.now() / 1000) - 3600;
+  page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
+  assert.deepEqual(nums(), ["5", "2"]);                               // „Wycieki” tyle, co linia nad listą
+  assert.match($("#leaks").textContent, /^Wycieki nowe: 5$/);
+  assert.equal($("#scams").getAttribute("href"), `oszustwa.html#od=${hourAgo}`);
+  assert.deepEqual(injected(w), []);
+  const seen = JSON.parse(w.localStorage.getItem("radar.seenGen"));
+  w.close();
+  page({ storage: { "radar.seenGen": seen, "radar.seenAt": seen } });       // F5
+  assert.deepEqual(nums(), []);
+  assert.equal($("#scams").getAttribute("href"), "oszustwa.html");
+});
+
+test("„Wycieki”: z nowymi pokazuje tylko nowe i czyści inne filtry, bez nowych tylko przewija", () => {
+  const hourAgo = Math.floor(Date.now() / 1000) - 3600;
+  page({ hash: "#q=orlen", storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
+  assert.deepEqual(nums(), ["5", "2"]);                               // szukanie nie zmienia liczby
+  $("#leaks").click();
+  assert.equal($("#q").value, "");
+  assert.equal(visible().length, 5);
+  assert.ok(visible().every((a) => a.classList.contains("is-new")));
+  assert.equal(w.location.hash, "#new=1");
+  w.close();
+  page({ hash: "#q=orlen" });
+  $("#leaks").click();
+  assert.equal(w.location.hash, "#q=orlen");
+});
+
+test("podstrona oszustw: zaznacza nowe tylko z poprawnego adresu, po F5 gaśnie", () => {
+  const hourAgo = Math.floor(Date.now() / 1000) - 3600;
+  const scams = (hash) => { w = open(dir, "oszustwa.html", "page.js", { hash }); return w.document.querySelectorAll(".scam.is-new .gnew").length; };
+  assert.equal(scams(`#od=${hourAgo}`), 2);
+  assert.equal(w.location.hash, "");
+  assert.deepEqual(injected(w), []);
+  for (const hash of ["", "#od=0", "#od=1e9", `#od=${encodeURIComponent(EVIL)}`]) { w.close(); assert.equal(scams(hash), 0, hash); }
+});
