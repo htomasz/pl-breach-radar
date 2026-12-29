@@ -25,6 +25,16 @@ test("wrogi feed nie wstrzykuje niczego do strony", () => {
   assert.deepEqual(injected(w), []);
 });
 
+test("„+N” działa z klawiatury: Enter i spacja zwyczajnie, Escape zamyka", () => {
+  page({ body: (b) => b.insertAdjacentHTML("beforeend", '<span class="dm"><button class="plus">+2</button></span>') });
+  const press = (key) => { const e = new w.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }); w.document.activeElement.dispatchEvent(e); return e.defaultPrevented; };
+  $(".plus").focus();
+  assert.equal(press("Enter"), false);
+  assert.equal(press(" "), false);
+  assert.equal(press("Escape"), true);
+  assert.notEqual(w.document.activeElement, $(".plus"));
+});
+
 test("wrogi adres (#q, #src, #day…) nie wstrzykuje niczego", () => {
   const e = encodeURIComponent(EVIL);
   page({ hash: `#q=${e}&src=${e}&day=${e}&sector=${e}&attack=${e}&since=${e}&sev=${e}` });

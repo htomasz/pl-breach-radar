@@ -507,6 +507,10 @@
       return;
     }
     const k = e.key;
+    if (document.activeElement && document.activeElement.closest(".dm")) {      // „+2” i jego dymek: Enter i spacja działają zwyczajnie
+      if (k === "Escape") { document.activeElement.blur(); e.preventDefault(); return; }
+      if (k === "Enter" || k === " ") return;
+    }
     if (k === "g") { if (gPending) { setCur(visibleNav()[0]); window.scrollTo({ top: 0 }); gPending = false; } else { gPending = true; setTimeout(() => (gPending = false), 600); } return; }
     gPending = false;
     const act = {

@@ -50,12 +50,21 @@ def outlets(items: list[Item]) -> int:
     return len({fold(outlet(i)) for i in items})
 
 
-def data_tags(kinds, root: str = "", limit: int = 12) -> str:
-    """Znaczniki „jakie dane wyciekły”; każdy prowadzi do porady dla tego rodzaju danych."""
+def _tag(k: str, root: str) -> str:
+    return (f'<a class="dt" href="{root}co-zrobic.html#{k}" title="Co zrobić, jak żyć, gdy wyciekło? {escape(KINDS[k])}">'
+            f'{escape(KINDS[k])}</a>')
+
+
+def data_tags(kinds, root: str = "", limit: int = len(KINDS)) -> str:
+    """Znaczniki „jakie dane wyciekły”; każdy prowadzi do porady dla tego rodzaju danych.
+    Ponad limit: przycisk „+N”, który po najechaniu, dotknięciu albo z klawiatury pokazuje resztę (sam CSS, .dm)."""
     kinds = [k for k in kinds if k in KINDS]
-    out = "".join(f'<a class="dt" href="{root}co-zrobic.html#{k}" title="Co zrobić, jak żyć, gdy wyciekło? {escape(KINDS[k])}">'
-                  f'{escape(KINDS[k])}</a>' for k in kinds[:limit])
-    return out + (f'<span class="dt more">+{len(kinds) - limit}</span>' if len(kinds) > limit else "")
+    out, rest = "".join(_tag(k, root) for k in kinds[:limit]), kinds[limit:]
+    if not rest:
+        return out
+    names = escape(", ".join(KINDS[k] for k in rest))
+    return (f'{out}<span class="dm"><button type="button" class="dt plus" aria-label="Jeszcze {len(rest)}: {names}">+{len(rest)}</button>'
+            f'<span class="dpop">{"".join(_tag(k, root) for k in rest)}</span></span>')
 
 
 def _link(i: Item) -> str:
@@ -245,7 +254,7 @@ def unnamed(state: list[Item]) -> set[str]:
     return {i.id for k, its in cases.items() for i in its if all(alone[c] for c in i.extra["ai"]["cases"])}
 
 
-def _facts(kinds: list[str], n: int | None, limit: int = 12, nameless: bool = False) -> str:
+def _facts(kinds: list[str], n: int | None, limit: int = len(KINDS), nameless: bool = False) -> str:
     """Nazwa firmy (tylko gdy nikt jej nie podał), rodzaje danych i liczba osób; przy każdym wycieku w tej samej kolejności,
     a czego nie znamy, to „nie podano”."""
     why = ' title="Nie ma tego w tytułach, opisach ani początkach artykułów, które przeczytał radar"'

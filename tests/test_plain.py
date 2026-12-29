@@ -2,7 +2,9 @@
 import re
 
 from radar.group import assign_groups
+from radar.leak import KINDS
 from radar.models import Item
+from radar.pages import data_tags
 from radar.render import render_all
 
 
@@ -29,6 +31,14 @@ def test_no_jargon_on_the_page(tmp_path):
     for word in ("tail -f", "//", "leak site", "UTC", ":sector", "config.yaml", "klik =", "akira —", "komendy", "skróty"):
         assert word not in text, word
     assert "przestępc" in text
+
+
+def test_plus_n_reveals_the_hidden_kinds():
+    html = data_tags(["pesel", "dowod", "zdrowie", "haslo", "telefon", "obcy"], limit=3)
+    head, rest = html.split('<span class="dm">')
+    assert "hasło" not in head and 'aria-label="Jeszcze 2: hasło, telefon">+2</button>' in rest
+    assert all(f'href="co-zrobic.html#{k}"' in rest for k in ("haslo", "telefon")) and "obcy" not in html
+    assert "+" not in data_tags(["pesel", "haslo"], limit=2) and 'class="dm"' not in data_tags(list(KINDS))
 
 
 def test_list_first_charts_below(tmp_path):
