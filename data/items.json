@@ -1,5 +1,86 @@
 [
  {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Milionowe straty po cyberatakach w Chinach. Władze ostrzegają",
+  "url": "https://biznes.interia.pl/gospodarka/news-cyberataki-w-chinach-spowodowaly-milionowe-straty-wladze-ost,nId,23594044",
+  "published": "2026-12-29T12:44:01+00:00",
+  "summary": "W ostatnich dniach w Chinach doszło do serii ataków hakerskich z wykorzystaniem sztucznej inteligencji, które spowodowały milionowe straty. Chińskie władze zaapelowały do przedsiębiorstw i instytucji, aby pracowały nad zwiększeniem cyberbezpieczeństwa.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "0f7fcabac9e75b73"
+    ],
+    "prob": true
+   }
+  },
+  "id": "b5e8898bda6831d0",
+  "first_seen": "2026-12-29T12:52:41+00:00"
+ },
+ {
+  "source": "bezprawnik",
+  "source_name": "Bezprawnik",
+  "title": "Hasło zmienisz w minutę, numeru PESEL już nie. Lista wycieków danych robi się niepokojąco długa",
+  "url": "https://bezprawnik.pl/haslo-zmienisz-w-minute-numeru-pesel-juz-nie-lista-wyciekow-danych-robi-sie-niepokojaco-dluga/",
+  "published": "2026-12-29T12:44:00+00:00",
+  "summary": "Hasło zmienisz w minutę, numeru PESEL już nie. Lista wycieków danych robi się niepokojąco długa",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "fd8570527e444bd3",
+  "first_seen": "2026-12-29T12:52:19+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/korea-polnocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dolarow",
+  "published": "2026-12-29T12:13:30+00:00",
+  "summary": "Korea Północna w 2026 roku ukradła aktywa wirtualne o wartości blisko 7 mld dolarów – wynika z ustaleń południowokoreańskiego wywiadu. To najwyższa odnotowana dotychczas kwota. Za zdecydowaną większość tej sumy odpowiada październikowy cyberatak na giełdę kryptowalut Binance.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "d0fdb87b751a5541"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "d0fdb87b751a5541",
+  "first_seen": "2026-12-29T12:52:15+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Kamil Porembiński: „Wyciek nie kończy się w dniu, w którym firma wysyła przeprosiny”. Skutki grudniowych cyberataków odczujemy w 2027 roku",
