@@ -1,5 +1,35 @@
 [
  {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Zuchwały cyberatak na Google. Skradziono kody do modeli AI",
+  "url": "https://www.wnp.pl/tech/zuchwaly-cyberatak-na-google-skradziono-kody-do-modeli-ai,1134186.html",
+  "published": "2026-12-29T19:17:00+00:00",
+  "summary": "Amerykański Google padł ofiarą hakera, który wykradł kod oprogramowania dwóch modeli sztucznej inteligencji firmy - Gemini 4 Hydrogen oraz Gemini 4 Carbon. Google nie podało pełnej skali kradzieży.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "53519243dad2c75c"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "53519243dad2c75c",
+  "first_seen": "2026-12-29T20:09:34+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Cyberataki sparaliżowały systemy Wyoming. Gubernator mobilizuje Gwardię Narodową",
@@ -421,6 +451,35 @@
   },
   "id": "61faed87cde9e6ca",
   "first_seen": "2026-12-29T16:09:58+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Nieautoryzowana eksfiltracja ze środowiska testowego",
+  "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+  "published": "2026-12-29T14:16:35+00:00",
+  "summary": "https://www.theguardian.com/technology/2026/dec/29/google-sa... https://www.nytimes.com/2026/12/29/technology/google-attacke... Comments URL: https://news.ycombinator.com/item?id=51104011 Points: 1192 # Comments: 620",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Unauthorized exfiltration from a testing environment",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "d67f36dfc85e86ff"
+    ],
+    "checked": true
+   }
+  },
+  "id": "d67f36dfc85e86ff",
+  "first_seen": "2026-12-29T20:09:22+00:00"
  },
  {
   "source": "cyberdefence24",
@@ -1000,6 +1059,33 @@
   },
   "id": "0236e9d0a64de598",
   "first_seen": "2026-12-29T09:08:35+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Poważny incydent w państwowym instytucie. Mogły wyciec poufne dane",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQnZmZTJwVVdXZVExaUNkOFJsUFBlN1VnT2JXOUVmbFVDUkt0TEJsTXJsSVo1TmFBeGY4V3lWZm1ESlhhOEhIVUJZWVpESllJanlXS1JHQzFpNzB1UklXMm9hVVdMTnhncTRNTHNzWVF3eTF2MUQyNVMwRXJfWVFvUThjNk9YSEY3ZklOeVFWUkNqWkZXRTZ5QWJFQUNFNjdsNnhwaWFQWmFWTkNjQV93TThYUnlNN2QzbUpfZlppbWo?oc=5",
+  "published": "2026-12-29T08:19:17+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "bff2a76c86f2ed51"
+    ],
+    "checked": true
+   }
+  },
+  "id": "bff2a76c86f2ed51",
+  "first_seen": "2026-12-29T20:09:16+00:00"
  },
  {
   "source": "googlenews",
