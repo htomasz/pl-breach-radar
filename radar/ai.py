@@ -42,7 +42,7 @@ import requests
 
 from . import prompt
 from .budget import LimitReached, neurons, tokens
-from .cases import AGAIN, COMPARED, LOOT, SAME_TRAITS, SAME_WAVE, Case, Cases, _initials as initials, clip as _clip, text_of
+from .cases import another_event, COMPARED, LOOT, SAME_TRAITS, SAME_WAVE, Case, Cases, _initials as initials, clip as _clip, text_of
 from .gemini import MODEL as GEMINI_MODEL, Gemini, GeminiError
 from .group import firm_key, fold, not_victim, same_word, split_firms
 from .journal import NO_KEYS, Journal
@@ -247,7 +247,7 @@ def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: s
 
     known = [c for c in mine.values() if when - c.last <= cases.ACTIVE]
     if names and len(known) == len({firm_key(n) for n in names}):
-        fresh = any(when - c.first > SAME_WAVE and (AGAIN.search(title) or set(data) - set(c.kinds))
+        fresh = any(when - c.first > SAME_WAVE and (another_event(title) or set(data) - set(c.kinds))
                     or cases.new_event(i, c, lead) for c in known)
         if not fresh:               # „nowy” wyciek firmy, o której od kilku dni piszą wszyscy
             stats["scalone"] += 1
@@ -638,6 +638,16 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     return done
 
 
+def _known_firm(case: Case, root: Item, cases: Cases) -> Case | None:
+    """Wcześniejsza, bieżąca sprawa tej samej firmy, gdy AI założyło jej drugą. Gdy kontrola (radar/judge.py) uznała wpis
+    za nowe zdarzenie albo choć jedna z firm nie ma swojej sprawy, żadna."""
+    if not case.firm or any(x.extra["ai"].get("checked") for x in case.items):
+        return None
+    hits = [cases.current(n, root.published_dt) for n in split_firms(case.firm)]
+    found = hits[0] if hits else None
+    return found if found and found.first < case.first and all(h is found for h in hits) else None
+
+
 def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
     """Wpis bez nazwy ofiary, oceniony wcześniej osobno, dołącza do sprawy, która pasuje dopiero teraz: gdy nazwa firmy albo
     szczegóły pojawiły się w późniejszych artykułach. Tak samo sprawa założona na markę, gdy ofiarą był jej właściciel.
@@ -666,9 +676,11 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
         found = sure[0] if sure and len(sure) == 1 else cases.same_owner(root) if case.forms else cases.same_story(root)
         if not found and case.forms and (told := cases.told_by(case.firm or "", root.published_dt)):
             found, told_so = told, True         # „Salling Group” to właściciel Netto: ofiara ta sama, tylko pod inną nazwą
+        elif not found and (mine := _known_firm(case, root, cases)):
+            found, told_so = mine, True
         else:
             told_so = False
-        if not found or any(cases.new_event(x, found) or bool(AGAIN.search(x.title[:TEXT_LIMIT])) if told_so else
+        if not found or any(cases.new_event(x, found) or another_event(x.title[:TEXT_LIMIT]) if told_so else
                             not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
             cases.all[key] = case
             continue

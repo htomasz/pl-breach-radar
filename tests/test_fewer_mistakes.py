@@ -6,7 +6,7 @@ from test_cases import _day, _i
 from test_judge import _check
 
 from radar import ai, form, judge, leak, prompt
-from radar.cases import Cases
+from radar.cases import Cases, another_event
 from radar.gemini import GeminiError
 
 KRAKOW = _i("Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa", 2, typ="atak", firm="Urząd Miasta Krakowa")
@@ -189,3 +189,34 @@ def test_id_listed_next_to_pesel_is_not_lost():
     assert leak.validate("pesel", "Wyciekły numery PESEL i dane dokumentów tożsamości.") == ["pesel", "dowod"]
     assert leak.validate("pesel", "Wyciekł PESEL. Zastrzeż PESEL i dowód osobisty.") == ["pesel"]
     assert leak.validate("telefon", "Wyciekły numery PESEL i dowody osobiste, telefony.") == ["telefon"]
+
+
+# ── „kolejne usługi” to nie kolejny atak (Kraków, 29.12.2026) ──
+
+@pytest.mark.parametrize("title,new", [
+    ("Kraków przywraca kolejne usługi po cyberataku", False), ("Strona urzędu znów działa", False),
+    ("Drugi dzień bez systemów w urzędzie", False), ("Medora podaje kolejne szczegóły ataku", False),
+    ("Kraków przywraca usługi po kolejnym cyberataku", True), ("Kolejny atak na Medorę. Firma przywraca kolejne usługi", True),
+    ("Hakerzy zaatakowali kolejne systemy Medory", True), ("Atak na sklep. Znów wyciekły dane", True)])
+def test_return_to_work_is_not_another_attack(title, new):
+    assert another_event(title) is new
+
+
+@pytest.mark.parametrize("title,joins", [
+    ("Medora przywraca kolejne usługi po cyberataku", True), ("Kolejny cyberatak na Medorę", False),
+    ("Hakerzy okradli Medorę. Skradziono 5 mln zł", False)])
+def test_second_case_of_a_known_firm(title, joins):
+    root = _i("Cyberatak na Medorę", 5, typ="atak", firm="Medora")
+    fresh = _i(title)
+    assert (_answer(fresh, Cases([root]), "Medora")["cases"] == [root.id]) is joins
+    # zapisany wcześniej jako osobna sprawa przechodzi sam
+    saved = _i(title, typ="atak", firm="Medora")
+    moved = ai.rejoin([root, saved], [])
+    assert (saved in moved and saved.extra["ai"]["cases"] == [root.id] and saved.extra["ai"]["typ"] == "dalej") is joins
+
+
+@pytest.mark.parametrize("change", [{"by": "reczna"}, {"checked": True}, {"firm": "Medora, Kolmex"}])
+def test_checked_or_partly_unknown_case_stays_separate(change):
+    root, saved = _i("Cyberatak na Medorę", 5, typ="atak", firm="Medora"), _i("Medora i Kolmex po ataku", typ="atak", firm="Medora")
+    saved.extra["ai"].update(change)
+    assert ai.rejoin([root, saved], []) == []

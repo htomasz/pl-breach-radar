@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from functools import lru_cache
 
 from .dedup import _from_google, _outlet
-from .group import DEFAULT_STOP, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
+from .group import DEFAULT_STOP, GENERIC, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
 from .traits import COUNTRIES, PRESS, RARE_KINDS, body, kinds, offices, phrases, place_words, places, same_victim
@@ -38,6 +38,13 @@ _DROP = {"sa", "spolka", "sp", "oo", "grupa", "group", "inc", "ltd", "com", "gov
 AGAIN = re.compile(r"\b(kolejn\w+|ponown\w+|zn[óo]w(u)?|drug(i|a|ie|iego)(?! co do)|nast[ęe]pn\w+|now(y|ego|ym) (cyber)?(atak|wyciek|incydent)\w*"
                    r"|inn(y|a|e|ego|ej|ym)|tym razem|nie tylko|again|another|second)\b", re.I)
 _NEW_WAY = re.compile(r"\bnow\w+ (sposób|sposob\w*|metod\w*)", re.I)        # „nowy sposób na wyłudzenie” to nie nowe zdarzenie
+# „kolejne informacje”, „drugi dzień bez systemów”: dalszy ciąg tej samej sprawy
+_MORE_NEWS = re.compile(r"\b(kolejn\w+|nast[ęe]pn\w+|drug\w+|inn\w+)\s+(informacj|szczegół|komunika|oświadczeni|ustaleni|krok|etap|dzień|dni[ae]?\b|dob[aęy]\b"
+                        r"|tydzień|tygodni)\w*", re.I)
+# „przywraca kolejne usługi”, „strona znów działa”: ofiara wraca do pracy po tym samym ataku
+_RECOVERS = re.compile(r"\b(przywr[aó]c|wznawia|wznowi|odblokow|uruch[ao]mi|naprawi|udostępni|wraca|wróci|działa(?:ją)?\b)", re.I)
+_SERVICES = re.compile(r"\b(?:kolejn\w+|nast[ęe]pn\w+|inn\w+)\s+(?:\w+\s+)?(?:e-?)?(?:usług|system|funkcj|serwis|stron|rejestr|aplikacj|wydział|placów)\w*"
+                       r"|\b(?:ponownie|zn[óo]wu?)\s+(?:\w+\s+)?(?:przywr|uruch|działa|dostępn|otwar|czynn|przyjmuj|obsługuj)\w*", re.I)
 # skradzione pieniądze albo kryptowaluty, a nie dane: „wyprowadzili środki”, „kryptowaluty skradziono”, „podejrzane wypłaty”
 _CASH = r"(środk|pieni[ęą]dz|kryptowalut|bitcoin|(mln|mld|milion\w*|miliard\w*|tys\w*\.?) (zł|euro|dolar|usd))"
 _GAP = r"(?:(?!\bdan(?:e|ych|ymi)\b)[^.?!]){0,40}"
@@ -47,6 +54,13 @@ _WHAT_ABOUT = re.compile(r"\bco (?:z|ze)\b(?:\s+(?:polskimi|klientami|klientem|u
 _GIANT = re.compile(r"\b(?:gigant|potentat|operator)\w*\s+([^\W\d_]{5,})", re.I)      # ofiara opisana branżą: „gigant płatności”
 _ACRONYM = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ]{3,6}\b")
 _USUAL = {"PESEL", "RODO", "NIP", "SMS", "DDOS", "SQL", "USA", *(w.upper() for v in NOT_VICTIMS for w in v.split())}    # padają przy wielu sprawach
+
+
+def another_event(title: str) -> bool:
+    """Czy tytuł mówi o kolejnym zdarzeniu albo innej ofierze: „kolejny atak”, „tym razem…”. „Kraków przywraca kolejne usługi
+    po cyberataku” to dalszy ciąg, ale „przywraca usługi po kolejnym cyberataku” już nie."""
+    t = _MORE_NEWS.sub(" ", _NEW_WAY.sub(" ", title))
+    return bool(AGAIN.search(_SERVICES.sub(" ", t) if _RECOVERS.search(t) else t))
 
 
 def owned(text: str) -> list[str]:
@@ -394,6 +408,20 @@ class Cases:
             hits = [c for c in hits if any(abroad & _abroad(text_of(x)) for x in c.items)]
         return max(exact or hits, key=lambda c: c.first, default=None)
 
+    def current(self, name: str, when: datetime) -> Case | None:
+        """Bieżąca sprawa tej firmy, także pod krótszą albo dłuższą nazwą: ALAB = „ALAB Laboratoria”, Tauron = „TAURON Sprzedaż”.
+        Dwie różne sprawy o pasującej nazwie to wątpliwość, więc żadna."""
+        if (c := self.of_firm(name, when)) and when - c.last <= ACTIVE:
+            return c
+        mine = _name_words(name)
+
+        def same(other: tuple[str, ...]) -> bool:
+            short, long = sorted((mine, other), key=len)
+            return bool(short) and len(short[0]) >= 4 and short[0] not in GENERIC | self.common and all(map(same_word, short, long))
+
+        found = [c for c in self.all.values() if -SAME_WAVE <= when - c.last <= ACTIVE and any(same(_name_words(f)) for f in c.forms)]
+        return found[0] if len(found) == 1 else None
+
     def told_by(self, name: str, when: datetime) -> Case | None:
         """Bieżąca sprawa, w której pod inną marką chodzi o tę firmę: „Cyberatak na właściciela Netto” z opisem zaczynającym się
         od „Salling Group potwierdziła…” mówi, że Salling Group to sprawa Netto. Samo wspomnienie firmy w artykule nie wystarcza."""
@@ -467,7 +495,7 @@ class Cases:
         title, when = i.title[:300], i.published_dt
         if not any(x.id != i.id and abs(when - x.published_dt) <= SAME_COUNT for x in case.items):
             return False
-        if (AGAIN.search(_NEW_WAY.sub(" ", title)) and when - case.first > SAME_WAVE or PENALTY.search(title)
+        if (another_event(title) and when - case.first > SAME_WAVE or PENALTY.search(title)
                 or kinds(title) - case.victim_kinds or self.other_victim(title, case) or self.new_event(i, case)):
             return False
         if self._elsewhere(i, case):
@@ -483,7 +511,7 @@ class Cases:
     def rule(self, i: Item) -> list[Case] | None:
         """Dalszy ciąg bez pytania AI: tytuł wymienia tylko znane, bieżące sprawy. None = niech oceni AI."""
         t = i.title[:300]
-        if AGAIN.search(t) or PENALTY.search(t) or not _EVENT.search(t):
+        if another_event(t) or PENALTY.search(t) or not _EVENT.search(t):
             return None
         when = i.published_dt
         hits = self.named(t, when, ACTIVE)
@@ -508,7 +536,7 @@ class Cases:
         """Bieżąca sprawa z tą samą charakterystyczną liczbą i rzeczownikiem („1700 restauracji”), gdy pasuje dokładnie jedna.
         Dla wpisu bez obcej nazwy w tytule i bez słów „kolejny”, „drugi”; wynik to zawsze „prawdopodobnie ta sprawa”."""
         t = i.title[:300]
-        if AGAIN.search(_NEW_WAY.sub(" ", t)) or PENALTY.search(t) or not _EVENT.search(t) or not (mine := counts(f"{t} . {clip(i.summary)}")):
+        if another_event(t) or PENALTY.search(t) or not _EVENT.search(t) or not (mine := counts(f"{t} . {clip(i.summary)}")):
             return None
         hits = [c for c in self.all.values() if any(abs(i.published_dt - x.published_dt) <= SAME_COUNT and x.id != i.id
                 and mine & counts(f"{x.title[:300]} . {clip(x.summary)}") for x in c.items)]
@@ -550,7 +578,7 @@ class Cases:
         Wynik to zawsze „prawdopodobnie”. Wpis zostaje osobno, gdy pasują dwie sprawy, tytuł zapowiada coś nowego, wymienia
         obcą nazwę lub inne miejsce albo mowa o ofierze innego rodzaju (szpital, a nie urząd)."""
         title, text = i.title[:300], facts_of(i)
-        if AGAIN.search(_NEW_WAY.sub(" ", title)) or PENALTY.search(title) or not _EVENT.search(text):
+        if another_event(title) or PENALTY.search(title) or not _EVENT.search(text):
             return None
         hits = []
         for c in self.all.values():
@@ -594,7 +622,7 @@ class Cases:
             return None
         if names := owned(title):
             return self._brand_case(i, fold(names[0]), False)
-        if not AGAIN.search(title) and (m := _WHAT_ABOUT.search(title)) and (m[1][0].isupper() or m[1][0].isdigit()):
+        if not another_event(title) and (m := _WHAT_ABOUT.search(title)) and (m[1][0].isupper() or m[1][0].isdigit()):
             brand = fold(m[1].rstrip(".-&"))
             if sum(same_word(brand, fold(w)) for w in _WORD.findall(title)) == 1:      # „Atak na X. Co z klientami X?”: ofiarą jest X
                 return self._brand_case(i, brand, True)
@@ -607,7 +635,7 @@ class Cases:
         title = i.title[:300]
         trade = {fold(m[1])[:5] for m in _GIANT.finditer(title)}
         mine = {w for w in _ACRONYM.findall(title) if w not in _USUAL}
-        if not trade or not mine or AGAIN.search(title) or PENALTY.search(title):
+        if not trade or not mine or another_event(title) or PENALTY.search(title):
             return None
         near = {c.key: [x for x in c.items if x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_TRAITS] for c in self.all.values()}
         used = {k: Counter(w for x in xs for w in mine & set(_ACRONYM.findall(x.title[:300]))) for k, xs in near.items()}
@@ -627,7 +655,7 @@ class Cases:
         („rachunki rozliczeniowe ponad 50 firm płatniczych w Chinach, kilka milionów juanów”). Tylko wpisy z prawdziwym opisem."""
         title, mine = i.title[:300], _content(facts_of(i))
         where = places(facts_of(i))
-        if not where or not clip(i.summary) or AGAIN.search(title) or PENALTY.search(title) or not _EVENT.search(facts_of(i)):
+        if not where or not clip(i.summary) or another_event(title) or PENALTY.search(title) or not _EVENT.search(facts_of(i)):
             return None
         hits = []
         for c in self.all.values():

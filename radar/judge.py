@@ -25,7 +25,7 @@ from datetime import timedelta
 import requests
 
 from . import ai
-from .cases import AGAIN, LOOT, REMEMBER, SAME_COUNT, SAME_WAVE, Case, Cases, _EVENT, clip, text_of
+from .cases import another_event, LOOT, REMEMBER, SAME_COUNT, SAME_WAVE, Case, Cases, _EVENT, clip, text_of
 from .form import is_leak
 from .group import firm_key, split_firms
 from .journal import Journal
@@ -149,7 +149,7 @@ def _long_ago(i: Item, cases: Cases) -> Case | None:
     wyjaśnia atak na ePUAP” to stara sprawa. Tytuł z „kolejny” albo kradzieżą pieniędzy zostaje nowy bez pytania."""
     a, title = i.extra["ai"], i.title[:300]
     if (a.get("by") != "ai" or a.get("typ") not in ("wyciek", "atak") or a.get("cases") != [i.id] or a.get("unsure")
-            or len(names := split_firms(a.get("firm"))) != 1 or AGAIN.search(title) or LOOT.search(title)):
+            or len(names := split_firms(a.get("firm"))) != 1 or another_event(title) or LOOT.search(title)):
         return None
     old = [c for c in cases.all.values() if c.key != i.id and firm_key(names[0]) in {firm_key(f) for f in c.forms}
            and cases.ACTIVE < i.published_dt - c.last <= REMEMBER]

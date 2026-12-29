@@ -18,8 +18,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from . import ai, prompt
-from .cases import AGAIN, COMPARED, SAME_WAVE, Case, Cases, _name_words, clip, text_of
-from .group import GENERIC, same_word
+from .cases import another_event, COMPARED, SAME_WAVE, Case, Cases, clip, text_of
 from .leak import KINDS, validate
 from .models import Item
 from .people import numbers
@@ -221,21 +220,6 @@ def resolve(i: Item, a: Answer, q: Question, cases: Cases, lead: str = "", stats
     return out
 
 
-def _case_of(name: str, when, cases: Cases) -> Case | None:
-    """Bieżąca sprawa tej firmy, także pod krótszą albo dłuższą nazwą: ALAB = „ALAB Laboratoria”, Tauron = „TAURON Sprzedaż”.
-    Dwie różne sprawy o pasującej nazwie to wątpliwość, więc żadna."""
-    if (c := cases.of_firm(name, when)) and when - c.last <= cases.ACTIVE:
-        return c
-    mine = _name_words(name)
-
-    def same(other: tuple[str, ...]) -> bool:
-        short, long = sorted((mine, other), key=len)
-        return bool(short) and len(short[0]) >= 4 and short[0] not in GENERIC | cases.common and all(map(same_word, short, long))
-
-    found = [c for c in cases.all.values() if -SAME_WAVE <= when - c.last <= cases.ACTIVE and any(same(_name_words(f)) for f in c.forms)]
-    return found[0] if len(found) == 1 else None
-
-
 def _meant(a: Answer, q: Question, cases: Cases) -> list[Case]:
     """Sprawy, na które wskazało AI, także zaczęte w tej samej paczce."""
     out = [q.refs[n - 1] for kind, n in a.refs if kind == "S" and 1 <= n <= len(q.refs)]
@@ -255,13 +239,13 @@ def _decide(i: Item, a: Answer, q: Question, cases: Cases, lead: str, stats: Cou
     when, title = i.published_dt, i.title[:300]
     names = [n for p in ai.split_firms(a.firm) if (n := ai.valid_firm(p, i, lead))]
     firm = ", ".join(names)[:120] or None
-    hits = [_case_of(n, when, cases) for n in names]
+    hits = [cases.current(n, when) for n in names]
     known = list({c.key: c for c in hits if c}.values())
     if not names and (named := cases.named(title, when, cases.ACTIVE)) and not cases.strangers(title, named):
         known = [] if COMPARED.search(title) else named       # AI nie podało nazwy, a tytuł wymienia tylko znane sprawy
     if len(names) > 1 and len(known) == 1 and all(c or cases.beside(n, known[0]) for n, c in zip(names, hits)):
         hits = [c or known[0] for c in hits]        # „Wyciek z Yotpo uderza w klientów IKEA”: o dostawcy pisały już artykuły o IKEI
-    if len(names) == 1 and not known and not AGAIN.search(title) and (told := cases.told_by(names[0], when)) and not cases.new_event(i, told, lead):
+    if len(names) == 1 and not known and not another_event(title) and (told := cases.told_by(names[0], when)) and not cases.new_event(i, told, lead):
         return ai._follow(i, [told], data, "ai", prob=True)
 
     if a.typ == "kara":
@@ -274,7 +258,7 @@ def _decide(i: Item, a: Answer, q: Question, cases: Cases, lead: str, stats: Cou
 
     everyone = known and (not names or all(c in known for c in hits))      # choć jedna nieznana ofiara = nowe zdarzenie
     other = any(cases.new_event(i, c, lead) for c in known)     # Coinbase: najpierw wyciek u dostawcy, potem kradzież z giełdy
-    if everyone and not other and not (AGAIN.search(title) and any(when - c.first > SAME_WAVE for c in known)):
+    if everyone and not other and not (another_event(title) and any(when - c.first > SAME_WAVE for c in known)):
         return ai._follow(i, known, data, "ai", firm=firm)
     meant = _meant(a, q, cases)
     if meant and not known and (not names or any(not c.firm for c in meant)):
