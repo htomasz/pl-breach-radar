@@ -448,6 +448,12 @@
    "v": 3,
    "region": "pl"
   },
+  "maybank": {
+   "name": "Maybank",
+   "sector": "finanse",
+   "region": "swiat",
+   "v": 3
+  },
   "mazowiecki szpital wojewodzki": {
    "name": "Mazowiecki Szpital Wojewódzki",
    "sector": "zdrowie",

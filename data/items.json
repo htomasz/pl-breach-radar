@@ -1,5 +1,117 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerski na Instytut Łączności w Warszawie. Te dane mogły trafić w ręce przestępców",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUE9SdFFQVy0zNlNuTm9kSnE2ZTNlcGJZNTUtMVQ0NWIwMm1MWVFVa294RGYxSU0ya0RmUTk0MUVobFh3Yy1xZUdGd0tzTmcwcmVpY1JTN1ZPZDh1d0lNSVVfblVoX3RyQTVaN21SaTM2UDE5c29JMnpNSEhEeDZNU2REVlJlZDVEaHYwLUI2aVpzT29FT1U0MndsaGZCNVdSUUYwdEVIS2x5SWhvS3licHI1bHpTZw?oc=5",
+  "published": "2026-12-29T06:03:13+00:00",
+  "summary": "via Polskie Radio 24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   }
+  },
+  "id": "08ac818ad772fd08",
+  "first_seen": "2026-12-29T06:08:34+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z Paymove: e-maile, numery rejestracyjne i rachunki partnerów w rękach atakującego",
+  "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQdzNCUVI2cVpiMDhZU0dHbi1jM1VacUd4d2pudHJSdXpycld5ajIwWHAzRndKYlJUQjF3aFJvOGhyME5ZZXlDVzVoUnRzSmVXc2NRaVVERDB0dUE1VU5CWURqNF9ieU1od1FIXzZwOC1NS1hYQkkwWTVtSTNqc2M0ZzFmRlZJQXROOHNNNy1VeGQwOXE2QV9mTjRfU1QxY1A4MXpIT0hfRlJLSm9QNUFORWFJNU1CZGRvWVNudXQyX2ZxQlBELThJYkdxZzZhMUpUcl9zbnVhaVI4TmpPNmVv?oc=5",
+  "published": "2026-12-29T06:02:04+00:00",
+  "summary": "via Computerworld.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ed39710e21ccfc29"
+    ]
+   }
+  },
+  "id": "66ae0ac3cf046a31",
+  "first_seen": "2026-12-29T06:08:34+00:00"
+ },
+ {
+  "source": "cyberexpress",
+  "source_name": "The Cyber Express",
+  "title": "Drugie co do wielkości miasto w Polsce przestaje działać po cyberataku na ratusz",
+  "url": "https://thecyberexpress.com/krakow-cyberattack-takes-services-offline/",
+  "published": "2026-12-29T05:18:45+00:00",
+  "summary": "Krakow cyberattack fallout has left residents of Poland's second-largest city struggling to get through basic paperwork over the holidays . Following an attack on its IT infrastructure on 23 and 24 December, Krakow City Hall disconnected its systems from the internet. Most electronic services for residents are now unavailable, phone and email contact is limited, and the city's official app can no…",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Poland’s Second-Largest City Goes Offline After Cyberattack on City Hall",
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "cc255adfc6262581"
+    ],
+    "checked": true
+   }
+  },
+  "id": "cc255adfc6262581",
+  "first_seen": "2026-12-29T06:10:49+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na Maybank. Wykonano nieautoryzowane przelewy",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-maybank-wykonano-nieautoryzowane-przelewy",
+  "published": "2026-12-29T05:09:36+00:00",
+  "summary": "Malezyjski bank Maybank padł ofiarą cyberataku, który objął jego platformę bankowości internetowej w Singapurze. Incydent dotknął około 1160 klientów, a łączna wartość nieautoryzowanych przelewów wyniosła 227 tys. dolarów singapurskich. Bank ograniczył dostęp do części usług i zapowiedział zwrot środków poszkodowanym.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Maybank",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "9ecc0e410f098a01"
+    ],
+    "people": 1160
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "9ecc0e410f098a01",
+  "first_seen": "2026-12-29T06:08:25+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Paweł Czuryło: Życie w rytmie cyberataków",
