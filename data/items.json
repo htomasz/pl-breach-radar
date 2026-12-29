@@ -2,6 +2,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Pierwszy taki wyciek w historii AI. Ktoś włamał się do modeli Google’a",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZmtHTTJjc1d4SDViNUJoSHptZU5yVjNBUEw1cHduYzh0Qm95UW5QTFB6dGxFZUhsRThsRlNsa3o4QmRDWlYzTS1UU2Z4LXpKNzF0RXNxRml3QmxueWtvOGo4VzVIN2NFcVRvcTB4cHdsYnhETGE5c2V1Ty1yamdMU3RJTkxzVXhfRG00Y0E0dnFYV0hZZUtwd3VYR1RnT09rYkdsc3FnTnA?oc=5",
+  "published": "2026-12-29T21:44:58+00:00",
+  "summary": "via Wiadomości Onet",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   }
+  },
+  "id": "51f057bca0d46ba1",
+  "first_seen": "2026-12-29T22:29:38+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Deloitte potwierdza wyciek danych płacowych. Hakerzy grożą publikacją kolejnych",
   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBYeXBJV2R2LWtFYUp0NWo0V1lyZ3AxY3FjZXJzZnRJYWtNN1plTzdWNk5FT0tmMzhPdXVYUVMySWtzMlZEN0FjTHZLa2FxY2JQMmVHVmhpVWx2RzJJV2JyQk5xVHczYWdfMHd4Qkd6M1hpTXdvNDlVZFlhQm85RUE?oc=5",
   "published": "2026-12-29T20:54:41+00:00",
@@ -71,13 +97,13 @@
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "inne",
+    "attack": "wlamanie",
     "data": [],
     "by": "ai",
     "cases": [
-     "c0863ca18f841940"
+     "4fb062d70082dcba"
     ],
-    "checked": true
+    "prob": true
    },
    "lead": {
     "v": 1,
