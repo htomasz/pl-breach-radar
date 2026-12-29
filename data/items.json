@@ -1,5 +1,86 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Niedawny wyciek danych zrobił swoje. Polacy ruszyli zastrzegać numery PESEL",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZEs4UTBhNkE4aFRrWnFFdnJTNWVCeTRJMkZfVkR2VkQ0dHB4OHdiRE1pNnJnQm4xbU85ZnEyRnBYeGduWElrMjhRQlpFX2VPSi1ZZzd1VDN3am9YcTFxVzBsZUdFNGpsUElCNUd1R3RQVlhqX183OUVoSUZmUXpvUEdSOHBCMWJ2U2FmSjdlMkRpOE9Yek95Y0RhYXlBQkZPakM5Zkl3VnA3Zm1VUUNlWXRB?oc=5",
+  "published": "2026-12-29T08:47:33+00:00",
+  "summary": "via TECHNOSenior",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "58afe901355e9989"
+    ],
+    "checked": true,
+    "unsure": true
+   }
+  },
+  "id": "58afe901355e9989",
+  "first_seen": "2026-12-29T09:08:35+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Jak płacić, gdy aplikacja nie działa? Wyciek danych w maltańskim Bank of Valletta",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOY0VxZlcwMDRGdGRTRFlHM1czc0xnUFdUOHNDcVdBNHVtWWxlRHAxOXZUZFowRVVLRWlNZDl2MU5QanRrM3F0bFRxTkhQaDFDc3Ntb1F6blBVcVhZTUV3SEpoOWVOUjlxaURKanZPeFFDSWdYbldCc0ppR3o0RVdNSG5keWNJT3lqQ3AxTnAwYnM3dWZjLVotWTZrNTBlcWs3aWR4d2J6Z1E?oc=5",
+  "published": "2026-12-29T08:21:56+00:00",
+  "summary": "via Franknews.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Bank of Valletta",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "0236e9d0a64de598"
+    ]
+   }
+  },
+  "id": "0236e9d0a64de598",
+  "first_seen": "2026-12-29T09:08:35+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na polski instytut. Hakerzy mieli dostęp do danych o wynagrodzeniach",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPY08zWmptTWNDakdWQ29wRTItSEo0S2FPeUFwdjBaMEI4cXNwS0d1MkZZbU1lUmZrcHdjckFZbEZlMXdVeXZPQ0Yzd3ZyQ3dSSWVEVlNMWkowRmlQYkZuZzRWVlRzQjhoNG5oVHRVVWxCUzZGX0Y0UURyd2NLUVdveHlNY2xESW1oQl9uZ01lU1VEaWxDMmxzTHI4N3B4TmNUVUg4ZEdXcndpZ3hmS3R5bzZIMzNHMWNINHYwM3JrTlY5X29aQWgzMw?oc=5",
+  "published": "2026-12-29T07:51:00+00:00",
+  "summary": "via Portal Samorządowy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "05eea1c2de977ac2"
+    ],
+    "checked": true
+   }
+  },
+  "id": "05eea1c2de977ac2",
+  "first_seen": "2026-12-29T09:08:35+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Cyberataki na chińskie firmy płatnicze. Hakerzy wykorzystali AI",

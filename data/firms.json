@@ -88,6 +88,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "bank of vallett": {
+   "name": "Bank of Valletta",
+   "sector": "finanse",
+   "region": "swiat",
+   "v": 3
+  },
   "bank portugalii": {
    "name": "bank Portugalii",
    "sector": "finanse",
