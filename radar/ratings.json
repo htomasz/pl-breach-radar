@@ -1,4 +1,9 @@
-{ 
+{
+ "cc255adfc6262581": {"typ": "dalej", "sprawy": ["b7653004c98e91f1"], "firma": "Urząd Miasta Krakowa", "tytul": "Drugie co do wielkości miasto w Polsce przestaje działać po cyberataku na ratusz"},
+ "c1fc4ec3bb062a93": {"typ": "nie", "tytul": "Wyciek danych przyspieszył zastrzeganie numerów Pesel"},
+ "58afe901355e9989": {"typ": "nie", "tytul": "Niedawny wyciek danych zrobił swoje. Polacy ruszyli zastrzegać numery PESEL"},
+ "3f8f91c63b93e27b": {"typ": "dalej", "sprawy": ["0f7fcabac9e75b73"], "tytul": "Cyberataki na chińskie firmy płatnicze. Hakerzy wykorzystali AI"},
+ "0f7fcabac9e75b73": {"typ": "atak", "sprawy": ["0f7fcabac9e75b73"], "nazwa": "Chińskie firmy płatnicze", "tytul": "Hakerzy uderzyli w sektor finansowy. Ponad 50 firm na celowniku"},
  "b4239471535c45c6": {"typ": "dalej", "sprawy": ["987f34b45a1a3a0c"], "firma": "Schronisko PTTK Murowaniec", "tytul": "Schronisko Murowaniec: mogło dojść do wycieku danych osobowych jego gości. Załoga schroniska apeluje"},
  "987f34b45a1a3a0c": {"typ": "wyciek", "sprawy": ["987f34b45a1a3a0c"], "firma": "Schronisko PTTK Murowaniec", "tytul": "Wyciek danych ze Schroniska Murowaniec. Podejrzane wiadomości na WhatsApp"},
  "d2e1a397d2f076fb": {"typ": "dalej", "sprawy": ["cb3166a98eb284e1"], "firma": "Nexi", "tytul": "Potężny wyciek danych finansowych. Dane setek tysięcy kart płatniczych trafiły do sieci!"},
