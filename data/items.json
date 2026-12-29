@@ -1,5 +1,36 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Cyberataki sparaliżowały systemy Wyoming. Gubernator mobilizuje Gwardię Narodową",
+  "url": "https://www.rmf24.pl/fakty/swiat/news-cyberataki-sparalizowaly-systemy-wyoming-gubernator-mobilizu,nIdn,1032169",
+  "published": "2026-12-29T19:06:00+00:00",
+  "summary": "Cyberataki sparaliżowały systemy Wyoming. Gubernator mobilizuje Gwardię Narodową",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "c0863ca18f841940"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "c0863ca18f841940",
+  "first_seen": "2026-12-29T19:11:55+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Fala cyberataków na amerykańskie urzędy. Wyoming ogłasza stan wyjątkowy",
@@ -1276,6 +1307,70 @@
   },
   "id": "aa4b19d98cd2e6c4",
   "first_seen": "2026-12-29T04:08:15+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-161211 — Validator Nu.Validator: Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-161211",
+   "ransomware_use": false,
+   "vendor": "Validator"
+  },
+  "id": "143d119f83394805",
+  "first_seen": "2026-12-29T19:11:47+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-52728 — pluginsGLPI GenericObject: pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-52728",
+   "ransomware_use": false,
+   "vendor": "pluginsGLPI"
+  },
+  "id": "c04dea6c3f9cdbb6",
+  "first_seen": "2026-12-29T19:11:47+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2020-15175 — GLPI Project / Teclib GLPI: Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files incl…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2020-15175",
+   "ransomware_use": false,
+   "vendor": "GLPI Project / Teclib"
+  },
+  "id": "958ed86e79085d8e",
+  "first_seen": "2026-12-29T19:11:47+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-149358 — CAREL boss Supervisors: CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+  "published": "2026-12-29T00:00:00+00:00",
+  "summary": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-149358",
+   "ransomware_use": false,
+   "vendor": "CAREL"
+  },
+  "id": "0b1415a131112312",
+  "first_seen": "2026-12-29T19:11:47+00:00"
  },
  {
   "source": "rmf24",
