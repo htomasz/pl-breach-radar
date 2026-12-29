@@ -1,5 +1,35 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
+  "url": "https://spidersweb.pl/2026/12/ukradl-kod-gemini-4-google.html",
+  "published": "2026-12-29T17:16:00+00:00",
+  "summary": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "55204445678ff187",
+  "first_seen": "2026-12-29T17:33:59+00:00"
+ },
+ {
   "source": "android-com-pl",
   "source_name": "Android.com.pl",
   "title": "Cyberatak na Google. Haker wykradł kod dwóch modeli Gemini 4",
