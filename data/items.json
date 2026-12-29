@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w Mistral AI. Firma wzywa użytkowników do zmiany haseł",
+  "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWnk1V05CSHdFc2ZCOWFDSlhWVTlScGVaM1hFMUZmN3hnMWg3aFR5ZlNoYWRCeWdQOW16a0pZR20yOXhfYW5XS1hhQjdQQlkwdEYzYVphN0M1U3J4Y084RjFjN0JHeEVkLUtDOWpIcWs0UEFCMFd3MXlCS2JmQXl4VnpibjZJSGNNcXVManB5Mk5UNFZR?oc=5",
+  "published": "2026-12-29T11:06:12+00:00",
+  "summary": "via itreseller.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Mistral AI",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b75ee7c37844613e"
+    ]
+   }
+  },
+  "id": "a5284a71c3c5da34",
+  "first_seen": "2026-12-29T11:16:08+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Po cyberataku Urząd Miasta Krakowa ostrzega przed fałszywymi SMS-ami",
@@ -221,18 +247,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "dalej",
-    "cat": "incydent",
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
+    "attack": "inne",
     "data": [],
-    "by": "ai",
-    "cases": [
-     "58afe901355e9989"
-    ],
-    "checked": true,
-    "unsure": true
+    "by": "reczna"
    }
   },
   "id": "58afe901355e9989",
@@ -302,17 +323,16 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "atak",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
     "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "3f8f91c63b93e27b"
-    ],
-    "checked": true
+     "0f7fcabac9e75b73"
+    ]
    },
    "lead": {
     "v": 1,
@@ -333,18 +353,13 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
-    "cat": "incydent",
+    "typ": "nie",
+    "cat": "inne",
     "firm": null,
     "date": null,
-    "attack": "wyciek",
+    "attack": "inne",
     "data": [],
-    "by": "ai",
-    "cases": [
-     "c1fc4ec3bb062a93"
-    ],
-    "checked": true,
-    "unsure": true
+    "by": "reczna"
    }
   },
   "id": "c1fc4ec3bb062a93",
@@ -512,15 +527,14 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Urząd Miasta Krakowa",
     "date": null,
-    "attack": "inne",
+    "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "cc255adfc6262581"
-    ],
-    "checked": true
+     "b7653004c98e91f1"
+    ]
    }
   },
   "id": "cc255adfc6262581",
@@ -3454,11 +3468,11 @@
     "date": null,
     "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "0f7fcabac9e75b73"
     ],
-    "checked": true
+    "name": "Chińskie firmy płatnicze"
    },
    "lead": {
     "v": 1,
