@@ -1,4 +1,9 @@
 {
+ "7b14c6054dfd9b18": {"typ": "dalej", "sprawy": ["a770d49d0b59b3d2"], "firma": "Instytut Łączności", "tytul": "Doniesienia o kolejnym cyberataku. Wyciek danych objął także informacje o wynagrodzeniach"},
+ "05eea1c2de977ac2": {"typ": "dalej", "sprawy": ["a770d49d0b59b3d2"], "firma": "Instytut Łączności", "tytul": "Cyberatak na polski instytut. Hakerzy mieli dostęp do danych o wynagrodzeniach"},
+ "a47369318a5139e4": {"typ": "dalej", "sprawy": ["a770d49d0b59b3d2"], "pewne": false, "tytul": "Państwowy instytut poinformował o ataku hakerów. Możliwy wyciek danych"},
+ "a770d49d0b59b3d2": {"typ": "wyciek", "sprawy": ["a770d49d0b59b3d2"], "firma": "Instytut Łączności", "tytul": "Wrażliwe dane pracowników, kontrahentów i dostawców Instytutu Łączności mogły trafić w ręce hakerów"},
+ "a47369318a5139e4": {"typ": "dalej", "sprawy": ["a770d49d0b59b3d2"], "firma": "Instytut Łączności", "tytul": "Państwowy instytut poinformował o ataku hakerów. Możliwy wyciek danych"},
  "cc255adfc6262581": {"typ": "dalej", "sprawy": ["b7653004c98e91f1"], "firma": "Urząd Miasta Krakowa", "tytul": "Drugie co do wielkości miasto w Polsce przestaje działać po cyberataku na ratusz"},
  "c1fc4ec3bb062a93": {"typ": "nie", "tytul": "Wyciek danych przyspieszył zastrzeganie numerów Pesel"},
  "58afe901355e9989": {"typ": "nie", "tytul": "Niedawny wyciek danych zrobił swoje. Polacy ruszyli zastrzegać numery PESEL"},
