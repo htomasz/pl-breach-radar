@@ -2,6 +2,38 @@
  {
   "source": "cisa-kev",
   "source_name": "CISA KEV",
+  "title": "CVE-2026-142119 — ONLYOFFICE Workspace: ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+  "published": "2026-12-15T00:00:00+00:00",
+  "summary": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-142119",
+   "ransomware_use": false,
+   "vendor": "ONLYOFFICE"
+  },
+  "id": "f5158196084b6aae",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
+  "title": "CVE-2026-123903 — Broadcom VMware vCenter Server: Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+  "published": "2026-12-15T00:00:00+00:00",
+  "summary": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowi…",
+  "kind": "kev",
+  "extra": {
+   "cve": "CVE-2026-123903",
+   "ransomware_use": false,
+   "vendor": "Broadcom"
+  },
+  "id": "135baa98ecafc6b5",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "cisa-kev",
+  "source_name": "CISA KEV",
   "title": "CVE-2026-140097 — Vite Vite: Vite Improper Encoding or Escaping of Output Vulnerability",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
   "published": "2026-12-11T00:00:00+00:00",
