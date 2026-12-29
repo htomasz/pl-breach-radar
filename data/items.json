@@ -21266,39 +21266,5 @@
   },
   "id": "da4bc89a4c798a90",
   "first_seen": "2026-12-18T20:42:06+00:00"
- },
- {
-  "source": "hibp",
-  "source_name": "Have I Been Pwned",
-  "title": "Decathlon — 137 535 kont",
-  "url": "https://haveibeenpwned.com/Breach/Decathlon",
-  "published": "2026-11-29T23:50:14+00:00",
-  "summary": "Domena: decathlon.fr · Wyciek z: 2026-11-22 · Email addresses, Names, Phone numbers, Physical addresses, Purchases",
-  "kind": "news",
-  "extra": {
-   "domain": "decathlon.fr",
-   "pwn_count": 137535,
-   "ai": {
-    "v": 5,
-    "typ": "wyciek",
-    "cat": "incydent",
-    "firm": "Decathlon",
-    "date": "2026-11-22",
-    "attack": "wyciek",
-    "data": [
-     "adres",
-     "telefon",
-     "email",
-     "nazwisko",
-     "zakupy"
-    ],
-    "by": "reczna",
-    "cases": [
-     "241dcbe4c5c69ea7"
-    ]
-   }
-  },
-  "id": "241dcbe4c5c69ea7",
-  "first_seen": "2026-12-18T19:59:57+00:00"
  }
 ]

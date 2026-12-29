@@ -1,5 +1,34 @@
 [
  {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSHNzbzk2SGRraXJhME1fc2dpQnd6T3d4ajQ1OVhNNWhFZFZPWWdkT0ZSZ2thUTZuNHZnbWVZV2VtbUlKeVZNRS1XUklKMDZfY1owMGpvVDNEaXE3bXBrNzBzN1FZM2lEaklTeWJSeVFqUjhoWmhpUzRQUXlDQ0tWRGpEbUdMVGF0VkpPZ0M0dXRPcy1Qel9YSGtHazJhNXdPbFZveW1tRXNzZw?oc=5",
+  "published": "2026-12-29T23:27:54+00:00",
+  "summary": "via GP24",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kurierzy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "DOPLATA",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "4ddda790c87f4ce2"
+   }
+  },
+  "id": "319a93f47a817c76",
+  "first_seen": "2026-12-29T23:52:54+00:00"
+ },
+ {
   "source": "ithardware",
   "source_name": "ITHardware",
   "title": "AmcaStealer omija zabezpieczenia Google Chrome. Nowe złośliwe oprogramowanie kradnie hasła",
