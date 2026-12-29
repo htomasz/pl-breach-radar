@@ -316,3 +316,11 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 .sc dt{color:var(--dim);font-size:13.5px}.sc dd{color:var(--fg)}.sc .w{color:var(--red);font-weight:600}
 @media(max-width:640px){.scam>summary{grid-template-columns:1fr}.sc{grid-template-columns:1fr;gap:1px;padding:10px 14px}.sc dd{margin-bottom:8px}}
 #about:focus{outline:none}
+.narrow{display:none}
+@media(max-width:640px){   /* telefon: krótsza góra; „są nowe wpisy” z przyciskiem zostaje */
+ .tbar:has(.tnav)>i,.wide,.next:not(:has(button)){display:none}.narrow{display:inline}
+}
+/* zanim ruszy app.js, zagranica jest już schowana, żeby lista potem nie skakała; bez skryptów widać wszystko */
+@media(scripting:enabled){
+ body:not(.on) #feed article[data-region]:not([data-region=pl]),body:not(.on) #feed .grp:not(:has(article[data-region=pl],article:not([data-region]))){display:none}
+}

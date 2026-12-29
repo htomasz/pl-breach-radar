@@ -572,11 +572,14 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         """Tyle, ile wierszy widać pod dniem; wcześniejsze sprawy mają własną liczbę."""
         return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy" if rest else "tylko bez nazwy firmy lub niepewne"
 
+    # najnowszy dzień z czymś do pokazania jest otwarty od razu; gdyby otwierał go dopiero app.js, strona by skakała
+    first_day = next((d for d in days if any(seen_rows[d, part] for part in range(3))), "")
+
     def day_box(d: str, full: bool = True) -> str:
         """full=False: sam nagłówek dnia. Wpisy tego dnia są w starsze.html i dochodzą, zanim ktoś ich potrzebuje."""
         top, rest, unk = days[d]
         n = [seen_rows[d, part] for part in range(3)]
-        attrs = "" if full else " data-lazy" + ("" if any(n) else " hidden")      # sama zagranica: dzień schowany, jak w app.js
+        attrs = (" open" if d == first_day else "") if full else " data-lazy" + ("" if any(n) else " hidden")      # sama zagranica: dzień schowany, jak w app.js
         body = f'{"".join(top)}{later(rest)}{nameless(unk)}' if full else '<p class="dim"><a href="starsze.html">Zobacz starsze dni</a></p>'
         return (f'<details class="dayg"{attrs}><summary class="day nav"><span class="dchev">▶</span>{day_head(d)}'
                 f'<span class="dcnt">{day_cases(n[0], n[1])}</span></summary><div class="dbody">{body}</div></details>')
@@ -648,13 +651,13 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <div class="tbar"><i></i><i></i><i></i><nav class="tnav" aria-label="Na skróty"><a href="#feed" id="leaks">Wycieki</a><a href="oszustwa.html" id="scams">Trwające oszustwa</a><a href="co-zrobic.html">Co zrobić, jak żyć, gdy wyciekło?</a><a href="firmy.html">Wszystkie firmy</a><a class="tip" href="zglos.html" title="Wiesz o wycieku danych? Zgłoś go">Bądź 60: zgłoś, co masz</a></nav></div>
 <div class="thead">
 <div class="hl"><h1>PL<span class="us"> </span>Breach<span class="us"> </span>Radar <small>wycieki danych i cyberataki w Polsce</small></h1><span class="live" id="live">aktualizacja: {generated}</span><span class="next" id="next" hidden></span></div>
-<p class="sub">PL Breach Radar zbiera to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić. <a href="#about">Skąd to wiemy?</a></p>
+<p class="sub"><span class="wide">PL Breach Radar zbiera to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić.</span><span class="narrow">Wybiera automat, może się mylić.</span> <a href="#about">Skąd to wiemy?</a></p>
 </div>
 </section>
 {start_section(companies, now, sev_cfg, regions)}
 <section id="feed"><h2 class="fh2">Co się działo dzień po dniu</h2>
-<p id="seen" class="seen" hidden></p>
-<p id="scope" class="seen" hidden></p>
+<p id="seen" class="seen">&nbsp;</p>
+<p id="scope" class="seen"{"" if n_world else " hidden"}>&nbsp;</p>
 <details class="panel" id="p-find"><summary><span class="dchev">▶</span>Szukaj i wybieraj wpisy</summary><div class="pbody">
 <div class="bar">
 <div class="inp"><label for="q">Szukaj</label><input id="q" type="search" placeholder="np. Tauron, szpital, PESEL" autocomplete="off" spellcheck="false"></div>

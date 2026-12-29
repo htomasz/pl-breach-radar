@@ -97,8 +97,9 @@
 
   // Domyślnie tylko sprawy, które mogą dotyczyć ludzi w Polsce. Kto szuka, wybiera źródło albo dzień, widzi wszystko.
   const inScope = (a) => world || !a.dataset.region || a.dataset.region === "pl" || !!(st.q || st.src || st.day);
-  const single = (list) => list.filter((a) => !a.hasAttribute("data-dup")).length;   // artykuł o dwóch firmach liczymy raz
-  const freshCount = () => single($$("#feed article.is-new").filter(inScope));
+  // sprawy (wiersze listy) z czymś nowym: pięć nowych artykułów o jednej firmie to jedna sprawa
+  const rowsOf = (list) => new Set(list.map((a) => a.closest("details.grp") || a)).size;
+  const freshCount = () => rowsOf($$("#feed article.is-new").filter(inScope));
 
   /* ── starsze dni ──────────────────────────────────────
      W index.html są trzy najnowsze dni, a ze starszych same nagłówki. Ich wpisy dochodzą z starsze.html (nasza strona,
@@ -248,7 +249,7 @@
     const what = `${n} ${plural(n)} z zagranicy`;
     p.append(world ? `Widać wszystko, także ${what}. ` : `Pokazujemy sprawy ważne dla Polski. Ukryte: ${what}. `);
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn"; btn.id = "world";
-    btn.textContent = world ? "tylko Polska" : "pokaż wszystko";
+    btn.textContent = world ? "tylko Polska" : "pokaż też zagranicę";
     btn.onclick = () => { setWorld(!world); $("#world")?.focus(); };
     p.append(btn);
   }
@@ -266,7 +267,7 @@
     b.prepend(v); a.append(b);
   }
   const leaks = $("#leaks"), scams = $("#scams");
-  const leakCount = () => single($$("#feed article.is-new").filter((a) => world || !a.dataset.region || a.dataset.region === "pl"));
+  const leakCount = () => rowsOf($$("#feed article.is-new").filter((a) => world || !a.dataset.region || a.dataset.region === "pl"));
   const newScams = (Array.isArray(R.scams) ? R.scams : []).filter((s) => Array.isArray(s) && isFresh(s[0], s[1])).length;
   badge(scams, newScams);
   // podstrona nie ma własnej pamięci: dostaje w adresie, od kiedy zaznaczać nowe
@@ -286,7 +287,7 @@
     const n = freshCount();
     if (!n) { p.textContent = `Od Twojej poprzedniej wizyty (${ago}) nie doszło nic nowego.`; return; }
     p.append(`Od Twojej poprzedniej wizyty (${ago}): `);
-    const b = document.createElement("b"); b.textContent = `${n} ${nowe(n)}`; p.append(b, ". ");
+    const b = document.createElement("b"); b.textContent = `${n} ${n === 1 ? "nowa" : cases(n) === "sprawy" ? "nowe" : "nowych"} ${cases(n)}`; p.append(b, ". ");
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "seenbtn";
     btn.textContent = st.fresh ? "pokaż wszystko" : "pokaż tylko nowe";
     btn.onclick = () => { st.fresh = !st.fresh; apply(); };
@@ -728,6 +729,7 @@
   /* ── start ───────────────────────────────────────────── */
   const target = spot(location.hash);
   readHash();
-  apply();       // też bez filtrów: chowa zagranicę, rozwija najnowszy dzień
+  apply();       // też bez filtrów: chowa zagranicę, rozwija dni z nowymi
+  document.body.classList.add("on");      // od teraz o tym, co widać, decyduje skrypt, a nie app.css
   if (target) goTo(target, true);      // adres z #p-ai albo #about
 })();

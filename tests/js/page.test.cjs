@@ -84,7 +84,7 @@ test("znacznik nowych: pierwsze wejście nic, stare wejście oznacza świeże wp
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
   assert.equal(w.document.querySelectorAll(".is-new").length, 6);   // bez wpisu sprzed 200 h
-  assert.match($("#seen").textContent, /5 nowych wpisów/);           // ukryte (zagranica) się nie liczą
+  assert.match($("#seen").textContent, /4 nowe sprawy/);             // dwa artykuły o Orlenie to jedna; zagranica się nie liczy
 });
 
 test("domyślnie tylko Polska; przycisk pokazuje resztę i strona to pamięta", () => {
@@ -242,8 +242,8 @@ test("przyciski na górze: liczba nowych w rogu, bez liczby przy pierwszym wejś
   w.close();
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
-  assert.deepEqual(nums(), ["5", "2"]);                               // „Wycieki” tyle, co linia nad listą
-  assert.match($("#leaks").textContent, /^Wycieki nowe: 5$/);
+  assert.deepEqual(nums(), ["4", "2"]);                               // „Wycieki” tyle, co linia nad listą
+  assert.match($("#leaks").textContent, /^Wycieki nowe: 4$/);
   assert.equal($("#scams").getAttribute("href"), `oszustwa.html#od=${hourAgo}`);
   assert.deepEqual(injected(w), []);
   const seen = JSON.parse(w.localStorage.getItem("radar.seenGen"));
@@ -256,11 +256,12 @@ test("przyciski na górze: liczba nowych w rogu, bez liczby przy pierwszym wejś
 test("„Wycieki”: z nowymi pokazuje tylko nowe i czyści inne filtry, bez nowych tylko przewija", () => {
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ hash: "#q=orlen", storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
-  assert.deepEqual(nums(), ["5", "2"]);                               // szukanie nie zmienia liczby
+  assert.deepEqual(nums(), ["4", "2"]);                               // szukanie nie zmienia liczby
   $("#leaks").click();
   assert.equal($("#q").value, "");
   assert.equal(visible().length, 5);
   assert.ok(visible().every((a) => a.classList.contains("is-new")));
+  assert.equal(new Set(visible().map((a) => a.closest("details.grp") || a)).size, 4);      // tyle wierszy, ile na przycisku
   assert.equal(w.location.hash, "#new=1");
   w.close();
   page({ hash: "#q=orlen" });
@@ -275,4 +276,15 @@ test("podstrona oszustw: zaznacza nowe tylko z poprawnego adresu, po F5 gaśnie"
   assert.equal(w.location.hash, "");
   assert.deepEqual(injected(w), []);
   for (const hash of ["", "#od=0", "#od=1e9", `#od=${encodeURIComponent(EVIL)}`]) { w.close(); assert.equal(scams(hash), 0, hash); }
+});
+
+test("najnowszy dzień jest otwarty już w HTML, a skrypt niczego przy nim nie zmienia", () => {
+  const { JSDOM } = require("jsdom");
+  const raw = new JSDOM(fs.readFileSync(`${dir}/index.html`, "utf8")).window.document;
+  const open = (d) => [...d.querySelectorAll("#feed details.dayg")].map((x) => x.open);
+  assert.equal(open(raw)[0], true);
+  for (const id of ["seen", "scope"]) assert.equal(raw.getElementById(id).hidden, false, id);     // miejsce na obie linie
+  page();
+  assert.deepEqual(open(w.document), open(raw));
+  assert.equal($("#world").textContent, "pokaż też zagranicę");
 });

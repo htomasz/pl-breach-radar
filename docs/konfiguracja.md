@@ -35,7 +35,7 @@ severity:                       # puste = domyślne reguły z radar/severity.py
   critical_entities: [orlen, tauron, zus, nfz, szpital, bank, ...]
   sensitive_data: [pesel, dowod, paszport, medyczn, cvv, ...]
 
-firm_region: {Rolex: polska}    # polska = widać od razu, zagranica = pod „pokaż wszystko”
+firm_region: {Rolex: polska}    # polska = widać od razu, zagranica = pod „pokaż też zagranicę”
 
 articles:                       # rodzaje danych z początku artykułu (docs/klasyfikacja-ai.md)
   enabled: true
