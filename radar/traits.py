@@ -55,12 +55,12 @@ _FOOTER = re.compile(r"\b(The post\b.*?\bappeared first on|Artykuł\b.{0,200}?\b
 
 # Rodzaj ofiary. Wpis o szpitalu nie jest o urzędzie, nawet gdy zgadza się miasto i liczba.
 _KINDS = {k: re.compile(rf"\b({rx})", re.I) for k, rx in {
-    "urząd miasta": r"magistra(t|c)|ratusz|urz[ąę]d\w* (miasta|miejsk)", "szpital": r"szpital|klinik|przychodni|laborator|pogotowi",
+    "urząd miasta": r"magistra(t|c)|ratusz|urz[ąę]d\w* (miasta|miejsk)", "szpital": r"szpital|klini[kc]|przychodni|laborator|pogotowi",
     "uczelnia": r"uczelni|uniwersyte|politechni|akademi[iaą]\b", "szkoła": r"szko[łl]|przedszkol|liceum", "bank": r"bank(?!omat|not)",
     "sąd": r"s[ąa]d(zie|u|y|owi|em)?\b|prokuratur", "policja": r"policj|komend[aąyę]", "lotnisko": r"lotnisk|lotnicz",
     "sklep": r"sklep|drogeri|perfumeri|supermarket", "ubezpieczyciel": r"ubezpiecz", "restauracja": r"restaurac",
     "wodociągi": r"wodoci[ąa]g", "przewoźnik": r"przewo[źz]nik|kolej(e|owy|owa)\b|\bMPK\b", "kurier": r"kurier", "hotel": r"hotel",
-    "instytut": r"instytut\w*(?! badawcz)", "schronisko": r"schronisk", "teatr": r"teatr", "biblioteka": r"bibliote[kc]",
+    "instytut": r"instytut\w*(?! badawcz)|instytucie\b(?! badawcz)", "schronisko": r"schronisk", "teatr": r"teatr", "biblioteka": r"bibliote[kc]",
     "energetyka": r"energety|elektrown|rafineri", "starostwo": r"starostw|powiatow", "ministerstwo": r"ministerstw|resort", "muzeum": r"muze",
     "parafia": r"e?parafi|ksi[ęe]ż(a|y|om|mi)?\b|ksi[ąa]dz|duchown|wiern(i|ych|ym|ymi)\b|diecezj|proboszcz"}.items()}
 

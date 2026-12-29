@@ -8,6 +8,7 @@ from test_judge import _check
 from radar import ai, form, judge, leak, prompt
 from radar.cases import Cases, another_event
 from radar.gemini import GeminiError
+from radar.traits import kinds
 
 KRAKOW = _i("Incydent cyberbezpieczeństwa w Urzędzie Miasta Krakowa", 2, typ="atak", firm="Urząd Miasta Krakowa")
 NETTO = [_i("Atak hakerski na Netto w Danii", 3, typ="wyciek", firm="Netto"),
@@ -286,3 +287,24 @@ def test_name_seen_in_a_link_still_leads_to_its_case():
     hn = _hn("Nieautoryzowana eksfiltracja ze środowiska testowego", "https://blog.google/x", days=0.2, typ="atak")
     ai.rejoin([root, second, hn, *noise], [])
     assert second.extra["ai"]["cases"] == hn.extra["ai"]["cases"] == [root.id]
+
+
+# ── „w instytucie”: rodzaj ofiary w miejscowniku (29.12.2026) ──
+
+@pytest.mark.parametrize("text,kind", [
+    ("w państwowym instytucie", "instytut"), ("w klinice", "szpital"), ("w teatrze", "teatr"), ("w bibliotece", "biblioteka"),
+    ("w sądzie", "sąd"), ("w starostwie", "starostwo"), ("w szkole", "szkoła"), ("w instytucjach państwowych", None)])
+def test_kind_of_victim_is_known_in_the_locative(text, kind):
+    assert set(kinds(text)) == ({kind} if kind else set())
+
+
+@pytest.mark.parametrize("title,joins", [
+    ("Poważny incydent w państwowym instytucie. Mogły wyciec poufne dane", True),
+    ("Kolejny incydent w państwowym instytucie. Mogły wyciec poufne dane", False),
+    ("Poważny incydent w klinice. Mogły wyciec poufne dane", False)])
+def test_institute_in_the_locative_joins_its_case(title, joins):
+    root = _i("Wyciekły dane pracowników Instytutu Łączności. Państwowy instytut ostrzega", 1, typ="wyciek", firm="Instytut Łączności")
+    saved = _i(title, typ="wyciek")
+    words = _i("To był poważny problem, mogły ucierpieć firmy", 1, typ="nie")       # radar zna te słowa z innych wpisów
+    moved = ai.rejoin([root, words, saved], [])
+    assert (saved in moved and saved.extra["ai"]["cases"] == [root.id] and saved.extra["ai"]["prob"]) is joins
