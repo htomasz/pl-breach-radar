@@ -220,3 +220,29 @@ def test_checked_or_partly_unknown_case_stays_separate(change):
     root, saved = _i("Cyberatak na Medorę", 5, typ="atak", firm="Medora"), _i("Medora i Kolmex po ataku", typ="atak", firm="Medora")
     saved.extra["ai"].update(change)
     assert ai.rejoin([root, saved], []) == []
+
+
+# ── ostrożność, oszuści i ataki „na sektor” (29.12.2026) ──
+
+@pytest.mark.parametrize("title,summary,noise", [
+    ("Fala cyberataków w Europie. Pierwsze banki wyłączają aplikacje i strony internetowe. „To środek zapobiegawczy”",
+     "Banki w Holandii i Belgii zablokowały klientom dostęp do kont, by uniemożliwić dostanie się do nich cyberzłodziejom.", True),
+    ("Mieli dane klientów banku. W Kijowie rozbito gang polujący na oszczędności Polaków",
+     "Znali dane klientów polskiego banku. Z biur w Kijowie wyłudzali pieniądze od Polaków.", True),
+    ("Szpital prewencyjnie wyłączył systemy po cyberataku", "", False),
+    ("Bank zapobiegawczo wyłączył aplikację", "Wykryto incydent bezpieczeństwa.", False),
+    ("Bank wyłączył aplikację prewencyjnie", "Doszło do wycieku danych klientów.", False),
+    ("Rozbito gang oszustów. Wykradli dane 100 tys. klientów banku", "", False),
+    ("Zatrzymano grupę hakerów", "Wyłudzali pieniądze po włamaniu do sklepów.", False)])
+def test_precaution_and_swindlers_are_not_a_breach(title, summary, noise):
+    assert ai._noise(_i(title, summary=summary)) is noise
+
+
+@pytest.mark.parametrize("title,stays", [
+    ("Cyberataki na sektor finansowy. Nowa Zelandia zaleca posiadanie gotówki", False),
+    ("Cyberataki na sektor finansowy. Wyciekły dane klientów banku", True), ("Kolejny cyberatak na sektor finansowy", True),
+    ("Cyberataki na koncerny", True)])
+def test_attacks_on_a_whole_sector_do_not_undo_a_no(title, stays):
+    it = _i(title)
+    it.extra["ai"] = ai._verdict("nie", "inne", [], None, [], "ai")
+    assert ai.hidden(it, ai.Hide(("poradnik", "reklama", "inne"))) is not stays

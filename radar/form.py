@@ -38,7 +38,9 @@ Także kolejny artykuł o znanej sprawie: komunikat, śledztwo, okup, reakcja rz
 - KARA = głównym tematem jest kara, wyrok lub odszkodowanie za naruszenie ochrony danych.
 - NIE = brak konkretnego zdarzenia: ogólne porady, statystyki, prognozy, przepisy, reklama, luka w programie, inny temat. \
 Także: przegląd wielu wycieków, analiza przyczyn i kar, ogólny apel urzędu lub instytutu bezpieczeństwa, zmiany w urzędach, \
-skutki dawnych wycieków („Polacy masowo zastrzegają PESEL”) oraz „wyciek” i „atak” w innym znaczeniu (gaz, woda, żart). \
+skutki dawnych wycieków („Polacy masowo zastrzegają PESEL”) oraz „wyciek” i „atak” w innym znaczeniu (gaz, woda, żart), \
+wyłączenie usług na wszelki wypadek, gdy nikogo nie zaatakowano, i rozbicie gangu oszustów bez włamania i bez wycieku z nazwanej \
+lub opisanej firmy. \
 Wtedy nic więcej nie pisz. Gdy się wahasz, wybierz ZDARZENIE.
 
 kto: nazwa ofiary przepisana z T, O albo A, w mianowniku. Tytuł często ją pomija, więc przeczytaj całe A. Zwykle stoi po słowie \

@@ -66,7 +66,9 @@ NIE = nie ma takiego zdarzenia. Na przykład:
 - skutek dawnych wycieków bez nowego zdarzenia: ludzie masowo zastrzegają PESEL, wymieniają dokumenty, kupują ubezpieczenia,
 - ogólny apel lub ostrzeżenie urzędu, policji albo instytutu cyberbezpieczeństwa,
 - porada, opinia, reklama, przeciek o telefonie, grze lub filmie, wyciek kodu starego programu,
-- oszustwo wobec jednej osoby bez włamania i bez wycieku z firmy lub urzędu.
+- wyłączenie usług na wszelki wypadek (zapobiegawczo), gdy tekst nie mówi, że kogoś zaatakowano,
+- oszustwo bez włamania i bez wycieku z firmy lub urzędu, także rozbicie gangu, który dzwonił do ludzi. Sama wzmianka, że \
+oszuści mieli czyjeś dane, nie wystarcza.
 NIEWIEM = z tekstu nie da się tego ustalić. Nie zgaduj.
 
 # Pytanie 2 (tylko przy TAK): czy to to samo zdarzenie co jedna ze znanych spraw?

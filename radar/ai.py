@@ -748,10 +748,13 @@ _HAPPENED = re.compile(r"wyciekły dane|wykradziono|skradziono|zhakowano|\bkolej
 # „Liczba cyberataków na systemy AI wzrosła”: to statystyka, a nie atak na kogoś
 _COUNT = re.compile(r"\b(liczb\w+|wzrost\w*|przyrost\w*|statystyk\w*) (\w+ )?(cyber)?atak\w*( na\b)?", re.I)
 
+# „Cyberataki na sektor finansowy”: ataki w ogóle, bez ofiary. „Kolejny cyberatak na sektor…” dalej jest zdarzeniem
+_SECTOR = re.compile(r"(?<!\w)(cyber)?atak(i|ów|ami|ach|om) na (\w+ )?(sektor|branż|gospodark)\w*", re.I)
+
 
 def _happened(title: str) -> bool:
     """Czy tytuł mówi, że coś się stało. Resztę tytułu po statystyce sprawdzamy normalnie („… wzrosła. Wyciekły dane z X”)."""
-    return bool(_HAPPENED.search(_COUNT.sub(" ", title)))
+    return bool(_HAPPENED.search(_SECTOR.sub(" ", _COUNT.sub(" ", title))))
 
 
 # „Największe cyberataki w drugiej połowie roku. Wyciekły dane milionów osób”: przegląd wielu spraw
@@ -822,6 +825,16 @@ _BREACH = re.compile(r"wycie[kc]|wykrad|skrad|kradzie\w+ dan|atak|hake|haker|wł
 _SPILL = re.compile(r"\bwyciek\w* (\w+ )?(gazu|ropy|wody|paliwa|oleju|amoniaku|chloru|benzyny|metanu|ścieków|substancji|chemikaliów|spalin)\b", re.I)
 
 
+# „W Kijowie rozbito gang”, który wyłudzał pieniądze przez telefon: oszustwo, a nie włamanie ani wyciek
+_BUSTED = re.compile(r"\b(rozbi(to|li|ła|ł|ty|ta)|zatrzyma\w+|aresztowa\w+|w rękach policji)\b.{0,60}\b(gang|szajk|grup|oszust)"
+                     r"|\b(gang|szajk|grup|oszu[sś])\w*\b.{0,60}\b(rozbi(to|li|ła|ł|ty|ta)|zatrzyma\w+|aresztowa\w+|w rękach policji)\b", re.I)
+_SWINDLE = re.compile(r"\bwyłudz|\boszu[sśk]", re.I)
+# „banki wyłączają aplikacje zapobiegawczo”: ostrożność, dopóki tekst nie mówi, że komuś coś się stało
+_JUST_IN_CASE = re.compile(r"\b(zapobiegawcz|prewencyjn|profilaktyczn)\w*", re.I)
+_REAL = re.compile(r"\b(cyber)?atak(u|iem|owi)?\b|zaatak|wycie[kc]|wykrad|skrad|kradzie\w+ dan|hake|haker|włama|zhak|zhack|incyden|narusz|ofiar|ransom"
+                   r"|nieuprawnion|nieautoryzowan|dan(e|ych) (klientów )?mogły", re.I)
+
+
 def _noise(i: Item, victims: tuple = ()) -> bool:
     """Zastępczo, do czasu oceny AI: oczywiście nie na temat. Trafia do panelu „odfiltrowane”, a gdy AI wróci,
     decyduje jego ocena. Tytuł z nazwą znanej ofiary, karą albo faktem („wyciekły dane z…”) zostaje na liście."""
@@ -833,6 +846,9 @@ def _noise(i: Item, victims: tuple = ()) -> bool:
     if _GADGET.search(t) and _LEAKED.search(t) and not _PEOPLE.search(t):
         return True
     if _PESEL_GAP.search(t) and not _BREACH.search(f"{t} {_clip(i.summary)}") and not _names_victim(t, victims):
+        return True
+    whole = f"{t} {_clip(i.summary)}"
+    if (_JUST_IN_CASE.search(whole) or _BUSTED.search(whole) and _SWINDLE.search(whole)) and not _REAL.search(whole) and not _names_victim(t, victims):
         return True
     return bool(_STATISTICS.search(t)) and not (
         re.search(r"\bkar[ayęą]\b|\bukara", t, re.I) or _happened(t) or _names_victim(t, victims))
