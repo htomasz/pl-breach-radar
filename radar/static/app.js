@@ -301,6 +301,11 @@
     st[k] = st[k] === c.dataset[k] ? "" : c.dataset[k]; apply();
     if (c.classList.contains("sb")) toFeed();
   });
+  // zaznaczanie myszką tekstu nagłówka nie rozwija ani nie zwija wiersza; dwuklik zaznacza słowo i zostawia wiersz, jak był
+  document.addEventListener("click", (e) => {
+    const s = e.target.closest("summary"), sel = getSelection();
+    if (s && e.detail && e.detail !== 2 && sel && !sel.isCollapsed && (s.contains(sel.anchorNode) || s.contains(sel.focusNode))) e.preventDefault();
+  });
   /* linki do miejsc na tej stronie (#p-ai, #about): rozwijają zwinięty panel i do niego przewijają.
      Adres po # należy do filtrów, dlatego takie kliknięcie go nie zmienia i nie czyści filtrów. */
   const spot = (hash) => (/^#[a-z][a-z-]*$/.test(hash) && $(`a[href="${hash}"]`) ? document.getElementById(hash.slice(1)) : null);

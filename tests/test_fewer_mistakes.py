@@ -308,3 +308,28 @@ def test_institute_in_the_locative_joins_its_case(title, joins):
     words = _i("To był poważny problem, mogły ucierpieć firmy", 1, typ="nie")       # radar zna te słowa z innych wpisów
     moved = ai.rejoin([root, words, saved], [])
     assert (saved in moved and saved.extra["ai"]["cases"] == [root.id] and saved.extra["ai"]["prob"]) is joins
+
+
+# ── władze stanu USA (Wyoming, 29.12.2026) ──
+
+WYOMING = "W Wyoming wprowadzono stan wyjątkowy w związku z cyberatakami na stanowe agencje i serwery."
+
+
+@pytest.mark.parametrize("title,joins", [
+    ("Cyberataki sparaliżowały systemy Wyoming. Gubernator mobilizuje Gwardię Narodową", True),
+    ("Cyberataki sparaliżowały systemy Missouri. Gubernator mobilizuje Gwardię Narodową", False),
+    ("Cyberatak na szpital w Wyoming", False),
+    ("Kolejny cyberatak na Wyoming. Gubernator mobilizuje Gwardię Narodową", False)])
+def test_state_government_is_one_case(title, joins):
+    root = _i("Stan wyjątkowy i gwardia narodowa. Reakcja amerykańskiego gubernatora na cyberatak", 0.1, WYOMING, typ="atak")
+    saved = _i(title, 0.05, typ="dalej")
+    words = _i("Gubernator i systemy", 1, "to gubernator, cyberataki i systemy", typ="nie")
+    moved = ai.rejoin([root, saved, words], [])
+    assert (saved in moved and saved.extra["ai"]["cases"] == [root.id]) is joins
+    assert root.extra["ai"]["cases"] == [root.id]       # młodsza dołącza do starszej
+    assert Cases([root]).all[root.id].name == "Władze stanu Wyoming"
+
+
+def test_place_alone_is_not_a_heading():
+    root = _i("Hakerzy okradli bank w Hiszpanii", typ="atak")
+    assert Cases([root]).all[root.id].name == root.title

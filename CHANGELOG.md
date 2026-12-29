@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Nagłówek sprawy i wiersz na podstronie oszustw da się zaznaczyć myszką i skopiować. Zaznaczanie nie rozwija ani nie zwija wiersza, zwykłe kliknięcie działa jak dotąd.
+- Atak na władze stanu USA to jedna sprawa pod nazwą „Władze stanu Wyoming”, a nie osobne wiersze z uciętym tytułem. Radar zna nazwy stanów, więc Missouri nie trafi do sprawy Wyoming. Z dwóch spraw bez nazwy młodsza dołącza do starszej.
 - „Trwające oszustwa” po pierwszym przebiegu: pokazują się też fałszywe SMS-y po ataku na Kraków i fałszywi kontrolerzy fotowoltaiki (AI nie podała nazwy, więc radar bierze ją z tytułu), a „Oszuści podszywają się pod PZU” nie znika, gdy AI widziała sam tytuł. Zapisane ostrzeżenia AI oceni jeszcze raz.
 
 ## [1.1.0] – 2026-12-29

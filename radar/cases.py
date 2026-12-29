@@ -21,7 +21,7 @@ from .dedup import _from_google, _outlet
 from .group import DEFAULT_STOP, GENERIC, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
-from .traits import COUNTRIES, PRESS, RARE_KINDS, body, kinds, offices, phrases, place_words, places, same_victim
+from .traits import COUNTRIES, PRESS, RARE_KINDS, STATES, body, kinds, offices, phrases, place_words, places, same_victim
 
 ACTIVE = timedelta(days=14)         # tyle od ostatniego wpisu sprawa jest „bieżąca”: podpowiadana i dopasowywana regułą
 RARE = 8                            # słowo z najwyżej tylu spraw może wskazywać sprawę (_same_phrase)
@@ -308,9 +308,12 @@ class Case:
 
     @property
     def name(self) -> str:
-        """Nagłówek wątku: firma, nazwa nadana ręcznie albo skrócony tytuł."""
+        """Nagłówek wątku: firma, nazwa nadana ręcznie, władze stanu USA albo skrócony tytuł."""
         if n := self.firm or self.root.extra["ai"].get("name"):
             return n
+        # władze stanu zamiast uciętego tytułu; inne miejsca nie wystarczą, bo „Hiszpania” nie mówi, kto jest ofiarą
+        if len(state := offices(facts_of(self.root)) & STATES) == 1:
+            return f"Władze stanu {next(iter(state))}"
         t = self.root.title
         return t if len(t) <= NAME_LIMIT else t[:NAME_LIMIT].rsplit(" ", 1)[0] + "…"
 
@@ -730,7 +733,8 @@ class Cases:
 # miejsca, ludzie i skróty z tytułów, które nie są poszkodowaną firmą
 PLACES = ("Polska", "Polacy", "Polak", "Polskie", "Rosja", "Rosjanie", "Litwa", "Czechy", "Słowacja", "Europa", "Ukraina", "Gawkowski", "Tusk",
           "Siemoniak", "Balczun", "Fąfara", "Standerski", "Skarb", "RODO", "PESEL", "NIP", "CVV", "MAP", "BIP", "MRiT", "MSWiA", "KNF", "PAP",
-          "Biznes", "Internet", "Google", "Portugalia", "Niemcy", "Francja", "Hiszpania", "Włochy", "Szwajcaria", "Belgia", "Korea")
+          "Biznes", "Internet", "Google", "Portugalia", "Niemcy", "Francja", "Hiszpania", "Włochy", "Szwajcaria", "Belgia", "Korea",
+          "Gwardię", "Gwardii", "Gwardią", "Narodową", "Narodowej")     # Gwardia Narodowa pomaga ofierze
 
 # święta: „W Wigilię zaatakowali strony parafii” mówi kiedy, a nie kogo
 HOLIDAYS = ("Wigilia", "Wigilię", "Wigilii", "Boże", "Bożego", "Narodzenie", "Wielkanoc", "Sylwester", "Sylwestra")

@@ -681,6 +681,8 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
             found, told_so = mine, True
         else:
             told_so = False
+        if found and not case.forms and not found.forms and (found.first, found.key) > (case.first, key):
+            found = None        # obie bez nazwy: młodsza dołącza do starszej, a nie odwrotnie
         own_site = bool(found) and not case.forms and cases.same_site(root) is found
         if not found or any(cases.new_event(x, found) or another_event(x.title[:TEXT_LIMIT]) if told_so else
                             not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found], by_ai=own_site) for x in case.items):

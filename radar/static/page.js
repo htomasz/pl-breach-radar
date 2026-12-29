@@ -6,6 +6,12 @@
     if (["green", "amber", "blue"].includes(t)) document.documentElement.dataset.theme = t;
   } catch (e) { /* tryb prywatny */ }
 
+  // zaznaczanie myszką tekstu nagłówka nie rozwija ani nie zwija wiersza; dwuklik zaznacza słowo i zostawia wiersz, jak był
+  document.addEventListener("click", (e) => {
+    const s = e.target.closest("summary"), sel = getSelection();
+    if (s && e.detail && e.detail !== 2 && sel && !sel.isCollapsed && (s.contains(sel.anchorNode) || s.contains(sel.focusNode))) e.preventDefault();
+  });
+
   const btn = document.querySelector("#share"), msg = document.querySelector("#shared");
   if (!btn) return;
   const url = location.origin + location.pathname;

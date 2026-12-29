@@ -42,6 +42,12 @@ for _row in re.split(r"[|\n]", _PLACES):
         NAMES[_name.strip()] = (tuple(fold(_name).split()), tuple(a.strip() for a in _adjs.split(",")))
 
 COUNTRIES = frozenset(list(NAMES)[list(NAMES).index("Finlandia"):])
+# stany USA. Pominięte nazwy, które są też imieniem, miastem albo innym krajem (Karolina, Wirginia, Nowy Jork, Waszyngton, Georgia).
+STATES = frozenset({"Alabama", "Alaska", "Arizona", "Arkansas", "Kolorado", "Connecticut", "Delaware", "Floryda", "Hawaje", "Idaho",
+                    "Illinois", "Iowa", "Kalifornia", "Kansas", "Kentucky", "Luizjana", "Maryland", "Massachusetts", "Michigan", "Minnesota",
+                    "Missisipi", "Missouri", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "Nowy Meksyk", "Ohio", "Oklahoma", "Oregon",
+                    "Pensylwania", "Rhode Island", "Teksas", "Tennessee", "Utah", "Vermont", "Wisconsin", "Wyoming"})
+NAMES.update({s: (tuple(fold(s).split()), ()) for s in STATES})
 _NOT_PLACE = {"dan", "dane", "danych", "danymi", "danym"}         # „Dane klientów” na początku zdania to nie Dania
 
 _WORD = re.compile(r"\w+")
@@ -131,12 +137,15 @@ def place_words(text: str, only: set[str] | None = None) -> set[str]:
 # „Urząd sprawdza…” to urząd miasta, ale „Urząd Ochrony Danych”, „urząd skarbowy” czy „urząd gminy” już nie
 _OTHER_OFFICE = re.compile(r"ochron|skarbow|celn|prac[yi]|marszalk|wojewodz|gmin|powiat|patentow|komunikac|regulac|statystyczn|stanu|zamowien"
                            r"|lotnictw|transport|dozor|morsk|konkurenc|do$|ds$|spraw$")
+# władze stanu: „gubernator”, „stanowe agencje”, „władze Wyoming”
+_STATE_GOV = re.compile(r"\bgubernator|\bstanow\w+ (agencj|serwer|urzed|wladz|system|administrac|instytucj)|\bwladz\w* (stan|"
+                        + "|".join(fold(s) for s in sorted(STATES)) + r")|\badministracj\w* stanow")
 _CITY_IT = re.compile(r"(system|aplikacj|uslug|serwis|stron|infrastruktur|siec|sieci|portal)")
 
 
 @lru_cache(maxsize=4096)
 def offices(text: str) -> frozenset[str]:
-    """Miasta, o których urzędzie mówi tekst: „krakowski magistrat”, „ratusz w Krakowie”, „Urząd Miasta Krakowa” → {Kraków}.
+    """Stany USA, o których władzach mówi tekst („Gubernator Wyoming…”), i miasta, o których urzędzie mówi tekst: „krakowski magistrat”, „ratusz w Krakowie”, „Urząd Miasta Krakowa” → {Kraków}.
     Gdy w całym tekście jest tylko jedno miejsce, wystarczy „Komunikat z Krakowa. Urząd sprawdza…” i „Kraków… miejskie systemy”."""
     words, out = [fold(w) for w in _WORD.findall(text)], set()
     at = _spans(text)
@@ -154,6 +163,8 @@ def offices(text: str) -> frozenset[str]:
         if any(re.match(r"urz[ae]d(u|owi|em|zie)?$", w) and not _OTHER_OFFICE.match(n) or re.match(r"miejsk", w) and _CITY_IT.match(n)
                for w, n in zip(words, after)):
             out = one
+        elif one <= STATES and _STATE_GOV.search(" ".join(words)):
+            out = one
     return frozenset(out)
 
 
@@ -166,4 +177,4 @@ def same_victim(title: str, theirs: set[str] | frozenset[str], where: set[str]) 
     """Czy tytuł opisuje ofiarę sprawy bez nazwy: rzadki rodzaj („parafie”, „wierni”) albo placówka w tym samym mniejszym mieście
     („szpital w Siedlcach”). theirs: rodzaje ofiar w sprawie, where: wspólne miejsca."""
     mine = kinds(title) & theirs
-    return bool(mine & RARE_KINDS or mine & _LOCAL and (where & places(title)) - _BIG - COUNTRIES)
+    return bool(mine & RARE_KINDS or mine & _LOCAL and (where & places(title)) - _BIG - COUNTRIES - STATES)

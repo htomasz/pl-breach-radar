@@ -218,3 +218,18 @@ test("wpisy bez nazwy firmy: osobna zwinięta część, która otwiera się przy
   assert.equal($("#feed details.dayg:not([hidden]) .noname").open, true);
   assert.equal($("#feed details.dayg:not([hidden]) .dcnt").textContent, "1 sprawa");
 });
+
+for (const [file, script] of [["index.html", "app.js"], ["index.html", "page.js"]]) {
+  test(`zaznaczony tekst nagłówka nie przełącza wiersza (${script})`, () => {
+    w = open(dir, file, script);
+    const name = $("details.grp > summary .gname");
+    const click = (detail) => { const e = new w.MouseEvent("click", { bubbles: true, cancelable: true, detail }); name.dispatchEvent(e); return !e.defaultPrevented; };
+    assert.equal(click(1), true);                       // zwykłe kliknięcie
+    w.getSelection().selectAllChildren(name);
+    assert.equal(click(1), false);                      // puszczenie myszki po zaznaczeniu
+    assert.equal(click(2), true);                       // dwuklik wraca do stanu sprzed pierwszego kliknięcia
+    assert.equal(click(0), true);                       // klawiatura
+    w.getSelection().selectAllChildren($("h1"));
+    assert.equal(click(1), true);                       // zaznaczenie gdzie indziej
+  });
+}

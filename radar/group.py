@@ -282,7 +282,7 @@ def same_word(name: str, word: str) -> bool:
 
 # organy, miejsca i sprawcy, które AI podaje czasem jako „firmę”, choć to nie one straciły dane
 NOT_VICTIMS = ("UODO", "UOKiK", "CERT Polska", "CBZC", "NASK", "Prokuratura", "FBI", "FSB", "Europol", "BreachForums",
-               "Have I Been Pwned", "CISA", "INCIBE", "ENISA", "ANSSI", "NCSC", "CNIL", "AEPD", "Interpol")
+               "Have I Been Pwned", "CISA", "INCIBE", "ENISA", "ANSSI", "NCSC", "CNIL", "AEPD", "Interpol", "Gwardia Narodowa")
 
 
 def not_victim(name: str) -> bool:

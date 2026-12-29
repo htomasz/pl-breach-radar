@@ -105,11 +105,11 @@ table.st{width:100%;border-collapse:collapse;font:12px/1.6 var(--mono);margin:8p
 .dot.ok{background:var(--acc);box-shadow:0 0 6px var(--acc)}.dot.bad{background:var(--red);box-shadow:0 0 6px var(--red)}
 
 /* feed */
-.dayg>summary,.grp>summary{list-style:none;cursor:pointer;user-select:none}
+.dayg>summary,.grp>summary{list-style:none;cursor:pointer}.dayg>summary{user-select:none}
 .dayg>summary::-webkit-details-marker,.grp>summary::-webkit-details-marker{display:none}
 .day{display:flex;align-items:center;gap:10px;padding:10px 6px;font:600 15px var(--sans);color:var(--acc);border-radius:6px}
 .day:after{content:"";flex:1;border-top:1px dashed var(--line);order:2}
-.dchev,.chev{display:inline-block;transition:transform .15s}
+.dchev,.chev{user-select:none;display:inline-block;transition:transform .15s}
 .dayg[open]>.day .dchev,.grp[open] .chev{transform:rotate(90deg)}
 .day .dcnt{order:3;font-weight:400;font-size:13px;color:var(--mut)}.day:hover{color:var(--fg)}
 .dbody{padding-bottom:8px}
