@@ -212,7 +212,7 @@ test("wpisy bez nazwy firmy: osobna zwinięta część, która otwiera się przy
     d.className = "later noname"; d.innerHTML = '<summary class="nav"><span class="lcnt"></span></summary>';
     d.append(...box.childNodes); box.append(d);
   }) });
-  assert.equal($("#feed details.dayg:not([hidden]) .dcnt").textContent, "tylko bez nazwy firmy");
+  assert.equal($("#feed details.dayg:not([hidden]) .dcnt").textContent, "tylko bez nazwy firmy lub niepewne");
   assert.equal($("#feed .noname").open, false);
   cmd("grep orlen");
   assert.equal($("#feed details.dayg:not([hidden]) .noname").open, true);

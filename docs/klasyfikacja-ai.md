@@ -143,11 +143,15 @@ Najwięcej pomyłek jest we wpisach bez nazwy firmy i „niepewnych” (25–27.
 
 Wpis, przy którym choć jeden z trzech modeli nie widział zdarzenia, zostaje ze znacznikiem „niepewne”.
 
+Wpis bez nazwy, który został osobno, Gemini sprawdza jeszcze raz (ostatni) po 6 godzinach, jeśli podobna sprawa dostała nowsze artykuły. Pyta też o firmę, o której ostatnio pisano ponad dwa tygodnie temu: do dawnej sprawy wpis trafia tylko wtedy, gdy Gemini wskaże dokładnie ją. Wpis, w którym główny model nie widzi zdarzenia, a drugi widzi, stoi w zwiniętym wierszu na końcu dnia.
+
 **Po zmianie pytania albo modelu** zmierz ponownie: Actions → ocena AI → Run workflow → wzór „kontrola”. „Ukryte prawdziwe zdarzenia” ma być 0, a „błędy po” mniej niż „błędy przed”. W logu jest lista wszystkich wpisów z 27.12.
 
 ## Łączenie bez pytania AI
 
 Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”), ten sam artykuł w serwisie i w Google News (ta sama redakcja i minuta), marka z tytułu („właściciel Przelewy24”, „co z klientami Przelewy24?”), branża ze skrótem („gigant płatności” i CVV), charakterystyczne słowo nazwy („Murowaniec”) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Przenosi też sprawę założoną na markę, gdy ofiarą był jej właściciel; „Cyberatak na Przelewy24” zostaje osobno. Ocen z `radar/ratings.json` nie zmienia.
+
+Tak samo łączą się: „polski instytut” z jedyną bieżącą sprawą instytutu, właściciel marki, od którego zaczyna się opis artykułu o „właścicielu X”, kara o tej samej kwocie oraz opis z co najmniej pięcioma wspólnymi niecodziennymi słowami i tym samym miejscem.
 
 Tego nie da się ustalić automatycznie: tytuł typu „Popularna sieć handlowa ostrzega klientów”, bez opisu i bez charakterystycznego szczegółu. Taki wpis stoi osobno, z napisem „nazwa firmy: nie podano”.
 

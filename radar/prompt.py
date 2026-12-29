@@ -24,6 +24,7 @@ from .models import Item, clean_chars
 from .weekly import PL
 
 TITLE_LIMIT, LEAD_LIMIT = 300, 600        # nazwa firmy bywa dopiero w drugim zdaniu artykułu
+TITLES = 3                  # tytułów przy podpowiedzianej sprawie
 MAX_CASES = 40              # spraw w pytaniu; podpowiedziane zawsze się mieszczą
 CODES = {"WYCIEK": "wyciek", "ATAK": "atak", "DALEJ": "dalej", "KARA": "kara", "NIE": "nie"}
 
@@ -44,7 +45,8 @@ _ROLE = ("Jesteś redaktorem dyżurnym polskiego serwisu o wyciekach danych i cy
          "NOWE zdarzenia, a kolejne artykuły o tej samej sprawie mieć złożone pod nią. Rozstrzygasz to dla każdego nowego wpisu.")
 
 _INPUT = """\
-ZNANE SPRAWY, po jednej w linii: numer | kto = pełna nazwa | od kiedy | co się stało | ile wpisów i kiedy ostatni.
+ZNANE SPRAWY, po jednej w linii: numer | kto = pełna nazwa | od kiedy | co się stało | ile wpisów i kiedy ostatni. \
+Pod niektórymi po myślniku tytuły artykułów: mówią, jakie marki, miasto lub branża należą do sprawy.
 NOWE WPISY: numer | data i godzina | redakcja, a pod spodem T: tytuł, O: tytuł oryginalny, A: opis lub początek artykułu.
 „Podobne” to podpowiedź programu, które sprawy sprawdzić najpierw. Bywa błędna, więc niczego nie przesądza."""
 
@@ -244,6 +246,13 @@ def case_line(n: int, c: Case) -> str:
     return (f"S{n} | {who} | od {_day(c.first)} | {what}{': ' + ', '.join(c.kinds) if c.kinds else ''} | {k} {many}, ostatni {last}")
 
 
+def _titles(c: Case, own: set[str]) -> list[str]:
+    """Kilka tytułów podpowiedzianej sprawy: sama nazwa „Nexi” nie mówi, że to właściciel Przelewy24. Bez tytułów z tej paczki
+    i bez takich, które wyglądają na polecenie dla modelu."""
+    seen = sorted((x for x in c.items if x.id not in own and not suspicious(x)), key=lambda x: x.published_dt, reverse=True)
+    return [f"- {t}" for t in list(dict.fromkeys(safe(x.title, 120) for x in seen if c.firm or x.id != c.key))[:TITLES]]
+
+
 @dataclass
 class Question:
     text: Prompt
@@ -262,7 +271,8 @@ def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None, 
     live = [c for c in cases.all.values() if c not in refs and start - ACTIVE <= c.last <= end + SAME_WAVE]
     refs = sorted(refs + sorted(live, key=lambda c: c.last, reverse=True)[:MAX_CASES - len(refs)], key=lambda c: c.last, reverse=True)
     number = {c.key: n for n, c in enumerate(refs, 1)}
-    known = [case_line(n, c) for n, c in enumerate(refs, 1)] or ["(brak)"]
+    hinted, own = {c.key for h in hints for c in h}, {i.id for i in batch}
+    known = [line_ for n, c in enumerate(refs, 1) for line_ in [case_line(n, c), *(_titles(c, own) if c.key in hinted else [])]] or ["(brak)"]
     new = []
     for n, (i, h) in enumerate(zip(batch, hints), 1):
         new.append(f"W{n} | {i.published_dt.astimezone(PL):%d.%m %H:%M} | {safe(i.source_name, 40)}")

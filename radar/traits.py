@@ -60,18 +60,19 @@ _KINDS = {k: re.compile(rf"\b({rx})", re.I) for k, rx in {
     "sąd": r"s[ąa]d(zie|u|y|owi|em)?\b|prokuratur", "policja": r"policj|komend[aąyę]", "lotnisko": r"lotnisk|lotnicz",
     "sklep": r"sklep|drogeri|perfumeri|supermarket", "ubezpieczyciel": r"ubezpiecz", "restauracja": r"restaurac",
     "wodociągi": r"wodoci[ąa]g", "przewoźnik": r"przewo[źz]nik|kolej(e|owy|owa)\b|\bMPK\b", "kurier": r"kurier", "hotel": r"hotel",
+    "instytut": r"instytut\w*(?! badawcz)", "schronisko": r"schronisk", "teatr": r"teatr", "biblioteka": r"bibliote[kc]",
     "energetyka": r"energety|elektrown|rafineri", "starostwo": r"starostw|powiatow", "ministerstwo": r"ministerstw|resort", "muzeum": r"muze",
     "parafia": r"e?parafi|ksi[ęe]ż(a|y|om|mi)?\b|ksi[ąa]dz|duchown|wiern(i|ych|ym|ymi)\b|diecezj|proboszcz"}.items()}
 
-# Ofiary tak rzadkie, że drugi taki atak w trzy dni to prawie na pewno ten sam: parafie, księża i wierni, muzeum, wodociągi.
-RARE_KINDS = frozenset({"parafia", "muzeum", "wodociągi", "lotnisko"})
+# Ofiary tak rzadkie, że drugi taki atak w trzy dni to prawie na pewno ten sam: parafie, księża i wierni, muzeum, wodociągi, instytut.
+RARE_KINDS = frozenset({"parafia", "muzeum", "wodociągi", "lotnisko", "instytut", "teatr", "biblioteka"})
 # Taka placówka jest w mniejszym mieście zwykle jedna albo dwie: „szpital w Siedlcach” to Mazowiecki Szpital Wojewódzki.
 _LOCAL = frozenset({"szpital", "uczelnia", "starostwo", "sąd"})
 _BIG = frozenset({"Warszawa", "Kraków", "Łódź", "Wrocław", "Poznań", "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin", "Białystok", "Katowice"})
 
 
 # słowa z komunikatów, porad i tytułów po każdym wycieku: zwrot z takim słowem nie wskazuje sprawy
-_PRESS = re.compile(
+PRESS = re.compile(
     r"komunikat|wyda[lnw]|oswiadcz|falszyw|uwag|uwaz|piln|zewnetrzn|dostawc|oszu[sk]|wiadomos|podejrzan|zastrze|inform|poinform|potwierdz"
     r"|ujawni|ostrze|zagrozon|zadaj|wycie[kc]|wykra|skrad|przej[ae]|atak|cyber|haker|wlam|incydent|powazn|ogromn|wielk|gigant"
     r"|dan(e|ych)$|osobow|pesel|numer|klient|system|bezpieczenst|problem|spolk|firm")
@@ -86,7 +87,7 @@ def phrases(text: str) -> frozenset[tuple[str, str]]:
     out = set()
     for part in _BREAK.split(text):
         words = [stem(f) for w in _WORD.findall(part) if len(f := fold(w)) >= 4 and not f.isdigit() and f not in _FILL]
-        out |= {p for p in zip(words, words[1:]) if not any(_PRESS.match(w) for w in p)}
+        out |= {p for p in zip(words, words[1:]) if not any(PRESS.match(w) for w in p)}
     return frozenset(out)
 
 

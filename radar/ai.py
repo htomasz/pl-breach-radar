@@ -42,7 +42,7 @@ import requests
 
 from . import prompt
 from .budget import LimitReached, neurons, tokens
-from .cases import AGAIN, LOOT, SAME_TRAITS, SAME_WAVE, Case, Cases, clip as _clip, text_of
+from .cases import AGAIN, COMPARED, LOOT, SAME_TRAITS, SAME_WAVE, Case, Cases, clip as _clip, text_of
 from .gemini import MODEL as GEMINI_MODEL, Gemini, GeminiError
 from .group import firm_key, fold, not_victim, same_word, split_firms
 from .journal import NO_KEYS, Journal
@@ -71,9 +71,14 @@ def _source_text(i: Item, lead: str = "") -> str:
     return text_of(i, lead).casefold()
 
 
+# „Państwowy instytut poinformował o ataku”: samo „Instytut” mówi, czym jest ofiara, a nie jak się nazywa
+_SORTS = {"instytut", "ministerstwo", "schronisko", "hotel", "szpital", "klinika", "przychodnia", "bank", "urzad", "gmina", "starostwo", "szkola",
+          "uczelnia", "uniwersytet", "sad", "sklep", "firma", "spolka", "fundacja", "muzeum", "teatr", "biblioteka", "parafia", "operator"}
+
+
 def _is_name(firm: str) -> bool:
     """„2 polskie spółki energetyczne”, „urząd skarbowy” to opis, a nie nazwa (nazwa małymi: tylko domena)."""
-    return (any(c.isupper() for c in firm) or "." in firm) and not not_victim(firm)
+    return (any(c.isupper() for c in firm) or "." in firm) and not not_victim(firm) and fold(firm) not in _SORTS
 
 
 def valid_firm(firm, i: Item, lead: str = "") -> str | None:
@@ -225,13 +230,13 @@ def resolve(i: Item, a: prompt.Answer, q: prompt.Question, cases: Cases, lead: s
         if named:
             return _follow(i, named, data, "ai", a.prob)
         # model wskazał złą sprawę, ale tytuł sam wymienia znaną i żadnej obcej: „ALAB ma zapłacić 30 mln zł”
-        if (named := cases.named(title, when, cases.ACTIVE)) and not cases.strangers(title, named):
+        if not COMPARED.search(title) and (named := cases.named(title, when, cases.ACTIVE)) and not cases.strangers(title, named):
             return _follow(i, named, data, "ai", a.prob)
         first = found[0] if found else None
         if first and not first.firm and names:                  # sprawa bez nazwy właśnie ją dostała
             return _follow(i, [first], data, "ai", a.prob, firm)
         # bez nazwy we wpisie: tylko sprawa, którą sam kod uważa za podobną, i bez obcej nazwy w tytule
-        if first and first in cases.similar(i, lead) and not cases.foreign(title, found) and not cases.other_victim(title, first):
+        if first and first in cases.similar(i, lead) and not cases.foreign(title, found, by_ai=not names) and not cases.other_victim(title, first):
             return _follow(i, [first], data, "ai", prob=True)
         if not names and (same := cases.same_penalty(i)):
             return _follow(i, [same], data, "ai", prob=True)
@@ -642,13 +647,27 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
     for key, case in sorted(cases.all.items(), key=lambda c: c[1].first):
         root = news.get(key)
         if (not root or newest - root.published_dt > 2 * SAME_TRAITS
-                or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] or x.extra["ai"]["typ"] == "kara"
-                       for x in case.items)):
-            continue            # kara albo ręczna ocena
+                or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] for x in case.items)):
+            continue            # ręczna ocena
+        if any(x.extra["ai"]["typ"] == "kara" for x in case.items):
+            # kara bez nazwy ukaranego: późniejszy artykuł podał tę samą kwotę i nazwę
+            same = None if case.forms or key != root.id else cases.same_penalty(root)
+            if same and same.forms:
+                del cases.all[key]
+                for x in case.items:
+                    x.extra["ai"] = _follow(x, [same], list(x.extra["ai"].get("data") or []), x.extra["ai"]["by"], prob=True)
+                    same.add(x)
+                    changed.append(x)
+            continue
         del cases.all[key]
         sure = None if case.forms else cases.rule(root)         # tytuł sam wymienia ofiarę
         found = sure[0] if sure and len(sure) == 1 else cases.same_owner(root) if case.forms else cases.same_story(root)
-        if not found or any(not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
+        if not found and case.forms and (told := cases.told_by(case.firm or "", root.published_dt)):
+            found, told_so = told, True         # „Salling Group” to właściciel Netto: ofiara ta sama, tylko pod inną nazwą
+        else:
+            told_so = False
+        if not found or any(cases.new_event(x, found) or bool(AGAIN.search(x.title[:TEXT_LIMIT])) if told_so else
+                            not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
             cases.all[key] = case
             continue
         for x in case.items:

@@ -20,12 +20,13 @@ from .dedup import _from_google, _outlet
 from .group import DEFAULT_STOP, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
-from .traits import COUNTRIES, RARE_KINDS, body, kinds, offices, phrases, place_words, places, same_victim
+from .traits import COUNTRIES, PRESS, RARE_KINDS, body, kinds, offices, phrases, place_words, places, same_victim
 
 ACTIVE = timedelta(days=14)         # tyle od ostatniego wpisu sprawa jest „bieżąca”: podpowiadana i dopasowywana regułą
 RARE = 8                            # słowo z najwyżej tylu spraw może wskazywać sprawę (_same_phrase)
 REMEMBER = timedelta(days=365)      # starszą wskazujemy tylko wtedy, gdy jej nazwa jest we wpisie
 SAME_WAVE = timedelta(days=2)       # „kolejny atak” na tę samą firmę w dwa dni to jeszcze ta sama fala doniesień
+SAME_WORDS = 5                      # tyle wspólnych niecodziennych słów w opisach (i to samo miejsce) to ta sama sprawa
 SAME_COUNT = timedelta(days=5)      # tyle dni ta sama charakterystyczna liczba wskazuje tę samą sprawę
 SAME_MINUTE = timedelta(minutes=1)    # serwis i Google News podają ten sam artykuł z tą samą godziną
 SAME_TRAITS = timedelta(days=3)     # tyle dni dwie zgodne cechy (miasto, liczba, nazwa usługi) wskazują tę samą sprawę
@@ -34,7 +35,7 @@ NAME_LIMIT = 60
 _WORD = re.compile(r"\w+")
 _DROP = {"sa", "spolka", "sp", "oo", "grupa", "group", "inc", "ltd", "com", "gov", "net", "org", "www", "the"}
 
-AGAIN = re.compile(r"\b(kolejn\w+|ponown\w+|zn[óo]w(u)?|drug(i|a|ie|iego)|nast[ęe]pn\w+|now(y|ego|ym) (cyber)?(atak|wyciek|incydent)\w*"
+AGAIN = re.compile(r"\b(kolejn\w+|ponown\w+|zn[óo]w(u)?|drug(i|a|ie|iego)(?! co do)|nast[ęe]pn\w+|now(y|ego|ym) (cyber)?(atak|wyciek|incydent)\w*"
                    r"|inn(y|a|e|ego|ej|ym)|tym razem|nie tylko|again|another|second)\b", re.I)
 _NEW_WAY = re.compile(r"\bnow\w+ (sposób|sposob\w*|metod\w*)", re.I)        # „nowy sposób na wyłudzenie” to nie nowe zdarzenie
 # skradzione pieniądze albo kryptowaluty, a nie dane: „wyprowadzili środki”, „kryptowaluty skradziono”, „podejrzane wypłaty”
@@ -52,6 +53,19 @@ def owned(text: str) -> list[str]:
     """Marki, o których tekst mówi, że mają właściciela: „właściciel Przelewy24”, „do włoskiej grupy należą Przelewy24”."""
     found = [*(m[2] for m in _OWNER.finditer(text)), *(m[1] for m in _BELONGS.finditer(text))]
     return [n.rstrip(".-&") for n in found if n[0].isupper() or n[0].isdigit()]
+
+
+# „Po Orlenie inny polski gigant”: Orlen jest tu tylko porównaniem
+COMPARED = re.compile(r"\b(po|nie tylko|oprócz|obok)\s+(?:\w+\s+){0,3}?[A-ZĄĆĘŁŃÓŚŹŻ]\w+.{0,40}?\b(inn[yaei]\w*|kolejn\w+|następn\w+)\b", re.I)
+# pierwsze słowo zdania, po którym stoi czasownik albo dwukropek, może być nazwą ofiary: „Medora potwierdza…”, „Medora: wyciek”
+_SPEAKS = re.compile(r"(potwierdz|informuj|poinform|ostrzeg|przyzna|padł|zhak|zaatak|ofiar|apeluj|traci|stracił|ujawni|wyda[jłl]|przeprasz|mia[łl]|zosta)")
+_OPENING = re.compile(r"(?:^|[.!?:–—|]\s+)[„\"'(\[]*([^\W\d_]+)\s+([^\W\d_]+)")
+
+
+def _openings(title: str) -> set[str]:
+    """Słowa, które wielką literę mają tylko dlatego, że zaczynają zdanie: „Chyba największy…”, „Doniesienia o…”. Bez takich,
+    po których stoi czasownik („Medora potwierdza”) albo druga wielka litera („Bank Polski”)."""
+    return {fold(m[1]) for m in _OPENING.finditer(title) if m[2].islower() and (fold(m[1]) in STARTS or not _SPEAKS.match(m[2].lower())) and not any(c.isupper() for c in m[1][1:])}
 
 
 LOOT = re.compile(rf"\b(skradz|skradł|skradl|ukrad|wyprowadz|kradzież|kradzieży)\w*{_GAP}\b{_CASH}\w*"
@@ -117,6 +131,25 @@ def text_of(i: Item, lead: str = "") -> str:
 def facts_of(i: Item) -> str:
     """Tytuł i dłuższy kawałek opisu, bez stopki kanału RSS."""
     return f"{i.title[:300]} . {clip(body(i.summary or ''), 600)}"
+
+
+# kraj w nazwie spółki po angielsku; po polsku zna je radar/traits.py
+_COUNTRY = {"japan": "Japonia", "korea": "Korea", "china": "Chiny", "india": "Indie", "canada": "Kanada", "australia": "Australia", "germany": "Niemcy",
+            "deutschland": "Niemcy", "france": "Francja", "spain": "Hiszpania", "italy": "Włochy", "italia": "Włochy", "brasil": "Brazylia",
+            "brazil": "Brazylia", "turkey": "Turcja", "usa": "USA", "uk": "Wielka Brytania"}
+
+
+@lru_cache(maxsize=4096)
+def _abroad(text: str) -> frozenset[str]:
+    """Kraje inne niż Polska wymienione w tekście albo w nazwie spółki: „KFC Japan” → {Japonia}."""
+    return frozenset({_COUNTRY[f] for w in _WORD.findall(text) if (f := fold(w)) in _COUNTRY} | places(text) & COUNTRIES)
+
+
+@lru_cache(maxsize=4096)
+def _content(text: str) -> frozenset[str]:
+    """Rdzenie słów opisu, bez miejsc i słów z każdego komunikatu o wycieku."""
+    skip = place_words(text)
+    return frozenset(stem(f) for w in _WORD.findall(text) if len(f := fold(w)) >= 5 and not f.isdigit() and f not in skip and not PRESS.match(f))
 
 
 @lru_cache(maxsize=4096)
@@ -272,6 +305,7 @@ class Cases:
         self.all: dict[str, Case] = {}
         self.common: set[str] = set()       # zwykłe słowa: występują małą literą
         self.stems: set[str] = set()
+        self._seen: dict[str, set[str]] = {}        # niecodzienne słowo → sprawy, w których padło
         self._uses: dict[object, set[str]] = {}     # zwrot albo jego słowo → sprawy, w których padło
         for i in sorted((i for i in items if i.kind == "news"), key=lambda i: i.published_dt):
             self.add(i)
@@ -281,6 +315,8 @@ class Cases:
         self.common |= plain
         self.stems |= {stem(w) for w in plain if len(w) >= 5}
         about = (i.extra.get("ai") or {}).get("cases") or [i.id]
+        for w in _content(facts_of(i)):
+            self._seen.setdefault(w, set()).update(about)
         for pair in phrases(facts_of(i)):
             for what in (pair, *pair):
                 self._uses.setdefault(what, set()).update(about)
@@ -354,7 +390,29 @@ class Cases:
         hits = self.named(" ".join(w[:1].upper() + w[1:] for w in firm.split()), when)
         key = firm_key(firm)
         exact = [c for c in hits if key in {firm_key(f) for f in c.forms}]
+        if not exact and (abroad := _abroad(firm)):      # „KFC Japan” to nie polska sprawa KFC, chyba że mówi ona o Japonii
+            hits = [c for c in hits if any(abroad & _abroad(text_of(x)) for x in c.items)]
         return max(exact or hits, key=lambda c: c.first, default=None)
+
+    def told_by(self, name: str, when: datetime) -> Case | None:
+        """Bieżąca sprawa, w której pod inną marką chodzi o tę firmę: „Cyberatak na właściciela Netto” z opisem zaczynającym się
+        od „Salling Group potwierdziła…” mówi, że Salling Group to sprawa Netto. Samo wspomnienie firmy w artykule nie wystarcza."""
+        words = _name_words(name)
+        if not words or len(words[0]) < 4:
+            return None
+
+        def owner(x: Item) -> bool:
+            first = {fold(w) for w, *_ in _capitals(re.split(r"(?<=[.!?])\s", clip(body(x.summary or "")))[0][:160])}
+            return bool(owned(x.title[:300])) and all(any(same_word(n, f) for f in first) for n in words)
+
+        hits = [c for c in self.all.values() if c.forms and -SAME_WAVE <= when - c.last <= ACTIVE and any(map(owner, c.items))]
+        return hits[0] if len(hits) == 1 else None
+
+    def beside(self, name: str, case: Case) -> bool:
+        """Czy firma pada w artykułach tej sprawy. Dla tytułu o kilku firmach naraz: „Wyciek z Yotpo uderza w klientów IKEA i Casio”."""
+        words = _name_words(name)
+        seen = {fold(w) for x in case.items for w, *_ in _capitals(facts_of(x))}
+        return bool(words) and all(any(same_word(n, f) for f in seen) for n in words)
 
     # ── reguły zamiast AI ──
 
@@ -382,10 +440,14 @@ class Cases:
             return True
         return False
 
-    def foreign(self, title: str, found: list[Case]) -> bool:
-        """Jak strangers(), ale miasto znane z tych spraw nie jest obcą nazwą: „Niepokojący komunikat z Krakowa”."""
+    def foreign(self, title: str, found: list[Case], by_ai: bool = False) -> bool:
+        """Jak strangers(), ale miasto znane z tych spraw nie jest obcą nazwą: „Niepokojący komunikat z Krakowa”.
+        by_ai: sprawę wskazało AI i nie znalazło we wpisie nazwy ofiary, więc słowo, które tylko zaczyna zdanie, też nią nie jest."""
         where = {p for c in found for t in [*(facts_of(x) for x in c.items), *c.forms] for p in places(t)}
-        return self.strangers(title, found, place_words(title, where))
+        # „w Finlandii i Estonii”: drugi kraj obok znanego to dalej to samo miejsce
+        if by_ai and places(title) & where & COUNTRIES:
+            where |= COUNTRIES
+        return self.strangers(title, found, place_words(title, where) | (_openings(title) if by_ai else set()))
 
     def other_victim(self, title: str, case: Case) -> bool:
         """Tytuł mówi o ofierze innego rodzaju niż sprawa: „popularna sieć sklepów” to nie restauracje, „parafie” to nie urząd miasta.
@@ -399,7 +461,7 @@ class Cases:
         return (i.published_dt - case.first > SAME_WAVE and bool(LOOT.search(text_of(i, lead)))
                 and not any(x.id != i.id and LOOT.search(text_of(x)) for x in case.items))
 
-    def may_join(self, i: Item, case: Case) -> bool:
+    def may_join(self, i: Item, case: Case, by_ai: bool = False) -> bool:
         """Czy wpis bez nazwy ofiary może dołączyć do sprawy, którą wskazało AI (radar/judge.py). Obca nazwa w tytule przeszkadza,
         chyba że inna nazwa z tytułu padła już w artykułach tej sprawy: „właściciel Przelewy24 i Nets” to Nexi."""
         title, when = i.title[:300], i.published_dt
@@ -410,7 +472,7 @@ class Cases:
             return False
         if self._elsewhere(i, case):
             return False
-        if not self.foreign(title, [case]):
+        if not self.foreign(title, [case], by_ai):
             return True
         theirs = {fold(w) for x in case.items if x.id != i.id for w in _WORD.findall(facts_of(x))}
         names = _proper(title)
@@ -438,7 +500,8 @@ class Cases:
         if not PENALTY.search(text) or not (mine := amounts(text)):
             return None
         hits = [c for c in self.all.values() if c.typ == "kara" and -SAME_WAVE <= i.published_dt - c.last <= ACTIVE
-                and any(cur == k and abs(a - b) <= 0.01 * b for x in c.items for b, k in amounts(x.title[:300]) for a, cur in mine)]
+                and i.id != c.key and any(cur == k and abs(a - b) <= 0.01 * b for x in c.items if x.id != i.id
+                                          for b, k in amounts(f"{x.title[:300]} . {clip(x.summary)}") for a, cur in mine)]
         return hits[0] if len(hits) == 1 and not self.strangers(i.title[:300], hits) else None
 
     def same_count(self, i: Item) -> Case | None:
@@ -557,7 +620,22 @@ class Cases:
 
     def same_story(self, i: Item) -> Case | None:
         """Wszystkie reguły dla wpisu bez nazwy ofiary; wynik to zawsze „prawdopodobnie”."""
-        return self.same_count(i) or self.same_traits(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i) or self.same_name(i)
+        return self.same_count(i) or self.same_traits(i) or self.same_text(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i) or self.same_name(i)
+
+    def same_text(self, i: Item) -> Case | None:
+        """Ten sam opis zdarzenia innymi słowami: to samo miejsce i co najmniej SAME_WORDS wspólnych, niecodziennych słów
+        („rachunki rozliczeniowe ponad 50 firm płatniczych w Chinach, kilka milionów juanów”). Tylko wpisy z prawdziwym opisem."""
+        title, mine = i.title[:300], _content(facts_of(i))
+        where = places(facts_of(i))
+        if not where or not clip(i.summary) or AGAIN.search(title) or PENALTY.search(title) or not _EVENT.search(facts_of(i)):
+            return None
+        hits = []
+        for c in self.all.values():
+            near = [x for x in c.items if x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_TRAITS and clip(x.summary)]
+            rare = [w for w in mine if len(self._seen.get(w, set()) - {i.id}) <= RARE]
+            if any(where & places(facts_of(x)) and len(_content(facts_of(x)).intersection(rare)) >= SAME_WORDS for x in near):
+                hits.append(c)
+        return hits[0] if len(hits) == 1 and self.may_join(i, hits[0]) else None
 
     # ── podpowiedzi dla AI ──
 
@@ -585,7 +663,7 @@ class Cases:
 
 # miejsca, ludzie i skróty z tytułów, które nie są poszkodowaną firmą
 PLACES = ("Polska", "Polacy", "Polak", "Polskie", "Rosja", "Rosjanie", "Litwa", "Czechy", "Słowacja", "Europa", "Ukraina", "Gawkowski", "Tusk",
-          "Siemoniak", "Balczun", "Fąfara", "Standerski", "Skarb", "RODO", "PESEL", "NIP", "CVV", "MAP", "MRiT", "MSWiA", "KNF", "PAP",
+          "Siemoniak", "Balczun", "Fąfara", "Standerski", "Skarb", "RODO", "PESEL", "NIP", "CVV", "MAP", "BIP", "MRiT", "MSWiA", "KNF", "PAP",
           "Biznes", "Internet", "Google", "Portugalia", "Niemcy", "Francja", "Hiszpania", "Włochy", "Szwajcaria", "Belgia", "Korea")
 
 # święta: „W Wigilię zaatakowali strony parafii” mówi kiedy, a nie kogo

@@ -4,6 +4,14 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Mniej błędnych wpisów i trafniejsze łączenie spraw (przegląd 625 newsów z 15–29.12):
+  - dobra odpowiedź AI nie przepada przez zwykłe słowo na początku zdania („Chyba największy cyberatak na Kraków”, „Drugie co do wielkości miasto…”),
+  - bez pytania AI łączą się: instytut bez nazwy z jego sprawą, właściciel z marką (Salling Group i Netto), dostawca z klientem (Yotpo i IKEA), kara z nazwą ukaranego po kwocie oraz ten sam opis innymi słowami w tym samym miejscu,
+  - osobno zostają: zagraniczna spółka marki (KFC Japan) i „Po Orlenie inny gigant”,
+  - samo „Instytut” ani INCIBE nie są już nazwą ofiary,
+  - AI widzi przy podobnych sprawach ich ostatnie tytuły, a pytanie wprost mówi, że skutki dawnych wycieków, apele urzędów i analizy przyczyn to nie zdarzenia,
+  - Gemini wybiera z 8, a nie 5 podobnych spraw, limit nie obcina wpisów z końca paczki, wpis bez nazwy sprawdza drugi raz, gdy sprawa dostała nowsze artykuły, i rozpoznaje powrót do sprawy sprzed ponad dwóch tygodni,
+  - wpis, co do którego modele się nie zgadzają, jest w zwiniętym wierszu „bez nazwy firmy lub niepewne” na końcu dnia. Nic nie znika.
 - „+2” przy rodzajach danych pokazuje, co się pod nim kryje: po najechaniu myszą, dotknięciu albo z klawiatury. Każdy rodzaj prowadzi do swojej porady.
 - Wpis ze skróconą nazwą firmy trafia do jej sprawy: „Schronisko Murowaniec” to „Schronisko PTTK Murowaniec”. Inne schronisko PTTK, „Hotel Murowaniec” i „kolejny wyciek” po kilku dniach zostają osobno. „Załoga schroniska apeluje” nie jest już brana za nazwę obcej firmy. Zapisane wpisy przechodzą same.
 - Wpis z Google News bez nazwy firmy i bez znanej sprawy (sam tytuł) nie stoi już jako osobny nowy wyciek: jest w zwiniętym wierszu „bez nazwy firmy” na końcu swojego dnia, a nie w wyróżnionych wpisach tygodnia. Gdy radar rozpozna firmę albo sprawę, wpis wraca na swoje miejsce. Szukanie i filtry nadal go znajdują.

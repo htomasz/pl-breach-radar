@@ -4,6 +4,7 @@ Pomiar z 25–27.12.2026 (85 newsów): wpisy zostawione osobno bez nazwy firmy a
 wpisy z nazwą 0 na 7. Dlatego o te pierwsze pytamy jeszcze raz, inaczej niż za pierwszym razem: czy coś się naprawdę stało i czy
 to nie sprawa, którą radar już zna. AI dostaje przy każdej sprawie także tytuły, bo sama nazwa „Nexi” nie mówi, że to właściciel
 Przelewy24. Drugi rodzaj pytania: znana firma po co najmniej dwóch dniach ciszy, czy to dalej to samo zdarzenie.
+Wpis bez nazwy, który został osobno, sprawdzamy po kilku godzinach drugi raz, bo nowsze artykuły często podają już ofiarę.
 
 Zasady bezpieczeństwa:
 - wpis znika tylko dwoma głosami: Gemini mówi NIE i to samo powiedział wcześniej główny model albo mówi teraz ai.second,
@@ -24,8 +25,9 @@ from datetime import timedelta
 import requests
 
 from . import ai
-from .cases import SAME_COUNT, SAME_WAVE, Case, Cases, _EVENT, clip, text_of
+from .cases import AGAIN, LOOT, REMEMBER, SAME_COUNT, SAME_WAVE, Case, Cases, _EVENT, clip, text_of
 from .form import is_leak
+from .group import firm_key, split_firms
 from .journal import Journal
 from .models import Item
 from .prompt import safe, suspicious
@@ -36,7 +38,9 @@ RECENT = timedelta(days=4)      # starszych wpisów nie sprawdzamy: ktoś już j
 QUIET = timedelta(days=2)       # tyle ciszy w sprawie firmy, żeby zapytać, czy to nie nowe zdarzenie
 MAX_TRIES = 3                   # tyle przebiegów czekamy na odpowiedź
 SIZE = 10                       # wpisów w jednym zapytaniu
-MAX_CASES, TITLES = 15, 5       # spraw w pytaniu i tytułów przy sprawie
+MAX_CASES, TITLES = 40, 5       # spraw w pytaniu i tytułów przy sprawie
+NEAR = 8                        # tyle najbardziej podobnych spraw może wskazać Gemini
+LATER = timedelta(hours=6)      # po tym czasie wpis bez nazwy sprawdzamy drugi raz: nowsze artykuły mogły podać ofiarę
 TEXT = 600
 
 SYSTEM = """\
@@ -58,7 +62,9 @@ o takim zdarzeniu to też TAK.
 NIE = nie ma takiego zdarzenia. Na przykład:
 - słowo użyte w innym znaczeniu: wyciek gazu lub wody, „zhakowany” przepis, żart, happening,
 - zmiana w urzędzie, ustawa, budżet, powołanie lub likwidacja instytucji, choćby zajmowała się cyberprzestępczością,
-- statystyka, ranking, prognoza, podsumowanie roku lub wielu różnych wycieków,
+- statystyka, ranking, prognoza, podsumowanie roku lub wielu różnych wycieków, analiza przyczyn wycieków i kar,
+- skutek dawnych wycieków bez nowego zdarzenia: ludzie masowo zastrzegają PESEL, wymieniają dokumenty, kupują ubezpieczenia,
+- ogólny apel lub ostrzeżenie urzędu, policji albo instytutu cyberbezpieczeństwa,
 - porada, opinia, reklama, przeciek o telefonie, grze lub filmie, wyciek kodu starego programu,
 - oszustwo wobec jednej osoby bez włamania i bez wycieku z firmy lub urzędu.
 NIEWIEM = z tekstu nie da się tego ustalić. Nie zgaduj.
@@ -138,13 +144,32 @@ def _back_after_quiet(i: Item, cases: Cases) -> Case | None:
     return case if before and i.published_dt - max(before) >= QUIET and i.published_dt - case.first > SAME_WAVE else None
 
 
+def _long_ago(i: Item, cases: Cases) -> Case | None:
+    """Dawna sprawa tej samej firmy, zamknięta ponad dwa tygodnie temu, gdy AI uznało wpis za nowe zdarzenie: „Ministerstwo nadal
+    wyjaśnia atak na ePUAP” to stara sprawa. Tytuł z „kolejny” albo kradzieżą pieniędzy zostaje nowy bez pytania."""
+    a, title = i.extra["ai"], i.title[:300]
+    if (a.get("by") != "ai" or a.get("typ") not in ("wyciek", "atak") or a.get("cases") != [i.id] or a.get("unsure")
+            or len(names := split_firms(a.get("firm"))) != 1 or AGAIN.search(title) or LOOT.search(title)):
+        return None
+    old = [c for c in cases.all.values() if c.key != i.id and firm_key(names[0]) in {firm_key(f) for f in c.forms}
+           and cases.ACTIVE < i.published_dt - c.last <= REMEMBER]
+    return max(old, key=lambda c: c.last, default=None)
+
+
+def _again(i: Item, cases: Cases, newest) -> bool:
+    """Wpis bez nazwy ofiary, sprawdzony już raz: pytamy jeszcze jeden, ostatni raz, gdy podobna sprawa dostała nowsze artykuły."""
+    a = i.extra["ai"]
+    return bool(a.get("checked") and _alone(i) and not a.get("firm") and not i.extra.get("judge_again") and newest - i.published_dt >= LATER
+                and any(x.published_dt > i.published_dt for c in cases.similar(i, limit=NEAR) if c.key != i.id for x in c.items))
+
+
 def pending(items: list[Item], cases: Cases) -> list[Item]:
     """Wpisy do kontroli, od najstarszego."""
     news = [i for i in items if i.kind == "news" and (i.extra.get("ai") or {}).get("v") == ai.VERSION]
     newest = max((i.published_dt for i in news), default=None)
-    return sorted((i for i in news if newest - i.published_dt <= RECENT and not i.extra["ai"].get("checked")
-                   and i.extra.get("judge_try", 0) < MAX_TRIES and not suspicious(i)
-                   and (_alone(i) or _back_after_quiet(i, cases))), key=lambda i: (i.published_dt, i.id))
+    return sorted((i for i in news if newest - i.published_dt <= RECENT and not suspicious(i)
+                   and (_again(i, cases, newest) or not i.extra["ai"].get("checked") and i.extra.get("judge_try", 0) < MAX_TRIES
+                        and (_alone(i) or _back_after_quiet(i, cases) or _long_ago(i, cases)))), key=lambda i: (i.published_dt, i.id))
 
 
 def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None) -> Question:
@@ -152,7 +177,10 @@ def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None) 
     leads = leads or {}
     own = {i.id for i in batch}
     must = [c for i in batch if (c := _back_after_quiet(i, cases))]
-    near = [c for i in batch for c in cases.similar(i, leads.get(i.id, ""), 5)]
+    must += [c for i in batch if (c := _long_ago(i, cases))]
+    # najpierw po jednej najlepszej sprawie dla każdego wpisu, potem po drugiej: limit nie obcina wpisów z końca paczki
+    ranked = [cases.similar(i, leads.get(i.id, ""), NEAR) for i in batch]
+    near = [r[k] for k in range(NEAR) for r in ranked if k < len(r)]
     start, end = min(i.published_dt for i in batch), max(i.published_dt for i in batch)
     live = sorted((c for c in cases.all.values() if start - SAME_COUNT <= c.last <= end + SAME_WAVE), key=lambda c: c.last, reverse=True)
     refs = list({c.key: c for c in [*must, *near, *live]}.values())[:MAX_CASES + len(must)]
@@ -214,12 +242,18 @@ class Judge:
             votes = {nos[n - 1].id: v for n, (v, _) in (self._ask(self.second, q2, "kontrola, drugi głos") or {}).items()}
         for n, i in enumerate(batch, 1):
             answer = (got or {}).get(n)
+            if i.extra["ai"].get("checked"):        # druga i ostatnia próba: bez odpowiedzi zostaje pierwsza ocena
+                i.extra["judge_again"] = True
+                if answer is None:
+                    continue
             if answer is None:
                 self._wait(i)
             elif _alone(i):
                 self._settle(i, answer, q, votes.get(i.id))
             elif case := _back_after_quiet(i, self.cases):
                 self._same_firm(i, answer, q, case)
+            elif case := _long_ago(i, self.cases):
+                self._same_old(i, answer, q, case)
         return got is not None
 
     @staticmethod
@@ -264,12 +298,21 @@ class Judge:
         # sprawa mogła właśnie zniknąć albo dołączyć do innej; młodszy wpis bez nazwy dołącza do starszego, a nie odwrotnie
         if (target and target.key != i.id and self.cases.all.get(target.key) is target
                 and (target.firm or (target.first, target.key) < (i.published_dt, i.id))
-                and not any(x.extra["ai"].get("by") == "reczna" for x in case.items) and target in self.cases.similar(i, limit=5)
-                and self.cases.may_join(i, target)):
+                and not any(x.extra["ai"].get("by") == "reczna" for x in case.items) and target in self.cases.similar(i, limit=NEAR)
+                and self.cases.may_join(i, target, by_ai=True)):
             text = text_of(i)
             _move(case.items, target, self.cases, typ="dalej", cat="incydent", firm=None, prob=True)
             i.extra["ai"].pop("unsure", None)
             i.extra["ai"]["attack"] = ai.attack_type("dalej", text, target)
+            self.stats["dołączone"] += 1
+
+    def _same_old(self, i: Item, answer: tuple[str, int], q: Question, case: Case) -> None:
+        """Do dawnej sprawy tylko wtedy, gdy Gemini wskaże dokładnie ją; w każdym innym przypadku wpis zostaje nowym zdarzeniem."""
+        verdict, ref = answer
+        self._done(i, unsure=False)
+        mine = self.cases.all[i.id].items
+        if verdict == "tak" and 1 <= ref <= len(q.refs) and q.refs[ref - 1] is case and all(x.extra["ai"].get("by") != "reczna" for x in mine):
+            _move(list(mine), case, self.cases, typ="dalej")
             self.stats["dołączone"] += 1
 
     def _same_firm(self, i: Item, answer: tuple[str, int], q: Question, case: Case) -> None:

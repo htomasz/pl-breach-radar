@@ -538,7 +538,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
             if g not in done:
                 done.add(g)
                 top, badge = stage(members[g], day, everything)
-                rows[not top].append(thread(g, badge))
+                rows[2 if top and all(i.id in no_name for i in members[g]) else not top].append(thread(g, badge))
     days = {d: r for d, r in days.items() if any(r)}
 
     def later(rows: list[str], label: str = "wcześniejsze sprawy i kary", cls: str = "", why: str = "") -> str:
@@ -546,7 +546,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                 f'<span class="lcnt">({len(rows)})</span></summary>{"".join(rows)}</details>') if rows else ""
 
     def nameless(rows: list[str]) -> str:
-        return later(rows, "bez nazwy firmy", " noname", ' title="Znamy tylko tytuł. Może to nowa sprawa, a może kolejny tekst o znanej"')
+        return later(rows, "bez nazwy firmy lub niepewne", " noname", ' title="Znamy tylko tytuł albo AI nie jest pewne, że coś się stało. Może to nowa sprawa, a może kolejny tekst o znanej"')
 
     def day_head(d: str) -> str:
         dt = datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=WARSAW)
@@ -554,7 +554,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 
     def day_cases(n: int, rest: int) -> str:
         """Tyle, ile wierszy widać pod dniem; wcześniejsze sprawy mają własną liczbę."""
-        return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy" if rest else "tylko bez nazwy firmy"
+        return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy" if rest else "tylko bez nazwy firmy lub niepewne"
 
     feed = "".join(
         f'<details class="dayg"><summary class="day nav"><span class="dchev">▶</span>{day_head(d)}'

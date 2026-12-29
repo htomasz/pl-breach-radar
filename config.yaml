@@ -101,6 +101,7 @@ exclude:
     - "jak rozpoznać"
     - "poradnik"
     - "krok po kroku"
+    - "jak minął dzień"   # przegląd dnia: jeden tytuł o kilku różnych tematach
     - "ranking"
     - "najlepsze"
     - "promocja"

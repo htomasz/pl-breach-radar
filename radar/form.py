@@ -18,7 +18,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from . import ai, prompt
-from .cases import AGAIN, SAME_WAVE, Case, Cases, _name_words, clip, text_of
+from .cases import AGAIN, COMPARED, SAME_WAVE, Case, Cases, _name_words, clip, text_of
 from .group import GENERIC, same_word
 from .leak import KINDS, validate
 from .models import Item
@@ -38,13 +38,15 @@ KOD:
 Także kolejny artykuł o znanej sprawie: komunikat, śledztwo, okup, reakcja rządu, porady dla klientów tej firmy.
 - KARA = głównym tematem jest kara, wyrok lub odszkodowanie za naruszenie ochrony danych.
 - NIE = brak konkretnego zdarzenia: ogólne porady, statystyki, prognozy, przepisy, reklama, luka w programie, inny temat. \
+Także: przegląd wielu wycieków, analiza przyczyn i kar, ogólny apel urzędu lub instytutu bezpieczeństwa, zmiany w urzędach, \
+skutki dawnych wycieków („Polacy masowo zastrzegają PESEL”) oraz „wyciek” i „atak” w innym znaczeniu (gaz, woda, żart). \
 Wtedy nic więcej nie pisz. Gdy się wahasz, wybierz ZDARZENIE.
 
 kto: nazwa ofiary przepisana z T, O albo A, w mianowniku. Tytuł często ją pomija, więc przeczytaj całe A. Zwykle stoi po słowie \
 „firma”, „sklep”, „sieć”, „platforma”, „serwis”, „bank” albo w adresie strony; przepisz samą nazwę, bez tego słowa \
 (szpital, urząd, uczelnia: pełna nazwa). Kilka ofiar po przecinku. Ofiarą nie jest urząd, który karze lub komentuje, sprawca, \
 redakcja, dostawca, przez którego wyciekły dane klientów innej firmy, ani firma wspomniana tylko dla porównania \
-(„po ataku na X problem ma Y”: ofiarą jest Y). Opis („duży bank”) to nie nazwa.
+(„po ataku na X problem ma Y”: ofiarą jest Y). Opis („duży bank”, „Instytut”, „państwowa spółka”) to nie nazwa.
 
 sprawa: numer z listy (S3) albo wcześniejszego nowego wpisu (W2), ale tylko w dwóch przypadkach:
 - we wpisie nie ma nazwy ofiary, a ofiara, czas i szczegóły pasują do tej sprawy; sama branża to za mało,
@@ -77,7 +79,9 @@ T: Sklep z butami przeprasza klientów po wycieku
 W6 | 05.05 11:00 | Portal C
 T: UODO ukarał Bramex za zgubiony pendrive. 90 tys. zł kary
 W7 | 05.05 11:30 | Portal D
-T: Rekordowa liczba wycieków. Jak chronić swoje dane?"""
+T: Rekordowa liczba wycieków. Jak chronić swoje dane?
+W8 | 05.05 12:00 | Radio E
+T: Głośny wyciek zrobił swoje. Ludzie ruszyli zmieniać dokumenty"""
 
 _EXAMPLE_OUT = """\
 W1 | ZDARZENIE | Zefiria | - | - | -
@@ -86,7 +90,8 @@ W3 | ZDARZENIE | Lekarnia | S2 | - | -
 W4 | ZDARZENIE | - | - | - | -
 W5 | ZDARZENIE | - | W4 | - | -
 W6 | KARA | Bramex | - | - | -
-W7 | NIE"""
+W7 | NIE
+W8 | NIE"""
 
 _ONLY = "Dokładnie jedna linia na każdy nowy wpis, w tej samej kolejności, bez wstępu, uzasadnień i Markdown."
 
@@ -253,7 +258,11 @@ def _decide(i: Item, a: Answer, q: Question, cases: Cases, lead: str, stats: Cou
     hits = [_case_of(n, when, cases) for n in names]
     known = list({c.key: c for c in hits if c}.values())
     if not names and (named := cases.named(title, when, cases.ACTIVE)) and not cases.strangers(title, named):
-        known = named       # AI nie podało nazwy, a tytuł wymienia tylko znane sprawy
+        known = [] if COMPARED.search(title) else named       # AI nie podało nazwy, a tytuł wymienia tylko znane sprawy
+    if len(names) > 1 and len(known) == 1 and all(c or cases.beside(n, known[0]) for n, c in zip(names, hits)):
+        hits = [c or known[0] for c in hits]        # „Wyciek z Yotpo uderza w klientów IKEA”: o dostawcy pisały już artykuły o IKEI
+    if len(names) == 1 and not known and not AGAIN.search(title) and (told := cases.told_by(names[0], when)) and not cases.new_event(i, told, lead):
+        return ai._follow(i, [told], data, "ai", prob=True)
 
     if a.typ == "kara":
         # kolejny artykuł o tej samej karze; kara za opisany wcześniej wyciek to osobna wiadomość

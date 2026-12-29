@@ -242,15 +242,23 @@ def _nameless(items: list[Item]) -> bool:
                and not places(i.title) and not _POINTS.search(i.title) for i in items)
 
 
+def doubtful(items: list[Item]) -> bool:
+    """Główny model nie widzi tu zdarzenia, a drugi widzi. Od 25 do 29.12.2026 osiem takich wpisów na osiem to nie był nowy wyciek
+    („Rząd chce zlikwidować departament od hakerów”). Nie znikają, ale nie stoją na wierzchu. Wpis, który tylko czeka na odpowiedź
+    kontroli (judge_try), zostaje na wierzchu."""
+    return bool(items) and all((i.extra.get("ai") or {}).get("unsure") and not i.extra.get("judge_try") for i in items)
+
+
 def unnamed(state: list[Item]) -> set[str]:
     """Wpisy, które są samym tytułem z Google News, bez nazwy ofiary i bez znanej sprawy: często to kolejny tekst o czymś, co już
-    jest na stronie, więc nie stoją jako osobny nowy wyciek. Sprawa z nazwą albo z artykułem prosto z serwisu tu nie trafia,
+    jest na stronie, więc nie stoją jako osobny nowy wyciek. Tak samo wpisy, co do których modele się nie zgadzają (doubtful). Sprawa z nazwą albo z artykułem prosto z serwisu tu nie trafia,
     a wpis bez oceny AI zostaje na wierzchu. Liczone od nowa przy każdym przebiegu."""
     cases: dict[str, list[Item]] = {}
     for i in state:
         for k in (i.extra.get("ai") or {}).get("cases") or ():
             cases.setdefault(k, []).append(i)
-    alone = {k: all(map(_from_google, its)) and _nameless(its) and all(i.extra["ai"].get("typ") != "kara" for i in its) for k, its in cases.items()}
+    alone = {k: all(map(_from_google, its)) and _nameless(its) and all(i.extra["ai"].get("typ") != "kara" for i in its)
+             or doubtful(its) for k, its in cases.items()}
     return {i.id for k, its in cases.items() for i in its if all(alone[c] for c in i.extra["ai"]["cases"])}
 
 

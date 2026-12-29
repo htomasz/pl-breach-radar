@@ -240,8 +240,8 @@ def _label(s: str, forms: Counter, doms: Counter, titles: list[str], stop: set[s
 # ───────────────────────────── grupowanie po firmie od AI ─────────────────────────────
 
 def fold(s: str) -> str:
-    """Bez wielkości liter i znaków diakrytycznych: Nestlé → nestle, Ikeą → ikea."""
-    s = unicodedata.normalize("NFKD", s.casefold().replace("ł", "l"))
+    """Bez wielkości liter, znaków diakrytycznych i podkreśleń: Nestlé → nestle, Ikeą → ikea, cyber_Folks → cyberfolks."""
+    s = unicodedata.normalize("NFKD", s.casefold().replace("ł", "l").replace("_", ""))
     return "".join(c for c in s if not unicodedata.combining(c))
 
 
@@ -282,7 +282,7 @@ def same_word(name: str, word: str) -> bool:
 
 # organy, miejsca i sprawcy, które AI podaje czasem jako „firmę”, choć to nie one straciły dane
 NOT_VICTIMS = ("UODO", "UOKiK", "CERT Polska", "CBZC", "NASK", "Prokuratura", "FBI", "FSB", "Europol", "BreachForums",
-               "Have I Been Pwned", "CISA")
+               "Have I Been Pwned", "CISA", "INCIBE", "ENISA", "ANSSI", "NCSC", "CNIL", "AEPD", "Interpol")
 
 
 def not_victim(name: str) -> bool:
