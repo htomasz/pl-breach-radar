@@ -1,5 +1,28 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Paweł Czuryło: Życie w rytmie cyberataków",
+  "url": "https://www.rp.pl/komentarze/art45688741-pawel-czurylo-zycie-w-rytmie-cyberatakow",
+  "published": "2026-12-29T03:31:00+00:00",
+  "summary": "Cyberbezpieczeństwo będzie kluczowym wyzwaniem biznesu i administracji w 2027 r. Ostatnie dni dobitnie to pokazały, pozbawiając złudzeń tych, którzy myśleli, że cyberataki ich nie dotyczą.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "aa4b19d98cd2e6c4",
+  "first_seen": "2026-12-29T04:08:15+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Cyberatak u dostawcy Instytutu Łączności. Dane mogły zostać odczytane lub skopiowane",
