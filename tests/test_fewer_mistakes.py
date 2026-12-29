@@ -246,3 +246,43 @@ def test_attacks_on_a_whole_sector_do_not_undo_a_no(title, stays):
     it = _i(title)
     it.extra["ai"] = ai._verdict("nie", "inne", [], None, [], "ai")
     assert ai.hidden(it, ai.Hide(("poradnik", "reklama", "inne"))) is not stays
+
+
+# ── komunikat na stronie ofiary i nazwa, która padła w adresie (Google, 29.12.2026) ──
+
+def _hn(title, url, orig="Unauthorized exfiltration from a testing environment", **kw):
+    it = _i(title, src="hackernews", **kw)
+    it.url, it.extra["orig_title"] = url, orig
+    it.summary = "https://www.example.com/2026/google-sa... Comments URL: https://news.ycombinator.com/item?id=1 Points: 9 # Comments: 6"
+    return it
+
+
+@pytest.mark.parametrize("url,joins", [
+    ("https://blog.google/safety/", True), ("https://security.google.com/x", True), ("https://google.przyklad.com/x", False),
+    ("https://github.com/google/x", False), ("https://blog.medora.pl/x", False), ("http://[zepsuty", False)])
+def test_statement_on_the_victims_own_site_joins_its_case(url, joins):
+    root = _i("Cyberatak na Google. Wyciekł kod dwóch modeli AI", 0.1, typ="wyciek", firm="Google")
+    it = _hn("Nieautoryzowana eksfiltracja ze środowiska testowego", url, days=0.2, typ="atak")
+    assert (Cases([root]).same_site(it) is not None) is joins
+    assert (it in ai.rejoin([root, it], []) and it.extra["ai"]["cases"] == [root.id] and it.extra["ai"]["prob"]) is joins
+
+
+def test_own_site_counts_only_for_an_incident_from_an_aggregator():
+    root = _i("Cyberatak na Google. Wyciekł kod dwóch modeli AI", 0.1, typ="wyciek", firm="Google")
+    assert Cases([root]).same_site(_hn("Nowy model dla programistów", "https://blog.google/x", orig="A new model")) is None
+    other = _i("Nieautoryzowana eksfiltracja ze środowiska testowego", src="gazeta")
+    other.url = "https://blog.google/x"
+    assert Cases([root]).same_site(other) is None
+
+
+def test_name_seen_in_a_link_still_leads_to_its_case():
+    root = _i("Cyberatak na Google. Wyciekł kod dwóch modeli AI", 0.1, typ="wyciek", firm="Google")
+    noise = [_hn("Nowe narzędzie", "https://example.com/x", orig="A tool", days=1, typ="nie")]
+    cases = Cases([root, *noise])
+    assert "google" not in cases.common
+    cases.common.add("google")          # nawet zwykłe słowo, gdy jest dokładną nazwą firmy
+    assert cases.current("Google", root.published_dt) is cases.all[root.id]
+    second = _i("Zuchwały cyberatak na Google. Skradziono kody do modeli AI", typ="wyciek", firm="Google")
+    hn = _hn("Nieautoryzowana eksfiltracja ze środowiska testowego", "https://blog.google/x", days=0.2, typ="atak")
+    ai.rejoin([root, second, hn, *noise], [])
+    assert second.extra["ai"]["cases"] == hn.extra["ai"]["cases"] == [root.id]

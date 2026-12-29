@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- Komunikat na stronie samej ofiary, podany przez Hacker News, trafia do jej sprawy: „Nieautoryzowana eksfiltracja ze środowiska testowego” z blog.google to sprawa Google. Zawsze „prawdopodobnie”, a strony, na których pisze każdy (GitHub, Medium), się nie liczą. Adresy z opisów Hacker News nie psują już rozpoznawania nazw, więc druga sprawa Google też dołącza do pierwszej.
 - W pominiętych, a nie na liście, są też: usługi wyłączone tylko zapobiegawczo (banki w Holandii i Belgii), rozbicie gangu oszustów bez włamania i wycieku (Kijów) oraz „cyberataki na sektor…” bez konkretnej ofiary (Nowa Zelandia). Gdy tekst mówi o włamaniu, wycieku albo ataku na kogoś, wpis zostaje i ocenia go AI.
 - „Kraków przywraca kolejne usługi po cyberataku” nie zakłada już drugiej sprawy: „kolejne usługi”, „kolejne szczegóły” czy „strona znów działa” to dalszy ciąg, a nie kolejny atak. Sprawa założona po raz drugi dla tej samej firmy dołącza sama do wcześniejszej. „Kolejny atak”, kradzież pieniędzy i ręczne oceny dalej zostają osobno.
 - Strona główna waży trzy razy mniej: trzy najnowsze dni są w niej od razu, a wpisy ze starszych dochodzą przy pierwszym ruchu, szukaniu lub filtrze (`starsze.html`). Pominięte wpisy wczytują się po rozwinięciu panelu (`pominiete.html`). Nadal jest pełne 30 dni.

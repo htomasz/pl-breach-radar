@@ -652,11 +652,12 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
     """Wpis bez nazwy ofiary, oceniony wcześniej osobno, dołącza do sprawy, która pasuje dopiero teraz: gdy nazwa firmy albo
     szczegóły pojawiły się w późniejszych artykułach. Tak samo sprawa założona na markę, gdy ofiarą był jej właściciel.
     Razem z nim idą wpisy, które radar już do niego dołączył. Same reguły, bez pytania AI. Ręcznych ocen nie rusza."""
+    # najpierw sprawy z nazwą: gdy ta sama firma ma dwie, łączą się, zanim wpis bez nazwy zacznie szukać swojej
     news = {i.id: i for i in [*rated, *items] if i.kind == "news" and (i.extra.get("ai") or {}).get("v") == VERSION}
     cases = Cases(list(news.values()))
     newest = max((i.published_dt for i in news.values()), default=None)
     changed = []
-    for key, case in sorted(cases.all.items(), key=lambda c: c[1].first):
+    for key, case in sorted(cases.all.items(), key=lambda c: (not c[1].forms, c[1].first)):
         root = news.get(key)
         if (not root or newest - root.published_dt > 2 * SAME_TRAITS
                 or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] for x in case.items)):
@@ -680,8 +681,9 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
             found, told_so = mine, True
         else:
             told_so = False
+        own_site = bool(found) and not case.forms and cases.same_site(root) is found
         if not found or any(cases.new_event(x, found) or another_event(x.title[:TEXT_LIMIT]) if told_so else
-                            not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found]) for x in case.items):
+                            not cases.may_join(x, found) if case.forms else cases.foreign(x.title[:TEXT_LIMIT], [found], by_ai=own_site) for x in case.items):
             cases.all[key] = case
             continue
         for x in case.items:

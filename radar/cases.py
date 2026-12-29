@@ -15,6 +15,7 @@ import re
 from collections import Counter
 from datetime import datetime, timedelta
 from functools import lru_cache
+from urllib.parse import urlsplit
 
 from .dedup import _from_google, _outlet
 from .group import DEFAULT_STOP, GENERIC, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
@@ -129,12 +130,40 @@ def counts(text: str) -> set[tuple[int, str]]:
     return out
 
 
+# opis z Hacker News to często same adresy; „google” z adresu nie może uchodzić za zwykłe słowo pisane małą literą
+_LINKS = re.compile(r"https?://\S+|\bComments URL:|\bPoints: \d+|# Comments: \d+")
+
+
 def clip(s: str | None, limit: int = 300) -> str:
     s = (s or "").strip()
     # Hacker News („Article URL: …”) i Google News („via Wydawca”) nie mają prawdziwego opisu
     if s.startswith("Article URL:") or re.match(r"via\s", s):
         return ""
-    return s[:limit]
+    return _LINKS.sub(" ", s[:2000]).strip()[:limit]
+
+
+_AGGREGATORS = {"hackernews"}       # źródła, które podają cudze strony; tylko tu adres mówi coś o ofierze
+_SUFFIX = {"co", "com", "org", "gov", "net", "ac", "edu", "or", "ne"}
+# na tych stronach pisze każdy, więc adres nie jest komunikatem właściciela
+_HOSTING = {"github", "gitlab", "codeberg", "medium", "substack", "reddit", "youtube", "twitter", "facebook", "linkedin", "archive", "ycombinator"}
+_STATEMENT = re.compile(r"nieautoryz|nieuprawn|eksfiltr|narusze|incyden|wycie[kc]|włama|\bcyberatak|unauthori[sz]ed|exfiltrat|incident|breach|\bleak|compromise", re.I)
+
+
+def site_names(i: Item) -> set[str]:
+    """Nazwy z adresu strony, do której prowadzi agregator: blog.google → google, mistral.ai → mistral, mistralai.
+    Liczy się tylko sama domena, bo poddomenę („google.przyklad.com”) może założyć każdy."""
+    try:
+        parts = (urlsplit(i.url).hostname or "").lower().split(".") if i.source in _AGGREGATORS else []
+    except ValueError:          # zepsuty adres z kanału
+        return set()
+    if len(parts) < 2:
+        return set()
+    top = parts.pop()
+    if len(parts) > 1 and parts[-1] in _SUFFIX:
+        parts.pop()
+    if parts[-1] in _HOSTING:
+        return set()
+    return {parts[-1], parts[-1] + top, *([top] if len(top) > 4 else [])}
 
 
 def text_of(i: Item, lead: str = "") -> str:
@@ -403,7 +432,8 @@ class Cases:
         # tylko nazwa, więc każde jej słowo traktujemy jak zapisane wielką literą
         hits = self.named(" ".join(w[:1].upper() + w[1:] for w in firm.split()), when)
         key = firm_key(firm)
-        exact = [c for c in hits if key in {firm_key(f) for f in c.forms}]
+        # ta sama nazwa pasuje zawsze, także gdy jest zwykłym słowem
+        exact = [c for c in self.all.values() if -SAME_WAVE <= when - c.last <= REMEMBER and key in {firm_key(f) for f in c.forms}]
         if not exact and (abroad := _abroad(firm)):      # „KFC Japan” to nie polska sprawa KFC, chyba że mówi ona o Japonii
             hits = [c for c in hits if any(abroad & _abroad(text_of(x)) for x in c.items)]
         return max(exact or hits, key=lambda c: c.first, default=None)
@@ -648,7 +678,15 @@ class Cases:
 
     def same_story(self, i: Item) -> Case | None:
         """Wszystkie reguły dla wpisu bez nazwy ofiary; wynik to zawsze „prawdopodobnie”."""
-        return self.same_count(i) or self.same_traits(i) or self.same_text(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i) or self.same_name(i)
+        return self.same_count(i) or self.same_traits(i) or self.same_text(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i) or self.same_name(i) or self.same_site(i)
+
+    def same_site(self, i: Item) -> Case | None:
+        """Komunikat na stronie samej ofiary, podany przez agregator: „Unauthorized exfiltration…” z blog.google to sprawa Google."""
+        if not (names := site_names(i)) or not _STATEMENT.search(f"{i.title[:300]} {i.extra.get('orig_title') or ''}"):
+            return None
+        hits = [c for c in self.all.values() if c.key != i.id and any("".join(_name_words(f)) in names for f in c.forms)
+                and abs(i.published_dt - c.first) <= SAME_COUNT]
+        return hits[0] if len(hits) == 1 and self.may_join(i, hits[0], by_ai=True) else None
 
     def same_text(self, i: Item) -> Case | None:
         """Ten sam opis zdarzenia innymi słowami: to samo miejsce i co najmniej SAME_WORDS wspólnych, niecodziennych słów
