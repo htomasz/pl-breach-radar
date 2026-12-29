@@ -9,7 +9,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -27,7 +27,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -45,7 +45,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -63,7 +63,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -81,7 +81,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -99,7 +99,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -110,7 +110,7 @@
     "loot": [
      "PIENIADZE"
     ],
-    "hook": "",
+    "hook": "Zwrot pieniędzy za prąd",
     "page": false,
     "ref": "019984b46655f9d6"
    }
@@ -128,7 +128,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -137,7 +137,7 @@
     "way": [],
     "lure": "POMOC",
     "loot": [],
-    "hook": "",
+    "hook": "Pomoc od pracowników ZUS",
     "page": false,
     "ref": "998d79d806f81fb3"
    }
@@ -155,10 +155,12 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
-    "who": [],
+    "who": [
+     "Kraków"
+    ],
     "way": [
      "SMS"
     ],
@@ -181,17 +183,9 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
-    "yes": true,
-    "by": "ai",
-    "who": [],
-    "way": [
-     "LIST"
-    ],
-    "lure": "INNE",
-    "loot": [],
-    "hook": "",
-    "page": false
+    "v": 2,
+    "yes": false,
+    "by": "ai"
    }
   },
   "id": "57c6c3ebaec20f26",
@@ -207,7 +201,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -236,9 +230,20 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
-    "yes": false,
-    "by": "ai"
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kraków"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe SMS-y po cyberataku",
+    "page": false,
+    "ref": "746a885425f68308"
    }
   },
   "id": "aee57abe57f30e0f",
@@ -254,9 +259,20 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
-    "yes": false,
-    "by": "ai"
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kraków"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "746a885425f68308"
    }
   },
   "id": "7d8f8d56bade8793",
@@ -272,9 +288,18 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
-    "yes": false,
-    "by": "ai"
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": true,
+    "ref": "746a885425f68308"
    }
   },
   "id": "342e61f883db2209",
@@ -290,7 +315,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -322,7 +347,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -354,9 +379,17 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
-    "yes": false,
-    "by": "ai"
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PZU"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe oferty pakietów medycznych",
+    "page": false
    }
   },
   "id": "680da40f0bcbbee7",
@@ -372,7 +405,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -381,7 +414,7 @@
     "way": [],
     "lure": "ZWROT",
     "loot": [],
-    "hook": "Nadpłata za prąd",
+    "hook": "",
     "page": false,
     "ref": "019984b46655f9d6"
    }
@@ -399,9 +432,17 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
-    "yes": false,
-    "by": "ai"
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Urząd skarbowy"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false
    }
   },
   "id": "aef4dde12157a0f2",
@@ -417,7 +458,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -426,7 +467,7 @@
     "way": [],
     "lure": "ZWROT",
     "loot": [],
-    "hook": "Nadpłata za prąd",
+    "hook": "",
     "page": false,
     "ref": "019984b46655f9d6"
    }
@@ -444,7 +485,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -471,7 +512,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -489,7 +530,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -501,7 +542,8 @@
     "lure": "INNE",
     "loot": [],
     "hook": "Fałszywe SMS-y do rolników",
-    "page": false
+    "page": false,
+    "ref": "ade087ab3c196866"
    }
   },
   "id": "ade087ab3c196866",
@@ -517,7 +559,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -527,7 +569,8 @@
     "lure": "INNE",
     "loot": [],
     "hook": "",
-    "page": false
+    "page": false,
+    "ref": "ade087ab3c196866"
    }
   },
   "id": "1e82f26ea67baa3d",
@@ -543,7 +586,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -561,7 +604,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [
@@ -590,7 +633,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -608,12 +651,10 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
-    "who": [
-     "Fałszywy członek rodziny"
-    ],
+    "who": [],
     "way": [],
     "lure": "BLISKI",
     "loot": [
@@ -637,12 +678,12 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
     "who": [],
     "way": [],
-    "lure": "NAGRODA",
+    "lure": "INNE",
     "loot": [
      "DANE"
     ],
@@ -663,16 +704,18 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": true,
     "by": "ai",
-    "who": [],
+    "who": [
+     "Fałszywi kontrolerzy fotowoltaiki"
+    ],
     "way": [
      "DOM"
     ],
     "lure": "INNE",
     "loot": [],
-    "hook": "Fałszywi kontrolerzy",
+    "hook": "Fałszywi kontrolerzy fotowoltaiki",
     "page": false
    }
   },
@@ -689,7 +732,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -707,7 +750,7 @@
   "kind": "news",
   "extra": {
    "scam": {
-    "v": 1,
+    "v": 2,
     "yes": false,
     "by": "ai"
    }
@@ -846,6 +889,18 @@
   "extra": {},
   "id": "a47e28667241feb0",
   "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Ostrzegamy przed wyłudzeniami! Próba oszustwa metodą „na lekarza”",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSGRwMVpRcW5OdlV1LWx5TG5QeFB2b2pUN1JhVVhZNjhTYmhOU0hVRlJ5ZWdUVzlFRWVGZ0hpMDRDcFdER2ZxMzNXVXdUYVU1b0VtMkRTRV9IV3NHQ0FnT2VZRERQUFFQbTRHUENIdFN1TW9ObXdtSXVfNzJsN1o3RGVtcjZTWE53M1NYcHFOOXJ4cENtVGh1SVF4MXpsNG0xZWQwNGp3ZE1mZ21Lc3JpSjJ4MDluWHc3dTYzSVRZbUNzanhzV2drbA?oc=5",
+  "published": "2026-12-23T11:23:20+00:00",
+  "summary": "via skarzysko24.pl",
+  "kind": "news",
+  "extra": {},
+  "id": "234e067076a1e9b1",
+  "first_seen": "2026-12-29T21:47:51+00:00"
  },
  {
   "source": "googlenews-oszustwa",

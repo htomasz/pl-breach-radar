@@ -434,6 +434,36 @@
   "first_seen": "2026-12-29T16:55:33+00:00"
  },
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
+  "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018",
+  "published": "2026-12-29T16:35:11+00:00",
+  "summary": "Firma Google przekazała, że w wyniku ataku hakerskiego wykradziono kopie kodu dwóch powszechnie dostępnych modeli sztucznej inteligencji - Gemini 4 Hydrogen i Gemini 4 Carbon. To pierwszy ujawniony przypadek tego typu kradzieży z czołowej firmy AI z Doliny Krzemowej - opisuje Reuters. Spółka zapewniła, że nie doszło do wycieku danych klientów. Cyberatak na Google'a bada FBI.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "eb3d06947c4cff18",
+  "first_seen": "2026-12-29T21:48:15+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Cyberataki na sektor finansowy. Nowa Zelandia zaleca posiadanie gotówki",
