@@ -1,5 +1,149 @@
 [
  {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Google ofiarą hakerów. Cyberprzestępcy wykradli kody modeli AI",
+  "url": "https://newsmaxpolska.pl/swiat/aktualnosci/90462/google-cyberatak-gemini-hakerzy-wykradli-kody-modeli-ai/news",
+  "published": "2026-12-29T18:03:00+00:00",
+  "summary": "Google potwierdziło cyberatak, w którym skradziono kody dwóch modeli sztucznej inteligencji Gemini. Hakerzy wykorzystali lukę w zabezpieczeniach środowiska testowego. Firma zapewnia, że dane użytkowników są bezpieczne. The post Google ofiarą hakerów. Cyberprzestępcy wykradli kody modeli AI appeared first on Newsmax Polska – Prawdziwe wiadomości dla prawdziwych ludzi .",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   }
+  },
+  "id": "d91b2dda9aec1061",
+  "first_seen": "2026-12-29T18:09:30+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Stan wyjątkowy i gwardia narodowa. Reakcja amerykańskiego gubernatora na cyberatak",
+  "url": "https://tvn24.pl/biznes/tech/usa-cyberataki-na-agencje-rzadowe-gubernator-wyoming-mark-gordon-wprowadza-stan-wyjatkowy-st9410095",
+  "published": "2026-12-29T18:00:01+00:00",
+  "summary": "W Wyoming wprowadzono stan wyjątkowy w związku z cyberatakami na stanowe agencje i serwery. Do szczególnie wyrafinowanego ataku, najprawdopodobniej przy użyciu sztucznej inteligencji, doszło w Boże Narodzenie 25 grudnia - podał \"Washington Post\".",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "4fb062d70082dcba"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "4fb062d70082dcba",
+  "first_seen": "2026-12-29T18:09:11+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Haker wykradł kod Gemini 4. Google ma problem",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/google-gemini-4-kod-xrodlowy-kradziez",
+  "published": "2026-12-29T17:53:00+00:00",
+  "summary": "Google padł ofiarą cyberataku, którego celem były najnowsze modele sztucznej inteligencji Gemini 4. Włamywacz zdołał skopiować część ich kodu źródłowego. Firma zapewnia jednak, że dane użytkowników pozostały bezpieczne. Wykradziono kod dwóch modeli Gemini 4 Atakujący uzyskał dostęp do odrębnego środowiska testowego Google Cloud . Wykorzystał w tym celu lukę związaną z danymi uwierzytelniającymi j…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "af6ca60488f98cf0",
+  "first_seen": "2026-12-29T18:08:49+00:00"
+ },
+ {
+  "source": "antyweb",
+  "source_name": "Antyweb",
+  "title": "Ktoś postanowił sprawić sobie nietypowy prezent na święta. Google potwierdza włamanie",
+  "url": "https://antyweb.pl/haker-wykradl-kod-modeli-gemini",
+  "published": "2026-12-29T17:45:53+00:00",
+  "summary": "Google potwierdza cyberatak, w wyniku którego haker uzyskał dostęp do kodu modeli Gemini 4 Hydrogen i Carbon. Firma nie ujawnia, jak istotne informacje udało się wykraść.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "cb3d8f2098cbf3c0",
+  "first_seen": "2026-12-29T18:08:51+00:00"
+ },
+ {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Fala cyberataków w Europie. Pierwsze banki wyłączają aplikacje i strony internetowe. \"To środek zapobiegawczy\"",
+  "url": "https://next.gazeta.pl/next/7,151243,33197521,fala-cyberatakow-w-europie-pierwsze-banki-wylaczaja-aplikacje.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-29T17:38:00+00:00",
+  "summary": "Gwałtowny wzrost zagrożeń cybernetycznych - banki w Holandii i Belgii zablokowały klientom dostęp do stron internetowych, aplikacji i kont oszczędnościowych, by uniemożliwić dostanie się do nich cyberzłodziejom. KNF ostrzega, że polskie banki też są na celowniku oszustów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "5f0a31636093ceb7"
+    ],
+    "checked": true
+   }
+  },
+  "id": "5f0a31636093ceb7",
+  "first_seen": "2026-12-29T18:09:25+00:00"
+ },
+ {
   "source": "spidersweb",
   "source_name": "Spider's Web",
   "title": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
