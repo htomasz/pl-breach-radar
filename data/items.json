@@ -1,5 +1,36 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberataki na chińskie firmy płatnicze. Hakerzy wykorzystali AI",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberataki-na-chinskie-firmy-platnicze-hakerzy-wykorzystali-ai",
+  "published": "2026-12-29T07:10:01+00:00",
+  "summary": "Cyberprzestępcy mieli wykorzystać sztuczną inteligencję do ataków na rachunki rozliczeniowe powiązane z ponad 50 instytucjami płatniczymi w Chinach. Sprawcy uzyskiwali dostęp do systemów informatycznych przedsiębiorstw, co umożliwiało inicjowanie nieautoryzowanych przelewów. Co najmniej jedna z firm miała stracić kilka milionów juanów.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "3f8f91c63b93e27b"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "3f8f91c63b93e27b",
+  "first_seen": "2026-12-29T07:39:28+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych przyspieszył zastrzeganie numerów Pesel",
