@@ -1,5 +1,58 @@
 [
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Cyberatak na Google. Wyciekł kod dwóch modeli AI",
+  "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekl-kod-dwoch-modeli-ai-st9410018",
+  "published": "2026-12-29T16:35:11+00:00",
+  "summary": "Firma Google przekazała, że w wyniku ataku hakerskiego wykradziono kopie kodu dwóch powszechnie dostępnych modeli sztucznej inteligencji - Gemini 4 Hydrogen i Gemini 4 Carbon. To jeden z pierwszych ujawnionych przypadków kradzieży technologii AI czołowej firmy z Doliny Krzemowej - opisuje Reuters.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "b2d7d37f96b932dc",
+  "first_seen": "2026-12-29T16:55:33+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberataki na sektor finansowy. Nowa Zelandia zaleca posiadanie gotówki",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki-na-sektor-finansowy-nowa-zelandia-zaleca-posiadanie-gotowki",
+  "published": "2026-12-29T16:17:11+00:00",
+  "summary": "Nowa Zelandia rozszerza zalecenia dotyczące przygotowania obywateli na sytuacje kryzysowe. Władze zwracają uwagę, że zakłócenia w działaniu systemów informatycznych mogą utrudnić dostęp do pieniędzy, zrobienie zakupów czy nawet kontakt z bliskimi.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "c0295cd9367d18b3",
+  "first_seen": "2026-12-29T16:55:05+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Mieli dane klientów banku. W Kijowie rozbito gang polujący na oszczędności Polaków",
@@ -37,16 +90,17 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "atak",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Urząd Miasta Krakowa",
+    "firm": null,
     "date": null,
     "attack": "wlamanie",
     "data": [],
     "by": "ai",
     "cases": [
-     "1431ef13a4fd9644"
-    ]
+     "b7653004c98e91f1"
+    ],
+    "prob": true
    },
    "lead": {
     "v": 1,
@@ -2197,16 +2251,17 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "atak",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Centrum Usług Logistycznych",
+    "firm": null,
     "date": null,
     "attack": "ransomware",
     "data": [],
     "by": "ai",
     "cases": [
-     "89be6ec59ef3356a"
-    ]
+     "f19841d65aaf96f2"
+    ],
+    "prob": true
    },
    "lead": {
     "v": 1,

@@ -328,6 +328,12 @@
    "v": 3,
    "region": "pl"
   },
+  "google": {
+   "name": "Google",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "goout": {
    "name": "GoOut",
    "sector": "media",
