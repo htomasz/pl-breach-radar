@@ -10,16 +10,17 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Google",
+    "firm": null,
     "date": null,
     "attack": "wyciek",
     "data": [],
     "by": "ai",
     "cases": [
-     "53519243dad2c75c"
-    ]
+     "b2d7d37f96b932dc"
+    ],
+    "prob": true
    },
    "lead": {
     "v": 1,
@@ -465,17 +466,17 @@
    "orig_title": "Unauthorized exfiltration from a testing environment",
    "ai": {
     "v": 5,
-    "typ": "atak",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
-    "attack": "wlamanie",
+    "attack": "wyciek",
     "data": [],
     "by": "ai",
     "cases": [
-     "d67f36dfc85e86ff"
+     "b2d7d37f96b932dc"
     ],
-    "checked": true
+    "prob": true
    }
   },
   "id": "d67f36dfc85e86ff",
@@ -1082,7 +1083,8 @@
      "bff2a76c86f2ed51"
     ],
     "checked": true
-   }
+   },
+   "judge_again": true
   },
   "id": "bff2a76c86f2ed51",
   "first_seen": "2026-12-29T20:09:16+00:00"
