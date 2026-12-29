@@ -1,5 +1,155 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Po cyberataku Urząd Miasta Krakowa ostrzega przed fałszywymi SMS-ami",
+  "url": "https://www.rmf24.pl/regiony/krakow/news-po-cyberataku-urzad-miasta-krakowa-ostrzega-przed-falszywymi,nIdn,1032093",
+  "published": "2026-12-29T10:54:00+00:00",
+  "summary": "Po cyberataku Urząd Miasta Krakowa ostrzega przed fałszywymi SMS-ami",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "d05cb83d9aef9e69",
+  "first_seen": "2026-12-29T11:07:34+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych: Hiszpański INCIBE apeluje o zmianę haseł i weryfikację dwuetapową",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMUV2cHdEOGIyeFZCRjdtVTlZbFVER2pIQkYzN3FjZkhRNlE0ODFuNzh6eFlselF5UEdIeHUxUHZscC13VmNMdU92YlN6ekxBN0NjM0lvMEJTajFRZWxyQlgtdHlCZ2lfRFUtLS1UbDVTNFpXN09laUZJZWd5R1ZRX016S2Rzano0MFVHZUhwMlQ5MXczazBLMjJmb2tZTlRHUmVVTVhpSUtteFd3TTVRTDZn?oc=5",
+  "published": "2026-12-29T10:34:40+00:00",
+  "summary": "via upday News",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "INCIBE",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "f782ed57c61d0387"
+    ],
+    "checked": true,
+    "unsure": true
+   }
+  },
+  "id": "f782ed57c61d0387",
+  "first_seen": "2026-12-29T11:07:13+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na czeską platformę biletową. Możliwy wyciek danych Polaków",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-czeska-platforme-biletowa-mozliwy-wyciek-danych-polakow",
+  "published": "2026-12-29T10:30:02+00:00",
+  "summary": "Czeska platforma biletowa GoOut padła ofiarą cyberataku. Atakującym udało się uzyskać dostęp do systemu; niewykluczone jest także pozyskanie danych osobowych użytkowników. Administracja serwisu apeluje o zmianę hasła i ostrzega przed możliwym phishingiem. Wiadomości dotyczące ataku otrzymują także Polacy.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "GoOut",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "798744957c4eebba"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "hash",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "798744957c4eebba",
+  "first_seen": "2026-12-29T11:07:05+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na czeską platformę biletową. Możliwy wyciek danych Polaków",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOQTNVRGNQOEJsSDNjek1XNlpTSUNFbFM4bHFfU0RDWXpmclJyUF9hTjNya1RmcWs2R3lSMXpKNnFFRm1fLXozQk1pZXQzZU5mbW1fMHdSMXN1LTllVWhDaTIwNzZfME9kdVJLM1ZKVFVCMnVMckFXX3gzVi0ydHVvTUgtUjdDbFpNNmNYV0hmS0luX2JEVkJKaUh1eGNlQURyMFdaTUR5MjNydnpMaHczdHI3UkNRUDI1ZENuNTBrQjI3NU0?oc=5",
+  "published": "2026-12-29T10:30:02+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "GoOut",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "798744957c4eebba"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "hash",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "0e028c8d2f3b67ca",
+  "first_seen": "2026-12-29T11:07:13+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Państwowy instytut poinformował o ataku hakerów. Możliwy wyciek danych",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQzE0VE9LMzZVNXdaWXpGWVBZdnMzNXJxbnE3RXpXTXlVV2MzU1E5Q0xPUERNZldkS2F6TmZXY2NIMUlMdjVyT1B2N3cwd2pWbi1MTzV5Y1A5eGo2ZkNiZlJ1Smx6Skh4ZkpXcU9HNV9jekItTkphWGQ4clM2ZFYwRTRfY2VTQndTOW5BRkQwbHVGN19oaDROVXVOYThiOUloNUV1OVVrTFdCdG8?oc=5",
+  "published": "2026-12-29T10:12:06+00:00",
+  "summary": "via Radio Zet",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Instytut",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "a47369318a5139e4"
+    ]
+   }
+  },
+  "id": "a47369318a5139e4",
+  "first_seen": "2026-12-29T11:07:13+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Poważny cyberincydent w Belgii. Powołano sztab kryzysowy",
@@ -2539,6 +2689,32 @@
   },
   "id": "ed39710e21ccfc29",
   "first_seen": "2026-12-28T06:07:34+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Zhakowano polskiego operatora płatności. Wyciekły dane klientów",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQR051cXVPOXF5SFo4WEdRMUpFR0FBN2lHcWVKTXV3WjkteFdyVEhCWmRNR1Y1d1psTkltMllSNVJ0YlhtUUhpT0IxQl81QVhwVU5OZUJXV055dmRHd243MmpzMXBtZmNUTjBUazRSY2tNRUJQYXB6Mmt2ek1tVUI0eWd2VXM1NEloTHVaRGowSmtIdG51eXpBdlFBV2RUUFpaa2liMXUxdlpvTlBGcVljUWE0ek9vbnlsbFJrMVVfbkE?oc=5",
+  "published": "2026-12-28T05:42:09+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ed39710e21ccfc29"
+    ]
+   }
+  },
+  "id": "d99bf88ccc814501",
+  "first_seen": "2026-12-29T11:07:13+00:00"
  },
  {
   "source": "cisa-kev",
@@ -18955,6 +19131,29 @@
   },
   "id": "3cbf95c859752a1b",
   "first_seen": "2026-12-26T07:07:29+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Prezes UODO może informować o decyzji po zakończeniu postępowania",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE83T05GZERVanZHYTNXSFhBZzZWSWd3N2JKUy1tdUk1Z1Ayeng3UjJxbkIxdElJcGFWWGQzVkZ2a3RmYVhmZUE?oc=5",
+  "published": "2026-12-11T08:00:00+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "4f15cdaf7cbc31b2",
+  "first_seen": "2026-12-29T11:07:13+00:00"
  },
  {
   "source": "kapitanhack",

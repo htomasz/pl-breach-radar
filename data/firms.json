@@ -328,6 +328,12 @@
    "v": 3,
    "region": "pl"
   },
+  "goout": {
+   "name": "GoOut",
+   "sector": "media",
+   "region": "pl",
+   "v": 3
+  },
   "govee": {
    "name": "Govee",
    "sector": "produkcja",
@@ -363,6 +369,12 @@
    "sector": "uslugi",
    "v": 3,
    "region": "pl"
+  },
+  "incibe": {
+   "name": "INCIBE",
+   "sector": "it",
+   "region": "swiat",
+   "v": 3
   },
   "instytut lacznosci": {
    "name": "Instytut Łączności",
