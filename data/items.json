@@ -2,6 +2,88 @@
  {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
+  "title": "Kraków przywraca kolejne usługi po cyberataku",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/krakow-przywraca-kolejne-uslugi-po-cyberataku",
+  "published": "2026-12-29T13:53:05+00:00",
+  "summary": "Mieszkańcy Krakowa mogą korzystać z kolejnych usług Urzędu Miasta. Po cyberataku, do którego doszło tuż przed świętami Bożego Narodzenia, podjęto decyzję o odłączeniu infrastruktury od internetu. Według zastępcy prezydenta miasta, prace mają na celu jak najszybsze przywrócenie działania wszystkich funkcji.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1431ef13a4fd9644"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "1431ef13a4fd9644",
+  "first_seen": "2026-12-29T14:08:52+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na firmę obsługującą Instytut Łączności. Ostrzeżenie przed oszustami",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPREtudEVjSDBCLVBXQWpYOExnUnc3b3dZNC02Mm1NZnV5ek5pbkYyU25WQlljZk9aNktpOFBuSFNwd3RKWGVYQm9zcXRKZ2dXV2dCY29vVXVrem1BM2tneU5yNTlzaUxVeWtWZmN5a0x5SjB2UUcwcERqUDZtaDRlQlJzVGFXd0gwbTNHc1ZleGdVV3lqTVdtNDdZUHpHWkV2VmROclRNVmtLVWYzRjR5ZzZjUVJMNDVZOWpib3ZhaVdPUXdyU3l3Mk40Wms?oc=5",
+  "published": "2026-12-29T13:39:00+00:00",
+  "summary": "via Radio ESKA",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   }
+  },
+  "id": "d466bd582673e78e",
+  "first_seen": "2026-12-29T14:08:59+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak hakerów na Instytut Łączności. Mogą wykorzystać dane z faktur do oszustw",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSXhOb2M1anhGeUl6MTBUX3JxTXNlakZnMi1WVWhRbzJ5bzdnaFcxeXlqUVNIcW5MWjN5RHJ1RmlGamhWUHNWY050U2ljVUFGVjUtY3FmbDRkVjB6SWg4dzdXZnR4X0NwRVRlSnlhNk1pdUR2OUlFcElQdnBGaUg3QjV2NkQwaEc3WEhWalVLVGh1TV9Dak5XclFaaFdQbV9QemhJUG9WdmRMdzBKMmU3VnZGZERMdE91SXc?oc=5",
+  "published": "2026-12-29T13:35:00+00:00",
+  "summary": "via Super Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   }
+  },
+  "id": "085c98c3d5e48cbd",
+  "first_seen": "2026-12-29T14:08:59+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
   "title": "Cyberatak na Springer Nature. Naukowcy z ograniczonym dostępem do wiedzy",
   "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-springer-nature-naukowcy-z-ograniczonym-dostepem-do-wiedzy",
   "published": "2026-12-29T13:13:53+00:00",
