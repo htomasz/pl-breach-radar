@@ -59,11 +59,15 @@ _OF_ADJ = {a: n for n, (_, adjs) in NAMES.items() for a in adjs}
 # „The post … appeared first on Newsmax Polska …”, „Artykuł … pochodzi z serwisu …”: stopki kanałów RSS
 _FOOTER = re.compile(r"\b(The post\b.*?\bappeared first on|Artykuł\b.{0,200}?\bpochodzi z)\b.*$", re.S)
 
+# „NASK i policja reagują”, „sprawę bada policja”: policja zajmuje się atakiem, a nie jest jego ofiarą
+_POLICE = (r"(?<!bada )(?<!prowadzi )(?<!wyjaśnia )policj(?!(?:a|anci)\s+(?:i\s+\w+\s+)?(?:reaguj|bada|prowadz|wyjaśnia|ustala|szuka|zatrzyma"
+           r"|ostrzega|apeluj|zabezpiecz|rozbi|odpowiada|komentuj))")
+
 # Rodzaj ofiary. Wpis o szpitalu nie jest o urzędzie, nawet gdy zgadza się miasto i liczba.
 _KINDS = {k: re.compile(rf"\b({rx})", re.I) for k, rx in {
     "urząd miasta": r"magistra(t|c)|ratusz|urz[ąę]d\w* (miasta|miejsk)", "szpital": r"szpital|klini[kc]|przychodni|laborator|pogotowi",
     "uczelnia": r"uczelni|uniwersyte|politechni|akademi[iaą]\b", "szkoła": r"szko[łl]|przedszkol|liceum", "bank": r"bank(?!omat|not)",
-    "sąd": r"s[ąa]d(zie|u|y|owi|em)?\b|prokuratur", "policja": r"policj|komend[aąyę]", "lotnisko": r"lotnisk|lotnicz",
+    "sąd": r"s[ąa]d(zie|u|y|owi|em)?\b|prokuratur", "policja": _POLICE + r"|komend[aąyę]", "lotnisko": r"lotnisk|lotnicz",
     "sklep": r"sklep|drogeri|perfumeri|supermarket", "ubezpieczyciel": r"ubezpiecz", "restauracja": r"restaurac",
     "wodociągi": r"wodoci[ąa]g", "przewoźnik": r"przewo[źz]nik|kolej(e|owy|owa)\b|\bMPK\b", "kurier": r"kurier", "hotel": r"hotel",
     "instytut": r"instytut\w*(?! badawcz)|instytucie\b(?! badawcz)", "schronisko": r"schronisk", "teatr": r"teatr", "biblioteka": r"bibliote[kc]",

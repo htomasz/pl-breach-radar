@@ -6,7 +6,7 @@ from test_cases import _day, _i
 from test_judge import _check
 
 from radar import ai, form, judge, leak, prompt
-from radar.cases import Cases, another_event
+from radar.cases import Cases, another_event, mayors
 from radar.gemini import GeminiError
 from radar.traits import kinds
 
@@ -365,3 +365,43 @@ def test_trade_alone_is_not_enough_when_common_or_shared():
     assert Cases([*_loan(), other]).same_trade(it) is None          # dwie takie firmy naraz
     power = _loan(("Atak na spółkę energetyczną", "Cyberatak na spółkę energetyczną. Dane klientów w sieci"), "Axpo")
     assert Cases(power).same_trade(_i("Wyciek danych ze spółki energetycznej")) is None
+
+
+# ── prezydent miasta i policja w tytule to nie ofiary (Kraków, 30.12.2026) ──
+
+GIBALA = _i("Atak na krakowski ratusz", 1, "Prezydent Łukasz Gibała poinformował o przywracaniu usług.", typ="dalej", firm=None)
+GIBALA.extra["ai"]["cases"] = [KRAKOW.id]
+CITY_NEWS = "Kraków wciąż mierzy się ze skutkami cyberataku. Prezydent miasta mówi o przywracaniu miejskich usług."
+
+
+@pytest.mark.parametrize("title,summary,joins", [
+    ("Łukasz Gibała obwinił państwowe instytucje po cyberataku w Krakowie. NASK i policja reagują", CITY_NEWS, True),
+    ("Cyberatak w Krakowie. Radny krytykuje Łukasza Gibałę", CITY_NEWS, True),
+    ("Marek Kowalewski obwinił instytucje po cyberataku w Krakowie", CITY_NEWS, False),          # nieznane nazwisko
+    ("Gibała o cyberataku na Medorę w Krakowie", CITY_NEWS, False),                              # obca nazwa obok znanego nazwiska
+    ("Łukasz Gibała o cyberataku na krakowską policję", CITY_NEWS, False)])                      # policja jest ofiarą
+def test_mayor_and_police_are_not_victims(title, summary, joins):
+    saved = _i(title, 0, summary, typ="dalej")
+    saved.extra["ai"]["checked"] = True         # tak było: kontrola potwierdziła „dalej”, ale kod odrzucił wskazaną sprawę
+    assert (saved in ai.rejoin([KRAKOW, GIBALA, saved], [])) is joins
+    assert (saved.extra["ai"]["cases"] == [KRAKOW.id]) is joins and (not joins or saved.extra["ai"]["prob"])
+    by_ai = _answer(_i(title, 0, summary), cases := Cases([KRAKOW, GIBALA]), ref=cases.all[KRAKOW.id])
+    assert (by_ai["cases"] == [KRAKOW.id]) is joins
+
+
+def test_another_attack_with_mayor_name_stays_separate():
+    saved = _i("Kolejny cyberatak w Krakowie. Łukasz Gibała reaguje", 0, CITY_NEWS, typ="atak")
+    assert ai.rejoin([KRAKOW, GIBALA, saved], []) == []
+
+
+def test_mayor_name_needs_exactly_two_words():
+    assert mayors("Prezydent Krakowa Łukasz Gibała mówi") == {"lukasz", "gibala"}
+    assert mayors("Burmistrz Jan Nowak") == {"jan", "nowak"}
+    assert not mayors("Prezydent miasta mówi o Medorze") and not mayors("Prezes Medora Polska") and not mayors("Prezydent Medora")
+
+
+@pytest.mark.parametrize("text,victim", [
+    ("NASK i policja reagują", False), ("Sprawę bada policja", False), ("Policja zatrzymała hakera", False),
+    ("Cyberatak na policję", True), ("Wyciekły dane policjantów", True), ("Policja padła ofiarą ataku", True)])
+def test_police_as_investigator(text, victim):
+    assert ("policja" in kinds(text)) is victim

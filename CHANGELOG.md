@@ -2,6 +2,10 @@
 
 Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commity `data: …` nie są tu wymieniane.
 
+## [Niewydane]
+
+- „Łukasz Gibała obwinił państwowe instytucje po cyberataku w Krakowie. NASK i policja reagują” trafia do sprawy krakowskiego urzędu. Nazwisko prezydenta miasta, burmistrza albo wójta znane z artykułów sprawy nie jest już brane za nazwę innej ofiary, a policja, która reaguje albo prowadzi śledztwo, nie jest brana za ofiarę. Nieznane nazwisko, „kolejny atak” i atak na samą policję dalej zostają osobno.
+
 ## [1.3.0] – 2026-12-30
 
 - Mapa i wykres ataków: zwinięty pasek pod polem „Sprawdź firmę”. Po rozwinięciu widać mapę świata albo Europy z liczbą spraw w każdym kraju i ikonką najczęstszej branży, a nad nią wykres nowych spraw dzień po dniu. „Linia czasu” włącza suwak i odtwarzanie, a wybór branży zmienia mapę i wykres.

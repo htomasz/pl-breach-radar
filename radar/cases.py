@@ -86,6 +86,23 @@ def _openings(title: str) -> set[str]:
     return {fold(m[1]) for m in _OPENING.finditer(title) if m[2].islower() and (fold(m[1]) in STARTS or not _SPEAKS.match(m[2].lower())) and not any(c.isupper() for c in m[1][1:])}
 
 
+# „Prezydent Łukasz Gibała”, „burmistrz Gdyni Jan Nowak”: władze miasta mówią o ataku, nie są ofiarą. „Prezes” i „rzecznik” się nie
+# liczą, bo po nich często stoi nazwa firmy
+_MAYOR = re.compile(r"\b(?:[Pp]rezydent|[Ww]iceprezydent|[Bb]urmistrz|[Ww]iceburmistrz|[Ww]ójt)(?:a|em|owi)?\s+(?:(?:miasta|gminy)\s+)?"
+                    r"((?:[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+[ -]?){2,4})")
+
+
+def mayors(text: str) -> set[str]:
+    """Imię i nazwisko prezydenta miasta, burmistrza albo wójta po fold(), bez nazwy miasta."""
+    out = set()
+    for m in _MAYOR.finditer(text):
+        words = [w for w in _WORD.findall(m[1]) if w[0].isupper()]
+        names = [f for w in words if (f := fold(w)) not in place_words(m[1])]
+        if len(names) == 2:         # dokładnie imię i nazwisko; przy innej liczbie słów nie wiadomo, co jest czym
+            out |= set(names)
+    return out
+
+
 LOOT = re.compile(rf"\b(skradz|skradł|skradl|ukrad|wyprowadz|kradzież|kradzieży)\w*{_GAP}\b{_CASH}\w*"
                   rf"|\b{_CASH}\w*{_GAP}\b(skradz|skradł|skradl|ukrad|wyprowadz)\w*|\bpodejrzan\w+ wypłat\w*", re.I)
 PENALTY = re.compile(r"\bkar(a|y|ę|ą|ami|om|ach)\b|\bukara|\bgrzywn|\bfined?\b", re.I)
@@ -504,6 +521,11 @@ class Cases:
             return True
         return False
 
+    def _mayor_words(self, title: str, found: list[Case]) -> set[str]:
+        """Słowa tytułu, które są nazwiskiem prezydenta miasta znanego z artykułów tych spraw, a nie nazwą innej ofiary."""
+        known = {n for c in found for x in c.items for n in mayors(facts_of(x))} - {w for v in self.victims for w in v}
+        return {f for w in _WORD.findall(title) if w[0].isupper() and any(same_word(n, f := fold(w)) for n in known)} if known else set()
+
     def foreign(self, title: str, found: list[Case], by_ai: bool = False) -> bool:
         """Jak strangers(), ale miasto znane z tych spraw nie jest obcą nazwą: „Niepokojący komunikat z Krakowa”.
         by_ai: sprawę wskazało AI i nie znalazło we wpisie nazwy ofiary, więc słowo, które tylko zaczyna zdanie, też nią nie jest."""
@@ -511,7 +533,7 @@ class Cases:
         # „w Finlandii i Estonii”: drugi kraj obok znanego to dalej to samo miejsce
         if by_ai and places(title) & where & COUNTRIES:
             where |= COUNTRIES
-        return self.strangers(title, found, place_words(title, where) | (_openings(title) if by_ai else set()))
+        return self.strangers(title, found, place_words(title, where) | self._mayor_words(title, found) | (_openings(title) if by_ai else set()))
 
     def other_victim(self, title: str, case: Case) -> bool:
         """Tytuł mówi o ofierze innego rodzaju niż sprawa: „popularna sieć sklepów” to nie restauracje, „parafie” to nie urząd miasta.
@@ -627,7 +649,7 @@ class Cases:
                 hits.append(c)
         # sprawa z nazwą wygrywa z osobnymi wpisami bez nazwy, które opisują to samo i same czekają na dołączenie
         hits = [c for c in hits if c.forms] or hits
-        return hits[0] if len(hits) == 1 and not self.strangers(title, hits, place_words(title)) else None
+        return hits[0] if len(hits) == 1 and not self.strangers(title, hits, place_words(title) | self._mayor_words(title, hits)) else None
 
     def same_outlet(self, i: Item) -> Case | None:
         """Ten sam artykuł pod innym tytułem: serwis i Google News podały go w tej samej minucie. Tylko wpis bez obcej nazwy."""
@@ -778,7 +800,7 @@ mieszkancy mieszkanka mieszkaniec miliony milion minister mnostwo naruszenie nau
 nocny nowe nowa nowy obywatele od odeszla ofiara ofiary ogromna ogromne ogromny olbrzymi operator organizacja osrodek oszust oszusci
 oto pacjenci pacjent paraliz pasazerowie pelnomocnik pieniadze pilna pilne pilny placowka plaga po podejrzany podatnicy popularna popularne popularny portal
 potezna potezne potezny potwierdza potwierdzili pracownicy pracownik prezydent problem problemy prokurator prokuratura przelom przerwa przestepcy przez
-rachunki raport ratusz rodzice rosyjscy ruszylo sa samorzad seria setki siec skandal skargi skutki slady sledczy sledztwo sluzby specjalisci sprawa sprawca
+rachunki radna radni radny raport ratusz rodzice rosyjscy ruszylo sa samorzad seria setki siec skandal skargi skutki slady sledczy sledztwo sluzby specjalisci sprawa sprawca
 sprawcy sprawdz straty strona strony studenci szef szokujace szkola szpital szyfrowanie szwajcarski takie telefon to tragedia trwa trwaja trzy
 tysiace urzad urzednicy urzednik ustalono uzytkownicy wazna wazne wazny we wedlug wiadomo wiadomosc wigilijny wladze wlasciciel wojewoda wojt wrazliwe wniosek wprowadzono
 wszystko wstrzasajace wstydliwe wyciekly wyjasniamy wystarczyl za zabezpieczenia zaatakowano zablokowano zagrozenie zaklad zamawiales zamieszanie zaskakujace zawiadomienie zdjecia zle zniknely zobacz
