@@ -1,5 +1,23 @@
 [
  {
+  "source": "onet",
+  "source_name": "Wiadomości Onet",
+  "title": "Potrącił dwie osoby na pasach. Policja apeluje o pomoc w poszukiwaniach",
+  "url": "https://wiadomosci.onet.pl/krakow/czarny-dunajec-kierowca-potracil-18-latkow-i-uciekl-jest-apel-policji/938hw0m",
+  "published": "2026-12-30T15:53:20+00:00",
+  "summary": "Wypadek w Czarnym Dunajcu — około godz. 14.30 nieznany sprawca potrącił na przejściu dla pieszych na ul. Rynek dwóch 18-latków, a następnie zbiegł z miejsca zdarzenia. Policja apeluje o pomoc w ustaleniu tożsamości kierowcy.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "4b0ed1ec34603d37",
+  "first_seen": "2026-12-30T16:09:45+00:00"
+ },
+ {
   "source": "itwiz",
   "source_name": "ITwiz",
   "title": "Cyberbezpieczeństwo w 2027 roku: ochrona tożsamości jako priorytet",
@@ -1295,6 +1313,30 @@
   },
   "id": "0dbe4d0cfa829ac7",
   "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Uwaga na cyberprzestępców! Oszuści wykorzystują świąteczny pośpiech",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOY0JZeUFhZkRWeXQ3RVpOMXBjUFE1cUVQRl9qN1dEMVVtQ3ZTc0xMUkZLLV93MThfSXI4YU9WWjN4SlRsZzBSbDlpeTA3bkVZNXVwbkJxTUpVQzktVzVob3N2OVJwcS1QamE3ejZjUF90cHpabDZrQm1paWtrWWRVWWFmRGNZeVViWUF2ekJsQTF5eTAxSnZxZUVSRlZ0bmND?oc=5",
+  "published": "2026-12-23T20:08:45+00:00",
+  "summary": "via TVP Katowice",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Cyberprzestępcy wykorzystują świąteczny pośpiech",
+    "page": false
+   }
+  },
+  "id": "fbb43e2023e4a148",
+  "first_seen": "2026-12-30T16:09:09+00:00"
  },
  {
   "source": "googlenews-oszustwa",

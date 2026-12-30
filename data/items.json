@@ -1,5 +1,179 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Profimo. Firma apeluje o pilne zastrzeżenie numeru PESEL",
+  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOR2R0M3JMa25mYTRqSU56REpFcXp3Z3p1aFBuTGpCRFR5dkxDaTZ5RmNjZXpNa2pmWTdhMDRJcGhnLU00cjVvLVd6aGMzaXBmbFpZQWRlMTlzeHRGd3A0dndfNWg2VW9yd0JrZFctR3BROEROQW9pRkw5aXpza0c3NTJZbkNvREhVSXZidlpjcVg4eFJlSkFMVE9YYTBNTUlxek0xMW5VNDIwN1hmZHNKdnRvbThEZnEyOEl5Rkp5ZnZmSk4yREN3?oc=5",
+  "published": "2026-12-30T15:56:47+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Profimo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "63d3cb76cddeea36",
+  "first_seen": "2026-12-30T16:09:09+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Wyciek danych w firmie pożyczkowej. Numery PESEL i rachunków bankowych w rękach przestępców",
+  "url": "https://www.rp.pl/finanse/art45701361-wyciek-danych-w-firmie-pozyczkowej-numery-pesel-i-rachunkow-bankowych-w-rekach-przestepcow",
+  "published": "2026-12-30T15:56:47+00:00",
+  "summary": "Wyciek danych w firmie pożyczkowej Prometeusz Finanse, działającej pod marką Profimo. W ręce nieuprawnionej osoby trafiły m.in. numery PESEL, dane dowodów osobistych i rachunków bankowych. Spółka apeluje do klientów o pilne zastrzeżenie numerów PESEL.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod",
+     "konto"
+    ],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "fe2992aa0c978062",
+  "first_seen": "2026-12-30T16:09:28+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z firmy pożyczkowej. Numery PESEL, dowodów i kont",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeGphLU1iVkNQU3ZxdS1DaGMzMkpUbnVJUjhhd1VCWmhnTkxXMzlqMjgyQjNIUzZmWGJPSFJaOFV5T3dMb3ExV2R5ZDVrRjNXMHFkT2NCQndOaXhwMlNxUDN3cVBudFo3UTlmM0lMV2xVeXVxcDJaZFRLTGJzalZSSXhBVzBPNHNtZGFta2pTMjdHOFJBRkk3em80NlNrRWdEby1EN2V0dm5XcFFXcTQ2aENTM2pmeVk?oc=5",
+  "published": "2026-12-30T15:42:42+00:00",
+  "summary": "via Money.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "e2f1b4e269120aa2"
+    ],
+    "checked": true
+   }
+  },
+  "id": "e2f1b4e269120aa2",
+  "first_seen": "2026-12-30T16:09:09+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Urząd w Krakowie podnosi się po cyberataku, ale paraliż jeszcze trwa. Co działa, a co nie?",
+  "url": "https://tvn24.pl/krakow/krakow-po-cyberataku-lista-dostepnych-uslug-co-z-biletami-i-parkingiem-st9411087",
+  "published": "2026-12-30T15:31:23+00:00",
+  "summary": "Trwają prace nad bezpiecznym przywróceniem pełnej funkcjonalności systemów informatycznych - poinformował w środę Urząd Miasta Krakowa w związku z cyberatakiem na magistrat. Jak przekazali urzędnicy, część usług została już przywrócona. Nadal jednak wiele spraw można załatwić tylko \"w szczególnie pilnych przypadkach\".",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "dowod"
+    ]
+   }
+  },
+  "id": "ead2d65b1db6f7d4",
+  "first_seen": "2026-12-30T16:09:29+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane klientów firmy pożyczkowej. Ważny komunikat",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWDFiVkRvVmp6dFVlRUxEZmZaVVVVQjNNWnhtMmU3WHlyWUZ0VjZyUlFHaF90dUl4aFRJRllrN01uRlhQWEZmaE9GWU5peG9UMXZYOXVJUnl2UF9nWHlCa1Fwa0VyUVVhRVlGa1FwMlZfc244YlVoN3RiRW9kRjF3cUNoN242MWVlOWg4ZTdOd0lhT2NmQnB1M2Z6dlRudFl4akVaYlRLeDhGaXBJUXVUcnoyc2JwQUQzTElMdmxwaHM1c00?oc=5",
+  "published": "2026-12-30T15:29:45+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ],
+    "prob": true
+   }
+  },
+  "id": "f194126051c5b023",
+  "first_seen": "2026-12-30T16:09:09+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Wyciek danych",
+  "url": "https://tvn24.pl/biznes/tech/wyciek-danych-z-firmy-pozyczkowej-profimo-wsrod-nich-numery-pesel-i-dowodow-osobistych-st9411200",
+  "published": "2026-12-30T15:29:45+00:00",
+  "summary": "Doszło do wycieku danych osobowych klientów firmy pożyczkowej Profimo oraz osób, które starały się tam o pożyczkę - poinformowała spółka Prometeusz Finanse, do której należy marka. Naruszenie objęło między innymi numery PESEL i numery dowodów osobistych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Profimo, Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod"
+    ],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "c8e053484d01286f",
+  "first_seen": "2026-12-30T16:09:29+00:00"
+ },
+ {
   "source": "interia-biznes",
   "source_name": "Interia Biznes",
   "title": "Cyberatak na firmę pożyczkową. Wyciekły dane klientów",
