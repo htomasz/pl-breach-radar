@@ -38,6 +38,13 @@
    "region": "pl",
    "v": 3
   },
+  "agenci tributari": {
+   "name": "Agencia Tributaria",
+   "sector": "administracja",
+   "region": "swiat",
+   "v": 3,
+   "country": "ES"
+  },
   "alab": {
    "name": "ALAB",
    "sector": "zdrowie",
@@ -461,6 +468,13 @@
    "region": "pl",
    "country": "GB"
   },
+  "forgejo": {
+   "name": "Forgejo",
+   "sector": "it",
+   "region": "",
+   "v": 3,
+   "country": ""
+  },
   "formeds": {
    "name": "Formeds",
    "sector": "",
@@ -682,6 +696,13 @@
    "sector": "finanse",
    "region": "pl",
    "v": 3
+  },
+  "kutxabank": {
+   "name": "Kutxabank",
+   "sector": "finanse",
+   "region": "swiat",
+   "v": 3,
+   "country": "ES"
   },
   "lamp": {
    "name": "Lampy.pl",
