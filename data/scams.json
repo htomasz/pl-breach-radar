@@ -1,5 +1,23 @@
 [
  {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Pracował w \"fabryce oszustw\" w Ukrainie. Okradał emerytów w całej Europie",
+  "url": "https://biznes.interia.pl/finanse/news-ukrainiec-pracowal-w-fabryce-oszustw-ujawnia-metody-przestep,nId,23593665",
+  "published": "2026-12-30T05:00:03+00:00",
+  "summary": "Młody Ukrainiec ukrywający się za pseudonimem Dmytro \"pracował\" w dwóch centrach oszustw w ogarniętym wojną kraju. Z pozoru przypominały zwykłe firmy call center - pracownikom organizowano nawet imprezy integracyjne. Oferowano im także możliwość nauki języków obcych, by mogli okradać ludzi w nowych krajach - opisywał w rozmowie z \"Financial Times\".",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "6a1ea3e1a5e458ec",
+  "first_seen": "2026-12-30T05:09:29+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",

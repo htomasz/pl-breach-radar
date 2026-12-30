@@ -19082,6 +19082,33 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciekły dane pół miliona pasażerów Ryanaira",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRW1VYkpEbnlvX3l2WUZGS3pqWXZ4bzZwdG9fbWVzTUhCMWtwVEJKZU1tbS1sQXcxd3RJbmVDZjR6M1h2LWVrMVF6djRBWDJZaGV3OHhEaG5ENnFYMUpPc2NQSkRmQzM0SDUxRDlvN2pwaGtjN29jS3V4TkFjTkIwYUlrWmJfSnFXQXlVREx6UTd1VThHdU9HS1pRaW1IeFpLb05kY2hHRWE?oc=5",
+  "published": "2026-12-12T08:00:00+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Ryanair",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "6dab9aa8de7d977d"
+    ],
+    "people": 500000
+   }
+  },
+  "id": "6dab9aa8de7d977d",
+  "first_seen": "2026-12-30T05:09:02+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Ryanair ujawnił wyciek danych kilkuset tys. klientów. Powodem atak hakerski",
   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNT0lVbWstb2xmdUgtMGFCa09RZ1p3WGFZYlZ3bU5RUVJQQWxTalpMWWRRd3V4dVZUTE1FRV9hQklTS1pUSWVrRkJDOFZtX3Rza09LTzYxVEttUmFTeThEREs1MXZERWE5Q0F1TE1MQktOOXREV3F3T0haLXNWV1lvMHJrWUxCWEtkdmFhMUpDalozZ013a2JiSm1lajBQeGthcGNBbklwQkFFMGk1STVVcE1VaDlYemUyTGc?oc=5",
   "published": "2026-12-11T23:24:34+00:00",
