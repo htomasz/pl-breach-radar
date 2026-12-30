@@ -1,5 +1,28 @@
 [
  {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Cyberataki i sabotaż każdego dnia. Niemiecka energetyka na celowniku",
+  "url": "https://businessinsider.com.pl/wiadomosci/cyberataki-na-niemcy-siec-energetyczna-atakowana-kazdego-dnia/d48sq4v",
+  "published": "2026-12-30T06:34:00+00:00",
+  "summary": "Niemiecka infrastruktura energetyczna jest każdego dnia narażona na cyberataki i fizyczne próby ingerencji. Zagrożenie narasta, a jego charakter coraz częściej wskazuje na działania wpisujące się w scenariusz wojny hybrydowej — alarmuje \"Financial Times\".",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "69c2dd4bb1c5456f",
+  "first_seen": "2026-12-30T07:08:53+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Citrix Endpoint Management: wyciek danych klientów. Firma zaleca wymianę wszystkich haseł, kluczy i certyfikatów",
