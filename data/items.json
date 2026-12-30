@@ -1,5 +1,94 @@
 [
  {
+  "source": "itwiz",
+  "source_name": "ITwiz",
+  "title": "Hakerzy wykradli kod modeli AI z rodziny Gemini",
+  "url": "https://itwiz.pl/hakerzy-wykradli-kod-modeli-ai-z-rodziny-gemini/",
+  "published": "2026-12-30T11:07:39+00:00",
+  "summary": "Cyberatak na Google pokazuje, że przestępcy coraz częściej nie szukają baz klientów ani poufnej korespondencji. Chcą zdobyć coś znacznie cenniejszego: technologię, która może dać im przewagę w wyścigu sztucznej inteligencji. O kradzieży danych i własności intelektualnej mówi się jednak od lat 90-tych. Google potwierdził, że padł ofiarą cyberataku, w wyniku którego nieuprawniona osoba uzyskała kop…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "eea4ca82d959790a",
+  "first_seen": "2026-12-30T11:09:33+00:00"
+ },
+ {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Kraków przywraca systemy po cyberataku. Gibała oskarża poprzedników",
+  "url": "https://newsmaxpolska.pl/kraj/aktualnosci/90591/krakow-lukasz-gibala-cyberatak-na-urzad-systemy-czesciowo-przywrocone/news",
+  "published": "2026-12-30T10:47:00+00:00",
+  "summary": "Kraków rozpoczął przywracanie miejskich systemów informatycznych po ataku hakerskim. Prezydent Łukasz Gibała zapewnia, że najprawdopodobniej nie doszło do wycieku danych mieszkańców. Zarzuca też poprzednikom zaniedbania w zabezpieczeniu miejskiej sieci. The post Kraków przywraca systemy po cyberataku. Gibała oskarża poprzedników appeared first on Newsmax Polska – Prawdziwe wiadomości dla prawdziw…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "4a7282c5174b4096",
+  "first_seen": "2026-12-30T11:09:59+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Włamanie do PSZOK w Zawierciu. Skradziono sprzęt z nieszyfrowanymi danymi",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wlamanie-do-pszok-w-zawierciu-skradziono-sprzet-z-nieszyfrowanymi-danymi",
+  "published": "2026-12-30T10:42:41+00:00",
+  "summary": "ZGK w Zawierciu poinformował o włamaniu do Punktu Selektywnego Zbierania Odpadów Komunalnych (PSZOK), podczas którego skradziono sprzęt z niezaszyfrowanymi danymi. Informacje mogą posłużyć m.in. do prób oszustwa. Co wiadomo o sprawie?",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "ZGK w Zawierciu",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "df71a8ff1aa301b4"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres"
+    ]
+   }
+  },
+  "id": "df71a8ff1aa301b4",
+  "first_seen": "2026-12-30T11:09:25+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Kraków podnosi się po cyberataku. Gibała o zaniedbaniach poprzedników",

@@ -238,6 +238,24 @@
   "first_seen": "2026-12-30T10:09:57+00:00"
  },
  {
+  "source": "avlab",
+  "source_name": "AVLab",
+  "title": "Claude zbiera wrażliwe informacje o systemie użytkownika – przeciwdziałanie oszustwom czy zaawansowana inwigilacja?",
+  "url": "https://avlab.pl/claude-zbiera-wrazliwe-informacje-o-systemie-uzytkownika-przeciwdzialanie-oszustwom-czy-zaawansowana-inwigilacja/",
+  "published": "2026-12-29T19:47:41+00:00",
+  "summary": "27 grudnia na portalu X pojawił się wpis użytkownika WildVariable01, w którym dokładnie przedstawił wyniki swojego odkrycia. Jak się okazuje, zainstalowany w systemie Windows Claude Desktop zbiera dużą ilość specyficznych danych, takich jak identyfikatory wersji systemu i samego sprzętu oraz informacje dotyczące stanu sieci. Oprócz tego wykrywa, czy jest uruchomiony w środowisku zwirtualizowanym…",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "c86a68004933e155",
+  "first_seen": "2026-12-30T11:09:31+00:00"
+ },
+ {
   "source": "ithardware",
   "source_name": "ITHardware",
   "title": "AmcaStealer omija zabezpieczenia Google Chrome. Nowe złośliwe oprogramowanie kradnie hasła",
@@ -484,6 +502,33 @@
   },
   "id": "fb7c8822385fcfb1",
   "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Uwaga na fałszywe SMS-y! Oficjalne informacje tylko na miejskich stronach",
+  "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQM29naDlRTUFDZVRtbGROY08xSEhWU3F3NlM0UnNULWtMUWpXclFZNFJjWVJWandrWkVibG41WDl1UmZCRExRWXh4dDRIZmExcE5TOWlQVTE1ZDJMN09Fc3BZa3R2U1p1LWhMb1hPMUNFcG9NN1pPUWVoWXZoT1ZuQlhSeUg1UHhwSVEtTmtrYlQ1ek1lUHgzMDZ3OWFTWU00Nlh6Q29YNDRPZnhvdU5pWFFuV1JYMDJHUkNtMFlkMGZJdUhvSmc?oc=5",
+  "published": "2026-12-29T10:18:45+00:00",
+  "summary": "via Magiczny Kraków",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": true,
+    "ref": "746a885425f68308"
+   }
+  },
+  "id": "88f1def6527e468e",
+  "first_seen": "2026-12-30T11:09:34+00:00"
  },
  {
   "source": "googlenews-oszustwa",

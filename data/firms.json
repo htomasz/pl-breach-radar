@@ -985,6 +985,12 @@
    "sector": "administracja",
    "region": "pl",
    "v": 3
+  },
+  "zgk w zawierci": {
+   "name": "ZGK w Zawierciu",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
   }
  }
 }
