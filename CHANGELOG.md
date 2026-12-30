@@ -2,20 +2,19 @@
 
 Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commity `data: …` nie są tu wymieniane.
 
-## Niewydane
+## [1.2.0] – 2026-12-30
 
-- Pamięć podobnych spraw dla AI usunięta: w teście nie poprawiła trafności (125 poprawnych wpisów na 166 z nią i bez niej).
-- Schemat „jak to działa” w README jest w Mermaid zamiast ASCII i pokazuje też ZabezpieczSie.pl, zgłoszenia i trwające oszustwa.
-- „Wyciek danych z firmy pożyczkowej” trafia do sprawy Prometeusz Finanse (Profimo): gdy tytuł podaje samą branżę, a w tych dniach pisze się tak tylko o jednej znanej firmie, radar łączy wpis jako „prawdopodobnie”. Branże atakowane co kilka dni (energetyka, ubezpieczyciele, kurierzy) i „kolejna firma pożyczkowa” zostają osobno.
 - Nowe źródło: ZabezpieczSie.pl, ręcznie prowadzona lista incydentów w Polsce, także z małych firm. Nie ma RSS, więc radar czyta samą stronę (`type: attacks_page`, `radar/listed.py`): firmę, datę, rodzaj ataku i rodzaje danych, a po opis odsyła do autora. Wpis o znanej sprawie dołącza do niej bez pytania AI (po artykule źródłowym albo po nazwie i dacie). Wiele ofiar jednego ataku, np. parafie, to jeden wpis. Pierwsze pobranie nie zaznacza starych spraw jako nowych i nie wysyła powiadomień. Deklaracje przestępców z tej strony są pomijane. Gdy strona zmieni układ, błąd widać w panelu źródeł, a reszta radaru działa.
+- Zamiast zdania „Sprawdź, czyje dane ostatnio wyciekły w Polsce” na górze strony jest przycisk „Wycieki”. „Wycieki” i „Trwające oszustwa” mają w rogu liczbę nowych od poprzedniego wejścia. Po F5 liczba gaśnie, a gdy nic nie doszło, jej nie ma. Nowe oszustwa są też zaznaczone na podstronie.
+- Koniec z numerami CVE: źródło CISA KEV (sam katalog luk w programach) jest usunięte, a jego wpisy znikają ze strony, RSS, JSON, CSV i archiwum. Zapisane wcześniej zostają w `data/rejected/`. Suchy komunikat o luce z innego źródła („CVE-… w routerach X”, „Krytyczna podatność w Y”) idzie do pominiętych bez pytania AI. Włamanie albo wyciek przez lukę zostaje na liście.
 - Strona główna nie skacze przy otwieraniu: najnowszy dzień jest otwarty od razu, a nie dopiero po uruchomieniu skryptu.
 - Liczba na „Wycieki” i linia nad listą liczą sprawy, a nie artykuły, więc zgadzają się z tym, co widać po kliknięciu.
 - Przycisk do spraw z zagranicy nazywa się „pokaż też zagranicę”. Na telefonie góra strony jest krótsza.
-- Zamiast zdania „Sprawdź, czyje dane ostatnio wyciekły w Polsce” na górze strony jest przycisk „Wycieki”. „Wycieki” i „Trwające oszustwa” mają w rogu liczbę nowych od poprzedniego wejścia. Po F5 liczba gaśnie, a gdy nic nie doszło, jej nie ma. Nowe oszustwa są też zaznaczone na podstronie.
-- Koniec z numerami CVE: źródło CISA KEV (sam katalog luk w programach) jest usunięte, a jego wpisy znikają ze strony, RSS, JSON, CSV i archiwum. Zapisane wcześniej zostają w `data/rejected/`. Suchy komunikat o luce z innego źródła („CVE-… w routerach X”, „Krytyczna podatność w Y”) idzie do pominiętych bez pytania AI. Włamanie albo wyciek przez lukę zostaje na liście.
-- Nagłówek sprawy i wiersz na podstronie oszustw da się zaznaczyć myszką i skopiować. Zaznaczanie nie rozwija ani nie zwija wiersza, zwykłe kliknięcie działa jak dotąd.
+- „Wyciek danych z firmy pożyczkowej” trafia do sprawy Prometeusz Finanse (Profimo): gdy tytuł podaje samą branżę, a w tych dniach pisze się tak tylko o jednej znanej firmie, radar łączy wpis jako „prawdopodobnie”. Branże atakowane co kilka dni (energetyka, ubezpieczyciele, kurierzy) i „kolejna firma pożyczkowa” zostają osobno.
 - Atak na władze stanu USA to jedna sprawa pod nazwą „Władze stanu Wyoming”, a nie osobne wiersze z uciętym tytułem. Radar zna nazwy stanów, więc Missouri nie trafi do sprawy Wyoming. Z dwóch spraw bez nazwy młodsza dołącza do starszej.
 - „Trwające oszustwa” po pierwszym przebiegu: pokazują się też fałszywe SMS-y po ataku na Kraków i fałszywi kontrolerzy fotowoltaiki (AI nie podała nazwy, więc radar bierze ją z tytułu), a „Oszuści podszywają się pod PZU” nie znika, gdy AI widziała sam tytuł. Zapisane ostrzeżenia AI oceni jeszcze raz.
+- Nagłówek sprawy i wiersz na podstronie oszustw da się zaznaczyć myszką i skopiować. Zaznaczanie nie rozwija ani nie zwija wiersza, zwykłe kliknięcie działa jak dotąd.
+- Schemat „jak to działa” w README jest w Mermaid zamiast ASCII i pokazuje też ZabezpieczSie.pl, zgłoszenia i trwające oszustwa.
 
 ## [1.1.0] – 2026-12-29
 
@@ -135,5 +134,6 @@ Pierwsze oznaczone wydanie.
 - Testy z wrogimi danymi (XSS, SSRF, `.onion`) oraz skany CodeQL, Bandit, pip-audit, Gitleaks, zizmor i OpenSSF Scorecard.
 - Licencja GPL-3.0-or-later.
 
-[1.1.0]: https://github.com/htomasz/pl-breach-radar/compare/v1.0.0...main
+[1.2.0]: https://github.com/htomasz/pl-breach-radar/releases/tag/v1.2.0
+[1.1.0]: https://github.com/htomasz/pl-breach-radar/compare/v1.0.0...01425f6
 [1.0.0]: https://github.com/htomasz/pl-breach-radar/releases/tag/v1.0.0
