@@ -2,6 +2,34 @@
  {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
+  "title": "Uwaga na maile od „Poczty”! Wadowiczanie masowo dostają te wiadomości, jak nie dać się oszukać?",
+  "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRE8zaGoySG82ZVJ4ajlKZVlKaHpldEVYTW5DVzc1cXc1WFotS0ZlUGlmWGtGelhpUmZ6VXRZVlo4SkE1R3V4c000RHY0VUZFWGRzR05iaTV4R1JwNlZ1WUJ1MzV4d2NBanAwcWx5azlTbGVrVkN4XzVyN1dXZmZLVjV3?oc=5",
+  "published": "2026-12-30T07:42:00+00:00",
+  "summary": "via Wadowice24",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Poczta"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false
+   }
+  },
+  "id": "209724a47fa58481",
+  "first_seen": "2026-12-30T08:08:40+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
   "title": "Phishing na darmowych platformach: Google i Cloudflare",
   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaUItQUI2NGhNZHdhTlNkWHdvNEZsdHEyX2ZFdUhxOHRITWpBTUlSRlFONUlXR1hJcGxMeTdNb3lxdjJDOGMyUGV6LU9TYTR0dnZhOTNVN1R2aTk3dHVlQUxnTnhLNzhqVGhzRTdPYlBsaEhEQVYtSEdxakdNM3YtS2dJbGFicG5pOWVoT1VqVWhIZ2tBX1VDYUd5S2lQVDFzTmFxVFBOcVBwMmJWYmVwOXlUNU55MUhEMkNMTFlwcw?oc=5",
   "published": "2026-12-30T06:36:42+00:00",
@@ -209,6 +237,33 @@
   },
   "id": "998d79d806f81fb3",
   "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Dostałeś wiadomość z gov.pl? Uważaj, oszuści mogą próbować przejąć Twoje oszczędności!",
+  "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZTZ6YkE3alRScHFxUVdISHdWYjZJRTU3OG8zYlJDWTgtS3VSME53WjdGb1FPWTJkSmFoR1ZRbkRzalpLaVJ6X1ZvU3V1N0YzOHRsY2VSWnozMVhielNYbW9jdm5XblRfX2JrQjE3WnFCWW01OE1RS29RSzkzSHhnY0gxaWNCcUMyRDc3aXlRakFnYkJxWGdORDJ1WFNpSFllZ2VmeGNlS1Nabl9neEhuaUtoRHM2NlVqcGFHRF9WNGpwcHhmX0Znakt4N3JrZFllZERiaGRtZDVGaG44aUNwMThKSGRlUGR0dmhIRFZR?oc=5",
+  "published": "2026-12-29T12:27:07+00:00",
+  "summary": "via Policja Lubuska",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "gov.pl"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "6118e209ab78243c"
+   }
+  },
+  "id": "3cc064781cb130d6",
+  "first_seen": "2026-12-30T08:08:40+00:00"
  },
  {
   "source": "googlenews-oszustwa",
