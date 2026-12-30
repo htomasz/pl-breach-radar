@@ -1,5 +1,41 @@
 [
  {
+  "source": "fakt",
+  "source_name": "Fakt",
+  "title": "Chcieli oszukać policję, zamieniając się miejscami. Nie przewidzieli jednego",
+  "url": "https://www.fakt.pl/wydarzenia/polska/warszawa/lisowola-pijani-mezczyzni-zamieniali-sie-za-kierownica-co-im-grozi/dyvzydz",
+  "published": "2026-12-30T09:40:00+00:00",
+  "summary": "Dwóch pijanych mężczyzn, jedna Toyota i zaskakująca próba uniknięcia odpowiedzialności. Kiedy policjanci zatrzymali samochód jadący niebezpiecznie po drogach powiatu żyrardowskiego, za kierownicą siedział 50-latek z ponad dwoma promilami alkoholu. Szybko wyszło jednak na jaw, że wcześniej autem miał kierować również inny nietrzeźwy mężczyzna. Obaj usłyszeli zarzuty.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "4e9f1fd548c7efca",
+  "first_seen": "2026-12-30T10:10:33+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Philomena Lee nie żyje. Jej poszukiwania syna zainspirowały film nominowany do Oscara",
+  "url": "https://www.rp.pl/spoleczenstwo/art45698791-philomena-lee-nie-zyje-jej-poszukiwania-syna-zainspirowaly-film-nominowany-do-oscara",
+  "published": "2026-12-30T09:33:06+00:00",
+  "summary": "Philomena Lee, której wieloletnie poszukiwania syna stały się podstawą nominowanego do Oscara filmu „Tajemnica Filomeny” („Philomena”), zmarła w wieku 93 lat. W ostatnich latach życia zabiegała o prawa osób, które podobnie jak ona zostały dotknięte przymusowymi adopcjami w Irlandii.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "9b1bfed8dac32371",
+  "first_seen": "2026-12-30T10:10:18+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Fałszywe maile o zwrocie nadpłaty za prąd. Oszuści podszywają się pod PGE",
@@ -174,6 +210,32 @@
   },
   "id": "319a93f47a817c76",
   "first_seen": "2026-12-29T23:52:54+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Galeria – Phishing, fałszywi przewoźnicy – jak nie dać się oszukać",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQVV4dXc3bVBCTXo4a2xOM2tYWjg2bE5RM3JFcVMySDVtZ0FRNHlsRTZTaXB2aHc0a04yWGF5ZDVEVms4TnRpMkQ0ekZBU1czbDBGVFNjQ1UtbFN6dDVWSEJLeWowWXgtTGNFaEJpdFJkNHF2N3ZMVWIyOFRJX2RSLWZzZHBYaWJXOVFlRTBOYi1HWGJhOEZCNWNiandYY28ta1E?oc=5",
+  "published": "2026-12-29T21:42:57+00:00",
+  "summary": "via Etransport",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Fałszywi przewoźnicy"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywi przewoźnicy, phishing",
+    "page": false
+   }
+  },
+  "id": "1758386e621e6817",
+  "first_seen": "2026-12-30T10:09:57+00:00"
  },
  {
   "source": "ithardware",

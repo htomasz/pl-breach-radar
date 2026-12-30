@@ -1,5 +1,152 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Kraków podnosi się po cyberataku. Gibała o zaniedbaniach poprzedników",
+  "url": "https://www.rmf24.pl/regiony/krakow/news-krakow-podnosi-sie-po-cyberataku-gibala-o-zaniedbaniach-popr,nIdn,1032230",
+  "published": "2026-12-30T09:55:00+00:00",
+  "summary": "Kraków podnosi się po cyberataku. Gibała o zaniedbaniach poprzedników",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "86d5fed1793343e0",
+  "first_seen": "2026-12-30T10:10:20+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/kradziez-kodu-modeli-gemini-atakujacy-wlamali-sie-do-chmury-googlea",
+  "published": "2026-12-30T09:37:12+00:00",
+  "summary": "Wykradziono kod dwóch modeli Gemini. Atakujący znaleźli podatność związaną z danymi jednego z pracowników, dzięki czemu dostali się do środowiska testowego w chmurze i przechwycili kod do dwóch „powszechnie dostępnych modeli”. Według CISO oraz Google Cloud, nie jest to jedyny tego rodzaju incydent – odnotowano szereg prób mających na celu uzyskanie dostępu do kodu AI Google’a oraz innych firm tec…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "edd91e71bc7e66d0",
+  "first_seen": "2026-12-30T10:09:47+00:00"
+ },
+ {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Wyciek danych użytkowników parkingów w Wieluniu",
+  "url": "https://sekurak.pl/wyciek-danych-uzytkownikow-parkingow-w-wieluniu/",
+  "published": "2026-12-30T09:27:44+00:00",
+  "summary": "18 grudnia 2026 Gmina Wieluń poinformowała (a ściślej: opublikowała komunikat w Biuletynie Informacji Publicznej) o naruszeniu ochrony danych osobowych użytkowników gminnych parkingów. Wskazano, że 24 listopada 2026 r. doszło do ataku na systemy firmy Paymove Sp. z o.o. obsługującej proces rozliczania opłat parkingowych w gminie. TLDR: 24 listopada 2026 r.... Artykuł Wyciek danych użytkowników pa…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Wieluń",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ad2bc0690da88606"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "a7c2c6d655bcbccc",
+  "first_seen": "2026-12-30T10:09:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych użytkowników parkingów w Wieluniu",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9RVzhfNHFQRVhJZF9JZ1lrc2lSdVd4d2NvX3R1cHZGNDJ2SXpJOWN4Y09JNFpPbFlERXFCLWFvcWxKVjBMWU9HY2NzZGd0VTZZMWVfcWdibmhtcFp5d3I0VHNkbGcyNG1DT0wwcDMzUHgxdXJMTkE?oc=5",
+  "published": "2026-12-30T09:27:00+00:00",
+  "summary": "via Sekurak",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Wieluń",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ad2bc0690da88606"
+    ],
+    "checked": true
+   }
+  },
+  "id": "aed3251a17af0277",
+  "first_seen": "2026-12-30T10:09:57+00:00"
+ },
+ {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Włamanie do infrastruktury Alwaysdata. Atakujący uzyskał dostęp do danych klientów",
+  "url": "https://sekurak.pl/wlamanie-do-infrastruktury-alwaysdata-atakujacy-uzyskal-dostep-do-danych-klientow/",
+  "published": "2026-12-30T09:20:51+00:00",
+  "summary": "Alwaysdata to francuski dostawca usług hostingowych i zarządzanej chmury (Platform as a Service). 18 grudnia 2026 poinformował on o incydencie bezpieczeństwa. Nieznany atakujący miał dostęp do infrastruktury przez około dobę. TLDR: Alwaysdata padła ofiarą włamania, podczas którego atakujący przez około 30 godzin miał dostęp do infrastruktury firmy i jej klientów.... Artykuł Włamanie do infrastruk…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Alwaysdata",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "59bb2a2ac58efdba"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "59bb2a2ac58efdba",
+  "first_seen": "2026-12-30T10:09:46+00:00"
+ },
+ {
   "source": "sekurak",
   "source_name": "Sekurak",
   "title": "Uniwersytet Arizony odciął dostęp do części swoich systemów. Trwa dochodzenie w sprawie incydentu",
@@ -188,6 +335,33 @@
   },
   "id": "73d3bda2880e9f4c",
   "first_seen": "2026-12-30T09:09:20+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na Prometeusz Finanse. PESEL, numery dowodów i zarobki w rękach przestępców",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUlVfN2d5QlpvQTJsMnZaOU5SazZfLU5jcmlTcGl5RnFVNDdza1FKelREeFdLYWtlcHY4OTN3M1ZBX2tNVXVWeVpHSDhQSnpvTC0tUjNVcjFRUzRGQkV1TWN6dzZ2UG56Y0IzcEFIU2lHY2RISEJsV1FlSFVzeWF6SzJYS3E2d25BUW1SSm9hTVV6T09FSmtfTHBsenFDQUZGWUdJNG5hUDhpSmJ4YW5JWFJHN1lPSWNBcFd2N2JZTHNrVlJuNmxuTw?oc=5",
+  "published": "2026-12-30T07:20:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ],
+    "prob": true
+   }
+  },
+  "id": "cce5ab0f7a23f405",
+  "first_seen": "2026-12-30T10:09:57+00:00"
  },
  {
   "source": "businessinsider-pl",
@@ -21622,31 +21796,5 @@
   },
   "id": "1aaca4e94fa9550d",
   "first_seen": "2026-12-22T05:00:49+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "UODO ukarał ARiMR za niezgłoszenie naruszenia RODO",
-  "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9zNGdTM2RuZUN2VTIwaDhPRk5aNnBITXNPcE95NlU4dU5peU0xNVFPLWMxSXYzYXdsTDBKNlp2YkJ3R1JTOThjNm5yaXY2MG13VnVGLUhlRDVvU2lHd21MOVQxa085V3p2ejdhMW1BNTB6UHpacDdHcnZreW5TSWM?oc=5",
-  "published": "2026-11-30T09:54:43+00:00",
-  "summary": "via Magazyn MANAGER+",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 5,
-    "typ": "dalej",
-    "cat": "incydent",
-    "firm": "ARiMR",
-    "date": null,
-    "attack": "inne",
-    "data": [],
-    "by": "reczna",
-    "cases": [
-     "4ba0b215e9ca3585"
-    ]
-   }
-  },
-  "id": "e16dbd27aa5dc594",
-  "first_seen": "2026-12-21T01:05:40+00:00"
  }
 ]

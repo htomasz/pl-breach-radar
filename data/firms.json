@@ -35,6 +35,12 @@
    "v": 3,
    "region": "pl"
   },
+  "alwaysdat": {
+   "name": "Alwaysdata",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "ansible": {
    "name": "Ansible",
    "sector": "it",
