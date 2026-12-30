@@ -2,6 +2,120 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Citrix Endpoint Management: wyciek danych klientów. Firma zaleca wymianę wszystkich haseł, kluczy i certyfikatów",
+  "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQZm14dUxseGlQOTBtYmliLTdCNXhvcDR1YnluRS0xR0h0NjNIdmZ6elZEU05TNmxYSkNKc1ladmxNV25CZTlyaGNRRGJWWEdoOVJnSnFGTXpFMVFPMW8tNlNnT09zenFmRl9uQjIzX0doSlJrd2VOOVN2SFlZVk5wS0NBRXNRWnBhVjhTTldxTmFMdjByckRhUzcxUXVRRGUtcDNXaVBSVm1IREh1MlNSdDJBWGpCQ3dienEzckFnSTlFalNVRHpaMnZuQWl6M0FYMUpRdDFzUnhjeHI1MGQ2MEpaQVNPTWktWGdCUEZDZk5kcG8?oc=5",
+  "published": "2026-12-30T06:06:37+00:00",
+  "summary": "via Computerworld.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Citrix",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "haslo"
+    ],
+    "by": "ai",
+    "cases": [
+     "86551746d34d3c12"
+    ]
+   }
+  },
+  "id": "86551746d34d3c12",
+  "first_seen": "2026-12-30T06:09:16+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Cyberatak na polską firmę pożyczkową. Wyciekły dane klientów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/cyberatak-na-polska-firme-pozyczkowa-wyciekly-dane-klientow",
+  "published": "2026-12-30T05:56:30+00:00",
+  "summary": "Prometeusz Finanse, spółka działająca pod marką Profimo, padła ofiarą cyberataku. Naruszenie objęło dane zarówno dotychczasowych klientów, jak i osób, które ubiegały się o pożyczkę. Firma apeluje o jak najszybsze zastrzeżenie numeru PESEL.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "30d1a371a0c16a3d",
+  "first_seen": "2026-12-30T06:09:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hiszpania. Cyberatak na urząd skarbowy",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVDJwb1R5TkFZQnA0QVFlaXJDM3RacGFfSXMwS1JSTTBlUUVPdXNNcENsTlBCNWlBVTV2TV9qS0M3MzlTUWI3bzk0R0VXVlgxaFlaTnJJdWxVQk9LMVlpSTlIUTY2a251ZUNDb0lHTEI0QVZkR3ZMMTdPTjhVU0hwdlpWVllhdWJ0UTU1V05TVWJKeG1ZVEtrZk5XWHl6Rkg1dnk4X21B?oc=5",
+  "published": "2026-12-30T05:20:11+00:00",
+  "summary": "via Euronews.com",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "9ffb903ecfdf29b7"
+    ],
+    "checked": true
+   }
+  },
+  "id": "9ffb903ecfdf29b7",
+  "first_seen": "2026-12-30T06:09:16+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/stan-wyjatkowy-w-wyoming-powodem-seria-cyberatakow",
+  "published": "2026-12-30T05:15:24+00:00",
+  "summary": "Władze amerykańskiego stanu Wyoming wprowadziły stan wyjątkowy w związku z serią cyberataków na infrastrukturę informatyczną administracji publicznej. Część usług elektronicznych pozostaje niedostępna, a hakerzy wykradli dane osobowe. W działania na rzecz usunięcia skutków incydentów zaangażowano Gwardię Narodową.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "4fb062d70082dcba"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "3f333bbdd53bdfea",
+  "first_seen": "2026-12-30T06:09:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Pierwszy taki wyciek w historii AI. Ktoś włamał się do modeli Google’a",
   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZmtHTTJjc1d4SDViNUJoSHptZU5yVjNBUEw1cHduYzh0Qm95UW5QTFB6dGxFZUhsRThsRlNsa3o4QmRDWlYzTS1UU2Z4LXpKNzF0RXNxRml3QmxueWtvOGo4VzVIN2NFcVRvcTB4cHdsYnhETGE5c2V1Ty1yamdMU3RJTkxzVXhfRG00Y0E0dnFYV0hZZUtwd3VYR1RnT09rYkdsc3FnTnA?oc=5",
   "published": "2026-12-29T21:44:58+00:00",
@@ -219,7 +333,8 @@
    "lead": {
     "v": 1,
     "data": []
-   }
+   },
+   "judge_again": true
   },
   "id": "4fb062d70082dcba",
   "first_seen": "2026-12-29T18:09:11+00:00"

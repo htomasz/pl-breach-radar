@@ -178,6 +178,12 @@
    "v": 3,
    "region": "swiat"
   },
+  "citrix": {
+   "name": "Citrix",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "coinbase": {
    "name": "Coinbase",
    "sector": "finanse",
@@ -660,6 +666,12 @@
   "powiatow urzad prac w zgorzelc": {
    "name": "Powiatowy Urząd Pracy w Zgorzelcu",
    "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
+  "prometeusz finanse": {
+   "name": "Prometeusz Finanse",
+   "sector": "finanse",
    "region": "pl",
    "v": 3
   },
