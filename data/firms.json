@@ -17,6 +17,12 @@
    "region": "swiat",
    "v": 3
   },
+  "action": {
+   "name": "Action S.A.",
+   "sector": "produkcja",
+   "region": "pl",
+   "v": 3
+  },
   "adwokatur info": {
    "name": "adwokatura.info",
    "sector": "uslugi",
@@ -124,6 +130,12 @@
    "v": 3,
    "region": "pl"
   },
+  "bomb pizz": {
+   "name": "Bomba Pizza",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3
+  },
   "booking": {
    "name": "Booking.com",
    "sector": "uslugi",
@@ -141,6 +153,12 @@
    "sector": "edukacja",
    "v": 3,
    "region": "swiat"
+  },
+  "bto": {
+   "name": "BTO",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
   },
   "caix geral de depositos cgd": {
    "name": "Caixa Geral de Depositos (CGD)",
@@ -178,6 +196,12 @@
    "region": "pl",
    "v": 3
   },
+  "certum": {
+   "name": "Certum",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "cisco": {
    "name": "Cisco",
    "sector": "it",
@@ -201,6 +225,12 @@
    "sector": "it",
    "v": 3,
    "region": "pl"
+  },
+  "conseq": {
+   "name": "Conseq",
+   "sector": "",
+   "region": "",
+   "v": 3
   },
   "coop": {
    "name": "Coop",
@@ -268,6 +298,12 @@
    "v": 3,
    "region": "pl"
   },
+  "ekovoltis": {
+   "name": "Ekovoltis",
+   "sector": "",
+   "region": "",
+   "v": 3
+  },
   "electrolux": {
    "name": "Electrolux",
    "sector": "produkcja",
@@ -304,6 +340,12 @@
    "v": 3,
    "region": "pl"
   },
+  "eve online": {
+   "name": "EVE Online",
+   "sector": "media",
+   "region": "pl",
+   "v": 3
+  },
   "eztv": {
    "name": "EZTV",
    "sector": "media",
@@ -334,6 +376,12 @@
    "region": "pl",
    "v": 3
   },
+  "flaconi": {
+   "name": "Flaconi.pl",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "flexispot": {
    "name": "Flexispot",
    "sector": "handel",
@@ -345,6 +393,24 @@
    "sector": "media",
    "v": 3,
    "region": "pl"
+  },
+  "formeds": {
+   "name": "Formeds",
+   "sector": "",
+   "region": "",
+   "v": 3
+  },
+  "forum gg": {
+   "name": "Forum GG",
+   "sector": "media",
+   "region": "pl",
+   "v": 3
+  },
+  "fotc": {
+   "name": "FOTC",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
   },
   "google": {
    "name": "Google",
@@ -364,6 +430,24 @@
    "v": 3,
    "region": "pl"
   },
+  "greenwa polsk": {
+   "name": "GreenWay Polska",
+   "sector": "energetyka",
+   "region": "pl",
+   "v": 3
+  },
+  "guest sage": {
+   "name": "Guest Sage",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3
+  },
+  "gumtree": {
+   "name": "Gumtree",
+   "sector": "handel",
+   "region": "swiat",
+   "v": 3
+  },
   "hashicorp": {
    "name": "HashiCorp",
    "sector": "it",
@@ -373,6 +457,18 @@
   "hellofresh": {
    "name": "HelloFresh",
    "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
+  "hotel convictus cracovi": {
+   "name": "Hotel Convictus Cracovia",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3
+  },
+  "hotres": {
+   "name": "Hotres",
+   "sector": "uslugi",
    "region": "pl",
    "v": 3
   },
@@ -406,9 +502,21 @@
    "region": "pl",
    "v": 3
   },
+  "iparts": {
+   "name": "iParts.pl",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "iq dental": {
    "name": "IQ Dental",
    "sector": "zdrowie",
+   "region": "pl",
+   "v": 3
+  },
+  "ivanti": {
+   "name": "Ivanti",
+   "sector": "it",
    "region": "pl",
    "v": 3
   },
@@ -433,6 +541,12 @@
   "kir": {
    "name": "KIR",
    "sector": "finanse",
+   "region": "pl",
+   "v": 3
+  },
+  "kkg legal": {
+   "name": "KKG Legal",
+   "sector": "uslugi",
    "region": "pl",
    "v": 3
   },
@@ -472,6 +586,18 @@
    "region": "pl",
    "v": 3
   },
+  "lamp": {
+   "name": "Lampy.pl",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
+  "las odkrywcow": {
+   "name": "Las Odkrywców",
+   "sector": "edukacja",
+   "region": "pl",
+   "v": 3
+  },
   "lasy panstwowe": {
    "name": "Lasy Państwowe",
    "sector": "administracja",
@@ -481,6 +607,12 @@
   "leaked cx": {
    "name": "Leaked.cx",
    "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
+  "lg energ solution": {
+   "name": "LG Energy Solution",
+   "sector": "energetyka",
    "region": "pl",
    "v": 3
   },
@@ -538,10 +670,22 @@
    "region": "pl",
    "v": 3
   },
+  "molos": {
+   "name": "Molos",
+   "sector": "",
+   "region": "",
+   "v": 3
+  },
   "mouvement reformateur": {
    "name": "Mouvement Réformateur",
    "sector": "",
    "region": "swiat",
+   "v": 3
+  },
+  "mpk krakow": {
+   "name": "MPK Kraków",
+   "sector": "transport",
+   "region": "pl",
    "v": 3
   },
   "mrit": {
@@ -550,9 +694,21 @@
    "v": 3,
    "region": "pl"
   },
+  "muziker": {
+   "name": "Muziker",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "mydr": {
    "name": "MyDr",
    "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
+  "naszeoklein": {
+   "name": "Naszeokleiny.pl",
+   "sector": "handel",
    "region": "pl",
    "v": 3
   },
@@ -597,6 +753,12 @@
    "sector": "administracja",
    "v": 3,
    "region": "pl"
+  },
+  "open mercato": {
+   "name": "Open Mercato",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
   },
   "ops w legionow": {
    "name": "OPS w Legionowie",
@@ -646,6 +808,12 @@
    "v": 3,
    "region": "pl"
   },
+  "perfect blue": {
+   "name": "Perfect Blue",
+   "sector": "",
+   "region": "",
+   "v": 3
+  },
   "pizz hut": {
    "name": "Pizza Hut",
    "sector": "uslugi",
@@ -661,6 +829,12 @@
   "pols": {
    "name": "POLSA",
    "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
+  "polsk akcj humanitarn": {
+   "name": "Polska Akcja Humanitarna",
+   "sector": "uslugi",
    "region": "pl",
    "v": 3
   },
@@ -771,6 +945,12 @@
    "region": "pl",
    "v": 3
   },
+  "sklepmuzyczn": {
+   "name": "Sklepmuzyczny.pl",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "smartspot": {
    "name": "Smartspot",
    "sector": "handel",
@@ -849,6 +1029,12 @@
    "region": "pl",
    "v": 3
   },
+  "tatromaniak": {
+   "name": "tatromaniak.pl",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
   "tauron": {
    "name": "Tauron",
    "sector": "energetyka",
@@ -860,6 +1046,18 @@
    "sector": "produkcja",
    "v": 3,
    "region": "pl"
+  },
+  "thule": {
+   "name": "Thule",
+   "sector": "produkcja",
+   "region": "pl",
+   "v": 3
+  },
+  "thulium": {
+   "name": "Thulium",
+   "sector": "",
+   "region": "",
+   "v": 3
   },
   "too lost": {
    "name": "Too Lost",
@@ -878,6 +1076,18 @@
    "sector": "uslugi",
    "v": 3,
    "region": "pl"
+  },
+  "trivern": {
+   "name": "Triverna.pl",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3
+  },
+  "uniseil": {
+   "name": "Uniseil",
+   "sector": "",
+   "region": "",
+   "v": 3
   },
   "uniwersytet arizon": {
    "name": "Uniwersytet Arizony",
@@ -944,6 +1154,12 @@
    "region": "pl",
    "v": 3
   },
+  "webwave": {
+   "name": "WebWave",
+   "sector": "it",
+   "region": "pl",
+   "v": 3
+  },
   "wielun": {
    "name": "Wieluń",
    "sector": "administracja",
@@ -988,6 +1204,12 @@
   },
   "zgk w zawierci": {
    "name": "ZGK w Zawierciu",
+   "sector": "administracja",
+   "region": "pl",
+   "v": 3
+  },
+  "zintegrowan rejestr kwalifikacji": {
+   "name": "Zintegrowany Rejestr Kwalifikacji",
    "sector": "administracja",
    "region": "pl",
    "v": 3

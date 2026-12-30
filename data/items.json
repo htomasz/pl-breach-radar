@@ -1,5 +1,35 @@
 [
  {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Zuchwała akcja hakerów. Wykradli kod źródłowy najnowszego AI Google",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/google-ai-google-hakerzy-atak-hakerski-kradziez-ai-gemini-gemini-4",
+  "published": "2026-12-30T12:21:00+00:00",
+  "summary": "Kiedy my świętowaliśmy Boże Narodzenie, to grupa hakerów wykradała kod źródłowy Gemini 3 Hydrogen i Gemini 4 Carbon. Tym samym najbardziej zaawansowane AI Google trafiło do rąk osób trzecich. Cała akcja miała miejsce w dniach 24-25 grudnia. Atak skupił się natomiast na środowisku testowym Google Cloud. Firma zaraz po wykryciu ataku odcięła hakerom dostęp do środowiska testowego. Podkreśla przy ty…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "3f99b1a2111007ef",
+  "first_seen": "2026-12-30T13:13:46+00:00"
+ },
+ {
   "source": "onet",
   "source_name": "Wiadomości Onet",
   "title": "Człowiek Zuckerberga przeprasza. Wyciekło alarmujące nagranie o AI. \"Jesteśmy takimi debilami\"",
@@ -2201,6 +2231,87 @@
   },
   "id": "aa4b19d98cd2e6c4",
   "first_seen": "2026-12-29T04:08:15+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "FAMAR (przychodnie NZOZ Arnica w Mławie): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#famar-przychodnie-nzoz-arnica-w-mlawie-2026-12-29",
+  "published": "2026-12-28T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL, dane medyczne, adres, imię i nazwisko, telefon.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "FAMAR (przychodnie NZOZ Arnica w Mławie)"
+    ],
+    "attack": "wyciek",
+    "article": "74eb4d71e17e425a"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "FAMAR",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "zdrowie",
+     "adres",
+     "telefon",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "74eb4d71e17e425a"
+    ]
+   }
+  },
+  "id": "2e4d0c3259f2d597",
+  "first_seen": "2026-12-28T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Profimo: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#profimo-2026-12-29",
+  "published": "2026-12-28T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL, numer dowodu lub paszportu, numer rachunku, hash hasła, adres, imię i nazwisko, telefon, e-mail, login, adres IP.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Profimo"
+    ],
+    "attack": "wyciek",
+    "article": "30d1a371a0c16a3d"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod",
+     "hash",
+     "konto",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "70d10bbe18e6868d",
+  "first_seen": "2026-12-28T23:00:00+00:00"
  },
  {
   "source": "rmf24",
@@ -4468,6 +4579,79 @@
   "first_seen": "2026-12-28T18:06:59+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "GoOut: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#goout-2026-12-28",
+  "published": "2026-12-27T23:00:00+00:00",
+  "summary": "Zagrożone dane: hash hasła, imię i nazwisko, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "GoOut"
+    ],
+    "attack": "wlamanie",
+    "article": "cbd83cc1e5b0a8c0"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "GoOut",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "hash",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "798744957c4eebba"
+    ]
+   }
+  },
+  "id": "eebb0fbf1302cde9",
+  "first_seen": "2026-12-27T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Zakład Gospodarki Komunalnej w Zawierciu: incydent",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#zaklad-gospodarki-komunalnej-w-zawierciu-2026-12-28",
+  "published": "2026-12-27T23:00:00+00:00",
+  "summary": "Zagrożone dane: adres, imię i nazwisko.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Zakład Gospodarki Komunalnej w Zawierciu"
+    ],
+    "attack": "inne",
+    "article": "ab666ec8d3ec3f4f"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "ZGK w Zawierciu",
+    "date": null,
+    "attack": "inne",
+    "data": [
+     "adres",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "df71a8ff1aa301b4"
+    ]
+   }
+  },
+  "id": "fa3dfd0f334c1968",
+  "first_seen": "2026-12-27T23:00:00+00:00"
+ },
+ {
   "source": "money",
   "source_name": "money.pl",
   "title": "Cypryjski bank zawiesza część usług po cyberataku",
@@ -5254,6 +5438,79 @@
   },
   "id": "d51d8b4d6223bd7a",
   "first_seen": "2026-12-27T08:07:13+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Open Mercato: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#open-mercato-2026-12-27",
+  "published": "2026-12-26T23:00:00+00:00",
+  "summary": "Wyciekło: e-mail, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Open Mercato"
+    ],
+    "attack": "wyciek",
+    "article": "93c94178a38ff0bf"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Open Mercato",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email"
+    ],
+    "by": "regula",
+    "cases": [
+     "a7cbb767cdd5c08d"
+    ]
+   }
+  },
+  "id": "a7cbb767cdd5c08d",
+  "first_seen": "2026-12-26T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Schronisko PTTK Murowaniec: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#schronisko-pttk-murowaniec-2026-12-27",
+  "published": "2026-12-26T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Schronisko PTTK Murowaniec"
+    ],
+    "attack": "wyciek",
+    "article": "8ce37966559c444a"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Schronisko PTTK Murowaniec",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "987f34b45a1a3a0c"
+    ]
+   }
+  },
+  "id": "80832af3ab0e898c",
+  "first_seen": "2026-12-26T23:00:00+00:00"
  },
  {
   "source": "googlenews",
@@ -8066,6 +8323,214 @@
   "first_seen": "2026-12-24T10:53:59+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Hotel Convictus Cracovia: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#hotel-convictus-cracovia-2026-12-24",
+  "published": "2026-12-23T23:00:00+00:00",
+  "summary": "Wyciekło: dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Hotel Convictus Cracovia"
+    ],
+    "attack": "wyciek"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Hotel Convictus Cracovia",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "f2cc07e46fa130a5"
+    ]
+   }
+  },
+  "id": "f2cc07e46fa130a5",
+  "first_seen": "2026-12-23T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Parafia Narodzenia NMP w Bebelnie i 26 innych: atak ransomware",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#parafia-narodzenia-nmp-w-bebelnie-2026-12-24",
+  "published": "2026-12-23T23:00:00+00:00",
+  "summary": "Zagrożone dane: imię i nazwisko, telefon, e-mail, inne dane. Ofiary: Parafia Narodzenia NMP w Bebelnie; Parafia św. Bartłomieja Apostoła w Bieruniu; Parafia św. Barbary w Bieruniu Nowym; Parafia NMP Wspomożycielki Wiernych w Bukownie-Borze Biskupim; Parafia Bożego Ciała w Zabrzu-Kończycach; Parafia Najświętszego Serca Pana Jezusa w Bronowie; Parafia Podwyższenia Krzyża Świętego w Katowicach-Brynowie; Parafia Świętych Apostołów Piotra i Pawła w Brzozowicach; Parafia św. Wojciecha w Bulowicach; Parafia Miłosierdzia Bożego w Zakopanem-Cyrhli; Parafia św. Jadwigi Śląskiej w Będzinie; Parafia św. Marka Ewangelisty w Kolonii Lisowicach; Parafia Krzyża Świętego w Siemianowicach Śląskich; Parafia Matki Bożej Fatimskiej w Sosnowcu-Zagórzu; Parafia św. Klemensa w Miedźnej; Parafia św. Michała Archanioła w Ornontowicach; Parafia św. Wojciecha w Rogowie; Parafia św. Józefa Robotnika w Zawiści; Wspólnota Ruah przy parafii Ducha Świętego w Tychach; Parafia św. Stanisława w Żorach; Parafia w Turzu; Bazylika św. Antoniego w Rybniku; Dom rekolekcyjny EMAUS w Koniakowie; Fundacja Rozbark; Siostry św. Jadwigi (jadwiżanki) w Katowicach; Otech Serwis; Fundacja W Jedności (Katowice).",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Parafia Narodzenia NMP w Bebelnie",
+     "Parafia św. Bartłomieja Apostoła w Bieruniu",
+     "Parafia św. Barbary w Bieruniu Nowym",
+     "Parafia NMP Wspomożycielki Wiernych w Bukownie-Borze Biskupim",
+     "Parafia Bożego Ciała w Zabrzu-Kończycach",
+     "Parafia Najświętszego Serca Pana Jezusa w Bronowie",
+     "Parafia Podwyższenia Krzyża Świętego w Katowicach-Brynowie",
+     "Parafia Świętych Apostołów Piotra i Pawła w Brzozowicach",
+     "Parafia św. Wojciecha w Bulowicach",
+     "Parafia Miłosierdzia Bożego w Zakopanem-Cyrhli",
+     "Parafia św. Jadwigi Śląskiej w Będzinie",
+     "Parafia św. Marka Ewangelisty w Kolonii Lisowicach",
+     "Parafia Krzyża Świętego w Siemianowicach Śląskich",
+     "Parafia Matki Bożej Fatimskiej w Sosnowcu-Zagórzu",
+     "Parafia św. Klemensa w Miedźnej",
+     "Parafia św. Michała Archanioła w Ornontowicach",
+     "Parafia św. Wojciecha w Rogowie",
+     "Parafia św. Józefa Robotnika w Zawiści",
+     "Wspólnota Ruah przy parafii Ducha Świętego w Tychach",
+     "Parafia św. Stanisława w Żorach",
+     "Parafia w Turzu",
+     "Bazylika św. Antoniego w Rybniku",
+     "Dom rekolekcyjny EMAUS w Koniakowie",
+     "Fundacja Rozbark",
+     "Siostry św. Jadwigi (jadwiżanki) w Katowicach",
+     "Otech Serwis",
+     "Fundacja W Jedności (Katowice)"
+    ],
+    "attack": "ransomware",
+    "many": true
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "932029341fd959ac"
+    ],
+    "prob": true
+   }
+  },
+  "id": "9c84aa036afe5ffe",
+  "first_seen": "2026-12-23T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Flexispot.pl: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#flexispot-pl-2026-12-24",
+  "published": "2026-12-23T23:00:00+00:00",
+  "summary": "Zagrożone dane: dane karty płatniczej, adres, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Flexispot.pl"
+    ],
+    "attack": "wlamanie",
+    "article": "82c4acab5acb78ed"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Flexispot",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "karta",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "67a5847f38bf3053"
+    ]
+   }
+  },
+  "id": "86391e53d46b9f8e",
+  "first_seen": "2026-12-23T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Urząd Miasta Krakowa: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#urzad-miasta-krakowa-2026-12-24",
+  "published": "2026-12-23T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Urząd Miasta Krakowa"
+    ],
+    "attack": "wyciek",
+    "article": "b6e83497f9116a03"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Urząd Miasta Krakowa",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ]
+   }
+  },
+  "id": "a5427d8705055685",
+  "first_seen": "2026-12-23T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Mazowiecki Szpital Wojewódzki w Siedlcach: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#mazowiecki-szpital-wojewodzki-w-siedlcach-2026-12-24",
+  "published": "2026-12-23T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL, dane medyczne, imię i nazwisko, telefon.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Mazowiecki Szpital Wojewódzki w Siedlcach"
+    ],
+    "attack": "wyciek",
+    "article": "ba28231dde583e57"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Mazowiecki Szpital Wojewódzki",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "zdrowie",
+     "telefon",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "ba28231dde583e57"
+    ]
+   }
+  },
+  "id": "9913b0b53104a77c",
+  "first_seen": "2026-12-23T23:00:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciekły dane klientów restauracji. Oszuści żądają pieniędzy",
@@ -9597,6 +10062,193 @@
   },
   "id": "7e2fa51743d2e3ae",
   "first_seen": "2026-12-23T05:02:22+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Pyszne.pl (dostawy Stuart Polska): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#pyszne-pl-dostawy-stuart-polska-2026-12-23",
+  "published": "2026-12-22T23:00:00+00:00",
+  "summary": "Wyciekło: data urodzenia, adres, imię i nazwisko, telefon, e-mail, dane zamówień, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Pyszne.pl (dostawy Stuart Polska)"
+    ],
+    "attack": "wyciek",
+    "article": "f8a333977dd04ef0"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Pyszne.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "421ac216d240b523"
+    ]
+   }
+  },
+  "id": "cedc7b53e6e7d769",
+  "first_seen": "2026-12-22T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Ekovoltis: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#ekovoltis-2026-12-23",
+  "published": "2026-12-22T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Ekovoltis"
+    ],
+    "attack": "wlamanie",
+    "article": "df0a8c0c6b12e96b"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Ekovoltis",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "9b560ff7f6ae39a0"
+    ]
+   }
+  },
+  "id": "9b560ff7f6ae39a0",
+  "first_seen": "2026-12-22T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Formeds: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#formeds-2026-12-23",
+  "published": "2026-12-22T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, telefon, e-mail, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Formeds"
+    ],
+    "attack": "wyciek",
+    "article": "fbce5ede174c088a"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Formeds",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "038b93df00169351"
+    ]
+   }
+  },
+  "id": "038b93df00169351",
+  "first_seen": "2026-12-22T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Molos: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#molos-2026-12-23",
+  "published": "2026-12-22T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, dokumenty / pliki, adres, imię i nazwisko, telefon, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Molos"
+    ],
+    "attack": "wyciek",
+    "article": "4025354c5cab5824"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Molos",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "db5edaac357158ea"
+    ]
+   }
+  },
+  "id": "db5edaac357158ea",
+  "first_seen": "2026-12-22T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Salling Group: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#salling-group-2026-12-23",
+  "published": "2026-12-22T23:00:00+00:00",
+  "summary": "Zagrożone dane: adres, telefon.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Salling Group"
+    ],
+    "attack": "wlamanie",
+    "article": "00c3e5ce02625f2e"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Netto",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "adres",
+     "telefon"
+    ],
+    "by": "regula",
+    "cases": [
+     "6569b93d877a3790"
+    ]
+   }
+  },
+  "id": "f739e0c7d9f407f4",
+  "first_seen": "2026-12-22T23:00:00+00:00"
  },
  {
   "source": "ithardware",
@@ -11778,6 +12430,123 @@
   "first_seen": "2026-12-22T03:31:15+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Guest Sage: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#guest-sage-2026-12-22",
+  "published": "2026-12-21T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Guest Sage"
+    ],
+    "attack": "wyciek"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Guest Sage",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "4bdf421a5e9c87ad"
+    ]
+   }
+  },
+  "id": "4bdf421a5e9c87ad",
+  "first_seen": "2026-12-21T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "BTO (bto.pl): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#bto-bto-pl-2026-12-22",
+  "published": "2026-12-21T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, adres, imię i nazwisko, telefon, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "BTO (bto.pl)"
+    ],
+    "attack": "wyciek",
+    "article": "e4ae98c714a21a13"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "BTO",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "3ae9825e6bdd3451"
+    ]
+   }
+  },
+  "id": "3ae9825e6bdd3451",
+  "first_seen": "2026-12-21T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Krajowa Izba Gospodarcza (KIG): nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#krajowa-izba-gospodarcza-kig-2026-12-22",
+  "published": "2026-12-21T23:00:00+00:00",
+  "summary": "Zagrożone dane: numer dowodu lub paszportu, dokumenty / pliki, data urodzenia, imię i nazwisko, telefon, e-mail, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Krajowa Izba Gospodarcza (KIG)"
+    ],
+    "attack": "wlamanie",
+    "article": "8782e941d262e75b"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Krajowa Izba Gospodarcza",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "dowod",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "regula",
+    "cases": [
+     "708817fe67d6ade0"
+    ]
+   }
+  },
+  "id": "8f93352f6fe97a30",
+  "first_seen": "2026-12-21T23:00:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych klientów z sieci IKEA",
@@ -13604,6 +14373,184 @@
   "first_seen": "2026-12-21T19:30:47+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Rolex: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#rolex-2026-12-21",
+  "published": "2026-12-20T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Rolex"
+    ],
+    "attack": "wyciek",
+    "article": "c675b7348ab005b3"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Rolex",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "c675b7348ab005b3"
+    ]
+   }
+  },
+  "id": "9440a7df481ae8a0",
+  "first_seen": "2026-12-20T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "IKEA Family: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#ikea-family-2026-12-21",
+  "published": "2026-12-20T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, e-mail, login.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "IKEA Family"
+    ],
+    "attack": "wyciek",
+    "article": "f1a40d0ecc4d5d1b"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "IKEA",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "c1a72dda61d25027"
+    ]
+   }
+  },
+  "id": "02c986670dd49acb",
+  "first_seen": "2026-12-20T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Trivago Deals: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#trivago-deals-2026-12-21",
+  "published": "2026-12-20T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, telefon, e-mail, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Trivago Deals"
+    ],
+    "attack": "wyciek",
+    "article": "b5518fc2e5a77e66"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Trivago",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "b5518fc2e5a77e66"
+    ]
+   }
+  },
+  "id": "e9b7fb9a0023509b",
+  "first_seen": "2026-12-20T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "PSE: cyberincydent",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#pse-2026-12-21",
+  "published": "2026-12-20T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "PSE"
+    ],
+    "attack": "inne",
+    "article": "6646d0776305cf5d"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Polskie Sieci Elektroenergetyczne",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "990c215b696ad936"
+    ]
+   }
+  },
+  "id": "d6ff6c677f513aae",
+  "first_seen": "2026-12-20T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "MPK Kraków: incydent",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#mpk-krakow-2026-12-21",
+  "published": "2026-12-20T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "MPK Kraków"
+    ],
+    "attack": "inne",
+    "article": "309f31aaa79b3b16"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "MPK Kraków",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "887624c7cbc7a545"
+    ]
+   }
+  },
+  "id": "887624c7cbc7a545",
+  "first_seen": "2026-12-20T23:00:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych w sieci kosmetycznej. Hakerzy uzyskali dostęp do informacji klientów",
@@ -13922,6 +14869,83 @@
   },
   "id": "f3cc2aa0226f126b",
   "first_seen": "2026-12-20T00:05:22+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Naszeokleiny.pl (ASKOL): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#naszeokleiny-pl-askol-2026-12-20",
+  "published": "2026-12-19T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Naszeokleiny.pl (ASKOL)"
+    ],
+    "attack": "wyciek",
+    "article": "0bc1c60dc65d14a8"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Naszeokleiny.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "3521e64279b508b2"
+    ]
+   }
+  },
+  "id": "3521e64279b508b2",
+  "first_seen": "2026-12-19T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "cyberFolks: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#cyberfolks-2026-12-20",
+  "published": "2026-12-19T23:00:00+00:00",
+  "summary": "Zagrożone dane: adres, imię i nazwisko, telefon, e-mail, NIP, REGON, login.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "cyberFolks"
+    ],
+    "attack": "wlamanie",
+    "article": "8942c01ccd852635"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "CyberFolks",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "8942c01ccd852635"
+    ]
+   }
+  },
+  "id": "c3b0c7593622cbc7",
+  "first_seen": "2026-12-19T23:00:00+00:00"
  },
  {
   "source": "googlenews",
@@ -16258,6 +17282,300 @@
   "first_seen": "2026-12-28T15:07:53+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Centrum Usług Logistycznych (CUL): atak ransomware",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#centrum-uslug-logistycznych-cul-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Zagrożone dane: numer rachunku, adres, NIP, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Centrum Usług Logistycznych (CUL)"
+    ],
+    "attack": "ransomware",
+    "article": "89be6ec59ef3356a"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Centrum Usług Logistycznych",
+    "date": null,
+    "attack": "ransomware",
+    "data": [
+     "konto",
+     "adres"
+    ],
+    "by": "regula",
+    "cases": [
+     "f19841d65aaf96f2"
+    ]
+   }
+  },
+  "id": "056d05a38878c024",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Zintegrowany Rejestr Kwalifikacji (ZRK): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#zintegrowany-rejestr-kwalifikacji-zrk-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, imię i nazwisko, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Zintegrowany Rejestr Kwalifikacji (ZRK)"
+    ],
+    "attack": "wyciek",
+    "article": "8ee3a0ddeeebc6b7"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Zintegrowany Rejestr Kwalifikacji",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "fe855f2370552dac"
+    ]
+   }
+  },
+  "id": "fe855f2370552dac",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Carlsberg Polska: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#carlsberg-polska-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, telefon, e-mail, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Carlsberg Polska"
+    ],
+    "attack": "wyciek",
+    "article": "61a14dff19bc6ae6"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Carlsberg Polska",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "61a14dff19bc6ae6"
+    ]
+   }
+  },
+  "id": "83807c9916c4ab49",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "FOTC (Fly On The Cloud): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#fotc-fly-on-the-cloud-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, NIP, login.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "FOTC (Fly On The Cloud)"
+    ],
+    "attack": "wyciek",
+    "article": "54880814a7fb88ea"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "FOTC",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "9bd3fe1103974049"
+    ]
+   }
+  },
+  "id": "9bd3fe1103974049",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Vorwerk Portugal (Thermomix): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#vorwerk-portugal-thermomix-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Vorwerk Portugal (Thermomix)"
+    ],
+    "attack": "wyciek",
+    "article": "257d627ac056c47c"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Thermomix",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "45f8a7eee5dbb104"
+    ]
+   }
+  },
+  "id": "a4d94305c84583d4",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Triverna.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#triverna-pl-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Triverna.pl"
+    ],
+    "attack": "wyciek",
+    "article": "89665c5daa34e2b4"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Triverna.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "3154f1eec28c4446"
+    ]
+   }
+  },
+  "id": "3154f1eec28c4446",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Pepper.pl: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#pepper-pl-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Zagrożone dane: hash hasła, e-mail, login.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Pepper.pl"
+    ],
+    "attack": "wlamanie",
+    "article": "d88f55c86f150acf"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "pepper.pl",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "hash",
+     "email"
+    ],
+    "by": "regula",
+    "cases": [
+     "5b478e39de8bd508"
+    ]
+   }
+  },
+  "id": "c0b037310d1ef807",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Flaconi.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#flaconi-pl-2026-12-18",
+  "published": "2026-12-17T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, e-mail, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Flaconi.pl"
+    ],
+    "attack": "wyciek"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Flaconi.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "a97a22dcf4347ca1"
+    ]
+   }
+  },
+  "id": "a97a22dcf4347ca1",
+  "first_seen": "2026-12-17T23:00:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Cyberataki: Orlen, Tauron, Comarch i wycieki danych",
@@ -18167,6 +19485,330 @@
   "first_seen": "2026-12-18T20:42:06+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Volkswagen Bank i Volkswagen Financial Services: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#volkswagen-bank-i-volkswagen-financial-services-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Volkswagen Bank i Volkswagen Financial Services"
+    ],
+    "attack": "wlamanie",
+    "article": "d4f1e9bb9cc35916"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Volkswagen",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ce4cc0fda053acfd"
+    ]
+   }
+  },
+  "id": "e9b8d33d39d4de56",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Muziker: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#muziker-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "Zagrożone dane: numer rachunku, hash hasła, adres, imię i nazwisko, telefon, e-mail, dane zamówień, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Muziker"
+    ],
+    "attack": "wlamanie",
+    "article": "8537dd2ae6b9a6ef"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Muziker",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "hash",
+     "konto",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "676c68b907303488"
+    ]
+   }
+  },
+  "id": "676c68b907303488",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Ivanti (chmurowa platforma ITSM): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#ivanti-chmurowa-platforma-itsm-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "Wyciekło: inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Ivanti (chmurowa platforma ITSM)"
+    ],
+    "attack": "wyciek",
+    "article": "beeaf4705e9975a3"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Ivanti",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "e3c4addb85a4068a"
+    ]
+   }
+  },
+  "id": "e3c4addb85a4068a",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Edenred: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#edenred-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Edenred"
+    ],
+    "attack": "wyciek",
+    "article": "e81c6934e406b4f2"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Edenred",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "c3f4c36b8146ff2a"
+    ]
+   }
+  },
+  "id": "029272f0ed5be450",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Faktura.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#faktura-pl-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "Wyciekło: numer rachunku, dokumenty / pliki, adres, imię i nazwisko, NIP.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Faktura.pl"
+    ],
+    "attack": "wyciek",
+    "article": "fa843d2fe0091f3c"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "faktura.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "konto",
+     "adres",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "b52aff0ea92411f7"
+    ]
+   }
+  },
+  "id": "7ea10a9ec74df5df",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Ministerstwo Finansów i Gospodarki (dane.biznes.gov.pl): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#ministerstwo-finansow-i-gospodarki-dane-biznes-gov-pl-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL, imię i nazwisko, e-mail, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Ministerstwo Finansów i Gospodarki (dane.biznes.gov.pl)"
+    ],
+    "attack": "wyciek",
+    "article": "a95e1e8f9fef5740"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "biznes.gov.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "16973a6c765a09e7"
+    ]
+   }
+  },
+  "id": "32762fd94430ac51",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Axpo Polska: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#axpo-polska-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL, numer dowodu lub paszportu, imię i nazwisko, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Axpo Polska"
+    ],
+    "attack": "wyciek",
+    "article": "571ba95a128e15c1"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Axpo",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "ce1a40c057998cad"
+    ]
+   }
+  },
+  "id": "b9c9f450a5a7afda",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "TAURON Sprzedaż / TAURON Sprzedaż GZE: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#tauron-sprzedaz-tauron-sprzedaz-gze-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL, adres, imię i nazwisko, telefon, e-mail, login, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "TAURON Sprzedaż / TAURON Sprzedaż GZE"
+    ],
+    "attack": "wyciek",
+    "article": "debcb82a554e66b4"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Tauron",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "66737f7c230bb258"
+    ]
+   }
+  },
+  "id": "ff70890ea538be7c",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "ORLEN: atak ransomware",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#orlen-2026-12-17",
+  "published": "2026-12-16T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "ORLEN"
+    ],
+    "attack": "ransomware",
+    "article": "2d67bb232d960606"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Orlen",
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b8f47f2ba13de9d5"
+    ]
+   }
+  },
+  "id": "0e49dde2d5d2b17e",
+  "first_seen": "2026-12-16T23:00:00+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Atak z użyciem AI na polskiego hostingodawcę. Incydent w CyberFolks",
@@ -18633,6 +20275,225 @@
   },
   "id": "89189b195494f600",
   "first_seen": "2026-12-18T20:42:02+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Booking.com (dostawca weryfikacji tożsamości): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#booking-com-dostawca-weryfikacji-tozsamosci-2026-12-16",
+  "published": "2026-12-15T23:00:00+00:00",
+  "summary": "Wyciekło: numer dowodu lub paszportu, dokumenty / pliki.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Booking.com (dostawca weryfikacji tożsamości)"
+    ],
+    "attack": "wyciek",
+    "article": "18e8bfb766c03314"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Booking.com",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ],
+    "by": "regula",
+    "cases": [
+     "18e8bfb766c03314"
+    ]
+   }
+  },
+  "id": "87227e5fa15a347a",
+  "first_seen": "2026-12-15T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Hotres: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#hotres-2026-12-16",
+  "published": "2026-12-15T23:00:00+00:00",
+  "summary": "Zagrożone dane: imię i nazwisko, telefon, e-mail, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Hotres"
+    ],
+    "attack": "wlamanie",
+    "article": "e2a891ebe48b0c8b"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Hotres",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "298c73f056f82b53"
+    ]
+   }
+  },
+  "id": "298c73f056f82b53",
+  "first_seen": "2026-12-15T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Lampy.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#lampy-pl-2026-12-16",
+  "published": "2026-12-15T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Lampy.pl"
+    ],
+    "attack": "wyciek"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Lampy.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "e648f5e13ef419b4"
+    ]
+   }
+  },
+  "id": "e648f5e13ef419b4",
+  "first_seen": "2026-12-15T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "cyberFolks: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#cyberfolks-2026-12-16",
+  "published": "2026-12-15T23:00:00+00:00",
+  "summary": "Zagrożone dane: dokumenty / pliki, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "cyberFolks"
+    ],
+    "attack": "wlamanie",
+    "article": "3be89f371cb5321b"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "CyberFolks",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "3be89f371cb5321b"
+    ]
+   }
+  },
+  "id": "fbb32ce5f5e25fdf",
+  "first_seen": "2026-12-15T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Sklepmuzyczny.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#sklepmuzyczny-pl-2026-12-16",
+  "published": "2026-12-15T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, adres, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Sklepmuzyczny.pl"
+    ],
+    "attack": "wyciek",
+    "article": "cc558004160fa3b3"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Sklepmuzyczny.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "fbea7eac7ccd6a95"
+    ]
+   }
+  },
+  "id": "fbea7eac7ccd6a95",
+  "first_seen": "2026-12-15T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Action S.A.: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#action-s-a-2026-12-16",
+  "published": "2026-12-15T23:00:00+00:00",
+  "summary": "Zagrożone dane: imię i nazwisko, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Action S.A."
+    ],
+    "attack": "wlamanie",
+    "article": "00eaa8b38e3063de"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Action S.A.",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "219f8b7c72a3c70b"
+    ]
+   }
+  },
+  "id": "219f8b7c72a3c70b",
+  "first_seen": "2026-12-15T23:00:00+00:00"
  },
  {
   "source": "googlenews",
@@ -19186,6 +21047,84 @@
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Krajowa Izba Rozliczeniowa (KIR, elektronicznypodpis.pl): nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#krajowa-izba-rozliczeniowa-kir-elektronicznypodpis-pl-2026-12-15",
+  "published": "2026-12-14T23:00:00+00:00",
+  "summary": "Zagrożone dane: PESEL, numer dowodu lub paszportu, imię i nazwisko, e-mail, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Krajowa Izba Rozliczeniowa (KIR, elektronicznypodpis.pl)"
+    ],
+    "attack": "wlamanie",
+    "article": "08ff758084f02ecf"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KIR",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "pesel",
+     "dowod",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "c499ac5949f7543c"
+    ]
+   }
+  },
+  "id": "3ab9f5458db96b16",
+  "first_seen": "2026-12-14T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Vienna Life TU na Życie: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#vienna-life-tu-na-zycie-2026-12-15",
+  "published": "2026-12-14T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL, numer dowodu lub paszportu, data urodzenia, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Vienna Life TU na Życie"
+    ],
+    "attack": "wyciek",
+    "article": "2f42f3949dc4fd2a"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Vienna Life",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "dowod",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "regula",
+    "cases": [
+     "8eb19d880bbadf92"
+    ]
+   }
+  },
+  "id": "9c8b41e9e9dc921b",
+  "first_seen": "2026-12-14T23:00:00+00:00"
+ },
+ {
   "source": "cert-orange",
   "source_name": "CERT Orange Polska",
   "title": "Wycieki danych klientów Wizz Air i Ryanaira. Co powinni zrobić pasażerowie?",
@@ -19378,6 +21317,152 @@
   },
   "id": "67523938b12cf51f",
   "first_seen": "2026-12-18T20:42:02+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Renault Retail Group: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#renault-retail-group-2026-12-14",
+  "published": "2026-12-13T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, telefon, e-mail, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Renault Retail Group"
+    ],
+    "attack": "wyciek",
+    "article": "9f6cd6b1c9a179c0"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Renault",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "9f6cd6b1c9a179c0"
+    ]
+   }
+  },
+  "id": "3065bd55df8bf315",
+  "first_seen": "2026-12-13T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "OLX: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#olx-2026-12-14",
+  "published": "2026-12-13T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, NIP.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "OLX"
+    ],
+    "attack": "wyciek",
+    "article": "b3d217099003079c"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "OLX",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "b3d217099003079c"
+    ]
+   }
+  },
+  "id": "0bb6156f21ba652a",
+  "first_seen": "2026-12-13T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Bomba Pizza (bombapizza.pl): nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#bomba-pizza-bombapizza-pl-2026-12-14",
+  "published": "2026-12-13T23:00:00+00:00",
+  "summary": "Zagrożone dane: adres, imię i nazwisko, telefon, e-mail, login, dane zamówień, adres IP.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Bomba Pizza (bombapizza.pl)"
+    ],
+    "attack": "wlamanie",
+    "article": "8992200d219ba6d5"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Bomba Pizza",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "33c5aacaab295b4a"
+    ]
+   }
+  },
+  "id": "33c5aacaab295b4a",
+  "first_seen": "2026-12-13T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Starostwo Powiatowe w Wałczu (RCN w Geoportalu): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#starostwo-powiatowe-w-walczu-rcn-w-geoportalu-2026-12-14",
+  "published": "2026-12-13T23:00:00+00:00",
+  "summary": "Wyciekło: PESEL.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Starostwo Powiatowe w Wałczu (RCN w Geoportalu)"
+    ],
+    "attack": "wyciek",
+    "article": "a07f6818bfb42501"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Starostwo Powiatowe w Wałczu",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "regula",
+    "cases": [
+     "6fffa3de6aaf776f"
+    ]
+   }
+  },
+  "id": "e81b28fc9f5d8c6e",
+  "first_seen": "2026-12-13T23:00:00+00:00"
  },
  {
   "source": "sekurak",
@@ -19805,6 +21890,39 @@
   "first_seen": "2026-12-18T20:42:02+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "PLL LOT (zewnętrzny dostawca systemu reklamacji): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#pll-lot-zewnetrzny-dostawca-systemu-reklamacji-2026-12-12",
+  "published": "2026-12-11T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "PLL LOT (zewnętrzny dostawca systemu reklamacji)"
+    ],
+    "attack": "wyciek",
+    "article": "96e08bdfc2168e4f"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "LOT",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "13c0b80f3faa4c2c"
+    ]
+   }
+  },
+  "id": "cb6409b9ed479ded",
+  "first_seen": "2026-12-11T23:00:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych klientów Ryanaira. Eksperci ostrzegają przed możliwymi oszustwami",
@@ -20216,6 +22334,225 @@
   },
   "id": "16973a6c765a09e7",
   "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "EVE Online (Fenris Creations, dawniej CCP Games): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#eve-online-fenris-creations-dawniej-ccp-games-2026-12-11",
+  "published": "2026-12-10T23:00:00+00:00",
+  "summary": "Wyciekło: data urodzenia, imię i nazwisko, e-mail, login.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "EVE Online (Fenris Creations, dawniej CCP Games)"
+    ],
+    "attack": "wyciek",
+    "article": "b2d6ba6a55e35200"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "EVE Online",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "regula",
+    "cases": [
+     "7067298dac207610"
+    ]
+   }
+  },
+  "id": "7067298dac207610",
+  "first_seen": "2026-12-10T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Gumtree (Wielka Brytania): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#gumtree-wielka-brytania-2026-12-11",
+  "published": "2026-12-10T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Gumtree (Wielka Brytania)"
+    ],
+    "attack": "wyciek",
+    "article": "bddbff80d320aafa"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Gumtree",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "0e35a8a91fa57769"
+    ]
+   }
+  },
+  "id": "0e35a8a91fa57769",
+  "first_seen": "2026-12-10T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Paymove: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#paymove-2026-12-11",
+  "published": "2026-12-10T23:00:00+00:00",
+  "summary": "Wyciekło: e-mail, dane zamówień, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Paymove"
+    ],
+    "attack": "wyciek",
+    "article": "621f2733fb2f308e"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "email",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "ed39710e21ccfc29"
+    ]
+   }
+  },
+  "id": "71c6fb7d5770a9f4",
+  "first_seen": "2026-12-10T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Ryanair (operator płatności APEXX): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#ryanair-operator-platnosci-apexx-2026-12-11",
+  "published": "2026-12-10T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, telefon, e-mail, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Ryanair (operator płatności APEXX)"
+    ],
+    "attack": "wyciek",
+    "article": "57ed67058dc6a95a"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Ryanair",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "119a02a96643a667"
+    ]
+   }
+  },
+  "id": "eb8b56f8783c2b41",
+  "first_seen": "2026-12-10T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "KKG Legal (Kubas Kos Gałkowski i Wspólnicy): atak ransomware",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#kkg-legal-kubas-kos-galkowski-i-wspolnicy-2026-12-11",
+  "published": "2026-12-10T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "KKG Legal (Kubas Kos Gałkowski i Wspólnicy)"
+    ],
+    "attack": "ransomware",
+    "article": "c54f7389475d6a91"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "KKG Legal",
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "2864c5d814b700c6"
+    ]
+   }
+  },
+  "id": "2864c5d814b700c6",
+  "first_seen": "2026-12-10T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Polska Akcja Humanitarna (Pajacyk): nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#polska-akcja-humanitarna-pajacyk-2026-12-11",
+  "published": "2026-12-10T23:00:00+00:00",
+  "summary": "Zagrożone dane: imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Polska Akcja Humanitarna (Pajacyk)"
+    ],
+    "attack": "wlamanie",
+    "article": "0e2125a3a32eaae2"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Polska Akcja Humanitarna",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "1928f3de5823ec21"
+    ]
+   }
+  },
+  "id": "1928f3de5823ec21",
+  "first_seen": "2026-12-10T23:00:00+00:00"
  },
  {
   "source": "hibp",
@@ -21239,6 +23576,155 @@
   "first_seen": "2026-12-21T10:07:46+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Nexi (właściciel Przelewy24): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#nexi-wlasciciel-przelewy24-2026-12-10",
+  "published": "2026-12-09T23:00:00+00:00",
+  "summary": "Wyciekło: dane karty płatniczej, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Nexi (właściciel Przelewy24)"
+    ],
+    "attack": "wyciek",
+    "article": "287375993cd55464"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta",
+     "telefon",
+     "email"
+    ],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ]
+   }
+  },
+  "id": "0647d41e86d86c3d",
+  "first_seen": "2026-12-09T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Wizz Air: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#wizz-air-2026-12-10",
+  "published": "2026-12-09T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Wizz Air"
+    ],
+    "attack": "wyciek",
+    "article": "39dfc39f48077ee5"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Wizz Air",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "email"
+    ],
+    "by": "regula",
+    "cases": [
+     "efef8c847dd9dd9e"
+    ]
+   }
+  },
+  "id": "6b8dd68f43999560",
+  "first_seen": "2026-12-09T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Forum GG (Gadu-Gadu, Fintecom): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#forum-gg-gadu-gadu-fintecom-2026-12-10",
+  "published": "2026-12-09T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Forum GG (Gadu-Gadu, Fintecom)"
+    ],
+    "attack": "wyciek",
+    "article": "a0421baaa666cd2d"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Forum GG",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "email"
+    ],
+    "by": "regula",
+    "cases": [
+     "2f289fdec5f978fd"
+    ]
+   }
+  },
+  "id": "2f289fdec5f978fd",
+  "first_seen": "2026-12-09T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Uniseil: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#uniseil-2026-12-10",
+  "published": "2026-12-09T23:00:00+00:00",
+  "summary": "Zagrożone dane: hash hasła, adres, imię i nazwisko, telefon, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Uniseil"
+    ],
+    "attack": "wlamanie",
+    "article": "ad7f8e49bd879ede"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Uniseil",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "hash",
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "4f349429eb6af07d"
+    ]
+   }
+  },
+  "id": "4f349429eb6af07d",
+  "first_seen": "2026-12-09T23:00:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Poważny wyciek danych z polskiego urzędu. Mam już dość słuchania, że \"warto zastrzec PESEL\"",
@@ -21288,6 +23774,120 @@
   "first_seen": "2026-12-18T20:44:14+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Las Odkrywców (lasodkrywcow.pl): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#las-odkrywcow-lasodkrywcow-pl-2026-12-09",
+  "published": "2026-12-08T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Las Odkrywców (lasodkrywcow.pl)"
+    ],
+    "attack": "wyciek",
+    "article": "56638beef032823f"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Las Odkrywców",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "dd3599d8e4a30401"
+    ]
+   }
+  },
+  "id": "dd3599d8e4a30401",
+  "first_seen": "2026-12-08T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Douglas: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#douglas-2026-12-09",
+  "published": "2026-12-08T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Douglas"
+    ],
+    "attack": "wyciek",
+    "article": "e57feb1413cba7f0"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Douglas",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "67523938b12cf51f"
+    ]
+   }
+  },
+  "id": "d82f43f84efa7163",
+  "first_seen": "2026-12-08T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Conseq: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#conseq-2026-12-09",
+  "published": "2026-12-08T23:00:00+00:00",
+  "summary": "Zagrożone dane: hash hasła, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Conseq"
+    ],
+    "attack": "wlamanie"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Conseq",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "hash",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "88e1a8a318c11a2f"
+    ]
+   }
+  },
+  "id": "88e1a8a318c11a2f",
+  "first_seen": "2026-12-08T23:00:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Hakerzy wykradli dane z ważnej polskiej instytucji. Zawieszono działanie aplikacji",
@@ -21313,6 +23913,39 @@
   },
   "id": "64917d1686f994d1",
   "first_seen": "2026-12-19T10:05:24+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Perfect Blue (perfectblue.pl): nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#perfect-blue-perfectblue-pl-2026-12-08",
+  "published": "2026-12-07T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Perfect Blue (perfectblue.pl)"
+    ],
+    "attack": "wlamanie",
+    "article": "ffd09a7f50f22ebb"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Perfect Blue",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "4704c2040432778b"
+    ]
+   }
+  },
+  "id": "4704c2040432778b",
+  "first_seen": "2026-12-07T23:00:00+00:00"
  },
  {
   "source": "googlenews",
@@ -21374,6 +24007,115 @@
   "first_seen": "2026-12-18T19:59:57+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "WebWave: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#webwave-2026-12-07",
+  "published": "2026-12-06T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, NIP.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "WebWave"
+    ],
+    "attack": "wyciek",
+    "article": "3438c16e84cff95b"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "WebWave",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "ae8bf16c7d4ab9c2"
+    ]
+   }
+  },
+  "id": "ae8bf16c7d4ab9c2",
+  "first_seen": "2026-12-06T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Comarch (BI Point): nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#comarch-bi-point-2026-12-07",
+  "published": "2026-12-06T23:00:00+00:00",
+  "summary": "Zagrożone dane: dokumenty / pliki, adres, telefon, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Comarch (BI Point)"
+    ],
+    "attack": "wlamanie",
+    "article": "4d673fe650164de4"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Comarch",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "f12f2d276fcfddc7"
+    ]
+   }
+  },
+  "id": "2fa63dc8349d4888",
+  "first_seen": "2026-12-06T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "LG Energy Solution: cyberincydent",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#lg-energy-solution-2026-12-07",
+  "published": "2026-12-06T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "LG Energy Solution"
+    ],
+    "attack": "inne",
+    "article": "27f03a5da6503ecc"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "LG Energy Solution",
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "87be952c24cd6a5c"
+    ]
+   }
+  },
+  "id": "87be952c24cd6a5c",
+  "first_seen": "2026-12-06T23:00:00+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Monitoring na posesji pod lupą UODO. Za nagrywanie sąsiadów grożą kary",
@@ -21395,6 +24137,77 @@
   },
   "id": "fb28cf401812db6f",
   "first_seen": "2026-12-21T01:05:40+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "GreenWay Polska: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#greenway-polska-2026-12-06",
+  "published": "2026-12-05T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "GreenWay Polska"
+    ],
+    "attack": "wlamanie",
+    "article": "9fe45923d0f0d338"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "GreenWay Polska",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "20d5af57337f76f2"
+    ]
+   }
+  },
+  "id": "20d5af57337f76f2",
+  "first_seen": "2026-12-05T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "KFC / Pizza Hut (AmRest, dostawy Stuart Polska): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#kfc-pizza-hut-amrest-dostawy-stuart-polska-2026-12-06",
+  "published": "2026-12-05T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "KFC / Pizza Hut (AmRest, dostawy Stuart Polska)"
+    ],
+    "attack": "wyciek",
+    "article": "a799390f282b2559"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "KFC, Pizza Hut",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "52ba93b3edfcca1b"
+    ]
+   }
+  },
+  "id": "1bff7594a2c50e92",
+  "first_seen": "2026-12-05T23:00:00+00:00"
  },
  {
   "source": "ransomware-live-attacks-pl",
@@ -21513,6 +24326,42 @@
   "first_seen": "2026-12-21T01:05:40+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Thule: nieautoryzowany dostęp",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#thule-2026-12-04",
+  "published": "2026-12-03T23:00:00+00:00",
+  "summary": "Zagrożone dane: imię i nazwisko, e-mail, dane zamówień, adres IP.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Thule"
+    ],
+    "attack": "wlamanie"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Thule",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "9481bca2330ef059"
+    ]
+   }
+  },
+  "id": "9481bca2330ef059",
+  "first_seen": "2026-12-03T23:00:00+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "UODO chce zmian w zasadach rekrutacji do szkół i przedszkoli. Chodzi o dane wrażliwe",
@@ -21580,6 +24429,78 @@
   },
   "id": "8d918bd0a07155c5",
   "first_seen": "2026-12-21T01:05:40+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Certum (Asseco): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#certum-asseco-2026-12-03",
+  "published": "2026-12-02T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Certum (Asseco)"
+    ],
+    "attack": "wyciek",
+    "article": "2ebedf584c539b66"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Certum",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "2abdd84cdc234ef3"
+    ]
+   }
+  },
+  "id": "2abdd84cdc234ef3",
+  "first_seen": "2026-12-02T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "tatromaniak.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#tatromaniak-pl-2026-12-03",
+  "published": "2026-12-02T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, adres, imię i nazwisko, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "tatromaniak.pl"
+    ],
+    "attack": "wyciek",
+    "article": "bed71fc3614505c8"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "tatromaniak.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "adres",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "ba69fb76f0ed05fc"
+    ]
+   }
+  },
+  "id": "ba69fb76f0ed05fc",
+  "first_seen": "2026-12-02T23:00:00+00:00"
  },
  {
   "source": "hibp",
@@ -21838,6 +24759,76 @@
   "first_seen": "2026-12-19T05:53:46+00:00"
  },
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "JYSK: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#jysk-2026-12-02",
+  "published": "2026-12-01T23:00:00+00:00",
+  "summary": "Wyciekło: dokumenty / pliki, imię i nazwisko, telefon, e-mail.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "JYSK"
+    ],
+    "attack": "wyciek",
+    "article": "1b6a6050ddcd7682"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "JYSK",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "3191eed884256438"
+    ]
+   }
+  },
+  "id": "f78f6ec2efa61800",
+  "first_seen": "2026-12-01T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Thulium: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#thulium-2026-12-02",
+  "published": "2026-12-01T23:00:00+00:00",
+  "summary": "Wyciekło: inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Thulium"
+    ],
+    "attack": "wyciek",
+    "article": "eda84185f0c0cd51"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Thulium",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "7f0f5be7f143192a"
+    ]
+   }
+  },
+  "id": "7f0f5be7f143192a",
+  "first_seen": "2026-12-01T23:00:00+00:00"
+ },
+ {
   "source": "zts",
   "source_name": "Zaufana Trzecia Strona",
   "title": "Killnet od środka - pieniądze, ambicje i konflikty pod szyldem haktywizmu",
@@ -21938,5 +24929,43 @@
   },
   "id": "1aaca4e94fa9550d",
   "first_seen": "2026-12-22T05:00:49+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "iParts.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#iparts-pl-2026-12-01",
+  "published": "2026-11-30T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, NIP.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "iParts.pl"
+    ],
+    "attack": "wyciek",
+    "article": "07a8ea75ca08f3c0"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "iParts.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ],
+    "by": "regula",
+    "cases": [
+     "0c8bcecb9ad3ca29"
+    ]
+   }
+  },
+  "id": "0c8bcecb9ad3ca29",
+  "first_seen": "2026-11-30T23:00:00+00:00"
  }
 ]
