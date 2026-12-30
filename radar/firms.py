@@ -2,6 +2,7 @@
 
 Zasięg ("region") mówi, czy firma ma klientów w Polsce: "pl", "swiat" albo "" (nie wiadomo, traktowane jak "pl").
 Poprawka ręczna: config.yaml → firm_region.
+"country" to kraj siedziby do mapy ataków (radar/country.py); poprawka ręczna: config.yaml → firm_country.
 
 - Lista branż jest zamknięta (radar/sector.py + config.yaml → sectors); model wybiera z niej
   albo mówi „nie wiem”. Model nie szuka w internecie — korzysta z tego, co wie, i z najwyżej
@@ -27,6 +28,7 @@ from pathlib import Path
 
 import requests
 
+from . import country
 from .ai import MAX_TRIES, NO_ANSWER, _rows, connect, no_schema, reason
 from .group import GENERIC, best_form, canon_keys, firm_key, split_firms
 from .journal import NO_KEYS, Journal
@@ -90,7 +92,8 @@ _CONSUMER = {"finanse", "handel", "produkcja"}
 
 
 class Firms:
-    def __init__(self, path: Path | None = None, overrides: dict | None = None, regions: dict | None = None):
+    def __init__(self, path: Path | None = None, overrides: dict | None = None, regions: dict | None = None,
+                 countries: dict | None = None):
         self.path = Path(path) if path else None
         self.firms: dict[str, dict] = {}
         self.fixes: dict[str, str] = {}
@@ -109,6 +112,8 @@ class Firms:
                 self.manual[" ".join(key)] = [str(s) for s in (sect if isinstance(sect, list) else [sect]) if s]
         self.manual_region = {" ".join(key): REGIONS[str(v).lower()] for n, v in (regions or {}).items()
                               if (key := firm_key(str(n))) and str(v).lower() in REGIONS}
+        self.manual_country = {" ".join(key): str(v).strip().upper() for n, v in (countries or {}).items()
+                               if (key := firm_key(str(n))) and re.fullmatch(r"[A-Za-z]{2}", str(v).strip())}
         self._cache: dict[str, list[str] | None] = {}
 
     # ── odczyt ──
@@ -155,6 +160,21 @@ class Firms:
             return "pl"
         return "swiat" if got and all(g == "swiat" for g in got) else None
 
+    def country(self, name: str | None, manual: bool = False) -> str:
+        """Kod kraju siedziby albo "". Przy kilku firmach pierwsza, której kraj znamy. manual: tylko z config.yaml."""
+        for part in split_firms(_DATED.sub("", name or "")):
+            key = firm_key(part)
+            if (m := self._find(key, self.manual_country)) is not None:
+                return self.manual_country[m]
+            if not manual and (f := self._find(key, self.firms)) is not None and (cc := country.code(self.firms[f].get("country"))):
+                return cc
+        return ""
+
+    def asked_country(self, name: str | None) -> bool:
+        """Czy AI była już pytana o kraj każdej z tych firm."""
+        found = [self._find(firm_key(p), self.firms) for p in split_firms(_DATED.sub("", name or ""))]
+        return bool(found) and all(f is not None and "country" in self.firms[f] for f in found)
+
     def of_item(self, i: Item, group: str | None = None) -> list[str] | None:
         """Firma wpisu, a gdy jej nie ma — firma wątku (wpis bez nazwy w wątku „Tauron”)."""
         if i.kind == "ransomware":        # tytuł z ransomware.live: „Carlsberg Polska — grupa”
@@ -191,6 +211,18 @@ class Firms:
 
     def pending(self, items: list[Item]) -> list[dict]:
         """Firmy bez wpisu w tabeli: [{key, name, titles}], od najnowszych, każda raz."""
+        out = [f for f in self._mentioned(items) if self.firms.get(f["key"], {}).get("v") != VERSION
+               and not (self._find(f["_key"], self.manual) is not None and self._find(f["_key"], self.manual_region) is not None)]
+        out.sort(key=lambda f: "sector" in self.firms.get(f["key"], {}))      # najpierw zupełnie nowe
+        return out
+
+    def without_country(self, items: list[Item]) -> list[dict]:
+        """Firmy, o których kraj jeszcze nie pytaliśmy ("" = AI nie wie, też już zapytane)."""
+        return [f for f in self._mentioned(items)
+                if "country" not in self.firms.get(f["key"], {}) and self._find(f["_key"], self.manual_country) is None]
+
+    def _mentioned(self, items: list[Item]) -> list[dict]:
+        """Firmy z ocen wpisów: [{key, name, titles}], od najnowszych, każda raz mimo odmiany."""
         forms: dict[tuple, Counter] = {}
         titles: dict[tuple, list[str]] = {}
         for i in items:
@@ -211,13 +243,8 @@ class Firms:
             heads.setdefault(canon[key], []).extend(titles[key])
         out = []
         for key, c in merged.items():
-            if self._find(key, self.manual) is not None and self._find(key, self.manual_region) is not None:
-                continue
-            t = self._find(key, self.firms)
-            if t is not None and self.firms[t].get("v") == VERSION:
-                continue
-            out.append({"key": t or " ".join(key), "name": best_form(c, key), "titles": list(dict.fromkeys(heads[key]))[:3]})
-        out.sort(key=lambda f: "sector" in self.firms.get(f["key"], {}))      # najpierw zupełnie nowe
+            out.append({"key": self._find(key, self.firms) or " ".join(key), "_key": key, "name": best_form(c, key),
+                        "titles": list(dict.fromkeys(heads[key]))[:3]})
         return out
 
     def classify(self, items: list[Item], cfg: dict, names: dict[str, str],

@@ -23,7 +23,7 @@ from .models import Item, parse_iso
 from .page import CSP, ROBOTS, STATIC, TITLE, base_url, breadcrumbs, icons, json_ld, publisher, social, subpage, ver
 from .pages import day as day_name
 from .pages import group_line, item_line, start_section, unnamed, write_pages
-from . import scam_page
+from . import attack_map, scam_page
 from .region import PL, assign_regions
 from .sector import assign_sectors, sector_names
 from .severity import group_severity, item_severity
@@ -38,7 +38,7 @@ ATTACKS = {"wyciek": "wyciek danych", "wlamanie": "włamanie", "ransomware": "at
            "ddos": "zablokowanie strony", "phishing": "podszywanie się"}
 JARGON = {"ransomware": "ransomware", "ddos": "DDoS", "phishing": "phishing"}
 WEEKDAYS = ("poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela")
-ASSETS = ("app.css", "app.js", "archive.js", "page.js", "report.js", "favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png",
+ASSETS = (*attack_map.FILES, "app.css", "app.js", "archive.js", "page.js", "report.js", "favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png",
           "icon-512.png", "og.png")
 FULL_DAYS = 3       # tyle najnowszych dni jest od razu w index.html; resztę app.js dobiera z starsze.html
 SPARK = "▁▂▃▄▅▆▇█"
@@ -656,7 +656,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <p class="sub"><span class="wide">PL Breach Radar zbiera to, co media i firmy piszą o wyciekach danych. Wpisy wybiera automat i może się pomylić.</span><span class="narrow">Wybiera automat, może się mylić.</span> <a href="#about">Skąd to wiemy?</a></p>
 </div>
 </section>
-{start_section(companies, now, sev_cfg, regions)}
+{start_section(companies, now, sev_cfg, regions, attack_map.panel(ctx.get("attack_map")))}
 <section id="feed"><h2 class="fh2">Co się działo dzień po dniu</h2>
 <p id="seen" class="seen">&nbsp;</p>
 <p id="scope" class="seen"{"" if n_world else " hidden"}>&nbsp;</p>
@@ -774,6 +774,10 @@ def render_all(items: list[Item], out_dir: Path, site_url: str = "",
     scams = ctx.get("scams")
     scam_rows, scam_days = (scams.scams(), scams.active) if scams else ([], scam_page.ACTIVE_DAYS)
     ctx = {**ctx, "companies": companies, "regions": regions, "site_url": site_url, "scam_times": scam_page.times(scam_rows, scam_days)}
+    names = sector_names(ctx.get("sectors"))
+    ctx["attack_map"] = attack_map.build(items, groups, lambda name, grp: _group_tags(name, grp, sectors, ctx.get("firms"), names)[0],
+                                         ctx.get("firms"), int(ctx.get("retention", 30)), history=history)
+    attack_map.write(ctx["attack_map"], out_dir)
     write_json(items, out_dir / "items.json", groups, sev, sectors, companies.kinds_of, regions)
     write_csv(items, out_dir / "items.csv", groups, sev, sectors, companies.kinds_of, regions)
     write_ha(items, out_dir / "ha.json", groups, ctx.get("severity") or {})

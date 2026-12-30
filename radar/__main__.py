@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import compare, form, judge, listed, ratings
+from . import compare, country, form, judge, listed, ratings
 from .ai import Hide, classify_items, hidden, needs, recheck_items, rejoin
 from .archive import Archive
 from .article import Reader, domains, openings, read_articles
@@ -195,17 +195,19 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     except Exception as e:          # dodatek — nie może zatrzymać radaru
         log.warning("rodzaje danych z artykułów: %s", type(e).__name__)
     # branża: AI pytane raz o każdą nową firmę, wynik w data/firms.json
-    firms = Firms(state.parent / "firms.json", cfg.get("firm_sectors"), cfg.get("firm_region"))
+    firms = Firms(state.parent / "firms.json", cfg.get("firm_sectors"), cfg.get("firm_region"), cfg.get("firm_country"))
     firms.apply_fixes(store.sorted())
     firms.classify([i for i in store.sorted() + archived_news if not hidden(i, hide)], ai_cfg,
                    sector_names(cfg.get("sectors")), session)
     firms.save()
     cfg["_firms"] = firms
-    for step in (lambda: scams.ask(ai_cfg, session, reader), scams.save):
+    # kraje firm do mapy: tylko z ostatnich 30 dni, bo mapa nie sięga archiwum
+    for step in (lambda: country.ask(firms, [i for i in store.sorted() if not hidden(i, hide)], ai_cfg, session), firms.save,
+                 lambda: scams.ask(ai_cfg, session, reader), scams.save):
         try:
             step()
         except Exception as e:      # dodatek: nie może zatrzymać radaru
-            log.warning("trwające oszustwa: %s", type(e).__name__)
+            log.warning("kraje firm albo trwające oszustwa: %s", type(e).__name__)
     store.save()
     rejected.drop({i.id for i in back})     # dopiero po zapisaniu stanu
     status.save()

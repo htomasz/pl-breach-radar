@@ -77,6 +77,11 @@ może się mylić. Wyłączenie: `ai.sectors: false`.
 Tym samym pytaniem AI ustala **zasięg**: czy firma ma klientów w Polsce. Sprawy firm działających tylko za granicą
 są domyślnie schowane pod „pokaż też zagranicę” (`radar/region.py`). Firma nieznana jest pokazywana. Finanse, handel i producentów odpowiedź AI nie chowa, bo często mają klientów w Polsce. Poprawka: `firm_region` w `config.yaml`.
 
+**Kraj firmy.** Tylko do mapy ataków (`radar/country.py`). Najpierw liczy się tytuł („Netto w Danii”, „polska firma”), a gdy milczy, AI raz
+podaje kraj siedziby: osobne, krótkie pytanie, ok. 2 neurony na firmę, z rezerwą dla nowych wpisów. Z odpowiedzi radar bierze tylko
+dwuliterowy kod z listy krajów. „Nie wiem” też jest zapamiętane, a taka sprawa liczy się jako „bez ustalonego kraju”.
+Poprawka: `firm_country` w `config.yaml`. Wyłączenie: `ai.countries: false`.
+
 **Jakie dane wyciekły.** Gdy tytuł i opis incydentu o tym nie mówią, radar raz otwiera artykuł, czyta jego początek
 (do 2500 znaków) i pyta model o rodzaje danych (`radar/article.py`, `articles` w `config.yaml`). Zasady:
 - tylko https i tylko serwisy z listy `articles.domains`, sprawdzane też po każdym przekierowaniu,

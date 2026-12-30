@@ -150,6 +150,10 @@ firm_region:
   Redsys: zagranica
   TableOnline: polska             # Finlandia i Estonia, ale szeroko opisywane u nas: ma być widać od razu
 
+# Kraj firmy na mapie ataków — wygrywa z tytułem i z AI. Dwuliterowy kod, np. PL, US, GB.
+firm_country: {}
+#  Carlsberg Polska: PL
+
 # Jakie dane wyciekły: gdy tytuł i opis o tym nie mówią, radar otwiera artykuł, czyta jego początek i pyta AI
 # o rodzaje danych (docs/klasyfikacja-ai.md). Zapisuje tylko wynik, nigdy tekst artykułu. Wymaga włączonego AI.
 # Szanuje robots.txt. Otwiera WYŁĄCZNIE domeny z tej listy (i ich subdomeny), także po przekierowaniu.
@@ -244,6 +248,7 @@ ai:
     max_requests_per_run: 15   # bezpiecznik; darmowy plan to ok. 500 zapytań na dobę
     per_minute: 8
   sectors: true         # AI określa branżę: jedno pytanie na nową firmę, wynik w data/firms.json
+  countries: true       # AI określa kraj siedziby do mapy ataków: raz na firmę, ok. 2 neurony; false = tylko to, co mówi tytuł
   max_firms_per_run: 50
   hide: [poradnik, reklama, inne]   # inne = ocena NIE; te kategorie znikają z listy, RSS i powiadomień (panel „odfiltrowane”)
 

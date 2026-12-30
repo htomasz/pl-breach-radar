@@ -47,6 +47,7 @@ radar@pl-breach:~$ ./radar --whoami
 [+] archiwum           : wszystkie wpisy na stałe → data/archive/, wyszukiwarka archive.html
 [+] tydzień            : weekly.html + weekly.xml — podsumowanie każdego tygodnia
 [+] alarm źródeł       : źródło padło 6 razy z rzędu → issue na GitHubie, zamyka się samo
+[+] mapa ataków        : kraje, branże i nowe sprawy dzień po dniu, po rozwinięciu paska na stronie głównej
 [+] trwające oszustwa  : pod kogo podszywają się teraz oszuści, co wyłudzają i co zrobić → oszustwa.html
 [+] tłumaczenie        : nagłówki EN → PL (Google bez klucza / DeepL / Anthropic)
 [+] output             : index.html · feed.xml · items.json · weekly.xml · archive.html

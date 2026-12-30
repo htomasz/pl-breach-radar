@@ -2,6 +2,13 @@
 
 Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commity `data: …` nie są tu wymieniane.
 
+## [1.3.0] – 2026-12-30
+
+- Mapa i wykres ataków: zwinięty pasek pod polem „Sprawdź firmę”. Po rozwinięciu widać mapę świata albo Europy z liczbą spraw w każdym kraju i ikonką najczęstszej branży, a nad nią wykres nowych spraw dzień po dniu. „Linia czasu” włącza suwak i odtwarzanie, a wybór branży zmienia mapę i wykres.
+- Na wykresie każda sprawa liczy się raz, w dniu najstarszego wpisu: Tauron opisywany przez trzy dni to jeden słupek pierwszego dnia. Sprawa zaczęta wcześniej niż 30 dni temu jest na mapie, ale nie na wykresie. Kary i niepotwierdzone wpisy przestępców się nie liczą.
+- Kraj bierze się z tytułu, a gdy tytuł milczy, AI raz podaje kraj siedziby firmy (`data/firms.json`). Czego nie wiadomo, jest policzone osobno. Poprawka ręczna: `firm_country` w `config.yaml`.
+- Mapa nie spowalnia strony: skrypt, kontury i dane (`mapa.js`, `mapa-kontury.json`, `mapa.json`) pobierają się dopiero po rozwinięciu, z tego samego serwera co strona. Bez zewnętrznych map i bibliotek.
+
 ## [1.2.0] – 2026-12-30
 
 - Nowe źródło: ZabezpieczSie.pl, ręcznie prowadzona lista incydentów w Polsce, także z małych firm. Nie ma RSS, więc radar czyta samą stronę (`type: attacks_page`, `radar/listed.py`): firmę, datę, rodzaj ataku i rodzaje danych, a po opis odsyła do autora. Wpis o znanej sprawie dołącza do niej bez pytania AI (po artykule źródłowym albo po nazwie i dacie). Wiele ofiar jednego ataku, np. parafie, to jeden wpis. Pierwsze pobranie nie zaznacza starych spraw jako nowych i nie wysyła powiadomień. Deklaracje przestępców z tej strony są pomijane. Gdy strona zmieni układ, błąd widać w panelu źródeł, a reszta radaru działa.

@@ -310,6 +310,15 @@
       .catch(() => { delete rows.dataset.done; });       // zostaje link
   });
 
+  // mapa ataków: skrypt, kontury i dane dopiero po rozwinięciu; adresy są w naszym HTML
+  const map = $("#p-map");
+  if (map) map.addEventListener("toggle", () => {
+    if (!map.open || $("script[data-map]")) return;
+    const s = document.createElement("script"); s.src = map.dataset.js; s.dataset.map = "1";
+    s.onerror = () => { s.remove(); $("#map").textContent = "Nie udało się wczytać mapy. Zwiń i rozwiń ten pasek, żeby spróbować jeszcze raz."; };
+    document.body.append(s);
+  });
+
   q.addEventListener("input", () => { st.q = q.value.trim(); apply(); });
   sel.addEventListener("change", () => { st.src = sel.value; apply(); });
   $("#xa").onclick = () => $$("details.dayg:not([hidden])").forEach((d) => (d.open = true));
@@ -611,6 +620,7 @@
       return;
     }
     const k = e.key;
+    if ((k === "Enter" || k === " ") && document.activeElement && document.activeElement.closest("#map")) return;      // przyciski mapy działają zwyczajnie
     if (document.activeElement && document.activeElement.closest(".dm")) {      // „+2” i jego dymek: Enter i spacja działają zwyczajnie
       if (k === "Escape") { document.activeElement.blur(); e.preventDefault(); return; }
       if (k === "Enter" || k === " ") return;

@@ -75,8 +75,8 @@ def _link(i: Item) -> str:
 # ───────────────────────────── strona główna ─────────────────────────────
 
 def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = None,
-                  regions: dict[str, str] | None = None) -> str:
-    """Pierwszy ekran: wyszukiwarka i sprawy z 7 dni. Do poradnika prowadzi przycisk na górnym pasku."""
+                  regions: dict[str, str] | None = None, attacks: str = "") -> str:
+    """Pierwszy ekran: wyszukiwarka, zwinięta mapa ataków (gotowy HTML z attack_map.panel) i sprawy z 7 dni. Do poradnika prowadzi przycisk na górnym pasku."""
     cards = []
     for c, its in companies.top(now, sev_cfg, regions=regions):
         n = outlets(its)
@@ -93,7 +93,7 @@ def start_section(companies: Companies, now: datetime, sev_cfg: dict | None = No
 <div class="inp find"><input id="fq" type="search" maxlength="60" aria-labelledby="fh" aria-describedby="fnote" placeholder="Wpisz nazwę firmy, np. Tauron" autocomplete="off" spellcheck="false"></div>
 <div id="fres" role="status"></div>
 <p class="fnote" id="fnote">Nie wpisuj swoich danych, wystarczy nazwa firmy. Tego, co wpiszesz, nigdzie nie wysyłamy.</p>
-{week}
+{attacks}{week}
 </section>"""
 
 

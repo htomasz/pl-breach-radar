@@ -39,6 +39,9 @@ if "starsze" in sys.argv:      # sześć kolejnych dni: pełne są trzy, reszta 
     for i, n in zip(items, (0, 1, 2, 3, 4, 5, 5)):
         if n:
             i.published = (noon - timedelta(days=n)).astimezone(timezone.utc).isoformat()
+if "mapa" in sys.argv:         # pasek mapy jest tylko wtedy, gdy AI oceniła choć jeden incydent
+    items[0].extra["ai"] = {"v": 5, "typ": "wyciek", "cat": "incydent", "firm": "Orlen", "attack": "wyciek", "cases": [items[0].id]}
+    items[0].title = "Wyciek danych w polskiej firmie Orlen"
 
 
 def scam(n: int, who: str, seen: int, **kw) -> Item:

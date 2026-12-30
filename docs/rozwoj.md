@@ -20,6 +20,8 @@
 │   ├── gemini.py       # zapas dla AI, gdy Cloudflare nie odpowie (Google Gemini)
 │   ├── journal.py      # dziennik wysyłki do AI (data/ai-log.json, podsumowanie w Actions)
 │   ├── firms.py        # branża firmy od AI, raz na firmę (data/firms.json)
+│   ├── country.py      # kraj ofiary do mapy: tytuł, potem AI raz na firmę
+│   ├── attack_map.py   # mapa i wykres ataków: mapa.json i pasek na stronie głównej
 │   ├── sector.py       # lista branż; słowa kluczowe, gdy firma nieznana
 │   ├── scams.py        # trwające oszustwa: stan, pytanie do AI, łączenie w wiersze
 │   ├── scam_rules.py   # reguły, zamknięte listy i gotowe zdania dla oszustw
@@ -34,7 +36,8 @@
 │   ├── badges.py       # liczby do żywych badge w README
 │   ├── store.py        # stan w JSON, deduplikacja, retencja
 │   ├── notify.py       # ntfy / Telegram / webhook
-│   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy)
+│   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy) · mapa.js, mapa-kontury.json (mapa ataków)
+├── tools/              # mapa-kontury.mjs: skąd się wzięły kontury krajów (radar tego nie uruchamia)
 ├── reported/           # Twoje zgłoszenia (*.yaml), wzór: _WZOR.yaml
 ├── config.yaml
 ├── data/               # items.json · status.json · stats.json · firms.json · ai-log.json · scams.json · scams/ · archive/ · rejected/ — commitowane przez bota
