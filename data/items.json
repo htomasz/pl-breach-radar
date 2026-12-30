@@ -2699,6 +2699,29 @@
   "first_seen": "2026-12-28T13:08:34+00:00"
  },
  {
+  "source": "bezprawnik",
+  "source_name": "Bezprawnik",
+  "title": "Litwin z PESEL-em i meldunkiem odbił się od czterech banków, zanim dostał konto w Millennium",
+  "url": "https://bezprawnik.pl/bank-millennium-odmowil-otwarcia-konta-litwinowi/",
+  "published": "2026-12-28T11:54:00+00:00",
+  "summary": "Litwin z PESEL-em i meldunkiem odbił się od czterech banków, zanim dostał konto w Millennium",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "8dd825d73ac42b99",
+  "first_seen": "2026-12-30T03:08:28+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Cyberatak na Vodafone. Dane bankowe klientów zagrożone",
