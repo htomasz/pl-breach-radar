@@ -1,5 +1,33 @@
 [
  {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Cyberatak na firmę pożyczkową. Wyciekły dane klientów",
+  "url": "https://biznes.interia.pl/gospodarka/news-cyberatak-na-firme-pozyczkowa-wyciekly-dane-klientow,nId,23594599",
+  "published": "2026-12-30T14:52:54+00:00",
+  "summary": "Prometeusz Finanse, spółka działająca pod marką Profimo, poinformowała o naruszeniu ochrony danych osobowych klientów i osób, które ubiegały się o pożyczkę. \"Jeśli ktoś wnioskował o pożyczkę do Prometeusz Finanse sp. z o.o. powinien jak najszybciej zastrzec numer PESEL\" - radzi spółka.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "692e7f4ea282f05d",
+  "first_seen": "2026-12-30T15:09:06+00:00"
+ },
+ {
   "source": "brandsit",
   "source_name": "Brandsit",
   "title": "Cyberatak z wykorzystaniem AI sparaliżował usługi publiczne w Hiszpanii",
@@ -507,7 +535,8 @@
      "755a6632a262219b"
     ],
     "checked": true
-   }
+   },
+   "judge_again": true
   },
   "id": "755a6632a262219b",
   "first_seen": "2026-12-30T09:08:53+00:00"
