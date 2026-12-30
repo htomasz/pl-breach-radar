@@ -333,3 +333,35 @@ def test_state_government_is_one_case(title, joins):
 def test_place_alone_is_not_a_heading():
     root = _i("Hakerzy okradli bank w Hiszpanii", typ="atak")
     assert Cases([root]).all[root.id].name == root.title
+
+
+# ── sama branża w tytule (Prometeusz Finanse, 30.12.2026) ──
+
+LOAN = ("Cyberatak na polską firmę pożyczkową. Wyciekły dane klientów", "Wyciek danych w firmie pożyczkowej. Numery PESEL w rękach przestępców")
+
+
+def _loan(titles=LOAN, firm="Prometeusz Finanse"):
+    root, *rest = [_i(t, 0.5 - k / 10, "Prometeusz Finanse działa pod marką Profimo.", typ="wyciek", firm=firm) for k, t in enumerate(titles)]
+    for x in rest:
+        x.extra["ai"]["cases"] = [root.id]
+    return [root, *rest]
+
+
+@pytest.mark.parametrize("title,joins", [
+    ("Wyciek danych z firmy pożyczkowej. Numery PESEL, dowodów i kont", True),
+    ("Kolejny wyciek danych z firmy pożyczkowej. Numery PESEL, dowodów i kont", False),
+    ("Wyciek danych z firmy pożyczkowej Medora", False), ("Wyciek danych z firmy transportowej", False)])
+def test_rare_trade_in_the_title_points_at_its_only_case(title, joins):
+    case, saved = _loan(), _i(title, typ="wyciek")
+    words = _i("Hakerzy mają numery klientów", 1, typ="nie")        # radar zna słowo „numery” z innych wpisów
+    moved = ai.rejoin([*case, words, saved], [])
+    assert (saved in moved and saved.extra["ai"]["cases"] == [case[0].id] and saved.extra["ai"]["prob"]) is joins
+
+
+def test_trade_alone_is_not_enough_when_common_or_shared():
+    it = _i("Wyciek danych z firmy pożyczkowej. Numery PESEL, dowodów i kont")
+    assert Cases(_loan(LOAN[:1])).same_trade(it) is None            # jeden artykuł to za mało
+    other = _i("Atak na firmę pożyczkową Medora", 1, typ="atak", firm="Medora")
+    assert Cases([*_loan(), other]).same_trade(it) is None          # dwie takie firmy naraz
+    power = _loan(("Atak na spółkę energetyczną", "Cyberatak na spółkę energetyczną. Dane klientów w sieci"), "Axpo")
+    assert Cases(power).same_trade(_i("Wyciek danych ze spółki energetycznej")) is None

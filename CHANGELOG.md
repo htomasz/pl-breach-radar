@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## Niewydane
 
+- „Wyciek danych z firmy pożyczkowej” trafia do sprawy Prometeusz Finanse (Profimo): gdy tytuł podaje samą branżę, a w tych dniach pisze się tak tylko o jednej znanej firmie, radar łączy wpis jako „prawdopodobnie”. Branże atakowane co kilka dni (energetyka, ubezpieczyciele, kurierzy) i „kolejna firma pożyczkowa” zostają osobno.
 - Nowe źródło: ZabezpieczSie.pl, ręcznie prowadzona lista incydentów w Polsce, także z małych firm. Nie ma RSS, więc radar czyta samą stronę (`type: attacks_page`, `radar/listed.py`): firmę, datę, rodzaj ataku i rodzaje danych, a po opis odsyła do autora. Wpis o znanej sprawie dołącza do niej bez pytania AI (po artykule źródłowym albo po nazwie i dacie). Wiele ofiar jednego ataku, np. parafie, to jeden wpis. Pierwsze pobranie nie zaznacza starych spraw jako nowych i nie wysyła powiadomień. Deklaracje przestępców z tej strony są pomijane. Gdy strona zmieni układ, błąd widać w panelu źródeł, a reszta radaru działa.
 - Strona główna nie skacze przy otwieraniu: najnowszy dzień jest otwarty od razu, a nie dopiero po uruchomieniu skryptu.
 - Liczba na „Wycieki” i linia nad listą liczą sprawy, a nie artykuły, więc zgadzają się z tym, co widać po kliknięciu.

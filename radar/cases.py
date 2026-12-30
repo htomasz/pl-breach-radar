@@ -53,6 +53,9 @@ _OWNER = re.compile(r"\bwłaściciel\w*\s+((?:serwisu|sieci|marki|sklepów|firmy
 _BELONGS = re.compile(r"\bnależ(?:y|ą|ące|ący|ąca)\s+(?:do\s+\S+\s+)?(?:m\.in\.\s+)?([^\W_][\w.&-]+)", re.I)
 _WHAT_ABOUT = re.compile(r"\bco (?:z|ze)\b(?:\s+(?:polskimi|klientami|klientem|użytkownikami|danymi|pieniędzmi|kontami))*\s+([^\W_][\w.&-]+)", re.I)
 _GIANT = re.compile(r"\b(?:gigant|potentat|operator)\w*\s+([^\W\d_]{5,})", re.I)      # ofiara opisana branżą: „gigant płatności”
+# branża zamiast nazwy: „firma pożyczkowa”, „spółka telekomunikacyjna”; „firma prywatna” i „państwowa” nie mówią, czym się zajmuje
+_TRADE = re.compile(r"\b(?:firm|spół|przedsiębiorstw)\w*\s+(?!prywatn|państwow|krajow|zagraniczn|globaln|międzynarodow|internetow|technologiczn"
+                    r"|informatyczn|zewnętrzn|znan|popularn|kolejn|podobn|giełdow)([^\W\d_]{3,}(?:ow|czn|jn|dn|tn))(?:a|ą|ej|e|ych|ymi)\b", re.I)
 _ACRONYM = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ]{3,6}\b")
 _USUAL = {"PESEL", "RODO", "NIP", "SMS", "DDOS", "SQL", "USA", *(w.upper() for v in NOT_VICTIMS for w in v.split())}    # padają przy wielu sprawach
 
@@ -679,9 +682,24 @@ class Cases:
         same_trade = trade <= {fold(w)[:5] for x in near[c.key] for w in _WORD.findall(facts_of(x))}
         return c if same_trade and not self._elsewhere(i, c) and kinds(facts_of(i)) <= c.victim_kinds else None
 
+    def same_trade(self, i: Item) -> Case | None:
+        """„Wyciek danych z firmy pożyczkowej”: ofiarę opisuje rzadka branża, a w tych dniach tak samo pisały o niej co najmniej dwa
+        tytuły jednej sprawy z nazwą i żadna inna sprawa. Branże, w których atak jest co kilka dni (energetyka, ubezpieczyciele,
+        kurierzy z radar/traits.py), nie wystarczą."""
+        title = i.title[:300]
+        trade = {fold(m[1]) for m in _TRADE.finditer(title)}
+        if len(trade) != 1 or kinds(title) - RARE_KINDS or another_event(title) or PENALTY.search(title) or not _EVENT.search(title):
+            return None
+        word = next(iter(trade))
+        near = {c.key: [x for x in c.items if x.id != i.id and abs(i.published_dt - x.published_dt) <= SAME_TRAITS] for c in self.all.values()}
+        hits = [self.all[k] for k, xs in near.items() if any(fold(w).startswith(word) for x in xs for w in _WORD.findall(facts_of(x)))]
+        if len(hits) != 1 or not hits[0].forms or sum(word in {fold(m[1]) for m in _TRADE.finditer(x.title[:300])} for x in near[hits[0].key]) < 2:
+            return None
+        return hits[0] if self.may_join(i, hits[0]) else None
+
     def same_story(self, i: Item) -> Case | None:
         """Wszystkie reguły dla wpisu bez nazwy ofiary; wynik to zawsze „prawdopodobnie”."""
-        return self.same_count(i) or self.same_traits(i) or self.same_text(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i) or self.same_name(i) or self.same_site(i)
+        return self.same_count(i) or self.same_traits(i) or self.same_text(i) or self.same_outlet(i) or self.same_owner(i) or self.same_detail(i) or self.same_name(i) or self.same_site(i) or self.same_trade(i)
 
     def same_site(self, i: Item) -> Case | None:
         """Komunikat na stronie samej ofiary, podany przez agregator: „Unauthorized exfiltration…” z blog.google to sprawa Google."""
