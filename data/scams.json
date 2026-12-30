@@ -923,6 +923,24 @@
  {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
+  "title": "Zestaw phishingowy Demon Cookies AiTM atakuje Microsoft 365",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdjM2Z2N1SFBnbXNzRnZhUUVQSGJla3lxRnBnWWxBS1h2REtXN2NyUVViQXNWNXF1VThkWG1IUXBwQU81V0FEMFJMNGZDTm1DanI5Z2p2U1RkbEZ5NUVLVTFnM0F5M2NNNlBVM0RldExTZ1AxR0NCYTdVYWw5UnNnYTNYNkFEV1BWcGYtZFFoc1VFeGROaVFCcHFodnpFNE9qU3FwLU9xUEdqTWFuVkl6ODRR?oc=5",
+  "published": "2026-12-28T09:13:44+00:00",
+  "summary": "via SOC Prime",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "371f64deb90a2e0a",
+  "first_seen": "2026-12-30T17:53:52+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
   "title": "Uwaga! Ktoś podszywa się pod ARiMR i wysyła rolnikom fałszywe SMS-y! - AgroNews - Wiadomości rolnicze",
   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOTlJWkhoOURLdWlCUE5jSW1ib0pZZEF6YWF3UGRrLVJzSzJTWjl6c0RJbm1GYllBZGlROFc4U2dMa2NBT3E5b0JLaTdEWXI0STd2NmlIa1haMmdtOUJYQXcwY1NrN3c0WXBwZ0xfY29RdGxPVWlSUmZiZDMteXdrMjBKaHJMZGh0d3RhYm1CRDVmUUh2NjJUV3N5amdYQ3dn?oc=5",
   "published": "2026-12-28T08:46:55+00:00",
