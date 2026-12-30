@@ -2,6 +2,89 @@
  {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
+  "title": "Fałszywe maile o zwrocie nadpłaty za prąd. Oszuści podszywają się pod PGE",
+  "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdl9xR3FLUEZDTWh6bEw5S0trdkt3SG04UlJhVGJwUDZxZm5hcFhUaVBPbUduQmVuVlBJNm1xZWx2T2NwcWtGYUxqMWFVZTduZjBfMjZrLWdZR2ljYVhpUWxEMnpNQmZNSUlRd3M5aHNUZXZTWlNEbnJNNVVzbmkzM1M2a0xROGtKLVpsLXlQS3NYSkVWUjR3Y1BQYVdSRmhLLTlRRg?oc=5",
+  "published": "2026-12-30T09:05:22+00:00",
+  "summary": "via radioalex.com.pl",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "PGE"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "ZWROT",
+    "loot": [],
+    "hook": "Zwrot nadpłaty za prąd",
+    "page": false,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "df7c5151e1a0e12b",
+  "first_seen": "2026-12-30T09:08:53+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Był cyberatak, teraz mogą być SMS-y. Magistrat wydał ostrzeżenie",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/ostrzegaja-przed-falszywymi-sms-ami-po-cyberataku",
+  "published": "2026-12-30T08:52:00+00:00",
+  "summary": "Taka już kolej rzeczy, że po cyberatakach, osoby, których dane mogły zostać naruszone, mogą być gnębione SMS-ami rozsyłanymi przez oszustów. Urząd Miasta Krakowa ostrzega przed nową falą takich wiadomości. Był atak, mogą być SMS-y Urząd Miasta Krakowa ostrzegł wczoraj mieszkańców, przed fałszywymi SMS-ami, które mogą teraz otrzymywać w związku z ostatnim cyberatakiem na miejską infrastrukturę int…",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Urząd Miasta Krakowa"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe SMS-y po cyberataku",
+    "page": true,
+    "ref": "7d8f8d56bade8793"
+   }
+  },
+  "id": "630a16be507577cd",
+  "first_seen": "2026-12-30T09:08:45+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Zwrot nadpłaty za prąd? To może być próba oszustwa!",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWVpiTHpiaDZ3aHJTdGY3bHdIQnVwVUwwTUtVeDFhNUFTR2lLbUloM0hOMjdBd3pSSnBLcVRneG5iNnpHOXJoWEh3VUREZV9SRmdhQTRobW9tc1Z3d0dJeF9mSXd1OFNPbGhBRHV2Mmh1c1hDMmNnb19KdDVmSXVIYndvc2V3MHRoVVNBdmZoaXlxR1dvbmZJaEhINDk4dTZOV1gtR09iVHRZQ0RkeFVqRUtQZ0g1QQ?oc=5",
+  "published": "2026-12-30T08:48:02+00:00",
+  "summary": "via Twoje Miasto Przeworsk",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "ZWROT",
+    "loot": [],
+    "hook": "Zwrot nadpłaty za prąd",
+    "page": false,
+    "ref": "019984b46655f9d6"
+   }
+  },
+  "id": "4b25148b929d59f7",
+  "first_seen": "2026-12-30T09:08:53+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
   "title": "Uwaga na maile od „Poczty”! Wadowiczanie masowo dostają te wiadomości, jak nie dać się oszukać?",
   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRE8zaGoySG82ZVJ4ajlKZVlKaHpldEVYTW5DVzc1cXc1WFotS0ZlUGlmWGtGelhpUmZ6VXRZVlo4SkE1R3V4c000RHY0VUZFWGRzR05iaTV4R1JwNlZ1WUJ1MzV4d2NBanAwcWx5azlTbGVrVkN4XzVyN1dXZmZLVjV3?oc=5",
   "published": "2026-12-30T07:42:00+00:00",

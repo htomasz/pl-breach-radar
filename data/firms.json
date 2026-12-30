@@ -268,6 +268,12 @@
    "region": "swiat",
    "v": 3
   },
+  "endowus": {
+   "name": "Endowus",
+   "sector": "finanse",
+   "region": "",
+   "v": 3
+  },
   "enel med": {
    "name": "ENEL-MED",
    "sector": "zdrowie",
@@ -866,6 +872,12 @@
    "sector": "uslugi",
    "v": 3,
    "region": "pl"
+  },
+  "uniwersytet arizon": {
+   "name": "Uniwersytet Arizony",
+   "sector": "edukacja",
+   "region": "swiat",
+   "v": 3
   },
   "uniwersytet warszawski": {
    "name": "Uniwersytet Warszawski",

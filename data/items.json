@@ -1,5 +1,195 @@
 [
  {
+  "source": "sekurak",
+  "source_name": "Sekurak",
+  "title": "Uniwersytet Arizony odciął dostęp do części swoich systemów. Trwa dochodzenie w sprawie incydentu",
+  "url": "https://sekurak.pl/uniwersytet-arizony-odcial-dostep-do-czesci-swoich-systemow-trwa-dochodzenie-w-sprawie-incydentu/",
+  "published": "2026-12-30T09:05:25+00:00",
+  "summary": "26 grudnia 2026 r. Uniwersytet Arizony poinformował, że podejmuje działania w związku z incydentem cyberbezpieczeństwa, do którego doszło w czwartek 24 grudnia. TLDR: Uniwersytet Arizony zmaga się z incydentem cyberbezpieczeństwa, w wyniku którego tymczasowo zablokowano dostęp do wielu systemów uczelni, w tym Microsoft 365, Zoom i platform edukacyjnych. Awaria wpłynęła... Artykuł Uniwersytet Ariz…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Uniwersytet Arizony",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "4ea183f220b9dc30"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "4ea183f220b9dc30",
+  "first_seen": "2026-12-30T09:08:42+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "„Zanim pożyczysz - sprawdzaj, czytaj, pytaj!” – UODO wspiera kampanię społeczną UOKiK",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4tRGJDa0pmSFdFWWR4YU5Sd3ZJd3ROMWNLS24yVE9tRGZ2Zk1CeHgyMGJIOXV6WTBKdzgwZ3JsRTh5d3c0bUE?oc=5",
+  "published": "2026-12-30T09:01:39+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "78f9c8dfc8c87212",
+  "first_seen": "2026-12-30T09:08:54+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Był cyberatak, teraz mogą być SMS-y. Magistrat wydał ostrzeżenie",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/ostrzegaja-przed-falszywymi-sms-ami-po-cyberataku",
+  "published": "2026-12-30T08:52:00+00:00",
+  "summary": "Taka już kolej rzeczy, że po cyberatakach, osoby, których dane mogły zostać naruszone, mogą być gnębione SMS-ami rozsyłanymi przez oszustów. Urząd Miasta Krakowa ostrzega przed nową falą takich wiadomości. Był atak, mogą być SMS-y Urząd Miasta Krakowa ostrzegł wczoraj mieszkańców, przed fałszywymi SMS-ami, które mogą teraz otrzymywać w związku z ostatnim cyberatakiem na miejską infrastrukturę int…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "630a16be507577cd",
+  "first_seen": "2026-12-30T09:08:45+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Korea Południowa: wyciek danych z systemów imigracyjnych",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVmFwNHlwVW1hdFIzNUNER2FDcndlU2dZSFJYU1l2U1RhdFE4RUxmUEhWeVZHMUlTVjliWFNiUEVzbVBvY2t4bktmLUZRVHo1SDJ5SElRWFdKOWkyclJoV0U4eTh0cWFZZk1rV2c3amNLZkZqN2lCaHVfM3hIVG9KS1BORkJ1Z2dTWmxIVA?oc=5",
+  "published": "2026-12-30T08:51:36+00:00",
+  "summary": "via remio",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "755a6632a262219b"
+    ],
+    "checked": true
+   }
+  },
+  "id": "755a6632a262219b",
+  "first_seen": "2026-12-30T09:08:53+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów Endowus",
+  "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcGRNU2w0UmI0UUtTQVhucnk5OGlQc0FVeFJUVl8zVU1FSjQ4TXZ4UTVHZEhBb3NsNVVScG56TUplclU4U0xCaGx3NC1YaDRyN0hldGRkM05vMlJVQjRydnN3N1FPOUg0cnpPZmNGMXRqNHFnSDAwVHJmbDZZdDZUM3RwMUhLZw?oc=5",
+  "published": "2026-12-30T08:51:35+00:00",
+  "summary": "via remio",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Endowus",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "6ba2d203129e663b"
+    ]
+   }
+  },
+  "id": "6ba2d203129e663b",
+  "first_seen": "2026-12-30T09:08:53+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Europejskie banki wyłączają strony i aplikacje. Chronią się przed cyberatakami",
+  "url": "https://www.rp.pl/banki/art45698361-europejskie-banki-wylaczaja-strony-i-aplikacje-chronia-sie-przed-cyberatakami",
+  "published": "2026-12-30T08:49:33+00:00",
+  "summary": "W Europie wzrasta zagrożenie cybernetyczne – pisze serwis next.gazeta.pl. W związku z tym część holenderskich i belgijskich banków, aby chronić dane i pieniądze klientów, zablokowała im dostęp do stron internetowych, aplikacji i kont oszczędnościowych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "dfbbbe3d4a21a4c5",
+  "first_seen": "2026-12-30T09:09:08+00:00"
+ },
+ {
+  "source": "geekweek",
+  "source_name": "Geekweek (Interia)",
+  "title": "Pierwszy taki atak na giganta AI. Hakerzy wykradli kod z Google",
+  "url": "https://geekweek.interia.pl/technologia/sztuczna-inteligencja/news-pierwszy-taki-cyberatak-na-giganta-ai-hakerzy-wykradli-kod-g,nId,23594337",
+  "published": "2026-12-30T08:46:48+00:00",
+  "summary": "Google poinformowało o kradzieży kodu zaawansowanych modeli sztucznej inteligencji Gemini 4 Hydrogen oraz Gemini 4 Carbon. To efekt włamania do odizolowanego środowiska testowego w dniach 24 i 25 grudnia 2026 r. Intruz wykorzystał poświadczenia pracownika, jednak firma nie stwierdziła naruszenia danych klientów ani ingerencji w systemy. Incydent wiąże się też z szerszymi próbami destylacji modeli…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "73d3bda2880e9f4c",
+  "first_seen": "2026-12-30T09:09:20+00:00"
+ },
+ {
   "source": "businessinsider-pl",
   "source_name": "Business Insider Polska",
   "title": "Cyberataki i sabotaż każdego dnia. Niemiecka energetyka na celowniku",
@@ -77,6 +267,34 @@
   },
   "id": "30d1a371a0c16a3d",
   "first_seen": "2026-12-30T06:09:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na polską firmę pożyczkową. Wyciekły dane klientów",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVE1NM2ctaktjQ3NZLTMyTVFjVk93OFpYS01lS3hVTmJBREhxLTVXMkFhM2dSNExQSjZZT2tZRm11aGh1WUZTRzd2UV9ybmhOdlEtakRaUk1pcjRWNFI3Nm55dXE0MmlReDg0X0gzSkJCc2dWeXg1aXllczBlWnk5U2ZsOEVEekQ4SnZKa0N5VnV4eW1vVmhkZ3VfWURDbVBoT1FONWNzaHlUSDVfaWx0VkZPcnk0T1lveXVvMw?oc=5",
+  "published": "2026-12-30T05:56:30+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "f4777a20e6846a72",
+  "first_seen": "2026-12-30T09:08:53+00:00"
  },
  {
   "source": "googlenews",
