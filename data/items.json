@@ -18462,6 +18462,32 @@
   "first_seen": "2026-12-18T21:38:53+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na ubezpieczyciela. Wyciekły dane osobowe",
+  "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOamxKSTBJb2JCdUV0R1hRaEJJdXI0Y29JNU9MdWw3czJqejZfdE11cXVBVFQ4QjFKcGNDSW53UXhmOFZ1LUt1RVA4NGJuczZ3WFN6MDhYTnZQMGhoYjdQZnNSUXcwRXZoOF84RDIwUWo1ZktkSXFWUC1aZmlNOVdQcTVEbjZEMlpRQ0VFd3dnSXJFWGF3bWRHZ1hBTnotekowVGg1eld2MkRjZXNqU2xFZEptWWNvQk1nYWU3aktlUWF5ck12ZmV3R1J4aDNrbjNHbkE?oc=5",
+  "published": "2026-12-15T08:00:00+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "4d4e0cc6ed1b8321"
+    ]
+   }
+  },
+  "id": "4d4e0cc6ed1b8321",
+  "first_seen": "2026-12-30T04:09:35+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Pendrive z danymi zaginął, będzie kara dla rzecznika dyscyplinarnego Izby Adwokackiej",
