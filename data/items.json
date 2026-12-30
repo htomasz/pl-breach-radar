@@ -397,15 +397,14 @@
     "v": 5,
     "typ": "atak",
     "cat": "incydent",
-    "firm": null,
+    "firm": "DGT",
     "date": null,
     "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "7b49fd30c4830bbd"
-    ],
-    "checked": true
+    ]
    },
    "lead": {
     "v": 1,
@@ -882,17 +881,16 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Urząd imigracyjny Korei Południowej",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "755a6632a262219b"
-    ],
-    "checked": true
+     "0cab2657bc0e29ed"
+    ]
    },
    "judge_again": true
   },
@@ -21164,7 +21162,7 @@
     "v": 5,
     "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Urząd imigracyjny Korei Południowej",
     "date": null,
     "attack": "wyciek",
     "data": [],
