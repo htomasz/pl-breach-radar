@@ -1,5 +1,81 @@
 [
  {
+  "source": "onet",
+  "source_name": "Wiadomości Onet",
+  "title": "Łukasz Gibała obwinił państwowe instytucje po cyberataku w Krakowie. NASK i policja reagują",
+  "url": "https://wiadomosci.onet.pl/krakow/cyberatak-sparalizowal-krakow-sluzby-twierdza-ze-miasto-odrzucilo-pomoc/kze4yqj",
+  "published": "2026-12-30T20:49:22+00:00",
+  "summary": "Kraków wciąż mierzy się ze skutkami cyberataku, do którego doszło w przedwigilijną noc. Prezydent miasta zasugerował w środowej wypowiedzi, że przywracanie miejskich usług zajmie kilka, a nawet kilkanaście dni i zasugerował, że służby nie zajęły się sprawą odpowiednio szybko. Nasi rozmówcy z instytucji zajmujących się cyberbezpieczeństwem nie kryją irytacji, przedstawiając nieco odmienną wersję w…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "4d13a7d6bcac1720"
+    ],
+    "checked": true
+   }
+  },
+  "id": "4d13a7d6bcac1720",
+  "first_seen": "2026-12-30T21:09:27+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "\"Doicie jak krowy\". Wyciekło nagranie szefa luksusowego koncernu",
+  "url": "https://tvn24.pl/biznes/ze-swiata/kontrowersyjne-slowa-prezesa-gucci-doicie-jak-krowy-az-do-wyczerpania-st9411421",
+  "published": "2026-12-30T20:40:41+00:00",
+  "summary": "Prezes Keringa Luca de Meo przeprosił w środę za nazwanie najzamożniejszych klientów Gucci \"szaleńcami\", których można \"doić jak krowy\" - podał Reuters. Kering, do którego należy między innymi Gucci, próbuje w ten sposób opanować kontrowersje, które mogą zniweczyć starania de Meo o odbudowę przeżywającej trudności marki.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "b54877627435fa98",
+  "first_seen": "2026-12-30T21:09:11+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Możliwy wyciek danych we Francji. Atak hakerów na stronę parlamentu",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUjJjQVhqOG55RmU1ekotTzBKbmdSUjB6WFZfaEtnZTdYUXBEX0hmdzllNjVEdXVHR29PR3FNVWtBWE1UbXQxeUZWemIyUVo5VFJoT3ctVmFudnZPUzVfQ1FTWmFKbHNTYzV5clc4dlg5Mkc2eWN4YWtzalE5V1RoWVVKaFdON0hDVW1PU3RBbmpCMzQ1T1ljb0xzY3VXalVMYl9qc01oMHZNTVZaOFE?oc=5",
+  "published": "2026-12-30T20:05:29+00:00",
+  "summary": "via WP Wiadomości",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Parlament Francji",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "e2c232ea16e0f128"
+    ]
+   }
+  },
+  "id": "e2c232ea16e0f128",
+  "first_seen": "2026-12-30T21:08:55+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "AI przejmuje cyberataki. Hakerzy mają nową broń",
@@ -335,7 +411,8 @@
    "lead": {
     "v": 1,
     "data": []
-   }
+   },
+   "judge_again": true
   },
   "id": "7b49fd30c4830bbd",
   "first_seen": "2026-12-30T14:11:35+00:00"

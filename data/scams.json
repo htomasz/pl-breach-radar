@@ -1,5 +1,34 @@
 [
  {
+  "source": "niebezpiecznik",
+  "source_name": "Niebezpiecznik",
+  "title": "⚠️ Uwaga na fałszywe wiadomości w sprawie rezerwacji noclegów!",
+  "url": "https://niebezpiecznik.pl/post/%e2%9a%a0%ef%b8%8f-uwaga-na-falszywe-wiadomosci-w-sprawie-rezerwacji-noclegow/",
+  "published": "2026-12-30T20:29:22+00:00",
+  "summary": "Otrzymujemy informacje o masowej akcji wysyłek fałszywych wiadomości, które dotyczą Waszych faktycznych (!) przyszłych rezerwacji noclegów zarówno w Polsce jak i zagranicą. Oszuści cytują w nich poprawne dane osobowe, poprawne nazwy obiektów, poprawne daty noclegów i poprawne numery rezerwacji, a następnie — pod różnymi pretekstami — proszą o dodatkowe potwierdzenie noclegu strasząc unieważnienie…",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [
+     "MAIL",
+     "KOMUNIKATOR"
+    ],
+    "lure": "KONTO",
+    "loot": [
+     "KARTA"
+    ],
+    "hook": "",
+    "page": true
+   }
+  },
+  "id": "bce79dc8b89144d4",
+  "first_seen": "2026-12-30T21:08:36+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Fałszywe e-maile od Poczty Polskiej! CERT Polska ostrzega przed nową kampanią oszustów. Można stracić pieniądze!",
@@ -639,6 +668,35 @@
   },
   "id": "fb7c8822385fcfb1",
   "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Urząd Miasta Krakowa ostrzega przed fałszywymi SMS-ami po cyberataku",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMGFhcjV4NTYtbnlsMEdQeUhUNEtFV3FBMDdXbEhwcG04NVBiV3NyYlZiZmplNXlDVENLczAzWXpEZHFFZmtrMHREdUpIa2JNZEFWTHd6bFd4YXdlakFEeFZlWkZENHNzaXJYRTFJSFdUMVU1VFM0NUdrV2JpZ0NfeWsxSVd2VFFBWmViV05oX0sxdw?oc=5",
+  "published": "2026-12-29T10:55:34+00:00",
+  "summary": "via KRKnews",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Urząd Miasta Krakowa"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe SMS-y po cyberataku",
+    "page": false,
+    "ref": "7d8f8d56bade8793"
+   }
+  },
+  "id": "5a591be6228a1ad1",
+  "first_seen": "2026-12-30T21:08:56+00:00"
  },
  {
   "source": "googlenews-oszustwa",

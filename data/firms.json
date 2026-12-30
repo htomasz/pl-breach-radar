@@ -69,7 +69,8 @@
    "name": "ARTE",
    "sector": "media",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "FR"
   },
   "at t": {
    "name": "AT&T",
@@ -229,7 +230,8 @@
    "name": "Certum",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "cisco": {
    "name": "Cisco",
@@ -324,7 +326,8 @@
    "name": "DoorDash",
    "sector": "uslugi",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "US"
   },
   "douglas": {
    "name": "Douglas",
@@ -497,7 +500,8 @@
    "name": "GreenWay Polska",
    "sector": "energetyka",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "guest sage": {
    "name": "Guest Sage",
@@ -580,7 +584,8 @@
    "name": "iParts.pl",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "iq dental": {
    "name": "IQ Dental",
@@ -703,13 +708,15 @@
    "name": "LG Energy Solution",
    "sector": "energetyka",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "KR"
   },
   "lifestance": {
    "name": "LifeStance",
    "sector": "zdrowie",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "US"
   },
   "liverpool fc": {
    "name": "Liverpool FC",
@@ -900,6 +907,13 @@
    "v": 3,
    "country": "AU"
   },
+  "parlament francji": {
+   "name": "Parlament Francji",
+   "sector": "administracja",
+   "region": "swiat",
+   "v": 3,
+   "country": "FR"
+  },
   "paymove": {
    "name": "Paymove",
    "sector": "finanse",
@@ -924,7 +938,8 @@
    "name": "Perfect Blue",
    "sector": "",
    "region": "",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "pizz hut": {
    "name": "Pizza Hut",
@@ -1175,7 +1190,8 @@
    "name": "tatromaniak.pl",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "tauron": {
    "name": "Tauron",
@@ -1195,13 +1211,15 @@
    "name": "Thule",
    "sector": "produkcja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "SE"
   },
   "thulium": {
    "name": "Thulium",
    "sector": "",
    "region": "",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "too lost": {
    "name": "Too Lost",
@@ -1320,7 +1338,8 @@
    "name": "WebWave",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "wielun": {
    "name": "Wieluń",
