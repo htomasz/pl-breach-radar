@@ -15,7 +15,8 @@
    "name": "A2A",
    "sector": "energetyka",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "IT"
   },
   "action": {
    "name": "Action S.A.",
@@ -45,13 +46,15 @@
    "name": "Alwaysdata",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "FR"
   },
   "ansible": {
    "name": "Ansible",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "arimr": {
    "name": "ARiMR",
@@ -92,7 +95,8 @@
    "name": "Bank of Cyprus",
    "sector": "finanse",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "CY"
   },
   "bank of maharashtr": {
    "name": "Bank of Maharashtra",
@@ -104,7 +108,8 @@
    "name": "Bank of Valletta",
    "sector": "finanse",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "MT"
   },
   "bank portugalii": {
    "name": "bank Portugalii",
@@ -116,7 +121,8 @@
    "name": "Barnes & Noble",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "big cheese studio": {
    "name": "Big Cheese Studio",
@@ -134,7 +140,8 @@
    "name": "Blackboard",
    "sector": "edukacja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "bomb pizz": {
    "name": "Bomba Pizza",
@@ -188,7 +195,8 @@
    "name": "Casio",
    "sector": "produkcja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "JP"
   },
   "ccijp": {
    "name": "CCIJP",
@@ -218,13 +226,15 @@
    "name": "Citrix",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "coinbase": {
    "name": "Coinbase",
    "sector": "finanse",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "US"
   },
   "comarch": {
    "name": "Comarch",
@@ -278,7 +288,8 @@
    "name": "Deloitte",
    "sector": "finanse",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "US"
   },
   "departament sprawiedliwosci usa": {
    "name": "Departament Sprawiedliwości USA",
@@ -314,13 +325,15 @@
    "name": "Electrolux",
    "sector": "produkcja",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "SE"
   },
   "endowus": {
    "name": "Endowus",
    "sector": "finanse",
    "region": "",
-   "v": 3
+   "v": 3,
+   "country": "SG"
   },
   "enel med": {
    "name": "ENEL-MED",
@@ -356,7 +369,8 @@
    "name": "EZTV",
    "sector": "media",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": ""
   },
   "faktur": {
    "name": "Faktura.pl",
@@ -368,13 +382,15 @@
    "name": "FAMAR",
    "sector": "zdrowie",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": ""
   },
   "federacj waloni bruksel": {
    "name": "Federacja Walonia-Bruksela",
    "sector": "administracja",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "BE"
   },
   "fio bank": {
    "name": "Fio banka",
@@ -422,13 +438,15 @@
    "name": "Google",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "goout": {
    "name": "GoOut",
    "sector": "media",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "CZ"
   },
   "govee": {
    "name": "Govee",
@@ -464,7 +482,8 @@
    "name": "HelloFresh",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "DE"
   },
   "hotel convictus cracovi": {
    "name": "Hotel Convictus Cracovia",
@@ -482,13 +501,15 @@
    "name": "Iberia",
    "sector": "transport",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "ES"
   },
   "ikea": {
    "name": "IKEA",
    "sector": "handel",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "SE"
   },
   "impel": {
    "name": "Grupa Impel",
@@ -500,13 +521,15 @@
    "name": "INCIBE",
    "sector": "it",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "ES"
   },
   "instytut lacznosci": {
    "name": "Instytut Łączności",
    "sector": "telekom",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "iparts": {
    "name": "iParts.pl",
@@ -608,13 +631,15 @@
    "name": "Lasy Państwowe",
    "sector": "administracja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "leaked cx": {
    "name": "Leaked.cx",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": ""
   },
   "lg energ solution": {
    "name": "LG Energy Solution",
@@ -644,7 +669,8 @@
    "name": "Maybank",
    "sector": "finanse",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "MY"
   },
   "mazowiecki szpital wojewodzki": {
    "name": "Mazowiecki Szpital Wojewódzki",
@@ -662,7 +688,8 @@
    "name": "Ministerstwo Kultury i Dziedzictwa Narodowego",
    "sector": "administracja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "ministerstwo sprawiedliwosci": {
    "name": "Ministerstwo Sprawiedliwości",
@@ -674,7 +701,8 @@
    "name": "Mistral AI",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "FR"
   },
   "molos": {
    "name": "Molos",
@@ -686,7 +714,8 @@
    "name": "Mouvement Réformateur",
    "sector": "",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "BE"
   },
   "mpk krakow": {
    "name": "MPK Kraków",
@@ -734,13 +763,15 @@
    "name": "Nexi",
    "sector": "finanse",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "IT"
   },
   "nhg health": {
    "name": "NHG Health",
    "sector": "zdrowie",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "SG"
   },
   "olx": {
    "name": "OLX",
@@ -764,7 +795,8 @@
    "name": "Open Mercato",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "ops w legionow": {
    "name": "OPS w Legionowie",
@@ -794,13 +826,15 @@
    "name": "PaperCut",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "AU"
   },
   "paymove": {
    "name": "Paymove",
    "sector": "finanse",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": ""
   },
   "payoneer": {
    "name": "Payoneer",
@@ -865,13 +899,15 @@
    "name": "Profimo",
    "sector": "finanse",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "prometeusz finanse": {
    "name": "Prometeusz Finanse",
    "sector": "finanse",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "przelewy24": {
    "name": "Przelewy24",
@@ -889,7 +925,8 @@
    "name": "Pyszne.pl",
    "sector": "uslugi",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "NL"
   },
   "pzh": {
    "name": "PZH",
@@ -913,7 +950,8 @@
    "name": "Regionalna Dyrekcja Lasów Państwowych w Krośnie",
    "sector": "administracja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "renault": {
    "name": "Renault",
@@ -925,7 +963,8 @@
    "name": "Rogers Communications",
    "sector": "telekom",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "CA"
   },
   "rolex": {
    "name": "Rolex",
@@ -955,7 +994,8 @@
    "name": "Schronisko PTTK Murowaniec",
    "sector": "uslugi",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "sklepmuzyczn": {
    "name": "Sklepmuzyczny.pl",
@@ -979,7 +1019,8 @@
    "name": "Springer Nature",
    "sector": "edukacja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "DE"
   },
   "spzoz warszaw ursynow": {
    "name": "SPZOZ Warszawa-Ursynów",
@@ -1051,7 +1092,8 @@
    "name": "Tauron",
    "sector": "energetyka",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "thermomix": {
    "name": "Thermomix",
@@ -1105,7 +1147,8 @@
    "name": "Uniwersytet Arizony",
    "sector": "edukacja",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "uniwersytet warszawski": {
    "name": "Uniwersytet Warszawski",
@@ -1123,7 +1166,8 @@
    "name": "Urząd Miasta Krakowa",
    "sector": "administracja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "urzad miejski w nowej rudz": {
    "name": "Urząd Miejski w Nowej Rudzie",
@@ -1146,7 +1190,8 @@
    "name": "Vail Resorts",
    "sector": "uslugi",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "vienn life": {
    "name": "Vienna Life",
@@ -1164,13 +1209,15 @@
    "name": "Vodafone",
    "sector": "telekom",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "GB"
   },
   "volkswagen": {
    "name": "Volkswagen",
    "sector": "produkcja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "DE"
   },
   "webwave": {
    "name": "WebWave",
@@ -1182,7 +1229,8 @@
    "name": "Wieluń",
    "sector": "administracja",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "wizz air": {
    "name": "Wizz Air",
@@ -1200,7 +1248,8 @@
    "name": "Yotpo",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "IL"
   },
   "zabk": {
    "name": "Żabka",
@@ -1224,7 +1273,8 @@
    "name": "ZGK w Zawierciu",
    "sector": "administracja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "zintegrowan rejestr kwalifikacji": {
    "name": "Zintegrowany Rejestr Kwalifikacji",

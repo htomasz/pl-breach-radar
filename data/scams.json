@@ -1,5 +1,52 @@
 [
  {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Fałszywe e-maile od Poczty Polskiej! CERT Polska ostrzega przed nową kampanią oszustów. Można stracić pieniądze!",
+  "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNOGsySGtmTVBRejFQU2t6emctajV5clhNME9SWXFYQ3J5OFhGVDQwTGtDenEwQUtwdXhYQ2VZSEhwUHAxTmhOYlYwVE9fLUUzUUhVeVRLUEZUTm9XdDdod2NCXzhGdkg1RHA2ZkxfellKeTNOREFZTkpDdGJBVWs4aW95WUVxTGp4OWFIZnI4SHY4bDN6OE0xUE96NnFrVUI3VDhidzJfSkY3ZXdlZVQ4VHVfUDRxSzd2UXc4azNZajlyM2YxUDNkUUNIZXpIRVlWX3JtaE1zRFN5eXBWSjQxTjI3MWw?oc=5",
+  "published": "2026-12-30T18:23:27+00:00",
+  "summary": "via Fakty Wadowice",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Poczta Polska"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe e-maile od Poczty Polskiej",
+    "page": false,
+    "ref": "209724a47fa58481"
+   }
+  },
+  "id": "1f4dd6ebd43de70e",
+  "first_seen": "2026-12-30T18:33:13+00:00"
+ },
+ {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Jeden 13 lat pilotował samoloty, drugi operował rannych. Historie niezwykłych oszustów",
+  "url": "https://zero.pl/news/jeden-13-lat-pilotowal-samoloty-drugi-operowal-rannych-historie-niezwyklych-oszustow?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-30T18:17:53+00:00",
+  "summary": "Przez kilkanaście lat pilotował samoloty pasażerskie bez wymaganych uprawnień. Inny mężczyzna, podszywając się pod lekarza, przeprowadzał operacje chirurgiczne podczas wojny koreańskiej. Z kolei Brazylijczyk przez lata trafiał do klubów piłkarskich, choć unikał gry w piłkę. Ich historie pokazują, jak zawodny potrafi być system weryfikacji kwalifikacji.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "4821e8b40a8270f3",
+  "first_seen": "2026-12-30T18:35:44+00:00"
+ },
+ {
   "source": "next-gazeta",
   "source_name": "Next Gazeta.pl",
   "title": "Mosad szuka agenta biura podróży, wcześniej poszukiwał krawca i stolarza",
@@ -52,6 +99,24 @@
   },
   "id": "4b0ed1ec34603d37",
   "first_seen": "2026-12-30T16:09:45+00:00"
+ },
+ {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Potrącenie nastolatków, kierowca uciekł. Koniec poszukiwań",
+  "url": "https://tvn24.pl/krakow/czarny-dunajec-potracenie-nastolatkow-na-przejsciu-poszukiwania-kierowcy-st9411265",
+  "published": "2026-12-30T15:44:11+00:00",
+  "summary": "W środę w Czarnym Dunajcu (województwo małopolskie) dwaj 18-latkowie zostali potrąceni na przejściu dla pieszych. Trafili do szpitala. Kierowca odjechał. Policja po kilku godzinach poinformowała o zatrzymaniu podejrzewanego o spowodowanie wypadku.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "94ac13c63211fe81",
+  "first_seen": "2026-12-30T18:33:29+00:00"
  },
  {
   "source": "itwiz",
