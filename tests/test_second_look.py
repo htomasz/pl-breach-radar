@@ -1,5 +1,6 @@
 """Samodzielność radaru: rzadki zwrot, powrót do wcześniejszych wpisów, drugi model i napis „niepewne”."""
 import json
+from datetime import timedelta
 
 import pytest
 from test_cases import KNOWN, _i
@@ -9,6 +10,7 @@ from radar.budget import Budget
 from radar.cases import Cases
 from radar.companies import Companies
 from radar.journal import Journal
+from radar.models import parse_iso
 from radar.pages import group_line, item_line
 from radar.render import UNSURE, _stage_badge, stage
 
@@ -49,10 +51,29 @@ def test_earlier_nameless_item_joins_when_the_name_comes_later():
 def test_rejoin_leaves_manual_ratings_named_and_old_items():
     named = _i("Wyciek w Voxify: wykradli zapisy rozmów", 2, typ="wyciek", firm="Voxify")
     old = _i("Atak na Tauron", -9, typ="atak", firm="Tauron")
-    for items in ([_early(by="reczna"), HOSPITAL], [named, HOSPITAL], [_early(), HOSPITAL, old]):
+    long_ago = _early()
+    long_ago.published = long_ago.first_seen = (parse_iso(HOSPITAL.published) - timedelta(days=9)).isoformat()
+    for items in ([_early(by="reczna"), HOSPITAL], [named, HOSPITAL], [long_ago, HOSPITAL, old]):
         before = json.dumps([i.extra for i in items])
         assert ai.rejoin(items, []) == [] and json.dumps([i.extra for i in items]) == before
     assert ai.rejoin([], []) == []
+
+
+def test_old_article_delivered_late_joins_the_case_it_belongs_to():
+    root = _i("Wyciek danych klientów Voxify", 19, typ="wyciek", firm="Voxify")
+    later = _i("Voxify: co z danymi klientów", 14, typ="dalej", firm="Voxify", root=root)
+    late = _i("Wyciekły dane pół miliona klientów Voxify", 18, typ="wyciek", firm="Voxify")
+    today = _i("Atak na Tauron", 0, typ="atak", firm="Tauron")
+    late.first_seen = today.published
+    assert ai.rejoin([late, today, later, root], []) == [late] and late.extra["ai"]["cases"] == [root.id]
+
+
+@pytest.mark.parametrize("title, joins", [
+    ("Voxify potwierdza wyciek danych. Hakerzy grożą publikacją kolejnych", True),
+    ("Voxify: hakerzy publikują kolejny wyciek danych", False), ("Kolejny wyciek danych z Voxify", False)])
+def test_threat_to_publish_more_is_the_same_case(title, joins):
+    root = _i("Voxify: wyciek danych płacowych", 11, typ="wyciek", firm="Voxify")
+    assert bool(ai.rejoin([_i(title, 1, typ="wyciek", firm="Voxify"), root], [])) is joins
 
 
 def _run(monkeypatch, tmp_path, second, cfg=None):

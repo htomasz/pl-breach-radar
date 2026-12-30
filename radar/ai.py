@@ -47,7 +47,7 @@ from .gemini import MODEL as GEMINI_MODEL, Gemini, GeminiError
 from .group import firm_key, fold, not_victim, same_word, split_firms
 from .journal import NO_KEYS, Journal
 from .leak import validate
-from .models import Item
+from .models import Item, parse_iso
 from .prompt import INJECTION as _INJECTION, suspicious as _suspicious
 
 log = logging.getLogger(__name__)
@@ -660,7 +660,8 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
     for key, case in sorted(cases.all.items(), key=lambda c: (not c[1].forms, c[1].first)):
         root = news.get(key)
         if (not root or root.extra.get("listed")        # wpis z listy incydentów szuka swojej sprawy sam, w radar/listed.py
-                or newest - root.published_dt > 2 * SAME_TRAITS
+                # stary artykuł, który Google News podało dopiero teraz, też dostaje swoje dni na znalezienie sprawy
+                or newest - max(root.published_dt, parse_iso(root.first_seen)) > 2 * SAME_TRAITS
                 or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] for x in case.items)):
             continue            # ręczna ocena
         if any(x.extra["ai"]["typ"] == "kara" for x in case.items):

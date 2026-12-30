@@ -42,6 +42,8 @@ _NEW_WAY = re.compile(r"\bnow\w+ (sposób|sposob\w*|metod\w*)", re.I)        # �
 # „kolejne informacje”, „drugi dzień bez systemów”: dalszy ciąg tej samej sprawy
 _MORE_NEWS = re.compile(r"\b(kolejn\w+|nast[ęe]pn\w+|drug\w+|inn\w+)\s+(informacj|szczegół|komunika|oświadczeni|ustaleni|krok|etap|dzień|dni[ae]?\b|dob[aęy]\b"
                         r"|tydzień|tygodni)\w*", re.I)
+# „grożą publikacją kolejnych”: groźba po tym samym włamaniu, a „publikują kolejny wyciek” albo „kolejną ofiarę” już nie
+_MORE_FILES = re.compile(r"\b(?:o?publik\w+)\s+(?:kolejn\w+|nast[ęe]pn\w+)\b(?!\s+(?:wyciek|atak|cyberatak|incydent|ofiar|baz|firm|spół))", re.I)
 # „przywraca kolejne usługi”, „strona znów działa”: ofiara wraca do pracy po tym samym ataku
 _RECOVERS = re.compile(r"\b(przywr[aó]c|wznawia|wznowi|odblokow|uruch[ao]mi|naprawi|udostępni|wraca|wróci|działa(?:ją)?\b)", re.I)
 _SERVICES = re.compile(r"\b(?:kolejn\w+|nast[ęe]pn\w+|inn\w+)\s+(?:\w+\s+)?(?:e-?)?(?:usług|system|funkcj|serwis|stron|rejestr|aplikacj|wydział|placów)\w*"
@@ -63,7 +65,7 @@ _USUAL = {"PESEL", "RODO", "NIP", "SMS", "DDOS", "SQL", "USA", *(w.upper() for v
 def another_event(title: str) -> bool:
     """Czy tytuł mówi o kolejnym zdarzeniu albo innej ofierze: „kolejny atak”, „tym razem…”. „Kraków przywraca kolejne usługi
     po cyberataku” to dalszy ciąg, ale „przywraca usługi po kolejnym cyberataku” już nie."""
-    t = _MORE_NEWS.sub(" ", _NEW_WAY.sub(" ", title))
+    t = _MORE_FILES.sub(" ", _MORE_NEWS.sub(" ", _NEW_WAY.sub(" ", title)))
     return bool(AGAIN.search(_SERVICES.sub(" ", t) if _RECOVERS.search(t) else t))
 
 
@@ -472,7 +474,8 @@ class Cases:
             short, long = sorted((mine, other), key=len)
             return bool(short) and len(short[0]) >= 4 and short[0] not in GENERIC | self.common and all(map(same_word, short, long))
 
-        found = [c for c in self.all.values() if -SAME_WAVE <= when - c.last <= ACTIVE and any(same(_name_words(f)) for f in c.forms)]
+        # artykuł ze środka sprawy, który Google News podało z opóźnieniem, też do niej należy
+        found = [c for c in self.all.values() if c.first - SAME_WAVE <= when <= c.last + ACTIVE and any(same(_name_words(f)) for f in c.forms)]
         return found[0] if len(found) == 1 else None
 
     def told_by(self, name: str, when: datetime) -> Case | None:
