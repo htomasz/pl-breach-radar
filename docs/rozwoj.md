@@ -14,8 +14,6 @@
 │   ├── ai.py           # ocena wpisów: nowy wyciek, dalszy ciąg, kara, nie (Cloudflare), sprawdzanie odpowiedzi
 │   ├── prompt.py       # pytanie do AI (układ dla Cloudflare i Gemini) i czytanie odpowiedzi
 │   ├── cases.py        # lista znanych spraw, reguły bez AI, podpowiedzi „Podobne”
-│   ├── memory.py       # pamięć podobnych spraw: odciski znaczenia i przykłady z ręczną oceną do pytania (ai.memory)
-│   ├── memory_check.py # pomiar tej pamięci: te same wpisy bez niej i z nią (tests/ocena/pamiec.json)
 │   ├── judge.py        # kontrola przed publikacją: Gemini sprawdza wpisy bez nazwy firmy i „niepewne”
 │   ├── replay.py       # pomiar tej kontroli na newsach z 25–27.12 (tests/ocena/kontrola.json)
 │   ├── ratings.py      # ręczne oceny (ratings.json), wygrywają z AI
@@ -39,7 +37,7 @@
 │   └── static/         # app.js (klawiatura, paleta, filtry) · app.css (motywy)
 ├── reported/           # Twoje zgłoszenia (*.yaml), wzór: _WZOR.yaml
 ├── config.yaml
-├── data/               # items.json · status.json · stats.json · firms.json · ai-log.json · ai-memory.json (gdy włączona) · scams.json · scams/ · archive/ · rejected/ — commitowane przez bota
+├── data/               # items.json · status.json · stats.json · firms.json · ai-log.json · scams.json · scams/ · archive/ · rejected/ — commitowane przez bota
 └── .github/workflows/radar.yml
 ```
 
@@ -64,7 +62,7 @@ Po każdym pushu i w każdym PR testy i skany uruchamia GitHub Actions, a wynik 
 | `zizmor.yml` | bezpieczeństwo GitHub Actions |
 | `docker.yml` | Hadolint, build obrazu i start z ograniczeniami z `docker-compose.yml` |
 | `scorecard.yml` | ocena repo według OpenSSF |
-| `ocena-ai.yml` | ręczny pomiar trafności AI na `tests/ocena/`; wzór „pamiec” porównuje wyniki bez pamięci i z nią |
+| `ocena-ai.yml` | ręczny pomiar trafności AI na `tests/ocena/wpisy.json` |
 
 Badge „źródła” i „wpisy” czytają `badges/*.json`, które radar publikuje przy każdym przebiegu.
 Lukę bezpieczeństwa zgłoś prywatnie: [SECURITY.md](../SECURITY.md).

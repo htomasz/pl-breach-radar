@@ -151,11 +151,8 @@ def _lead(i: Item, lead: str = "") -> str:
     return lead or clip(i.summary, TEXT_LIMIT)
 
 
-_PAST = {"wyciek": "ZDARZENIE", "atak": "ZDARZENIE", "dalej": "ZDARZENIE", "kara": "KARA", "nie": "NIE"}
-
-
-def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None, past: bool = True) -> Question:
-    return prompt.build(batch, cases, {i.id: _lead(i, (leads or {}).get(i.id, "")) for i in batch}, TEXT_LIMIT, LINE, _PAST, past)
+def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None) -> Question:
+    return prompt.build(batch, cases, {i.id: _lead(i, (leads or {}).get(i.id, "")) for i in batch}, TEXT_LIMIT, LINE)
 
 
 def max_tokens(n: int) -> int:

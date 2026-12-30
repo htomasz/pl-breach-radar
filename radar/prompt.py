@@ -29,11 +29,6 @@ MAX_CASES = 40              # spraw w pytaniu; podpowiedziane zawsze się mieszc
 CODES = {"WYCIEK": "wyciek", "ATAK": "atak", "DALEJ": "dalej", "KARA": "kara", "NIE": "nie"}
 
 
-# stoi w pytaniu tylko wtedy, gdy są przykłady (radar/memory.py)
-PAST_NOTE = ("„Wcześniej” to starszy, podobny wpis i jego poprawna ocena: pokazuje, jak oceniać takie teksty. To inny artykuł, więc nie przepisuj "
-             "z niego nazw ani danych, a ofiarę i zdarzenie sprawdź w nowym wpisie.")
-
-
 class Prompt(str):
     """Tekst dla Cloudflare; .gemini to ta sama treść w układzie dla Gemini."""
     gemini: str
@@ -266,10 +261,10 @@ class Question:
 
 
 def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None, limit: int = LEAD_LIMIT,
-          line: str = "numer wpisu | KOD | kto | dane", codes: dict[str, str] | None = None, past: bool = True) -> Question:
+          line: str = "numer wpisu | KOD | kto | dane") -> Question:
     """Pytanie o paczkę wpisów (od najstarszego): tylko sprawy, które mogą mieć z nimi coś wspólnego.
-    limit, line i codes (typ → kod w przykładach) zmienia tylko drugi wzór (radar/form.py). past=False: bez „Wcześniej”."""
-    leads, codes = leads or {}, codes or {typ: code for code, typ in CODES.items()}
+    limit i line zmienia tylko drugi wzór (radar/form.py)."""
+    leads = leads or {}
     hints = [cases.similar(i, leads.get(i.id, "")) for i in batch]
     refs = list({c.key: c for h in hints for c in h}.values())[:MAX_CASES]
     start, end = min(i.published_dt for i in batch), max(i.published_dt for i in batch)
@@ -278,7 +273,7 @@ def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None, 
     number = {c.key: n for n, c in enumerate(refs, 1)}
     hinted, own = {c.key for h in hints for c in h}, {i.id for i in batch}
     known = [line_ for n, c in enumerate(refs, 1) for line_ in [case_line(n, c), *(_titles(c, own) if c.key in hinted else [])]] or ["(brak)"]
-    new, taught = [], False
+    new = []
     for n, (i, h) in enumerate(zip(batch, hints), 1):
         new.append(f"W{n} | {i.published_dt.astimezone(PL):%d.%m %H:%M} | {safe(i.source_name, 40)}")
         new.append(f"T: {safe(i.title, TITLE_LIMIT)}")
@@ -288,14 +283,8 @@ def build(batch: list[Item], cases: Cases, leads: dict[str, str] | None = None, 
             new.append(f"A: {a}")
         if close := [f"S{number[c.key]}" for c in h if c.key in number]:
             new.append(f"Podobne: {', '.join(close)}")
-        for x in cases.memory.past(i) if cases.memory and past else []:
-            seen = [f"S{number[k]}" for k in x.extra["ai"].get("cases") or [] if k in {c.key for c in h}]     # numer tylko sprawy z „Podobne”
-            new.append(f"Wcześniej: „{safe(x.title, 120)}” = {codes[cases.memory.verdict(x)]}{', ' + ', '.join(seen) if seen else ''}")
-            taught = True
     last = f"W1–W{len(batch)}" if len(batch) > 1 else "W1"
     task = f"Oceń wpisy {last}. Linii odpowiedzi: {len(batch)}." if len(batch) > 1 else "Oceń wpis W1. Jedna linia odpowiedzi."
-    if taught:
-        task = f"{PAST_NOTE}\n{task}"
     known_text, new_text = "\n".join(known), "\n".join(new)
     return Question(Prompt(f"ZNANE SPRAWY\n{known_text}\n\nNOWE WPISY\n{new_text}\n\n{task}",
                            gemini=f"<znane_sprawy>\n{known_text}\n</znane_sprawy>\n\n<nowe_wpisy>\n{new_text}\n</nowe_wpisy>\n\n"

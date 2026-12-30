@@ -85,31 +85,37 @@ Własny cron, LXC i uruchamianie lokalne: **[docs/wdrozenie.md](docs/wdrozenie.m
 
 ## `0x02` // jak to działa
 
-```
- ┌──────────────┐   co 1 h       ┌──────────────────────────────────────────────┐
- │ cron serwera │ ─────────────▶ │  python -m radar                             │
- └──────────────┘                │                                              │
-                                 │  fetch ──▶ filter ──▶ dedupe ──▶ translate   │
-  RSS ──────────────────────────▶│              │          │           │        │
-  ransomware.live API (PL) ─────▶│           keywords   items.json  tylko EN    │
-  Have I Been Pwned API ────────▶│           exclude       │                    │
-                                 │                         ▼                    │
-                                 │   AI: nowy wyciek, dalszy ciąg, kara, nie    │
-                                 │   (Cloudflare, zapas Gemini; opcjonalnie)    │
-                                 │                         ▼                    │
-                                 │       group (po sprawie albo regułami)       │
-                                 │                         │                    │
-                                 │       index.html · feed.xml · items.json     │
-                                 └─────────────────────────┬────────────────────┘
-                                                           │
-                       ┌───────────────────────────────────┼─────────────────────┐
-                       ▼                                   ▼                     ▼
-                 GitHub Pages                        commit stanu         ntfy / Telegram
-             (htomasz.github.io)                  (data/items.json)         / webhook
+```mermaid
+flowchart TD
+    cron(["cron serwera<br>co godzinę"]) -->|po zielonych testach| fetch
+    src["RSS i Google News<br>ransomware.live (PL)<br>Have I Been Pwned<br>ZabezpieczSie.pl<br>zgłoszenia z reported/"] --> fetch["pobranie źródeł"]
+
+    fetch --> filter["filtr słów kluczowych<br>tłumaczenie na polski"]
+    filter --> ai{"ocena AI<br>(opcjonalna)"}
+    ai -->|"nowy wyciek, dalszy ciąg, kara"| group["łączenie w sprawy<br>bez powtórek"]
+    ai -->|nie| skipped["panel pominiętych"]
+    fetch -->|ostrzeżenia| scams["trwające oszustwa"]
+
+    group --> build["strona, RSS i JSON"]
+    skipped --> build
+    scams --> build
+
+    build --> pages(["GitHub Pages"])
+    build --> state[("stan w repo: data/")]
+    group --> notify(["ntfy, Telegram<br>webhook"])
+
+    classDef we stroke:#2f81f7,stroke-width:2px
+    classDef ai stroke:#a371f7,stroke-width:2px
+    classDef wy stroke:#3fb950,stroke-width:2px
+    class cron,src we
+    class ai ai
+    class pages,state,notify wy
 ```
 
-Źródła to polskie serwisy security i media, Google News, ransomware.live, Have I Been Pwned
-i CERT Polska. Pełna lista z filtrami: **[docs/zrodla.md](docs/zrodla.md)**.
+AI to Cloudflare, a w zapasie Gemini. Bez kluczy wpisy oceniają i łączą same reguły.
+
+Źródła to polskie serwisy security i media, Google News, ransomware.live, Have I Been Pwned,
+ZabezpieczSie.pl i CERT Polska. Pełna lista z filtrami: **[docs/zrodla.md](docs/zrodla.md)**.
 
 > [!WARNING]
 > Wpisy z **ransomware.live** to *deklaracje grup przestępczych* z ich leak site'ów, a nie potwierdzone incydenty.

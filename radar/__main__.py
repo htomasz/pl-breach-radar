@@ -21,7 +21,6 @@ from .firms import Firms
 from .gemini import Gemini
 from .group import assign_groups
 from .journal import Journal
-from .memory import Memory
 from .meta import Stats, Status, safe_error
 from .notify import notify
 from .render import render_all
@@ -175,14 +174,6 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
         archive.add([i for i in ratings.apply(store.sorted() + archived_news) if i.id not in store.items])
         # wpisy z gotowej listy incydentów (type: attacks_page) mają fakty w polach, więc ocenia je kod
         listed.rate(store.sorted(), archived_news)
-    ai_cfg["_memory"] = memory = Memory.build(ai_cfg, state.parent / "ai-memory.json", session)      # None, gdy ai.memory: false
-    if memory:
-        try:
-            memory.sync(store.sorted(), store.sorted() + archived_news)
-            memory.save()
-        except Exception as e:          # dodatek: bez pamięci radar pyta AI jak dotąd
-            log.warning("AI: pamięć podobnych spraw wyłączona w tym przebiegu (%s)", type(e).__name__)
-            ai_cfg["_memory"] = None
     # rated: bliźniaki i lista znanych spraw (sprawa może zaczynać się w archiwum)
     classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
                    rated=[i for i in store.sorted() + archived_news if i.extra.get("ai")])
