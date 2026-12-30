@@ -1,5 +1,54 @@
 [
  {
+  "source": "newsmax",
+  "source_name": "Newsmax Polska",
+  "title": "Szef AI w Meta obrażał ludzi. Do sieci wyciekło nagranie",
+  "url": "https://newsmaxpolska.pl/swiat/aktualnosci/90666/szef-ai-w-meta-obrazal-ludzi-do-sieci-wycieklo-nagranie/news",
+  "published": "2026-12-30T17:06:00+00:00",
+  "summary": "Alexandr Wang, dyrektor odpowiedzialny za rozwój sztucznej inteligencji w koncernie Meta, podczas spotkania z przedstawicielami branży technologicznej miał określać ludzi mianem głupców i używać obraźliwego słowa odnoszącego się do ich zdolności intelektualnych. Po wypłynięciu nagrania ze spotkania 29-latek przeprosił za swoje wypowiedzi. The post Szef AI w Meta obrażał ludzi. Do sieci wyciekło n…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "0afdd0385ec69695",
+  "first_seen": "2026-12-30T17:10:16+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w firmie pożyczkowej Profimo. Wykradziono numery PESEL, dowodów osobistych i dane o zarobkach",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ1Q2UUFnZG5uaXZXVVdRdjVYU1V0S3c5WUl4aGRLaDlqR000Wl9UczN0cjk0ZlhfNThsN2VmRHc4WE9fR1BSaklxbmQ2VnduYkVfQzFuaFNySjZZLVBKc1hNTEJYektzWHpTY0RfMTl6SkNaUEJ1NURVY0lhZE42WHltY1Noa1EwWHNfSFN2VENHTE9hRVU1a213ZTl6b3pBQ2JPSHdxMTZwSHJDQ2tReGl0TWhEcWZ2aGhzcDVtbVptMzEta1JFX05WZmHSAdIBQVVfeXFMTVRkOXlEZVN5aTc1Qk9zdmdoRmxMYldnNjlZclRQc01CNEFZMUwyZGQyTFdzTFdZQy1oVnhtbUlMRFpnTzgwM3h0dFFlYnhGUkJ5enRVR2VDOTZ5UHFpVG93VV9sa2x2dlJjYXBVVl9XRzI0YUl3WlVkQVlnSFlVUEpXVDk5UE5OY0ZlVUNQTERIOTV3aWdNSnVqNXh6Zk5yLV9NVFpFOVR5X1BVNHBCdEZSLUVUYmlVN1NTV3kzcFcwQjdQREc3VE40RVJ0YjFPUXl3?oc=5",
+  "published": "2026-12-30T16:03:00+00:00",
+  "summary": "via Radio Zachód",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "b5e8898e03414c2b",
+  "first_seen": "2026-12-30T17:09:46+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych klientów Profimo. Firma apeluje o pilne zastrzeżenie numeru PESEL",
@@ -879,6 +928,29 @@
   },
   "id": "69c2dd4bb1c5456f",
   "first_seen": "2026-12-30T07:08:53+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Najpoważniejsze cyberataki i wycieki danych w Polsce w 2026 r.",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYnlmX2JBMk42dXgxeTl0TzVqRkZWQ3lGUnNGSXVXNTZJbnBQb1NBbGdLREI2cXVrbW90a2FJRFQ4MGNKQlBqU1JwSm10RkJCMmVfaTZoWWdnclZmZ1VzNWlxZzdKLXA0NDdtSjdnbHFyb01MVnMyeFRQNzVWYXd3NUI4MHYybWxEVjhWYjBJVzBqdU5IWHZz?oc=5",
+  "published": "2026-12-30T06:12:00+00:00",
+  "summary": "via Polska Agencja Prasowa SA",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula"
+   }
+  },
+  "id": "38652dee5a1e3b6d",
+  "first_seen": "2026-12-30T17:09:46+00:00"
  },
  {
   "source": "googlenews",
