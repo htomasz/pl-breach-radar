@@ -1,4 +1,5 @@
 {
+ "f782ed57c61d0387": {"typ": "nie", "tytul": "Wyciek danych: Hiszpański INCIBE apeluje o zmianę haseł i weryfikację dwuetapową"},
  "9ffb903ecfdf29b7": {"typ": "wyciek", "sprawy": ["9ffb903ecfdf29b7"], "firma": "Agencia Tributaria", "tytul": "Hiszpania. Cyberatak na urząd skarbowy"},
  "789cd016c4eee69b": {"typ": "wyciek", "sprawy": ["789cd016c4eee69b"], "firma": "Kutxabank", "tytul": "Wyciek danych klientów po cyberataku na bank w Hiszpanii: uwaga na fałszywe SMS-y"},
  "89eda5613a2d529e": {"typ": "atak", "sprawy": ["89eda5613a2d529e"], "firma": "Forgejo", "tytul": "Repozytorium Forgejo na Codeberg mogło zostać zagrożone"},
