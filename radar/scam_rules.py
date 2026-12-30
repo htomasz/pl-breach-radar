@@ -69,7 +69,9 @@ class Lure:
     name: str = ""      # nagłówek wiersza, gdy tekst nie mówi, pod kogo podszywają się oszuści
 
 
-_SELF = "Adres firmy lub urzędu wpisz samodzielnie i tam sprawdź, czy to prawda."
+# bez „wpisz adres samodzielnie”: z lenistwa kopiuje się adres z wiadomości, a „rn” wygląda jak „m”
+_LINK = "Nie klikaj w link i nie kopiuj go. Fałszywy adres bywa niemal identyczny, np. „rn” zamiast „m”. "
+_SELF = "Wejdź przez aplikację firmy, własną zakładkę albo zadzwoń pod numer z umowy lub rachunku."
 
 LURES = {       # kolejność = pierwszeństwo, gdy decydują same reguły
     "ZWROT": Lure("Rzekomy zwrot pieniędzy", "obiecuje zwrot pieniędzy, na przykład nadpłaty", _SELF,
@@ -81,13 +83,13 @@ LURES = {       # kolejność = pierwszeństwo, gdy decydują same reguły
                  "Nie płać z tej wiadomości. " + _SELF,
                  _rx(r"zaległ|\bdług|niezapłacon|nieopłacon|windyk|mandat|odcię|do zapłaty|nieuregulowan")),
     "DOPLATA": Lure("Rzekomy problem z paczką", "mówi o problemie z paczką i prosi o dane albo małą dopłatę",
-                    "Paczkę sprawdź w aplikacji kuriera albo na jego stronie, wpisując adres samodzielnie.",
+                    "Paczkę sprawdź w aplikacji kuriera albo sklepu, w którym było zamówienie.",
                     _rx(r"dopła[tć]|paczk|paczek|przesył\w+|kurier"), "Kurierzy"),
     "INWESTYCJA": Lure("Obietnica szybkiego zysku", "obiecuje szybki i pewny zysk z inwestycji",
                        "Nie wpłacaj pieniędzy i nie instaluj żadnych programów. Pewny i szybki zysk nie istnieje.",
                        _rx(r"inwest|kryptowal|\bzysk"), "Fałszywe inwestycje"),
     "PRACA": Lure("Fałszywa oferta pracy", "proponuje pracę albo łatwy zarobek",
-                  "Ofertę sprawdź na stronie firmy. Nie podawaj hasła ani danych karty, żeby dostać pracę.",
+                  "Zadzwoń do firmy i zapytaj, czy szuka pracowników. Nie podawaj hasła ani danych karty, żeby dostać pracę.",
                   _rx(r"\bprac(a|ę|y|ą)\b|rekrut|zarob|zatrudn"), "Fałszywe oferty pracy"),
     "BLISKI": Lure("Prośba o pilne pieniądze od kogoś bliskiego", "udaje kogoś bliskiego i prosi o pilne pieniądze",
                    "Zadzwoń do tej osoby pod numer, który znasz. Dopóki nie porozmawiacie, nic nie wysyłaj.",
@@ -98,7 +100,7 @@ LURES = {       # kolejność = pierwszeństwo, gdy decydują same reguły
                     "Nie otwieraj załącznika. Rachunek sprawdź na swoim koncie u tej firmy.",
                     _rx(r"faktur|załącznik|\brachun|dokument"), "Fałszywe faktury"),
     "POMOC": Lure("Rzekoma pomoc", "oferuje pomoc, na przykład przy świadczeniu albo koncie",
-                  "Nie płać i nie podawaj danych. Zapytaj w urzędzie lub firmie, dzwoniąc pod numer z ich strony.",
+                  "Nie płać i nie podawaj danych. Zapytaj w urzędzie lub firmie, dzwoniąc pod numer z umowy lub wcześniejszego pisma.",
                   _rx(r"\bpomoc|pomaga|świadcze|dofinansow|zasił")),
     "ZAKUPY": Lure("Fałszywa oferta lub sklep", "kusi okazją, która nie istnieje",
                    "Sprawdź opinie o sklepie i płać tylko w sposób, który pozwala odzyskać pieniądze.",
@@ -308,7 +310,8 @@ def advice(ways: list[str], lure: str) -> str:
     if not ways and lure == "POMOC":
         return LURES[lure].tip
     if ways and all(WAYS[w].talk for w in ways):
-        return "Rozłącz się. Numer firmy lub urzędu znajdź samodzielnie i dopiero tam zapytaj, czy to prawda."
+        return ("Rozłącz się i nie oddzwaniaj na ten numer. Zapytaj firmę lub urząd pod numerem z umowy, wcześniejszego rachunku "
+                "albo karty, a policję pod 112.")
     if "TELEFON" in ways:
-        return "Nie klikaj i nie dzwoń pod podany numer. " + LURES[lure].tip
-    return ("Nie klikaj w link. " if ways != ["LIST"] else "") + LURES[lure].tip
+        return "Nie klikaj w link, nie kopiuj go i nie dzwoń pod podany numer. " + LURES[lure].tip
+    return (_LINK if ways != ["LIST"] else "") + LURES[lure].tip

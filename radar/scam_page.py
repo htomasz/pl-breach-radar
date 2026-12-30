@@ -79,7 +79,7 @@ def body(scams: list[Scam], active_days: int = ACTIVE_DAYS, now: datetime | None
     later = (f'<details class="later"><summary class="nav"><span class="dchev">▶</span>wcześniejsze ostrzeżenia '
              f'<span class="lcnt">({len(old)})</span></summary>{"".join(map(_row, old))}</details>') if old else ""
     return f"""<p class="lead2">Oszuści podszywają się teraz pod te firmy i urzędy. Kliknij wiersz, żeby zobaczyć szczegóły.</p>
-<div class="what"><b>Masz taką wiadomość?</b> Nie klikaj w link. Podejrzany SMS prześlij na <b>8080</b>, a stronę lub mail zgłoś na \
+<div class="what"><b>Masz taką wiadomość?</b> Nie klikaj w link i nie kopiuj go. Podejrzany SMS prześlij na <b>8080</b>, a stronę lub mail zgłoś na \
 <a href="https://incydent.cert.pl/" target="_blank" rel="noopener noreferrer">incydent.cert.pl</a>. \
 Dane karty już podane? Od razu zadzwoń do banku.</div>
 <h2 class="fh2">Ostrzeżenia z ostatnich {active_days} dni <span class="dim">({len(fresh)})</span></h2>

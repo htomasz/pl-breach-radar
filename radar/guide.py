@@ -123,7 +123,7 @@ STEPS = [
      f"<p>Tylu haseł nikt nie zapamięta, dlatego użyj menedżera haseł: sam je wymyśla, zapisuje i wpisuje. Może to być ten wbudowany w przeglądarkę. "
      f"Hasło główne ułóż z całego zdania i zrób kopię zapasową bazy, żeby nie stracić dostępu razem z telefonem. "
      f"{_a(CERT_GUIDE_URL, 'Więcej radzi CERT Polska')}.</p>"
-     "<p>Na stronę logowania wejdź samodzielnie. Nie klikaj w link do „zmiany hasła” z wiadomości.</p>"),
+     "<p>Na stronę logowania wejdź przez aplikację albo własną zakładkę. Nie klikaj w link do „zmiany hasła” z wiadomości i nie kopiuj go.</p>"),
     ("2fa", "Włącz logowanie dwuetapowe",
      "<p>W ustawieniach konta szukaj „weryfikacja dwuetapowa” lub „2FA”. Samo hasło przestaje wtedy wystarczać. "
      "Zacznij od poczty, banku i mediów społecznościowych, a potem włącz je wszędzie, gdzie się da.</p>"

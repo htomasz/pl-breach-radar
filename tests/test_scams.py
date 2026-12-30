@@ -306,3 +306,13 @@ def test_home_page_gets_only_numbers_of_active_scams():
     rows = scam_page.times(merge([old, new, _i("c", who=["ZUS"], way=["DOM"], days=20)]))
     # nowy artykuł o znanym oszustwie nie robi z niego nowego; „wcześniejsze ostrzeżenia” się nie liczą
     assert rows == [(int(datetime(2026, 12, 1, 10, tzinfo=timezone.utc).timestamp()), int(new.published_dt.timestamp()))]
+
+
+def test_advice_never_sends_people_back_to_the_address():
+    """Kto ma „wpisać adres”, skopiuje go z wiadomości, a „rn” wygląda jak „m”."""
+    for lure in R.LURES:
+        for ways in ([], *([w] for w in R.WAYS), ["SMS", "TELEFON"]):
+            t = R.advice(ways, lure)
+            assert not re.search(r"wpis(z|ując)|na (jego|ich) stronie|z ich strony", t) and not re.search(r"\w\.(pl|com)\b", t), t
+    assert "nie kopiuj go" in R.advice(["MAIL"], "ZWROT") and "link" not in R.advice(["LIST"], "DLUG")
+    assert "link" not in R.advice(["TELEFON"], "KONTO") and "112" in R.advice(["TELEFON"], "INNE")
