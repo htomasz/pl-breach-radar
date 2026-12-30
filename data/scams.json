@@ -890,6 +890,24 @@
  {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod CBŚP. Jak nie dać się nabrać? - AgroNews - Wiadomości rolnicze",
+  "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOdGtsSks3LWRXVUVxZEctZVdZSXFwTGZqSUxUaFhETHhCR2dWckhFWHBMU2R2NFdVOFVObkRoNENGdk90UDZfdnZEeTVLcWlBdW81RFA3aWdLRzRNbmtYdlJvMFdFaDltcW15Y2pvWmVnX1ptdHlpMlBtMTlVbEZrOG9md1NzVVEyUnlmYUFFbF9HbVlPdGIxTDJjNnpidFJvM2JTSzBBSGRWU1NCSzhOUVgwV01RclBOZDc1LVI4UFFxb003Y1Q4WkNjUXV3T2Qyc3ZmckRxQ3dtQ0JoeThzWm5PaGY?oc=5",
+  "published": "2026-12-28T16:44:50+00:00",
+  "summary": "via Ceny rolne",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "358dc9d9c8dc0cd8",
+  "first_seen": "2026-12-30T20:09:51+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
   "title": "Oszuści podszywają się pod e-Urząd Skarbowy!",
   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5sNWR1eXU0ZmROMnVpbl9OWUwwalJuR3ZCcV9ueFdaNTl1RkF6VkpjUHgyaG9STTY3SDJRemFBWm9YLWhIM2FkNzBLQ1RzZklDajNYVGVFZTBWVHhqR0FOaXE2WllhU191eXBOb2RqWGZNbDg?oc=5",
   "published": "2026-12-28T15:25:26+00:00",

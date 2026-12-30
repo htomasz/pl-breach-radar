@@ -1,5 +1,28 @@
 [
  {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "AI przejmuje cyberataki. Hakerzy mają nową broń",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/cert-orange-polska-cyberbezpieczenstwo-podsumowanie-roku-2026",
+  "published": "2026-12-30T19:42:00+00:00",
+  "summary": "Cyberprzestępcy coraz częściej wykorzystują sztuczną inteligencję, a ich ataki stają się bardziej zautomatyzowane i trudniejsze do wykrycia. Niebezpieczne są już nie tylko złośliwe programy, ale również legalne aplikacje, urządzenia domowe i zaufane aktualizacje oprogramowania. CERT Orange Polska podsumował najważniejsze zagrożenia 2026 roku. Sztuczna inteligencja pomaga hakerom AI przestała być…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "c06f9a9f8c34095a",
+  "first_seen": "2026-12-30T20:09:45+00:00"
+ },
+ {
   "source": "newsmax",
   "source_name": "Newsmax Polska",
   "title": "Szef AI w Meta obrażał ludzi. Do sieci wyciekło nagranie",

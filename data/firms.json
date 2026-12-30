@@ -23,7 +23,8 @@
    "name": "Action S.A.",
    "sector": "produkcja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "adwokatur info": {
    "name": "adwokatura.info",
@@ -140,7 +141,8 @@
    "name": "biznes.gov.pl",
    "sector": "administracja",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "blackboard": {
    "name": "Blackboard",
@@ -153,13 +155,15 @@
    "name": "Bomba Pizza",
    "sector": "uslugi",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "booking": {
    "name": "Booking.com",
    "sector": "uslugi",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "NL"
   },
   "breachforums": {
    "name": "BreachForums",
@@ -218,7 +222,8 @@
    "name": "Centrum Usług Logistycznych",
    "sector": "transport",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "certum": {
    "name": "Certum",
@@ -250,13 +255,15 @@
    "name": "Comarch",
    "sector": "it",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "conseq": {
    "name": "Conseq",
    "sector": "",
    "region": "",
-   "v": 3
+   "v": 3,
+   "country": "CZ"
   },
   "coop": {
    "name": "Coop",
@@ -269,7 +276,8 @@
    "name": "Crédit Agricole",
    "sector": "finanse",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "FR"
   },
   "credit mutuel arke": {
    "name": "Crédit Mutuel Arkéa",
@@ -309,7 +317,8 @@
    "name": "Departament Sprawiedliwości USA",
    "sector": "administracja",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "US"
   },
   "doordash": {
    "name": "DoorDash",
@@ -328,7 +337,8 @@
    "name": "Edenred",
    "sector": "finanse",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "FR"
   },
   "ekovoltis": {
    "name": "Ekovoltis",
@@ -382,7 +392,8 @@
    "name": "EVE Online",
    "sector": "media",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "IS"
   },
   "eztv": {
    "name": "EZTV",
@@ -423,7 +434,8 @@
    "name": "Flaconi.pl",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "DE"
   },
   "flexispot": {
    "name": "Flexispot",
@@ -436,7 +448,8 @@
    "name": "Fnatic",
    "sector": "media",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "GB"
   },
   "formeds": {
    "name": "Formeds",
@@ -449,13 +462,15 @@
    "name": "Forum GG",
    "sector": "media",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "fotc": {
    "name": "FOTC",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "google": {
    "name": "Google",
@@ -475,7 +490,8 @@
    "name": "Govee",
    "sector": "produkcja",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "US"
   },
   "greenwa polsk": {
    "name": "GreenWay Polska",
@@ -494,13 +510,15 @@
    "name": "Gumtree",
    "sector": "handel",
    "region": "swiat",
-   "v": 3
+   "v": 3,
+   "country": "GB"
   },
   "hashicorp": {
    "name": "HashiCorp",
    "sector": "it",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "US"
   },
   "hellofresh": {
    "name": "HelloFresh",
@@ -520,7 +538,8 @@
    "name": "Hotres",
    "sector": "uslugi",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "iberi": {
    "name": "Iberia",
@@ -540,7 +559,8 @@
    "name": "Grupa Impel",
    "sector": "uslugi",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "incibe": {
    "name": "INCIBE",
@@ -572,7 +592,8 @@
    "name": "Ivanti",
    "sector": "it",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "US"
   },
   "jysk": {
    "name": "JYSK",
@@ -585,7 +606,8 @@
    "name": "KFC",
    "sector": "uslugi",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "US"
   },
   "kfc japan": {
    "name": "KFC Japan",
@@ -605,19 +627,22 @@
    "name": "KKG Legal",
    "sector": "uslugi",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "klinik bizet": {
    "name": "klinika Bizet",
    "sector": "zdrowie",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "FR"
   },
   "konami": {
    "name": "Konami",
    "sector": "media",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "JP"
   },
   "kore hydro nuclear power": {
    "name": "Korea Hydro & Nuclear Power",
@@ -650,13 +675,15 @@
    "name": "Lampy.pl",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "DE"
   },
   "las odkrywcow": {
    "name": "Las Odkrywców",
    "sector": "edukacja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "lasy panstwowe": {
    "name": "Lasy Państwowe",
@@ -688,13 +715,15 @@
    "name": "Liverpool FC",
    "sector": "media",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "GB"
   },
   "lot": {
    "name": "LOT",
    "sector": "transport",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "maybank": {
    "name": "Maybank",
@@ -767,7 +796,8 @@
    "name": "Muziker",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "SK"
   },
   "mydr": {
    "name": "MyDr",
@@ -815,13 +845,15 @@
    "name": "OLX",
    "sector": "handel",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "NL"
   },
   "omeg": {
    "name": "OMEGA",
    "sector": "handel",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": ""
   },
   "omzrik": {
    "name": "OMZRiK",
@@ -885,7 +917,8 @@
    "name": "Pepper.pl",
    "sector": "handel",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "DE"
   },
   "perfect blue": {
    "name": "Perfect Blue",
@@ -897,13 +930,15 @@
    "name": "Pizza Hut",
    "sector": "uslugi",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "US"
   },
   "polregio": {
    "name": "POLREGIO",
    "sector": "transport",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "pols": {
    "name": "POLSA",
@@ -915,7 +950,8 @@
    "name": "Polska Akcja Humanitarna",
    "sector": "uslugi",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "polsk sieci elektroenergetyczne": {
    "name": "Polskie Sieci Elektroenergetyczne",
@@ -978,13 +1014,15 @@
    "name": "Redis",
    "sector": "it",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "US"
   },
   "redsys": {
    "name": "Redsys",
    "sector": "finanse",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "ES"
   },
   "regionaln dyrekcj lasow panstwowych w krosn": {
    "name": "Regionalna Dyrekcja Lasów Państwowych w Krośnie",
@@ -1018,7 +1056,8 @@
    "name": "Ryanair",
    "sector": "transport",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "IE"
   },
   "salling": {
    "name": "Salling Group",
@@ -1043,13 +1082,15 @@
    "name": "Sklepmuzyczny.pl",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "smartspot": {
    "name": "Smartspot",
    "sector": "handel",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "smyk": {
    "name": "Smyk",
@@ -1108,7 +1149,8 @@
    "name": "szpital na Brochowie",
    "sector": "zdrowie",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "szpital w siedlc": {
    "name": "szpital w Siedlcach",
@@ -1146,7 +1188,8 @@
    "name": "Thermomix",
    "sector": "produkcja",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "FR"
   },
   "thule": {
    "name": "Thule",
@@ -1170,7 +1213,8 @@
    "name": "Trend Micro",
    "sector": "it",
    "v": 3,
-   "region": "swiat"
+   "region": "swiat",
+   "country": "JP"
   },
   "trivago": {
    "name": "Trivago",
@@ -1183,13 +1227,15 @@
    "name": "Triverna.pl",
    "sector": "handel",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   },
   "uniseil": {
    "name": "Uniseil",
    "sector": "",
    "region": "",
-   "v": 3
+   "v": 3,
+   "country": ""
   },
   "uniwersytet arizon": {
    "name": "Uniwersytet Arizony",
@@ -1232,7 +1278,8 @@
    "name": "UTK",
    "sector": "transport",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "PL"
   },
   "vail resorts": {
    "name": "Vail Resorts",
@@ -1245,7 +1292,8 @@
    "name": "Vienna Life",
    "sector": "finanse",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "AT"
   },
   "vimm lair": {
    "name": "Vimm's Lair",
@@ -1285,7 +1333,8 @@
    "name": "Wizz Air",
    "sector": "transport",
    "v": 3,
-   "region": "pl"
+   "region": "pl",
+   "country": "HU"
   },
   "yazio": {
    "name": "Yazio",
@@ -1330,7 +1379,8 @@
    "name": "Zintegrowany Rejestr Kwalifikacji",
    "sector": "administracja",
    "region": "pl",
-   "v": 3
+   "v": 3,
+   "country": "PL"
   }
  }
 }
