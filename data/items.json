@@ -1,5 +1,57 @@
 [
  {
+  "source": "onet",
+  "source_name": "Wiadomości Onet",
+  "title": "Człowiek Zuckerberga przeprasza. Wyciekło alarmujące nagranie o AI. \"Jesteśmy takimi debilami\"",
+  "url": "https://wiadomosci.onet.pl/swiat/burza-wokol-ai-wyciekly-slowa-czlowieka-zuckerberga-jestesmy-takimi-debilami/t8s8bhj",
+  "published": "2026-12-30T11:55:40+00:00",
+  "summary": "Podczas prywatnej rozmowy z kadrą kierowniczą z Doliny Krzemowej tego lata dyrektor działu sztucznej inteligencji w firmie Meta Alexandr Wang miał wygłosić pełną wulgaryzmów przemowę, w której opisał sztuczną inteligencję jako technologię, która wyprze ludzkich pracowników.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "checked": true
+   }
+  },
+  "id": "63c6cddf48f38d89",
+  "first_seen": "2026-12-30T12:09:22+00:00"
+ },
+ {
+  "source": "onet",
+  "source_name": "Wiadomości Onet",
+  "title": "Atak hakerski na krakowski ratusz. Łukasz Gibała przekazał nowe informacje",
+  "url": "https://wiadomosci.onet.pl/krakow/atak-hakerski-sparalizowal-krakow-prezydent-lukasz-gibala-zabral-glos/36gr0fy",
+  "published": "2026-12-30T11:13:19+00:00",
+  "summary": "Kraków powoli wraca do normalności po poważnym cyberataku, który sparaliżował miejskie systemy informatyczne. Prezydent Łukasz Gibała poinformował, że rozpoczęło się już stopniowe przywracanie usług, choć proces ten potrwa jeszcze kilka lub kilkanaście dni.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "checked": true,
+    "prob": true
+   }
+  },
+  "id": "8f40c6b010dbc4c5",
+  "first_seen": "2026-12-30T12:09:22+00:00"
+ },
+ {
   "source": "itwiz",
   "source_name": "ITwiz",
   "title": "Hakerzy wykradli kod modeli AI z rodziny Gemini",
@@ -581,7 +633,8 @@
      "9ffb903ecfdf29b7"
     ],
     "checked": true
-   }
+   },
+   "judge_again": true
   },
   "id": "9ffb903ecfdf29b7",
   "first_seen": "2026-12-30T06:09:16+00:00"
