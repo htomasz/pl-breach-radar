@@ -1,5 +1,23 @@
 [
  {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Mosad szuka agenta biura podróży, wcześniej poszukiwał krawca i stolarza",
+  "url": "https://next.gazeta.pl/next/7,151003,33199166,mosad-szuka-agenta-biura-podrozy-wczesniej-poszukiwal-krawca.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2026-12-30T17:19:00+00:00",
+  "summary": "Wcześniej poszukiwali krawca, projektanta wyrobów tekstylnych oraz stolarza, a teraz izraelski wywiad zagraniczny chce zatrudnić specjalistę ds. organizacji podróży. O nietypowym ogłoszeniu o pracę napisał w środę portal Ynet. Ofertę zamieszczono na stronie internetowej Mosadu.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "3adf5713b3992118",
+  "first_seen": "2026-12-30T17:32:26+00:00"
+ },
+ {
   "source": "polsatnews",
   "source_name": "Polsat News",
   "title": "Potrącił nastolatków na pasach i uciekł. Kierowca poszukiwany przez policję",
