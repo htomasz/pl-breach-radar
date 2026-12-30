@@ -10,6 +10,7 @@ Aktualna lista z adresami i filtrami jest zawsze w [`config.yaml`](../config.yam
 | 🇵🇱 | Niebezpiecznik | RSS | słowa w tytule |
 | 🇵🇱 | Sekurak | RSS | słowa w tytule |
 | 🇵🇱 | CyberDefence24 | RSS | słowa w tytule |
+| 🇵🇱 | [ZabezpieczSie.pl](https://www.zabezpieczsie.pl/cyberataki/) (Kamil Porembiński) | strona HTML | bez „niepotwierdzonych”; sama firma, data, rodzaj ataku i rodzaje danych |
 | 🇵🇱 | Kapitan Hack · AVLab | RSS | słowa w tytule |
 | ⚖️ | Bezprawnik (RODO, kary UODO) | RSS | słowa w tytule |
 | 🇵🇱 | Dziennik Internautów | RSS | słowa w tytule |

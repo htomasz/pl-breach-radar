@@ -478,4 +478,7 @@ def _parse(src: dict, body: bytes, cfg: dict) -> list[Item]:
         return parse_hibp(json.loads(body), src, cfg.get("retention_days", 30))
     if src["type"] == "ransomware_live_attacks":
         return parse_rw_attacks(json.loads(body), src)
+    if src["type"] == "attacks_page":
+        from .listed import parse       # tutaj, bo listed.py korzysta z modułów, które importują ten plik
+        return [i for i in parse(body, src, cfg.get("retention_days", 30)) if passes_filter(i.title, i.summary, src, [], i.url)]
     raise ValueError(f"nieznany typ źródła: {src['type']}")

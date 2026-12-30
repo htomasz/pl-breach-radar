@@ -170,7 +170,7 @@ def pending(items: list[Item], cases: Cases) -> list[Item]:
     """Wpisy do kontroli, od najstarszego."""
     news = [i for i in items if i.kind == "news" and (i.extra.get("ai") or {}).get("v") == ai.VERSION]
     newest = max((i.published_dt for i in news), default=None)
-    return sorted((i for i in news if newest - i.published_dt <= RECENT and not suspicious(i)
+    return sorted((i for i in news if newest - i.published_dt <= RECENT and not suspicious(i) and not i.extra.get("listed")
                    and (_again(i, cases, newest) or not i.extra["ai"].get("checked") and i.extra.get("judge_try", 0) < MAX_TRIES
                         and (_alone(i) or _back_after_quiet(i, cases) or _long_ago(i, cases)))), key=lambda i: (i.published_dt, i.id))
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import compare, form, judge, ratings
+from . import compare, form, judge, listed, ratings
 from .ai import Hide, classify_items, hidden, needs, recheck_items, rejoin
 from .archive import Archive
 from .article import Reader, domains, openings, read_articles
@@ -110,6 +110,12 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
                 continue
             items = fetch_source(src, cfg, session)
             new = store.add(items)
+            if src["type"] == "attacks_page":
+                listed.refresh(store.items, items)
+                if not status.data.get(src["id"], {}).get("last_ok"):       # pierwsze pobranie to cała lista z 30 dni, a nie nowości
+                    for i in new:
+                        i.first_seen = i.published
+                    new = []
             new_total += new
             warned = src.pop("_scams", [])
             n_warned = scams.add(warned)
@@ -166,6 +172,8 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     archived_news.sort(key=lambda i: i.published_dt, reverse=True)
     if ai_cfg.get("enabled"):       # ręczne oceny (radar/ratings.json) wygrywają z AI, także w archiwum
         archive.add([i for i in ratings.apply(store.sorted() + archived_news) if i.id not in store.items])
+        # wpisy z gotowej listy incydentów (type: attacks_page) mają fakty w polach, więc ocenia je kod
+        listed.rate(store.sorted(), archived_news)
     # rated: bliźniaki i lista znanych spraw (sprawa może zaczynać się w archiwum)
     classify_items([i for i in store.sorted() if not i.extra.get("ai")], ai_cfg, session,
                    rated=[i for i in store.sorted() + archived_news if i.extra.get("ai")])
@@ -175,6 +183,7 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
     if ai_cfg.get("enabled"):
         past = [i for i in archived_news if i.extra.get("ai")]
         rejoin(store.sorted(), past)
+        listed.rate(store.sorted(), past)       # drugi raz, bo artykuł o tej samej sprawie mógł przyjść właśnie teraz
         try:
             judge.check(store.sorted(), past, ai_cfg, session)
         except Exception as e:      # dodatek: nie może zatrzymać radaru

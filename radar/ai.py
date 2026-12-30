@@ -659,7 +659,8 @@ def rejoin(items: list[Item], rated: list[Item]) -> list[Item]:
     changed = []
     for key, case in sorted(cases.all.items(), key=lambda c: (not c[1].forms, c[1].first)):
         root = news.get(key)
-        if (not root or newest - root.published_dt > 2 * SAME_TRAITS
+        if (not root or root.extra.get("listed")        # wpis z listy incydentów szuka swojej sprawy sam, w radar/listed.py
+                or newest - root.published_dt > 2 * SAME_TRAITS
                 or any(x.extra["ai"]["by"] == "reczna" or x.extra["ai"]["cases"] != [key] for x in case.items)):
             continue            # ręczna ocena
         if any(x.extra["ai"]["typ"] == "kara" for x in case.items):

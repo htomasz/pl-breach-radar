@@ -300,6 +300,15 @@ sources:
     filter: false
     enabled: true
 
+  # ZabezpieczSie.pl (Kamil Porembiński): ręcznie prowadzona lista incydentów w Polsce, także małych firm. Nie ma RSS, więc
+  # radar czyta stronę (radar/listed.py). Bierze firmę, datę, rodzaj ataku i rodzaje danych, po opis odsyła do autora.
+  - id: zabezpieczsie
+    name: ZabezpieczSie.pl
+    type: attacks_page
+    url: https://www.zabezpieczsie.pl/cyberataki/
+    min_interval_minutes: 120   # ~0,5 MB, kilka wpisów dziennie
+    enabled: true
+
   - id: telepolis
     name: Telepolis
     type: rss

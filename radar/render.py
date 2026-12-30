@@ -267,7 +267,8 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     # przy ofiarach z leak site'ów „RANSOMWARE” jest już przy źródle
     shown_attack = "" if i.kind == "ransomware" or attack in skip else attack
     dt = local(i.published_dt)
-    when = dt.strftime("%d.%m %H:%M" if show_date else "%H:%M")
+    timed = not i.extra.get("listed")       # lista incydentów podaje sam dzień, więc bez godziny i „ile temu”
+    when = dt.strftime(" ".join(["%d.%m"] * show_date + ["%H:%M"] * timed))
     kind_cls = {"ransomware": " rw", "reported": " reported"}.get(i.kind, "")
     text = "" if i.summary.startswith("Article URL:") else i.summary  # stare wpisy z hnrss
     summary = f'<div class="sum">{escape(text)}</div>' if text else ""
@@ -281,7 +282,7 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
         f'data-ts="{_ts(i.published)}" data-fs="{_fs(i)}" data-day="{dt:%Y-%m-%d}" '
         f'data-domain="{escape(domain)}" data-sector="{escape(" ".join(sect))}" data-attack="{attack}" data-region="{region}"'
         + (" data-dup" if dup else "") + ">"
-        f'<div class="t" data-ts="{_ts(i.published)}">{when}</div><div class="c">'
+        f'<div class="t"{f' data-ts="{_ts(i.published)}"' if timed else ""}>{when}</div><div class="c">'
         f'<span class="tag">{escape(i.source_name)}</span>{_sev_badge(sev)}'
         + ("" if in_scope(region) else '<span class="reg">zagranica</span>')
         + _stage_badge(badge) + _tags(shown_attack, [s for s in sect if s not in skip], names)
@@ -522,7 +523,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                             badge=in_thread(x)) for x in grp)
         return (
             f'<details class="grp{"" if len(grp) > 1 else " solo"}" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
-            f'<span class="t" data-ts="{_ts(grp[0].published)}">{local(grp[0].published_dt):%H:%M}</span><span class="c">'
+            + ('<span class="t"></span>' if grp[0].extra.get("listed") else
+               f'<span class="t" data-ts="{_ts(grp[0].published)}">{local(grp[0].published_dt):%H:%M}</span>') + f'<span class="c">'
             f'<span class="gh"><span class="chev">▶</span><span class="gname" role="heading" aria-level="3">{escape(g)}</span>'
             f'<span class="cnt">{len(grp)} {_pl(len(grp))}</span>{_sev_badge(gsev)}'
             f'{_stage_badge(badge)}{_tags(gatk, gsect, names)}'
