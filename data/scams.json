@@ -1483,6 +1483,24 @@
  {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
+  "title": "Do seniorki zadzwonił oszust podający się za lekarza. „Trzeba podać lekarstwo za 120 tys. zł”",
+  "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWjNqb2NtaWJQUFpMMjZ3bGJqTGNDampacGVmVjRMU0NRUElXRnE4cTc1dm1QSFBadG9ZS05fdE9vZVBwVEdjaldDV1VNQ3NkVzlCZmtGdldtTXVPVnZBd2pSTk5INVY5T3BTLVRxSFRsRVljSUdocDNTdDdDTHo5SUJXdGMxN1k4c1A1UUN2RXg5RU9Q?oc=5",
+  "published": "2026-12-24T08:53:02+00:00",
+  "summary": "via TVP Kielce",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "18a9557002c5a28a",
+  "first_seen": "2026-12-30T21:19:28+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
   "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",
   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRTdvUzRUaDJFcENqTWtSZUdmVjRRcVZtQjFQU0IzUGRIRHQwc0todEpka2ZCREpuMjE3M1VyOEo0VGNsWklLSWJnVVozc2xLd215QjdXYjl4blVHeUQ4NXVlX3FERWRoY3ltc3VEdWk0a1YxZUR1ZXo3cW5wWE5CWERlWjRrOTRPbGRwMEZmTUdkclU3RFNhRXFRbHdIRUF1YkZaMmNqd3pMZw?oc=5",
   "published": "2026-12-24T05:12:06+00:00",

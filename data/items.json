@@ -12,15 +12,14 @@
     "v": 5,
     "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Urząd Miasta Krakowa",
     "date": null,
-    "attack": "inne",
+    "attack": "wlamanie",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
-     "4d13a7d6bcac1720"
-    ],
-    "checked": true
+     "b7653004c98e91f1"
+    ]
    }
   },
   "id": "4d13a7d6bcac1720",
