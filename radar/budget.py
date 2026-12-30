@@ -16,13 +16,14 @@ from .meta import _load, _save
 
 log = logging.getLogger(__name__)
 
-# neurony za milion tokenów (wejście, wyjście): developers.cloudflare.com/workers-ai/platform/pricing, 2026-12-21
+# neurony za milion tokenów (wejście, wyjście): developers.cloudflare.com/workers-ai/platform/pricing, 2026-12-30
 PRICES: dict[str, tuple[int, int]] = {
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": (26668, 204805),
     "@cf/openai/gpt-oss-120b": (31818, 68182),
     "@cf/openai/gpt-oss-20b": (18182, 27273),
     "@cf/google/gemma-4-26b-a4b-it": (9091, 27273),
     "@cf/qwen/qwen3-30b-a3b-fp8": (4625, 30475),
+    "@cf/baai/bge-m3": (1075, 0),
     "@cf/mistralai/mistral-small-3.1-24b-instruct": (31876, 50488),
 }
 UNKNOWN_PRICE = (130_000, 445_000)     # model spoza tabeli liczymy jak najdroższy

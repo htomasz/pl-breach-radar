@@ -147,6 +147,35 @@ Wpis bez nazwy, który został osobno, Gemini sprawdza jeszcze raz (ostatni) po 
 
 **Po zmianie pytania albo modelu** zmierz ponownie: Actions → ocena AI → Run workflow → wzór „kontrola”. „Ukryte prawdziwe zdarzenia” ma być 0, a „błędy po” mniej niż „błędy przed”. W logu jest lista wszystkich wpisów z 27.12.
 
+## Pamięć podobnych spraw
+
+Model AI nie pamięta poprzednich pytań. `ai.memory: true` włącza pamięć po stronie radaru ([`radar/memory.py`](../radar/memory.py)): przed pytaniem o nowy wpis radar sam znajduje to, co podobne, i dokłada do pytania. **Domyślnie jest wyłączona**, dopóki pomiar nie pokaże, że pomaga.
+
+1. Darmowy model `@cf/baai/bge-m3` na tym samym koncie Cloudflare zamienia tytuł i opis na „odcisk znaczenia”: 1024 liczby, podobne dla tekstów o podobnym sensie.
+2. Zwykły kod porównuje odcisk nowego wpisu z zapisanymi. AI nie bierze w tym udziału.
+3. Do pytania trafiają sprawy z ostatnich 14 dni bliskie znaczeniem (w „Podobne”, na zmianę ze znalezionymi po słowach, razem najwyżej 3) i do 3 podobnych wpisów z ręczną oceną:
+
+```
+W1 | 30.12 16:42 | Google News
+T: Wyciek danych z firmy pożyczkowej. Numery PESEL, dowodów i kont
+Podobne: S1, S4
+Wcześniej: „Wyciek danych w Vienna Life. Ujawniono numery PESEL” = ZDARZENIE
+```
+
+- **Ręczne oceny i reguły działają jak dotąd**, przed AI. Poprawka dopisana do `radar/ratings.json` od następnego przebiegu jest też podpowiedzią przy podobnych wpisach.
+- **To tylko podpowiedź.** Odpowiedź sprawdza ten sam kod co bez pamięci: wpis bez nazwy firmy dostaje „prawdopodobnie”, a z obcą nazwą w tytule zostaje osobno.
+- **Drugi model (`ai.second`) nie widzi „Wcześniej”**, więc mylący przykład sam nie ukryje prawdziwego wycieku. Kontrola przez Gemini (`ai.judge`) działa bez pamięci.
+- **Awaria albo limit:** radar pyta AI dokładnie tak jak bez pamięci. Odciski uzupełnią się w następnym przebiegu.
+- **Plik:** `data/ai-memory.json`, ok. 1,4 KB na wpis, razem ok. 1,2 MB: newsy z ostatnich 16 dni i ręcznie ocenione. Są w nim liczby i id, bez tytułów. Można go usunąć, powstanie od nowa.
+- **Koszt** (szacunek): odciski ok. 70 neuronów raz na start i kilka dziennie, a dłuższe pytania do ok. 100–200 dziennie.
+
+**Jak sprawdzić, czy pomaga:** Actions → ocena AI → Run workflow → wzór „pamiec”. Test (`radar/memory_check.py`) zadaje te same pytania bez pamięci i z nią: 90 wpisów z wzorca i 111 trudnych, bez nazwy ofiary w tytule, z 25–30.12.2026. Mierzonym wpisom nie pokazuje ręcznych ocen tej samej sprawy ani wpisów z 3 dni wokół nich, bo to byłaby gotowa odpowiedź. W podsumowaniu przebiegu jest tabela i wniosek:
+
+- „Lepiej z pamięcią”: co najmniej 4 poprawne wpisy więcej i żadne prawdziwe zdarzenie więcej nie zniknęło. Wtedy ustaw `memory: true`.
+- „Bez wyraźnej różnicy” albo „Nie włączać”: zostaw `false`.
+
+Test zużywa ok. 5000 neuronów (szacunek) z dziennych 10 000, dlatego uruchom go rano. Gdy radar zużył już za dużo, test sam nie ruszy. Niczego nie zapisuje i niczego nie włącza. Radar nie wlicza tego zużycia do swojego bezpiecznika; gdyby Cloudflare potem odmówił, odpowiada zapas (Gemini).
+
 ## Łączenie bez pytania AI
 
 Wpis bez nazwy ofiary trafia do znanej sprawy, gdy w ciągu 3 dni łączy je urząd tego samego miasta, dwie wspólne cechy (miejsce, liczba, nazwa usługi), opis tej samej ofiary („parafie”, „szpital w Siedlcach”), ten sam artykuł w serwisie i w Google News (ta sama redakcja i minuta), marka z tytułu („właściciel Przelewy24”, „co z klientami Przelewy24?”), branża ze skrótem („gigant płatności” i CVV), charakterystyczne słowo nazwy („Murowaniec”) albo rzadki zwrot z tytułu, który nie padł w żadnej innej sprawie. Zawsze ze znacznikiem „prawdopodobnie ta sprawa”. Po każdym pobraniu radar sprawdza tak też wcześniejsze wpisy bez nazwy (`ai.rejoin`), bo nazwa często pojawia się dopiero w kolejnych artykułach. Przenosi też sprawę założoną na markę, gdy ofiarą był jej właściciel; „Cyberatak na Przelewy24” zostaje osobno. Ocen z `radar/ratings.json` nie zmienia.
@@ -191,6 +220,7 @@ Co trafia do AI, a co nie:
   spraw (nazwa, data, rodzaje danych), czyli to, co jest na stronie; prompt i format: [`radar/prompt.py`](../radar/prompt.py),
 - **trafia** też początek publicznego artykułu z serwisu z listy `articles.domains`, gdy wpis nie ma opisu (do 300 znaków)
   albo nie wiadomo, jakie dane wyciekły,
+- **trafia**, gdy `ai.memory: true`: te same tytuły i opisy do modelu odcisków na Cloudflare, a do pytania tytuły podobnych wpisów z ręczną oceną,
 - **nie trafia**: wpisy z leak site'ów ransomware i Twoje zgłoszenia z `reported/`,
   żadne sekrety ani dane z repo,
 - strona mówi o tym wprost: gdy AI cokolwiek oceniło, w nagłówku jest informacja z linkiem do panelu

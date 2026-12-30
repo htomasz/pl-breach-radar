@@ -226,6 +226,9 @@ ai:
   # Kontrola przed publikacją (radar/judge.py): Gemini sprawdza świeże wpisy bez nazwy firmy i „niepewne”, a także znaną firmę
   # po dwóch dniach ciszy. Potrzebuje GEMINI_API_KEY. false = wyłączona. Pomiar: Actions → ocena AI → wzór „kontrola”.
   judge: true
+  # Pamięć podobnych spraw (radar/memory.py): do pytania radar dokłada sprawy bliskie znaczeniem i podobne wpisy z ręczną oceną.
+  # Potrzebuje sekretów Cloudflare. Zanim włączysz (true): Actions → ocena AI → wzór „pamiec”.
+  memory: false
   batch: 15             # wpisów w jednym zapytaniu (max 25)
   max_per_run: 60       # limit na przebieg — chroni dzienny przydział
   recheck_per_run: 40   # zaległe wpisy (stara wersja oceny, archiwum bez oceny) na przebieg; 0 = wyłącz

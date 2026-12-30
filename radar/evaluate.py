@@ -5,6 +5,7 @@
     python -m radar.evaluate --model gemini-3.5-flash-lite     # zapas (GEMINI_API_KEY, ok. 7 zapytań)
     python -m radar.evaluate --wzor 2               # nowszy wzór pytania (radar/form.py); „oba” = jeden po drugim
     python -m radar.evaluate --wzor kontrola        # kontrola przed publikacją (radar/judge.py), ok. 15 zapytań do Gemini
+    python -m radar.evaluate --wzor pamiec          # te same wpisy bez pamięci i z pamięcią (radar/memory_check.py)
 
 Potrzebuje CF_ACCOUNT_ID i CF_AI_TOKEN (Gemini: GEMINI_API_KEY). Mierzy zawsze jeden model, bez reguł z radar/cases.py
 i bez przechodzenia na zapas. Niczego nie zapisuje i nie zmienia strony. Zużywa ok. 1000 neuronów na wzór z dziennego limitu.
@@ -230,12 +231,15 @@ def main() -> int:
     p = argparse.ArgumentParser(prog="radar.evaluate", description="Trafność AI na wpisach ocenionych ręcznie")
     p.add_argument("-c", "--config", default=str(ROOT / "config.yaml"))
     p.add_argument("--model", default="", help="model Workers AI, np. @cf/meta/llama-3.3-70b-instruct-fp8-fast")
-    p.add_argument("--wzor", default="1", choices=[*PATTERNS, "oba", "kontrola"], help="2 = używany w radarze (radar/form.py), 1 = poprzedni")
+    p.add_argument("--wzor", default="1", choices=[*PATTERNS, "oba", "kontrola", "pamiec"], help="2 = używany w radarze (radar/form.py), 1 = poprzedni")
     a = p.parse_args()
     cfg = dict((yaml.safe_load(Path(a.config).read_text(encoding="utf-8")) or {}).get("ai") or {})
     cfg["enabled"] = True
     if a.wzor == "kontrola":
         return check_judge(cfg)
+    if a.wzor == "pamiec":
+        from . import memory_check       # tu, bo sam korzysta z tego pliku
+        return memory_check.main(cfg)
     if a.model:
         cfg["model"] = a.model
         cfg.pop("second", None)     # podany model mierzymy sam; bez niego cały układ z config.yaml

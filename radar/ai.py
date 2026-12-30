@@ -523,7 +523,7 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
     todo = sorted(todo, key=lambda i: i.published_dt, reverse=True)[: int(cfg.get("max_per_run", 60))]     # najnowsze
     todo.sort(key=lambda i: i.published_dt)          # ale po kolei
     chosen = {i.id for i in todo}
-    cases = Cases([i for i in {i.id: i for i in [*(rated or []), *items]}.values() if i.id not in chosen])
+    cases = Cases([i for i in {i.id: i for i in [*(rated or []), *items]}.values() if i.id not in chosen], cfg.get("_memory"))
     journal, stage = cfg.get("_journal") or Journal(), cfg.get("_stage", "nowe wpisy")
     stats = Counter() if stats is None else stats
     size = max(1, min(int(cfg.get("batch", 15)), 25))
@@ -557,7 +557,8 @@ def classify_items(items: list[Item], cfg: dict, session: requests.Session, call
         if not doubt or not second or getattr(cfg.get("_backup"), "primary", None):      # Cloudflare już dziś odmówił
             return {}
         few = [batch[n - 1] for n in doubt]
-        q = form.build(few, cases, {i.id: leads[i.id] for i in few if i.id in leads})
+        # bez przykładów z pamięci: oba modele nie mogą ukryć wpisu z powodu tej samej, mylącej podpowiedzi
+        q = form.build(few, cases, {i.id: leads[i.id] for i in few if i.id in leads}, past=False)
         try:
             got = form.parse(second(form.SYSTEM, q.text, None, form.max_tokens(len(few))), len(few), Counter())
         except Exception as e:

@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       wzor:
-        description: "Wzór pytania: 2 = używany w radarze, 1 = poprzedni, oba = jeden po drugim, kontrola = Gemini przed publikacją"
+        description: "Wzór pytania: 2 = używany w radarze, 1 = poprzedni, oba = jeden po drugim, kontrola = Gemini przed publikacją, pamiec = bez pamięci i z pamięcią podobnych spraw"
         type: choice
-        options: ["1", "2", "oba", "kontrola"]
+        options: ["1", "2", "oba", "kontrola", "pamiec"]
         default: "2"
       model:
         description: Model do porównania, np. gemini-3.5-flash-lite (puste = model z config.yaml)
@@ -24,7 +24,7 @@ jobs:
   ocena:
     if: github.ref == 'refs/heads/main'   # sekrety tylko dla kodu z main
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:

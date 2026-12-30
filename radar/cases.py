@@ -15,6 +15,7 @@ import re
 from collections import Counter
 from datetime import datetime, timedelta
 from functools import lru_cache
+from itertools import zip_longest
 from urllib.parse import urlsplit
 
 from .dedup import _from_google, _outlet
@@ -350,7 +351,8 @@ class Case:
 class Cases:
     ACTIVE = ACTIVE
 
-    def __init__(self, items: list[Item] = ()):
+    def __init__(self, items: list[Item] = (), memory=None):
+        self.memory = memory                # radar/memory.py; None = podpowiedzi tylko po słowach
         self.all: dict[str, Case] = {}
         self.common: set[str] = set()       # zwykłe słowa: występują małą literą
         self.stems: set[str] = set()
@@ -727,7 +729,8 @@ class Cases:
     # ── podpowiedzi dla AI ──
 
     def similar(self, i: Item, lead: str = "", limit: int = 3) -> list[Case]:
-        """Sprawy, które ten wpis może kontynuować: najpierw wymienione z nazwy, potem najbardziej podobne z 14 dni."""
+        """Sprawy, które ten wpis może kontynuować: najpierw wymienione z nazwy, potem najbardziej podobne z 14 dni.
+        Z pamięcią (ai.memory) na zmianę: najbliższa słowami i najbliższa znaczeniem."""
         when, text = i.published_dt, text_of(i, lead)
         out = self.named(text, when)[:limit]
         live = [c for c in self.all.values() if c not in out and -SAME_WAVE <= when - c.last <= ACTIVE]
@@ -745,7 +748,10 @@ class Cases:
             fresh = sum(abs(when - x.published_dt) <= SAME_WAVE for x in c.items)
             return (sum(math.log(1 + len(live) / df[w]) for w in mine & docs[c.key]) / math.sqrt(4 + len(docs[c.key]))
                     + 0.5 * math.log1p(fresh) + 1.5 * traits.get(c.key, 0))
-        return out + sorted(live, key=lambda c: (-score(c), c.key))[:limit - len(out)]
+        ranked = sorted(live, key=lambda c: (-score(c), c.key))
+        if self.memory and (meant := self.memory.rank(i, live)):
+            ranked = list({c.key: c for pair in zip_longest(ranked, meant) for c in pair if c}.values())
+        return out + ranked[:limit - len(out)]
 
 
 # miejsca, ludzie i skróty z tytułów, które nie są poszkodowaną firmą
