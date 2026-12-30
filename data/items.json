@@ -68,7 +68,7 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -76,9 +76,9 @@
     "data": [],
     "by": "ai",
     "cases": [
-     "e2f1b4e269120aa2"
+     "30d1a371a0c16a3d"
     ],
-    "checked": true
+    "prob": true
    }
   },
   "id": "e2f1b4e269120aa2",
@@ -200,6 +200,42 @@
   },
   "id": "692e7f4ea282f05d",
   "first_seen": "2026-12-30T15:09:06+00:00"
+ },
+ {
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
+  "title": "Vail Resorts — 8 945 406 kont",
+  "url": "https://haveibeenpwned.com/Breach/Vail",
+  "published": "2026-12-30T14:30:42+00:00",
+  "summary": "Domena: vail.com · Wyciek z: 2026-12-01 · Dates of birth, Email addresses, Family members' names, Genders, Income levels, Job titles, Names, Partial credit card data, Phone numbers, Physical addresses, Purchases, Survey results",
+  "kind": "news",
+  "extra": {
+   "domain": "vail.com",
+   "pwn_count": 8945406,
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Vail Resorts",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie",
+     "zakupy"
+    ],
+    "by": "ai",
+    "cases": [
+     "4325fba9f3ebd445"
+    ],
+    "people": 8945406
+   }
+  },
+  "id": "4325fba9f3ebd445",
+  "first_seen": "2026-12-30T16:21:41+00:00"
  },
  {
   "source": "brandsit",

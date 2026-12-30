@@ -1,5 +1,23 @@
 [
  {
+  "source": "polsatnews",
+  "source_name": "Polsat News",
+  "title": "Potrącił nastolatków na pasach i uciekł. Kierowca poszukiwany przez policję",
+  "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/potracil-nastolatkow-na-pasach-i-uciekl-kierowca-poszukiwany-przez-policje/",
+  "published": "2026-12-30T16:11:00+00:00",
+  "summary": "Policja poszukuje kierowcy, który w środę w Czarnym Dunajcu (pow. małopolskie) potrącił autem dwóch 18-latków przechodzących przez przejście dla pieszych, a następnie uciekł z miejsca zdarzenia. Obaj poszkodowani trafili do szpitala.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "dd3b08ed15f844de",
+  "first_seen": "2026-12-30T16:21:54+00:00"
+ },
+ {
   "source": "onet",
   "source_name": "Wiadomości Onet",
   "title": "Potrącił dwie osoby na pasach. Policja apeluje o pomoc w poszukiwaniach",

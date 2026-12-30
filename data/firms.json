@@ -1142,6 +1142,12 @@
    "v": 3,
    "region": "pl"
   },
+  "vail resorts": {
+   "name": "Vail Resorts",
+   "sector": "uslugi",
+   "region": "swiat",
+   "v": 3
+  },
   "vienn life": {
    "name": "Vienna Life",
    "sector": "finanse",
