@@ -1224,6 +1224,32 @@
   "first_seen": "2026-12-29T09:08:35+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na polski instytut. Hakerzy mieli dostęp do danych o wynagrodzeniach",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPelpiQTdoRDBjdldoaUhjNFNBT3BvblNGRGc0V094NDFHU2ZhNXhoWVgwU1lMQWpuSkpydlh4MUZLSnZqdEVua1FuTTN0NjdFc2JzaER1OVB5Z2dTbklYT2dOc0x0TkdkRXM1VUxJelFmNG1SQXdWOHhFTEppTnlzRU9jYkNIczhPcHhZQ1F5d2t1eTE4TVNhXzRpcWp0S05qTW9xNWlyazVhdXc4YkJxdmZMdjZ1ckVJWWU1S0E1d2xicXEyWWlGVzZjU2xIQQ?oc=5",
+  "published": "2026-12-29T07:51:00+00:00",
+  "summary": "via Portal Samorządowy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Instytut Łączności",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "a770d49d0b59b3d2"
+    ]
+   }
+  },
+  "id": "c86f08f1c4478f81",
+  "first_seen": "2026-12-30T01:10:06+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Cyberataki na chińskie firmy płatnicze. Hakerzy wykorzystali AI",
