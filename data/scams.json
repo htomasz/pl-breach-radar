@@ -1,5 +1,23 @@
 [
  {
+  "source": "itwiz",
+  "source_name": "ITwiz",
+  "title": "Cyberbezpieczeństwo w 2027 roku: ochrona tożsamości jako priorytet",
+  "url": "https://itwiz.pl/cyberbezpieczenstwo-w-2027-roku-ochrona-tozsamosci-jako-priorytet/",
+  "published": "2026-12-30T11:00:18+00:00",
+  "summary": "Zmieniający się charakter zagrożeń oznacza konieczność zapewnienia bieżącego monitoringu cyberbezpieczeństwa nie tylko w odniesieniu do zewnętrznych wektorów ataku, ale także – aktywnościach uprawnionych i uprzywilejowanych użytkowników, w tym agentów AI. Istotnym zagrożeniem staną się coraz bardziej przekonujące próby podszywania się pod zaufane osoby wykorzystujące danych z wycieków. Rosnąca zł…",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "1f4ba890da7ebbef",
+  "first_seen": "2026-12-30T14:09:17+00:00"
+ },
+ {
   "source": "fakt",
   "source_name": "Fakt",
   "title": "Chcieli oszukać policję, zamieniając się miejscami. Nie przewidzieli jednego",
@@ -1021,6 +1039,30 @@
   },
   "id": "1d121e1268bd696f",
   "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Poświąteczne wyprzedaże mogą być okazją również dla oszustów",
+  "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNWFp6T0RON0NBaE9XSnVoR1ZrYmJUWjVDamVDRDVsMkpVbkd3WTZNYkRHSVZuMGUwUHIzZFhQQzN3MGdJbVBKVUhCeXBLcjVzMXlhVENBMkptV3RZQ2lRMHd0YmZ0bkE1YzROYXdlNmhtR1l0TWpBTFB2TS1vYnNyNWN5NnFJTFFKSUE?oc=5",
+  "published": "2026-12-27T09:16:00+00:00",
+  "summary": "via Radio Szczecin",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "ZAKUPY",
+    "loot": [],
+    "hook": "Poświąteczne wyprzedaże",
+    "page": false
+   }
+  },
+  "id": "11e303276046e7ef",
+  "first_seen": "2026-12-30T14:09:18+00:00"
  },
  {
   "source": "googlenews-oszustwa",

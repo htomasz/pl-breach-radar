@@ -130,6 +130,12 @@
    "v": 3,
    "region": "pl"
   },
+  "blackboard": {
+   "name": "Blackboard",
+   "sector": "edukacja",
+   "region": "pl",
+   "v": 3
+  },
   "bomb pizz": {
    "name": "Bomba Pizza",
    "sector": "uslugi",

@@ -1,5 +1,89 @@
 [
  {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "Cyberatak z wykorzystaniem AI sparaliżował usługi publiczne w Hiszpanii",
+  "url": "https://brandsit.pl/cyberatak-z-wykorzystaniem-ai-sparalizowal-uslugi-publiczne-w-hiszpanii/",
+  "published": "2026-12-30T13:42:16+00:00",
+  "summary": "Cyberatak na hiszpańską administrację drogową pokazuje, jak wykorzystanie sztucznej inteligencji przez cyberprzestępców może zwiększać skalę zakłóceń w funkcjonowaniu usług publicznych i gospodarki.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "7b49fd30c4830bbd"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "7b49fd30c4830bbd",
+  "first_seen": "2026-12-30T14:11:35+00:00"
+ },
+ {
+  "source": "brandsit",
+  "source_name": "Brandsit",
+  "title": "Cyberatak na Blackboard. Globalna platforma edukacyjna została wyłączona",
+  "url": "https://brandsit.pl/cyberatak-na-blackboard-globalna-platforma-edukacyjna-zostala-wylaczona/",
+  "published": "2026-12-30T13:27:31+00:00",
+  "summary": "Cyberatak na Blackboard zmusił dostawcę do globalnego wyłączenia platformy, ujawniając podatność sektora edukacji na zakłócenia w działaniu scentralizowanych usług cyfrowych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Blackboard",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "56eef6947da279fc"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "56eef6947da279fc",
+  "first_seen": "2026-12-30T14:11:35+00:00"
+ },
+ {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Wyciekło nagranie ze spotkania w Mecie. Szokujące słowa o AI",
+  "url": "https://zero.pl/news/czy-ai-zastapi-przedsiebiorcow-wycieklo-nagranie-ze-spotkania-w-firmie-meta?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-30T13:14:44+00:00",
+  "summary": "Podczas gdy prezes Meta Mark Zuckerberg przekonuje, że sztuczna inteligencja ma wspierać pracowników, szef działu AI w jego firmie mówi o końcu start-upów. – Jesteśmy takimi kretynami. Ludzie są tacy głupi. Sztuczna inteligencja z pewnością będzie lepsza w tworzeniu przedsiębiorstw niż ludzie – powiedział 29-letni menedżer Alexandr Wang na nagraniu ujawnionym przez New York Timesa.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "c9794ebe4ba20837",
+  "first_seen": "2026-12-30T14:11:41+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "Zuchwała akcja hakerów. Wykradli kod źródłowy najnowszego AI Google",
