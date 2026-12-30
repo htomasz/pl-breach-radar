@@ -1,4 +1,6 @@
 {
+ "755a6632a262219b": {"typ": "dalej", "sprawy": ["0cab2657bc0e29ed"], "firma": "Urząd imigracyjny Korei Południowej", "tytul": "Korea Południowa: wyciek danych z systemów imigracyjnych"},
+ "7b49fd30c4830bbd": {"typ": "atak", "sprawy": ["7b49fd30c4830bbd"], "firma": "DGT", "tytul": "Cyberatak z wykorzystaniem AI sparaliżował usługi publiczne w Hiszpanii"},
  "4d13a7d6bcac1720": {"typ": "dalej", "sprawy": ["b7653004c98e91f1"], "firma": "Urząd Miasta Krakowa", "tytul": "Łukasz Gibała obwinił państwowe instytucje po cyberataku w Krakowie. NASK i policja reagują"},
  "5f0a31636093ceb7": {"typ": "nie", "tytul": "Fala cyberataków w Europie. Pierwsze banki wyłączają aplikacje i strony internetowe. \"To środek zapobiegawczy\""},
  "61faed87cde9e6ca": {"typ": "nie", "tytul": "Mieli dane klientów banku. W Kijowie rozbito gang polujący na oszczędności Polaków"},
@@ -254,7 +256,7 @@
  "e70e83840d563bf4": {"typ": "dalej", "sprawy": ["67523938b12cf51f"], "firma": "Douglas", "tytul": "Wyciek danych w popularnej w Polsce sieci perfumerii. Sama zmiana hasła może nie wystarczy"},
  "80e03755b2e6cfa2": {"typ": "wyciek", "sprawy": ["80e03755b2e6cfa2"], "tytul": "Numery ksiąg wieczystych w rejestrze cen nieruchomości. Naruszenie ochrony danych"},
  "7bde6380f0a2be5d": {"typ": "dalej", "sprawy": ["8eb19d880bbadf92"], "firma": "Vienna Life", "tytul": "Atak na dużego ubezpieczyciela. Wyciekły dane polskich klientów"},
- "0cab2657bc0e29ed": {"typ": "wyciek", "sprawy": ["0cab2657bc0e29ed"], "tytul": "Cyberatak na rządowe serwisy Korei Południowej. Wyciek danych cudzoziemców"},
+ "0cab2657bc0e29ed": {"typ": "wyciek", "sprawy": ["0cab2657bc0e29ed"], "firma": "Urząd imigracyjny Korei Południowej", "tytul": "Cyberatak na rządowe serwisy Korei Południowej. Wyciek danych cudzoziemców"},
  "d5b27da2a95104e4": {"typ": "dalej", "sprawy": ["67523938b12cf51f"], "firma": "Douglas", "tytul": "Wyciek danych z Douglasa. Jest ważny komunikat"},
  "f3dd62db8ed65ef8": {"typ": "nie", "tytul": "Fala cyberataków zalewa Polskę, a to dopiero początek. Nadchodzi nowa era cyberzagrożeń"},
  "50c395c36158b259": {"typ": "atak", "sprawy": ["50c395c36158b259"], "firma": "HashiCorp", "tytul": "Wyciek dostępów HashiCorp – atak poprzez CI/CD"},
