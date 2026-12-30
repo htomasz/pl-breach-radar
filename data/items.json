@@ -490,6 +490,32 @@
   "first_seen": "2026-12-29T21:48:15+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
+  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOU0tSdmkwaEVJbkJUTFVXSWNHZXVGUmtiTG5Ub1dpTHJwQXJHN0lxSWdrWTltYTFLcTB5aVoySl9nVWZEcWJ0VW5tU0t5cDJoWkZibWdkUlptYjRyM0lVZlMwVDFtMGtmb3VKVG5Zc0J1eVk5ZGprdU5zbGlqZ0Q5VkROSW9DOUlBc1JPcjJGd0JFbmZzUW1JZjBuaVBhVVprT0ptQ0Z1elBxdVNIQ25GTE9xbk0yTHRwLURKeFB4LU5vWFRoNjRr?oc=5",
+  "published": "2026-12-29T16:35:11+00:00",
+  "summary": "via TVN24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Google",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b2d7d37f96b932dc"
+    ]
+   }
+  },
+  "id": "93ac8f5614e0a081",
+  "first_seen": "2026-12-30T00:00:34+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Cyberataki na sektor finansowy. Nowa Zelandia zaleca posiadanie gotówki",
@@ -21236,35 +21262,5 @@
   },
   "id": "d634d63587383102",
   "first_seen": "2026-12-21T01:05:40+00:00"
- },
- {
-  "source": "ransomware-live-attacks-pl",
-  "source_name": "ransomware.live (media)",
-  "title": "Institut National de Santé Publique de Pologne (PZH): Wykryto incydent cybernetyczny w Narodowym Instytucie Zdrowia Publicznego",
-  "url": "https://ua.news/en/world/u-pols-komu-instituti-gromadskogo-zdorovia-viiavili-kiberintsident-rmf24",
-  "published": "2026-11-30T00:00:00+00:00",
-  "summary": "Un incident de cybersécurité a été détecté au sein de l'Institut National de Santé Publique de Pologne (PZH). L'incident est survenu le 30 novembre. Bien que des mesures préventives aient été prises, notamment la déconnexion de l'intégration avec des systèmes externes, les services clés, y compris…",
-  "kind": "news",
-  "extra": {
-   "domain": "pzh.gov.pl",
-   "victim": "Institut National de Santé Publique de Pologne (PZH)",
-   "ai": {
-    "v": 5,
-    "typ": "atak",
-    "cat": "incydent",
-    "firm": "PZH",
-    "date": "2026-11-30",
-    "attack": "wlamanie",
-    "data": [],
-    "by": "reczna",
-    "cases": [
-     "da4bc89a4c798a90"
-    ]
-   },
-   "translated": "google",
-   "orig_title": "Institut National de Santé Publique de Pologne (PZH): Cyber incident detected at Poland’s National Institute of Public Health"
-  },
-  "id": "da4bc89a4c798a90",
-  "first_seen": "2026-12-18T20:42:06+00:00"
  }
 ]

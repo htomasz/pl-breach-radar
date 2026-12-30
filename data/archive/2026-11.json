@@ -1,5 +1,35 @@
 [
  {
+  "source": "ransomware-live-attacks-pl",
+  "source_name": "ransomware.live (media)",
+  "title": "Institut National de Santé Publique de Pologne (PZH): Wykryto incydent cybernetyczny w Narodowym Instytucie Zdrowia Publicznego",
+  "url": "https://ua.news/en/world/u-pols-komu-instituti-gromadskogo-zdorovia-viiavili-kiberintsident-rmf24",
+  "published": "2026-11-30T00:00:00+00:00",
+  "summary": "Un incident de cybersécurité a été détecté au sein de l'Institut National de Santé Publique de Pologne (PZH). L'incident est survenu le 30 novembre. Bien que des mesures préventives aient été prises, notamment la déconnexion de l'intégration avec des systèmes externes, les services clés, y compris…",
+  "kind": "news",
+  "extra": {
+   "domain": "pzh.gov.pl",
+   "victim": "Institut National de Santé Publique de Pologne (PZH)",
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "PZH",
+    "date": "2026-11-30",
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "cases": [
+     "da4bc89a4c798a90"
+    ]
+   },
+   "translated": "google",
+   "orig_title": "Institut National de Santé Publique de Pologne (PZH): Cyber incident detected at Poland’s National Institute of Public Health"
+  },
+  "id": "da4bc89a4c798a90",
+  "first_seen": "2026-12-18T20:42:06+00:00"
+ },
+ {
   "source": "hibp",
   "source_name": "Have I Been Pwned",
   "title": "Decathlon — 137 535 kont",
