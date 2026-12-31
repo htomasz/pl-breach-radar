@@ -84,7 +84,7 @@ _BIG = frozenset({"Warszawa", "Kraków", "Łódź", "Wrocław", "Poznań", "Gda�
 # słowa z komunikatów, porad i tytułów po każdym wycieku: zwrot z takim słowem nie wskazuje sprawy
 PRESS = re.compile(
     r"komunikat|wyda[lnw]|oswiadcz|falszyw|uwag|uwaz|piln|zewnetrzn|dostawc|oszu[sk]|wiadomos|podejrzan|zastrze|inform|poinform|potwierdz"
-    r"|ujawni|ostrze|zagrozon|zadaj|wycie[kc]|wykra|skrad|przej[ae]|atak|cyber|haker|wlam|incydent|powazn|ogromn|wielk|gigant"
+    r"|ujawni|ostrze|zagrozon|zadaj|wycie[kc]|wykra|skrad|przej[ae]|atak|zaatak|cyber|haker|zhak|zhac|wlam|incydent|powazn|ogromn|wielk|gigant"
     r"|dan(e|ych)$|osobow|pesel|numer|klient|system|bezpieczenst|problem|spolk|firm")
 _FILL = frozenset("oraz jest jako przez przed ktory ktora ktore ktorzy tego tych jego jej ich nie byc moze mogly mogl mogla zostal zostaly zostala "
                   "swoich wszystko jakie jaki jaka teraz juz tylko takze dla pod nad bez ale czy gdy aby roku dzis wiadomo doszlo".split())

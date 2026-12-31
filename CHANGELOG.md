@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- „Zhakowano platformę dla dorosłych” (Libertic) to osobna sprawa, a nie dalszy ciąg „Zhakowano platformę dla szkół językowych”. Sam początek tytułu „zhakowano…” albo „zaatakowano…” nie łączy już wpisów o różnych ofiarach.
 - Przegląd wpisów osieroconych i pominiętych z 22–30 grudnia: 13 ręcznych ocen. Wpisy bez nazwy trafiają do swoich spraw (Tauron, Vienna Life, IKEA, Lasy Państwowe) albo dostają nazwę ofiary (Agencia Tributaria, Kutxabank, Forgejo).
 - Stary artykuł, który Google News podało z opóźnieniem, dołącza do sprawy tej samej firmy (Ryanair). „Hakerzy grożą publikacją kolejnych” to dalszy ciąg tej samej sprawy, a nie nowy wyciek (Deloitte).
 - „Łukasz Gibała obwinił państwowe instytucje po cyberataku w Krakowie. NASK i policja reagują” trafia do sprawy krakowskiego urzędu. Nazwisko prezydenta miasta, burmistrza albo wójta znane z artykułów sprawy nie jest już brane za nazwę innej ofiary, a policja, która reaguje albo prowadzi śledztwo, nie jest brana za ofiarę. Nieznane nazwisko, „kolejny atak” i atak na samą policję dalej zostają osobno.

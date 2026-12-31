@@ -34,6 +34,16 @@ def test_rare_phrase_joins_only_its_own_case():
     assert _joined("Wyciek danych: wykradli zapisy rozmów", known=(HOSPITAL, other)) is None
 
 
+def test_hacked_platform_is_not_a_rare_phrase():
+    """„Zhakowano platformę…” mówi tylko, że był atak: szkoły językowe i serwis randkowy to dwie sprawy."""
+    schools = _i("Zhakowano platformę dla szkół językowych. Ryzyko wycieku danych dzieci", 1, typ="wyciek")
+    for title in ("Zhakowano platformę dla dorosłych. Mogły wyciec wrażliwe dane użytkowników", "Zaatakowano platformę dla dorosłych"):
+        assert _joined(title, 1.1, known=(schools,)) is None, title
+    attacked = _i("Zaatakowano platformę dla szkół językowych", 1, typ="atak")
+    assert _joined("Zaatakowano platformę dla dorosłych", 1.1, known=(attacked,)) is None
+    assert _joined("Wyciek danych uczniów szkół językowych", 1.1, known=(schools,)) == schools.id
+
+
 def _early(by="ai", **extra):
     it = _i("Wyciek danych pacjentów: wykradli zapisy rozmów", 2, typ="wyciek")
     it.extra["ai"].update(by=by, **extra)
