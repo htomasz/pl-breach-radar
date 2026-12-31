@@ -1,0 +1,13 @@
+title: "France Titres: wyciek z francuskiego urzędu od dowodów, paszportów i praw jazdy"
+date: 2026-12-31
+source: "francuskie MSW; liczby podaje sprawca"
+url: "https://www.interieur.gouv.fr/actualites/communiques-de-presse/france-titres-suspension-temporaire-du-site-des-services-en-ligne-a-suite-dun-incident-de-securite"
+summary: >-
+  Skąd: system wniosków o prawo jazdy urzędu France Titres (dawniej ANTS). MSW potwierdziło incydent i prawdopodobne
+  naruszenie danych osobowych i wyłączyło serwis. Co: haker 0xRuby twierdzi, że ma dane 4,5 mln osób i 70 tys. skanów dowodów
+  i paszportów; tych liczb nie potwierdzono. W bazie mogą być Polacy, którzy załatwiali tam prawo jazdy. Kto wgrał skan
+  polskiego dokumentu, niech zastrzeże PESEL.
+data_leaked: [skany dowodów osobistych i paszportów, imię i nazwisko, data i miejsce urodzenia, adres, telefon, email, "dane o zdrowiu (wzrok, opinia lekarza)", wnioski o prawo jazdy]
+incident_dates: "wykryto 2026-12-30"
+domain: ""
+severity:
