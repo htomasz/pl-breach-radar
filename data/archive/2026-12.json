@@ -1,1 +1,81 @@
-[]
+[
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Mamy kolejny wyciek danych kart płatniczych w Polsce. Numer, data ważności i kod CVV. Incydent w Smartspot",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOd3lvRFFVdnhRNlhGQXd1TkpOdUl4X0MzZjJkbjVhU0R0cGtnRHVsRVpoNTd2aXJiMWtwVXpZVWJIOFhmdXJpUEpsbU5jMHFCZ1Nub3RuR21JNHBidk51Z2hfM3RLdEN6M2JQYVBPZXhCbzhJTDJXckZIbGFJRzdPQ0dadzZvN09rSlg4aGNSU3hSYWc2NlBsalNXWUNoV28yU2UxTEcxZTZYek1vOW04VEg4dG44N0tXYVZQSHd0TkU?oc=5",
+  "published": "2026-12-01T08:00:00+00:00",
+  "summary": "via Sekurak",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Smartspot",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "d3f59adddb827571"
+    ]
+   }
+  },
+  "id": "d3f59adddb827571",
+  "first_seen": "2026-12-18T20:42:02+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Czy przy zapisie dziecka do szkoły trzeba ujawniać aż tyle danych? UODO chce zmian w przepisach",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNV2g0MzlBZTh5OHA4dGx0aDJTN1JnZDJHN0tkY0JxSTZZTmctMTVKbGc3NDdsN2NFRkd3SmhYZkhCd2xqRGZIMkdfUU12eWNJX0JGU1BINjBUOVBOZ2pEaGFNeG5rbTBxZjdPWlVwMUF0VVVqRWlkaF9RWGFnYklndEo5UlFhbjZjS1V6LXFhdmRPSF9DdkZpWnZuTXVTSWE3OGlMMGsxMGFIVmM?oc=5",
+  "published": "2026-12-01T08:00:00+00:00",
+  "summary": "via Prawo.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "65fceae174305ec3",
+  "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberbezpieczeństwo pod presją. Wyciek pełnych danych kart płatniczych z Smartspot",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPS3VBZ3YyZVpSYUU0aFkyS2ZodW95dWVyNEVnRll6NnktNWNTbnp2NTdyb2ZlZ3F4aFNQNDZpdXFadlJUTkt0Z0ZQb2F4OWIxVjRpMHhOVjVzRUVFd2ZSWjVyelE5bllGNlVhWkNwZnF5X0JybXlwYmJDUEJfVVpGZzl4QXpJMkhGTzZ5M3VhZ1RNZk9XcUpxSWYzMGhvVElVanVBY05sLUhtaVpiOFU5VU8yeTRfTEx0REZBaS12TzlCNFp4MnZKaGJwV3hhd9IBwgFBVV95cUxQa0w4MVdKa0JyWHRPQ1hSVTllalMwa3VUMmR4S0tJa0s5dDBSYUxsNWFoQmJGSlRQMkRMMUh0RE1WbUJ4cFJLT0pQdW50Rnh1cnBEa3J1M3NMLThxT2NHS1VsbkJqblRRODN5UFJHd0F0c3hXcUZxVXNFenRDSm90MEYyNHpqYldWR2NUa29XUmlmZmtqc1JEd2o4NmdYSV9xMFpEUjBMX084R21Hd3c3a0hjTlhPRnF6WWxDakpNanBRQQ?oc=5",
+  "published": "2026-12-01T08:00:00+00:00",
+  "summary": "via Biznes Wprost",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Smartspot",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "reczna",
+    "cases": [
+     "d3f59adddb827571"
+    ]
+   }
+  },
+  "id": "1aaca4e94fa9550d",
+  "first_seen": "2026-12-22T05:00:49+00:00"
+ }
+]
