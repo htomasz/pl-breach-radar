@@ -1,5 +1,56 @@
 [
  {
+  "source": "xyz",
+  "source_name": "XYZ",
+  "title": "Szymon Midera: Bezpieczeństwo pieniędzy i danych klientów to kluczowa sprawa dla całego sektora",
+  "url": "https://xyz.pl/szymon-midera-bezpieczenstwo-pieniedzy-i-danych-klientow-to-kluczowa-sprawa-dla-calego-sektora/",
+  "published": "2026-12-31T21:00:00+00:00",
+  "summary": "Jakie trendy zdominują 2027 r.? Co jest największym źródłem ryzyka, a co daje powody do optymizmu? O czym marzy i jakie cele – zawodowe i osobiste – stawia sobie na nadchodzący rok prezes PKO BP.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "bbc8c1e53e36f091",
+  "first_seen": "2026-12-31T21:12:24+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych we Francji: 4,5 mln osób i 70 tys. skanów dowodów",
+  "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORjhsbmpSZ1ZCdVJSWjJsaHJHd2trbk9lTGxlZG9OX1ViMTh4aXg1VXhVdElLa0s2cDhlT0dNaW41T1B0SUptQUZVMTFjYmRMN1I1bzZfNnVnd3d2TURld2Q2UXBsNzlTWWYzOG5kelJ1RnJJdk5TekUxUkY5eDdYb2gxMTA2am1McGhFYTJlMWNxVlY5QVBJVU0wdTlhWk5rc2ZhSG5oWGlrcmhHbGdDVzJNb01YWjMyX25XVzdwdVlGWG1yZEZ0TFFn?oc=5",
+  "published": "2026-12-31T20:25:39+00:00",
+  "summary": "via BitHub.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "3e79640c0c6b5b87"
+    ],
+    "people": 4500000,
+    "checked": true
+   }
+  },
+  "id": "3e79640c0c6b5b87",
+  "first_seen": "2026-12-31T21:09:58+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "Wyciekła Motorola RAZR 27. Tak wygląda",
