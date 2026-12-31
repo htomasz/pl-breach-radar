@@ -517,6 +517,13 @@
    "v": 3,
    "country": "PL"
   },
+  "france titres": {
+   "name": "France Titres",
+   "sector": "finanse",
+   "region": "swiat",
+   "v": 3,
+   "country": "FR"
+  },
   "google": {
    "name": "Google",
    "sector": "it",

@@ -35,16 +35,15 @@
     "v": 5,
     "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "France Titres",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "ai",
+    "by": "reczna",
     "cases": [
      "3e79640c0c6b5b87"
     ],
-    "people": 4500000,
-    "checked": true
+    "people": 4500000
    }
   },
   "id": "3e79640c0c6b5b87",
@@ -429,6 +428,32 @@
   },
   "id": "14fdd8c65a1b1553",
   "first_seen": "2026-12-31T12:19:55+00:00"
+ },
+ {
+  "source": "reported",
+  "source_name": "Zgłoszone",
+  "title": "France Titres: wyciek z francuskiego urzędu od dowodów, paszportów i praw jazdy",
+  "url": "https://www.interieur.gouv.fr/actualites/communiques-de-presse/france-titres-suspension-temporaire-du-site-des-services-en-ligne-a-suite-dun-incident-de-securite",
+  "published": "2026-12-31T11:00:00+00:00",
+  "summary": "Skąd: system wniosków o prawo jazdy urzędu France Titres (dawniej ANTS). MSW potwierdziło incydent i prawdopodobne naruszenie danych osobowych i wyłączyło serwis. Co: haker 0xRuby twierdzi, że ma dane 4,5 mln osób i 70 tys. skanów dowodów i paszportów; tych liczb nie potwierdzono. W bazie mogą być Polacy, którzy załatwiali tam prawo jazdy. Kto wgrał skan polskiego dokumentu, niech zastrzeże PESEL. Dane: skany dowodów osobistych i paszportów, imię i nazwisko, data i miejsce urodzenia, adres, telefon, email, dane o zdrowiu (wzrok, opinia lekarza), wnioski o prawo jazdy. Incydent: wykryto 2026-12-30. Źródło: francuskie MSW; liczby podaje sprawca.",
+  "kind": "reported",
+  "extra": {
+   "domain": "",
+   "severity_override": null,
+   "file": "2026-12-31-france-titres.yaml",
+   "data_leaked": [
+    "skany dowodów osobistych i paszportów",
+    "imię i nazwisko",
+    "data i miejsce urodzenia",
+    "adres",
+    "telefon",
+    "email",
+    "dane o zdrowiu (wzrok, opinia lekarza)",
+    "wnioski o prawo jazdy"
+   ]
+  },
+  "id": "rep-2026-12-31-france-titres",
+  "first_seen": "2026-12-31T21:24:32+00:00"
  },
  {
   "source": "googlenews",
