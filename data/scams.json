@@ -2,6 +2,53 @@
  {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
+  "title": "Phishing przez Teams: przynęta z Telegrama na Maca",
+  "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdk1xalQ5dlE5Z2czNTVjdjFJRDNHUTJPWkZJZW4zQnNHYVJfU3RjUEdiZVBIR3hETHhIMkZBVmdOTU1TRlJTOE45dkU3N0xQTVdkbDliYTJ1dzRhOU9nOXhyTzJrVWRfV1QwTDFtc015a3FqYWEyUnN6RXpPU2cydkhHMmNLUFAwNUFv?oc=5",
+  "published": "2026-12-31T15:06:23+00:00",
+  "summary": "via NeoTeo",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "a5c02e9821b5b306",
+  "first_seen": "2026-12-31T15:09:20+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Phishing podszywający się pod Erste Bank. CERT Polska ostrzega przed fałszywymi mailami",
+  "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcFFpaTY1N0lOOW5BY3hmekhMOVQwc1kta2dxYldjc3dwaWZTeW0tYzE3M2J1bk4wNjdPZkttQzUtZ1dzMEY4VzF3WWxmRktHSDBNdlhlQXhiWEgzOGlYaTlBQVB3NGxDUnMwcGpOeFYyMWh0ZUVZRFJJU0hwSTd2eUFEOEJnX1Nnc3o2cWd4WVFUV1Q0eHN4U3g3V0k0Y0x6TlRXYnotTVlzVEtjY1YwTWFFZ1h1NVhhdjVRSE10ZUxFbXZtSEE?oc=5",
+  "published": "2026-12-31T14:29:44+00:00",
+  "summary": "via Kobieceinspiracje.pl",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Erste Bank"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Fałszywe maile",
+    "page": false,
+    "ref": "99e5c81b03a6f1ba"
+   }
+  },
+  "id": "99e5c81b03a6f1ba",
+  "first_seen": "2026-12-31T15:09:20+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
   "title": "Przestępcy nadal podszywają się pod znajomych i proszą o pomoc w płatności za pomocą kodu BLIK",
   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNN0V5ZHdaRmNfRmQ3RGdLTEJzLW90alFRcEIyUGVGb2FNT0ExdGd3VnpfNmJPVXRLU1ItMlpDZkRXT3JvMmFiSlh2QnZWY1pUMWpWdnVKQUFIWE55ZW1CZUxBX01OTU9FcmdMbWw1N0xDWkIxRjdLNGRDakVjYTZoaVd6c1ZkZDBpSzE5aVlCR2o0bDJvNDdWN29RUGRQMm1MV1lwblpFQkpnSW0zRUg3Y3ZxNU5rY19IVkQ2YzcyYV9Oek9QLUo0d1F6WUVsU1h0ajliMHBWUGRwbE96UVYta2J3QjMyWm8wXzJTTjhwbFFiUQ?oc=5",
   "published": "2026-12-31T12:29:01+00:00",

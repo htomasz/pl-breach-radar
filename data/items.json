@@ -1,5 +1,28 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Fala cyberataków. Banki na świecie wzmacniają systemy bezpieczeństwa",
+  "url": "https://www.rp.pl/banki/art45704841-fala-cyberatakow-banki-na-swiecie-wzmacniaja-systemy-bezpieczenstwa",
+  "published": "2026-12-31T14:29:00+00:00",
+  "summary": "Po ostatniej „bezprecedensowej” fali ataków, która zakłóciła świadczenie usług finansowych, na całym świecie banki wzmacniają swoje systemy cyberobrony – pisze brytyjski portal Independent.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "be9d24073a4a1d7e",
+  "first_seen": "2026-12-31T15:09:34+00:00"
+ },
+ {
   "source": "rmf24",
   "source_name": "RMF24",
   "title": "Czas na trzymanie gotówki w domu? Cyberataki paraliżują banki na świecie",
