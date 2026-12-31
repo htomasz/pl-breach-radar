@@ -1,5 +1,23 @@
 [
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Oszustwa „na wnuczka” i „na policjanta” coraz częstsze. Straty sięgają już 194 mln zł",
+  "url": "https://managerplus.pl/oszustwa-wnuczka-policjanta-coraz-czestsze-straty-40999",
+  "published": "2026-12-31T11:58:18+00:00",
+  "summary": "Od stycznia do września 2026 roku oszuści podszywający się m.in. pod policjantów, prokuratorów, urzędników i członków rodziny wyłudzili 194,3 mln zł. To o 16,7 proc. więcej niż rok wcześniej. Jak wynika z danych Komendy Głównej Policji, liczba takich przestępstw wzrosła o 15,8 proc., a średnia strata na jedno zdarzenie przekroczyła 24 tys. zł. Przestępcy fałszują numery telefonów i wykorzystują s…",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "b19a9065be7cb13d",
+  "first_seen": "2026-12-31T12:09:12+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Udawali, że dzwonią z banku. Mieszkaniec Otwocka stracił 440 tysięcy",
