@@ -123,6 +123,39 @@
   "first_seen": "2026-12-31T14:09:10+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane polskiego operatora płatności. Firma ostrzega",
+  "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1kNlRseWllZWp2dlp4cWpOU0RCTzluc01zS2dzYW1pTGoyNmJnSWlsV0FYOV9iZ29JeXFBSkxfTXplaGhIaGZzRl9FTGx4U2ZSc0tnUVdLWlVnOFVLaVlZcUxTeUZNbmE3VVo4Ym1xa0Z5SmdDLXVR?oc=5",
+  "published": "2026-12-31T13:17:55+00:00",
+  "summary": "via Telepolis.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ed39710e21ccfc29"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email"
+    ]
+   }
+  },
+  "id": "bb86bac733210257",
+  "first_seen": "2026-12-31T17:09:29+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "Wyciekły dane polskiego operatora płatności. Firma ostrzega",

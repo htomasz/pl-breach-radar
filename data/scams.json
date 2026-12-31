@@ -1,5 +1,23 @@
 [
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Tysiące karty SIM na fikcyjne dane i zarzut oszustwa",
+  "url": "https://tvn24.pl/tvnwarszawa/okolice/garwolin-oszustwo-z-rejestracja-kart-sim-na-fikcyjne-dane-st9412733",
+  "published": "2026-12-31T16:59:52+00:00",
+  "summary": "Wykorzystywał nieistniejące numery PESEL.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "965ef967f5c0658c",
+  "first_seen": "2026-12-31T17:09:42+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Phishing przez Teams: przynęta z Telegrama na Maca",
