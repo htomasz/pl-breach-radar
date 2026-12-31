@@ -788,6 +788,13 @@
    "v": 3,
    "country": "MY"
   },
+  "mazd": {
+   "name": "Mazda",
+   "sector": "produkcja",
+   "region": "pl",
+   "v": 3,
+   "country": "JP"
+  },
   "mazowiecki szpital wojewodzki": {
    "name": "Mazowiecki Szpital Wojewódzki",
    "sector": "zdrowie",

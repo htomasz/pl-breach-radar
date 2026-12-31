@@ -1,5 +1,23 @@
 [
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Udawali, że dzwonią z banku. Mieszkaniec Otwocka stracił 440 tysięcy",
+  "url": "https://tvn24.pl/tvnwarszawa/okolice/warszawa-udawali-ze-dzwonia-z-banku-mieszkaniec-otwocka-stracil-440-tysiecy-st9411838",
+  "published": "2026-12-31T10:30:23+00:00",
+  "summary": "Para z Warszawy miała podszywać się pod pracowników banku, by wyłudzać pieniądze. Śledczy trafili na jej trop poprzez sprawę mieszkańca Otwocka, który stracił 440 tysięcy złotych. Ich zdaniem, ofiarami oszustwa padło co najmniej osiem osób, a szkody mogą sięgać łącznie dwóch milionów złotych.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "8e6ff55cf689d37a",
+  "first_seen": "2026-12-31T11:09:09+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Policjanci z Oświęcimia szkolili kadrę banków z rozpoznawania oszustw „na legendę”",
