@@ -66,6 +66,13 @@
    "v": 3,
    "country": "US"
   },
+  "anthropic": {
+   "name": "Anthropic",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": "US"
+  },
   "arimr": {
    "name": "ARiMR",
    "sector": "administracja",

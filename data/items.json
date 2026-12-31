@@ -1,5 +1,81 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Anthropic ochronił się przed cyberatakiem. Wcześniej ofiarą hakerów padł Google",
+  "url": "https://cyfrowa.rp.pl/ai/art45703021-anthropic-ochronil-sie-przed-cyberatakiem-wczesniej-ofiara-hakerow-padl-google",
+  "published": "2026-12-31T06:30:00+00:00",
+  "summary": "Kilka dni temu cyberprzestępcy zaatakowali Google i jego modele AI, kradnąc kody. Podobnego ataku, jak przekazał Dario Amodei, udało się uniknąć firmie Anthropic.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "Google, Anthropic",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "6957eeec39ff78c5"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "6957eeec39ff78c5",
+  "first_seen": "2026-12-31T07:09:44+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciekły dane milionów Polaków w 2026 r. Prezes UODO ostrzega: może braknąć nam pieniędzy",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciekly-dane-milionow-polakow-w-2026-r-prezes-uodo-ostrzega-moze-braknac-nam-pieniedzy",
+  "published": "2026-12-31T06:10:02+00:00",
+  "summary": "2026 rok był historyczny pod względem wycieków danych Polek i Polaków. Dotknęły one milionów osób a najgłośniejszym przypadkiem był incydent w MyDr. „Na początku grudnia mieliśmy już ponad 51 tys. zarejestrowanych zgłoszeń” – zdradza w rozmowie z CyberDefence24 Mirosław Wróblewski. Prezes Urzędu Ochrony Danych Osobowych wskazuje na konieczność zwiększenia zasobów organu, w związku z coraz większą…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "426df28a41aaf897",
+  "first_seen": "2026-12-31T07:09:18+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciekły dane milionów Polaków w 2026 r. Prezes UODO ostrzega: może braknąć nam pieniędzy",
+  "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNQzBMQmpIbTFYMV9OdEoxTXViajBQMWZqeFotcFhNcVNkNEdmLUljcjctOC1iWnZuUVRBTE9hUkZQMjVIQ3g5Qktfb0dOZjVjZEhEV2VKcVJ6SHV4N2xjd29IUVdWMnZScnJ4dTJETXZicGVjcTVwWTRhY2lUd2xEVl9janktb1BweTFfc2ZnOEJ0SE43dlcyTmRQbHYxQzJheGhuX1RJeVJFZlNRUml0MVJXRnJFQV9qSTJsTVdMeDJYajRpR2VDa1NlU0VYaWhZUV9wZDRJQ25YNlJVRzJwaFln?oc=5",
+  "published": "2026-12-31T06:10:02+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "74f9a7cd726d1a08",
+  "first_seen": "2026-12-31T07:09:30+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Zhakowano platformę dla szkół językowych. Ryzyko wycieku danych dzieci",
