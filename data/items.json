@@ -23975,6 +23975,33 @@
   "first_seen": "2026-12-21T19:30:27+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Nestlé bada wyciek danych po żądaniu okupu 80 mln dol. w kryptowalutach",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNnFRYUtyUEtWa3REQXNnbmtWNGt4MllJX3ZFSkh6aS02VjZQazhtOVVZODZ2UHRMRlRzV3U4d01JeDF5V19wQzViYTV2T1NiSWN2MlppdkJxR0gyWExXbldXUGw1TzkyeGFXV1VIbHJESTlFdlJWdjc3alY0MG93QU5ma2h2VWtrV3VYak02OE4xRE5YV0IxRUVBYmxfT2dHTm0waDh6aVc?oc=5",
+  "published": "2026-12-10T08:00:00+00:00",
+  "summary": "via Euronews.com",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "ransomware",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "ea9ab89bf4cd026f"
+    ],
+    "prob": true
+   }
+  },
+  "id": "bab5f27f3e7cdc29",
+  "first_seen": "2026-12-31T03:10:06+00:00"
+ },
+ {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
   "title": "Niemal 30 mln zł kary od UODO dla Alabu za wyciek danych polskich pacjentów",
