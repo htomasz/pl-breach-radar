@@ -31,6 +31,8 @@ time: "22:09"                       # opcjonalnie, czas polski
 source: "mail do użytkowników Pepper.pl"
 summary: "Atakujący dostał się przez narzędzie zewnętrznego dostawcy…"
 data_leaked: [nazwa użytkownika, email, hash hasła]
+links:                              # opcjonalnie: więcej linków, najwyżej 12, tylko https://
+  - {name: "Komunikat firmy", url: "https://…"}
 domain: pepper.pl                   # → nagłówek sprawy na stronie i :check pepper.pl
 severity:                           # 1–5, puste = automatycznie
 ```

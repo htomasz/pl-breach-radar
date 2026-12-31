@@ -19,7 +19,7 @@ from urllib.parse import urljoin, urlsplit
 import feedparser
 import requests
 
-from .models import Item, clean_chars, is_onion, parse_iso, sane_date
+from .models import Item, clean_chars, is_onion, parse_iso, sane_date, safe_url
 from .scam_rules import candidate
 
 log = logging.getLogger(__name__)
@@ -376,7 +376,22 @@ _PII = [
     ("nagłówek maila", re.compile(r"^(?:From|To|Od|Do|Message-ID|Received):", re.I | re.M)),
     ("powitanie z imieniem", re.compile(r"\b(?:cześć|witaj|dzień dobry|drogi|droga|szanown\w+)\s+[A-ZŁŚŻŹĆŃÓĘĄ][a-ząćęłńóśźż]+", re.I)),
 ]
+MAX_LINKS = 12
 _PII_FIELDS = ("title", "summary", "source", "url", "incident_dates")
+
+
+def report_links(d: dict) -> list[dict[str, str]]:
+    """Dodatkowe linki zgłoszenia: links: [{name: opis, url: https://…}]. Zły link to błąd pliku, a nie cichy brak."""
+    out = []
+    raw = d.get("links") or []
+    if not isinstance(raw, list) or len(raw) > MAX_LINKS or not all(isinstance(x, dict) for x in raw):
+        raise ValueError(f"links musi być listą do {MAX_LINKS} pozycji {{name, url}}")
+    for x in raw:
+        name, url = clean_text(str(x.get("name") or ""), 100), safe_url(str(x.get("url") or ""))
+        if not name or not url.startswith("https://"):
+            raise ValueError("każdy link w links musi mieć name i url zaczynający się od https://")
+        out.append({"name": name, "url": url})
+    return out
 
 
 def pii_findings(d: dict) -> list[str]:
@@ -387,6 +402,10 @@ def pii_findings(d: dict) -> list[str]:
         for name, rx in _PII:
             if rx.search(text):
                 found.append(f"{field}: wygląda na {name}")
+    for x in d.get("links") or []:
+        for name, rx in _PII:
+            if rx.search(str(x.get("name") or "")) or rx.search(str(x.get("url") or "")):
+                found.append(f"links: wygląda na {name}")
     for x in d.get("data_leaked") or []:
         for name, rx in _PII[:5]:
             if rx.search(str(x)):
@@ -410,6 +429,7 @@ def load_reported(src: dict, cfg: dict, root: Path) -> tuple[list[Item], list[st
             d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
             if not isinstance(d, dict):
                 raise ValueError("plik musi być mapą pól (title:, date: …)")
+            links = report_links(d)
             if pii := pii_findings(d):
                 raise ValueError("możliwe dane osobowe — " + "; ".join(pii))
             title = clean_text(str(d.get("title") or ""), 200)
@@ -449,7 +469,7 @@ def load_reported(src: dict, cfg: dict, root: Path) -> tuple[list[Item], list[st
                 summary=" ".join(p for p in parts if p), kind="reported",
                 extra={"domain": clean_text(str(d.get("domain") or ""), 80).lower(),
                        "severity_override": sev, "file": f.name,
-                       "data_leaked": leaked},
+                       "data_leaked": leaked, **({"links": links} if links else {})},
             ))
         except Exception as e:  # jeden zły plik nie blokuje reszty — błąd widać w panelu sources
             errors.append(f"{f.name}: {e}")

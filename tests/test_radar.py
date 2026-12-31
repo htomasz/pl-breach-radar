@@ -484,6 +484,25 @@ def test_reported_example_files_valid():
     assert errs == [] and any("Pepper" in i.title for i in items)
 
 
+def test_reported_links(tmp_path):
+    from radar.render import _article
+    from radar.sources import load_reported
+    d = tmp_path / "reported"; d.mkdir()
+    today = datetime.now(timezone.utc).date().isoformat()
+    head, src = f"title: Stan\ndate: {today}\nlinks:\n", {"id": "reported", "name": "Zgłoszone"}
+    (d / "ok.yaml").write_text(head + "  - {name: 'A <b>x</b> & B', url: 'https://a.example/x?a=1&b=2'}\n")
+    for n, link in enumerate(("{name: X, url: 'javascript:alert(1)'}", "{name: X, url: 'http://a.example/'}", "{url: 'https://a.example/'}",
+                              "{name: X, url: 'https://abc.onion/'}", "{name: X, url: 'https://a.example/?token=1'}", "tekst")):
+        (d / f"zly{n}.yaml").write_text(head + f"  - {link}\n")
+    items, errs = load_reported(src, {}, tmp_path)
+    assert len(items) == 1 and len(errs) == 6
+    page = _article(items[0], 1)
+    assert '<ul class="links"><li><a href="https://a.example/x?a=1&amp;b=2" target="_blank" rel="noopener noreferrer nofollow">' in page
+    assert "<b>x" not in page
+    items[0].extra["links"] = [{"name": "X", "url": "javascript:alert(1)"}]        # zmieniony zapis też nie przejdzie
+    assert "javascript" not in _article(items[0], 1) and 'class="links"' not in _article(items[0], 1)
+
+
 def test_pii_lint():
     from radar.sources import pii_findings
     bad = {

@@ -1,0 +1,23 @@
+title: "Stan wyjątkowy z powodu cyberataków (w wybranych stanach w USA)"
+date: 2026-12-31
+time: "22:30"
+source: "media w USA, linki poniżej"
+url: "https://justthenews.com/nation/states/virginia-becomes-fifth-state-declare-state-emergency-over-cyber-threats"
+summary: >-
+  W grudniu ogłosiło go pięć stanów: Maryland (11.12), Missouri (15.12), Kansas (21.12), Wyoming (28.12) i Wirginia (31.12).
+  To decyzje gubernatorów, a nie stan wyjątkowy w całych USA. Ułatwia szybkie zakupy i ściąganie pomocy, a w Wyoming i Wirginii
+  także użycie Gwardii Narodowej. W Kansas napastnicy mogli zobaczyć dane osób, które od lipca 2018 r. składały wnioski
+  o zasiłek dla bezrobotnych.
+links:
+  - {name: "Wirginia, 31 grudnia: Gwardia Narodowa do pomocy", url: "https://www.insurancejournal.com/news/east/2026/12/31/897669.htm"}
+  - {name: "Wyoming, 28 grudnia: Gwardia Narodowa w gotowości", url: "https://www.thedailystar.net/news/technology/news/us-declares-state-emergency-after-series-cyberattacks-4373731"}
+  - {name: "Kansas, 21 grudnia: atak na system zasiłków", url: "https://www.kcur.org/2026-12-21/gov-kelly-declares-state-of-emergency-in-response-to-kansas-unemployment-system-cyberattack"}
+  - {name: "Missouri, 15 grudnia: próba włamania do systemu zasiłków", url: "https://www.kctv5.com/2026/12/15/kehoe-declares-state-emergency-defend-missouri-systems-cyberattacks/"}
+  - {name: "Maryland, 11 grudnia: pierwszy stan (przegląd czterech stanów)", url: "https://www.livenowfox.com/news/4-states-have-now-declared-public-emergencies-over-cybersecurity-attacks"}
+  - {name: "Francja: wyłączone serwisy państwowe, bez stanu wyjątkowego", url: "https://therecord.media/france-cyberattacks-website-offline"}
+  - {name: "Wcześniej: Kostaryka, maj 2022, atak grupy Conti", url: "https://www.nbcnews.com/tech/tech-news/costa-rica-declares-state-emergency-ransomware-attack-rcna28415"}
+  - {name: "Wcześniej: Luizjana, lipiec 2019, ataki na szkoły", url: "https://statescoop.com/louisiana-declares-emergency-over-cyberattacks-targeting-schools/"}
+data_leaked: []
+incident_dates: ""
+domain: ""
+severity:

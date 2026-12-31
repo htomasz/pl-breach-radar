@@ -19,7 +19,7 @@ from .dedup import unique
 from .group import headline, members_of, threads_of
 from .leak import leaked
 from .meta import quiet
-from .models import Item, parse_iso
+from .models import Item, parse_iso, safe_url
 from .page import CSP, ROBOTS, STATIC, TITLE, base_url, breadcrumbs, icons, json_ld, publisher, social, subpage, ver
 from .pages import day as day_name
 from .pages import group_line, item_line, start_section, unnamed, write_pages
@@ -274,6 +274,9 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     summary = f'<div class="sum">{escape(text)}</div>' if text else ""
     if orig := i.extra.get("orig_title"):
         summary += f'<div class="orig">{escape(orig)}</div>'
+    if links := "".join(f'<li><a href="{escape(u)}" target="_blank" rel="noopener noreferrer nofollow">{escape(str(x.get("name") or u))}</a></li>'
+                        for x in i.extra.get("links") or [] if (u := safe_url(str(x.get("url") or "")))):
+        summary += f'<ul class="links">{links}</ul>'
     domain = i.extra.get("domain") or ""
     tag = "span" if inner else "h3"
     return (

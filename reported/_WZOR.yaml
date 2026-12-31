@@ -17,6 +17,7 @@ date: 2026-12-18                               # kiedy się dowiedziałeś (albo
 time: "22:09"                                  # godzina (czas polski); bez niej 12:00
 source: "mail do użytkowników"                 # skąd wiesz: mail, SMS, komunikat na stronie, znajomy…
 url: ""                                        # link do komunikatu, jeśli jest (tylko https://)
+links: []                                      # więcej linków: [{name: "opis", url: "https://…"}], najwyżej 12
 summary: ""                                    # 1–3 zdania, co się stało
 data_leaked: []                                # np. [email, hash hasła, PESEL, adres, telefon]
 incident_dates: ""                             # np. "2026-12-03 – 2026-12-16"

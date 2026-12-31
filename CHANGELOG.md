@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- Zgłoszenie z `reported/` może mieć kilka linków (`links`), widocznych jako lista pod opisem. Pierwszy taki wpis: stan wyjątkowy z powodu cyberataków w pięciu stanach USA.
 - „Zhakowano platformę dla dorosłych” (Libertic) to osobna sprawa, a nie dalszy ciąg „Zhakowano platformę dla szkół językowych”. Sam początek tytułu „zhakowano…” albo „zaatakowano…” nie łączy już wpisów o różnych ofiarach.
 - Przegląd wpisów osieroconych i pominiętych z 22–30 grudnia: 13 ręcznych ocen. Wpisy bez nazwy trafiają do swoich spraw (Tauron, Vienna Life, IKEA, Lasy Państwowe) albo dostają nazwę ofiary (Agencia Tributaria, Kutxabank, Forgejo).
 - Stary artykuł, który Google News podało z opóźnieniem, dołącza do sprawy tej samej firmy (Ryanair). „Hakerzy grożą publikacją kolejnych” to dalszy ciąg tej samej sprawy, a nie nowy wyciek (Deloitte).
