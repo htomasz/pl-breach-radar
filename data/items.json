@@ -2,6 +2,33 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych z Basecamp i HEY objął 76 000 kont",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcnNuQ01TNEJybjJSSG5fejBBbzhDYXVpLXdYZXBtVG43OEs5eV9US1owN0M2TldjbHRpVTNnUnZ1bVp4RjBNY2N0TmZIQUx2T2dhcDdTaHE1a0ZvNnpmOXN5YjhyN01HTnpFMlNSUERmczBtNFZLeXFteE5pNDYxUkdrZlFsVk80?oc=5",
+  "published": "2026-12-31T09:05:51+00:00",
+  "summary": "via Pasquale Pillitteri",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Basecamp, HEY",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1d10db76085ffdaa"
+    ],
+    "people": 76000
+   }
+  },
+  "id": "1d10db76085ffdaa",
+  "first_seen": "2026-12-31T09:10:04+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek w Profimo: zastrzeż PESEL nawet po samym wniosku",
   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1kc1hXOXo2VmlaVnJ3UEFEZFQ3NlQzbTI1OUxEbW5BZ0RDNUFmM0tibjNnaWJmYU04d25KbHM3SEx6bnFDYUhTX25lTTBtUEhvODRpSkRaUml1MGlwS0NjSFB0VEdqeXAwU3NDVU44akdDMGNxT0JYMXJn?oc=5",
   "published": "2026-12-31T08:06:19+00:00",

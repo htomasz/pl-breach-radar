@@ -146,6 +146,13 @@
    "v": 3,
    "country": "US"
   },
+  "basecamp": {
+   "name": "Basecamp",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": "US"
+  },
   "big cheese studio": {
    "name": "Big Cheese Studio",
    "sector": "media",
@@ -558,6 +565,13 @@
    "region": "pl",
    "v": 3,
    "country": "DE"
+  },
+  "hey": {
+   "name": "HEY",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": "US"
   },
   "hotel convictus cracovi": {
    "name": "Hotel Convictus Cracovia",
