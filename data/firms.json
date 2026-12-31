@@ -855,6 +855,13 @@
    "v": 3,
    "country": "SK"
   },
+  "mydat": {
+   "name": "MyData",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": "TW"
+  },
   "mydr": {
    "name": "MyDr",
    "sector": "it",

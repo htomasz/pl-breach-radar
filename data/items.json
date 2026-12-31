@@ -2,6 +2,67 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek danych z MyData na Tajwanie ujawnił ograniczenia skanowania przez AI",
+  "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQcWlNc3lORWZ6amx3bTJzZnBpXzU3YlZJQjAyZ1pOUkVVUHQ3enJLUXM2cmpuS1BSYWJFRnR1YXd2OGxlSU9ZSjFiS1plY2ZIOE1mNng5MEhsRHlCRkFqX29icVc3TUNfeVFPZTBmbHcyS2dVdVEzWEs0dnBhbWVqOXBB?oc=5",
+  "published": "2026-12-31T09:26:07+00:00",
+  "summary": "via remio",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "MyData",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "a30085c0082385b1"
+    ]
+   }
+  },
+  "id": "a30085c0082385b1",
+  "first_seen": "2026-12-31T10:09:19+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Zhakowano platformę dla dorosłych. Mogły wyciec wrażliwe dane użytkowników",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/zhakowano-platforme-dla-doroslych-mogly-wyciec-wrazliwe-dane-uzytkownikow",
+  "published": "2026-12-31T09:20:02+00:00",
+  "summary": "W wyniku cyberataku na platformę randkową dla dorosłych mogło dojść do wycieku wrażliwych danych na temat użytkowników. Mowa o np. orientacji seksualnej oraz hasłach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "666b239f5ccb02e9"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "haslo",
+     "email",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "71b6e2e2b8d07c06",
+  "first_seen": "2026-12-31T10:09:13+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wyciek danych z Basecamp i HEY objął 76 000 kont",
   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcnNuQ01TNEJybjJSSG5fejBBbzhDYXVpLXdYZXBtVG43OEs5eV9US1owN0M2TldjbHRpVTNnUnZ1bVp4RjBNY2N0TmZIQUx2T2dhcDdTaHE1a0ZvNnpmOXN5YjhyN01HTnpFMlNSUERmczBtNFZLeXFteE5pNDYxUkdrZlFsVk80?oc=5",
   "published": "2026-12-31T09:05:51+00:00",
@@ -51,6 +112,29 @@
   },
   "id": "a7bf5ecbf566ecf9",
   "first_seen": "2026-12-31T08:09:36+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Eksperci UODO: Trzeba przyspieszyć przejście na kryptografię postkwantową",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5zSUxHSHcwTFhuY1B0V3R4Zkw1aWJJQmFkUDR6QjVuTUdwSHdKU0w4WmlXdzRPUUV3UENXYVNNcjIxME53MlE?oc=5",
+  "published": "2026-12-31T08:03:58+00:00",
+  "summary": "via UODO",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "28383d85b532dbe2",
+  "first_seen": "2026-12-31T10:09:20+00:00"
  },
  {
   "source": "next-gazeta",
