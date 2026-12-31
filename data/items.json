@@ -1,5 +1,28 @@
 [
  {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Wyciekła Motorola RAZR 27. Tak wygląda",
+  "url": "https://www.telepolis.pl/tech/sprzet/motorola-razr-27-wyglad-specyfikacja-ces-2027",
+  "published": "2026-12-31T18:15:00+00:00",
+  "summary": "Motorola przygotowuje kolejną generację składanego smartfonu z klapką. Do sieci trafiły oficjalne grafiki promocyjne modelu RAZR 27, dzięki którym można już zobaczyć, jak będzie wyglądać nowe urządzenie. Motorola stawia na sprawdzony wygląd Pod względem konstrukcji nie należy spodziewać się rewolucji. Motorola RAZR 27 zachowa charakterystyczną, składaną obudowę z dużym ekranem wewnętrznym o wydłu…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "f3a0fa3a0d89d937",
+  "first_seen": "2026-12-31T19:09:16+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Służby zwlekały z pomocą po cyberataku w Krakowie? NASK i CBZC zaprzeczają",
@@ -776,6 +799,80 @@
   },
   "id": "d9405603c0f13ca7",
   "first_seen": "2026-12-31T06:08:40+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Exim Tours (dostawca Why Not Travel): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#exim-tours-dostawca-why-not-travel-2026-12-31",
+  "published": "2026-12-30T23:00:00+00:00",
+  "summary": "Wyciekło: data urodzenia, imię i nazwisko, telefon, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Exim Tours (dostawca Why Not Travel)"
+    ],
+    "attack": "wyciek",
+    "article": "4e417b1e566d563a"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Exim Tours",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "telefon",
+     "nazwisko",
+     "urodzenie",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "ea6a7add87f000cd"
+    ]
+   }
+  },
+  "id": "ea6a7add87f000cd",
+  "first_seen": "2026-12-31T19:09:15+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Nowa Itaka (dostawca Why Not Travel): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#nowa-itaka-dostawca-why-not-travel-2026-12-31",
+  "published": "2026-12-30T23:00:00+00:00",
+  "summary": "Wyciekło: imię i nazwisko, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Nowa Itaka (dostawca Why Not Travel)"
+    ],
+    "attack": "wyciek",
+    "article": "17327892e8190bba"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Nowa Itaka",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "003e14fb3e57df94"
+    ]
+   }
+  },
+  "id": "003e14fb3e57df94",
+  "first_seen": "2026-12-31T19:09:15+00:00"
  },
  {
   "source": "onet",

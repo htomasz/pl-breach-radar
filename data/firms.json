@@ -426,6 +426,13 @@
    "v": 3,
    "country": "IS"
   },
+  "exim tours": {
+   "name": "Exim Tours",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3,
+   "country": "PL"
+  },
   "eztv": {
    "name": "EZTV",
    "sector": "media",
@@ -917,6 +924,13 @@
    "region": "swiat",
    "v": 3,
    "country": "SG"
+  },
+  "nowa itak": {
+   "name": "Nowa Itaka",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3,
+   "country": "PL"
   },
   "olx": {
    "name": "OLX",
