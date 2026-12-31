@@ -1,0 +1,13 @@
+title: "Zoho: wyciek danych klientów po przejęciu kont dwóch pracowników"
+date: 2026-12-30
+source: "komunikat Zoho"
+url: "https://www.zoho.com/blog/general/security-notice.html"
+summary: >-
+  Napastnicy oszukali dwóch pracowników Zoho i z konta jednego z nich skopiowali dane części klientów: kontakty, faktury,
+  płatności, umowy, subskrypcje i historię rozmów ze sprzedażą i pomocą. Według firmy dane logowania, dane kart i rachunków
+  i treści trzymane w aplikacjach są bezpieczne. Liczby klientów nie podano. Uwaga na oszustów podających się za Zoho:
+  mogą znać prawdziwe szczegóły faktur.
+data_leaked: [imię i nazwisko, stanowisko, email, telefon, nazwa firmy, adres firmy, "historia zakupów (faktury, subskrypcje)", umowy, historia kontaktów z firmą]
+incident_dates: ""
+domain: zoho.com
+severity:
