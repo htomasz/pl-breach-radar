@@ -1,5 +1,130 @@
 [
  {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Czas na trzymanie gotówki w domu? Cyberataki paraliżują banki na świecie",
+  "url": "https://www.rmf24.pl/fakty/ekonomia/news-czas-na-trzymanie-gotowki-w-domu-cyberataki-paralizuja-banki,nIdn,1032376",
+  "published": "2026-12-31T13:47:00+00:00",
+  "summary": "Czas na trzymanie gotówki w domu? Cyberataki paraliżują banki na świecie",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "f41364d2119249e9",
+  "first_seen": "2026-12-31T14:08:59+00:00"
+ },
+ {
+  "source": "businessinsider-pl",
+  "source_name": "Business Insider Polska",
+  "title": "Bezprecedensowa fala cyberataków. Klienci powinni przypomnieć sobie o gotówce",
+  "url": "https://businessinsider.com.pl/finanse/banki-pod-ostrzalem-hakerow-ai-knf-uspokaja-ale-zaleca-zapas-pieniedzy/2zmp91w",
+  "published": "2026-12-31T13:32:38+00:00",
+  "summary": "Świąteczno-noworoczny spokój w sektorze finansowym na świecie okazał się tylko pozorny — za kulisami trwa walka z \"bezprecedensową\" falą ataków napędzanych przez AI. W Polsce KNF dostrzega problem i uspokaja, że oszczędności na kontach są bezpieczne, ale zwraca uwagę, że zamiast wygody i ciągłości usług bankowych priorytetem staje się bezpieczeństwo. Dlatego warto odłożyć co najmniej niewielką su…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "41ef507eaa483810",
+  "first_seen": "2026-12-31T14:08:57+00:00"
+ },
+ {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Bezprecedensowa fala cyberataków. Banki na całym świecie wzmacniają zabezpieczenia",
+  "url": "https://zero.pl/news/fala-cyberatakow-na-banki-utrudnienia-w-platnosciach-i-bankowosci-internetowej?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-31T13:20:04+00:00",
+  "summary": "Banki na całym świecie wzmacniają systemy bezpieczeństwa po fali cyberataków, która w okresie świąteczno-noworocznym zakłóciła świadczenie usług finansowych – informuje brytyjski „Independent”. Rosną obawy, że cyberprzestępcy wykorzystują sztuczną inteligencję do wyszukiwania i wykorzystywania luk w oprogramowaniu.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "67446e462cbe8f02",
+  "first_seen": "2026-12-31T14:09:10+00:00"
+ },
+ {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Wyciekły dane polskiego operatora płatności. Firma ostrzega",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/wyciek-danych-z-paymove",
+  "published": "2026-12-31T13:16:00+00:00",
+  "summary": "Paymove padło ofiarą cyberataku. W związku z nim firma odnotowała wyciek danych klientów, szczególnie niebezpieczny dla osób, które płaciły za parking. Jest to operator płatności, który działa zarówno jako bramka płatnicza dla części sklepów, udostępniając płatności kartą, Blikiem, Apple Pay, czy Google Pay, chociaż głównie spotyka się go na płatnych parkingach. Do wycieku doszło 11 grudnia. Możn…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Paymove",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "ed39710e21ccfc29"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "email"
+    ]
+   }
+  },
+  "id": "cdf989758302c99d",
+  "first_seen": "2026-12-31T14:08:41+00:00"
+ },
+ {
+  "source": "interia-biznes",
+  "source_name": "Interia Biznes",
+  "title": "Bezprecedensowa fala cyberataków. \"Banki gorączkowo wzmacniają systemy\"",
+  "url": "https://biznes.interia.pl/gospodarka/news-bezprecedensowa-fala-cyberatakow-banki-goraczkowo-wzmacniaja,nId,23594831",
+  "published": "2026-12-31T13:11:02+00:00",
+  "summary": "Banki w ostatnim czasie zalała wyjątkowa fala cyberataków. Hakerzy wykorzystują narzędzia sztucznej inteligencji (AI), a atakowane instytucje finansowe starają się w popłochu uszczelniać systemy zabezpieczeń - podkreśla brytyjski Independent.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "e08d0538f73235ac",
+  "first_seen": "2026-12-31T14:09:07+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Rekordowe wycieki danych medycznych i ataki z udziałem AI. Cyberbezpieczeństwo Polski w 2026 roku",
@@ -913,6 +1038,34 @@
   },
   "id": "692e7f4ea282f05d",
   "first_seen": "2026-12-30T15:09:06+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na firmę pożyczkową. Wyciekły dane klientów",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMnpNR0tXV3U2X050LWdZeXRENjR6X2R3QmVNRmVxa3VNaUJKUDFDQnhkcGxXc0VGaVRORGZOYURUM0FRNEhHbzNJNlN3dk9mYmtBbExXRV8zYVVXRmhDSnRINE1UX1dnQktSbm9BRE9KV0ljR3JSSWFONy1GWlFucmJJOXkySVZiRDcwSjY5aWFWMmZxSGJoZlVFRGRuUzJ6RXNXRElBQ3dkTWs?oc=5",
+  "published": "2026-12-30T14:52:54+00:00",
+  "summary": "via Interia Biznes",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Prometeusz Finanse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel"
+    ],
+    "by": "ai",
+    "cases": [
+     "30d1a371a0c16a3d"
+    ]
+   }
+  },
+  "id": "0e8026510e929838",
+  "first_seen": "2026-12-31T14:08:48+00:00"
  },
  {
   "source": "hibp",

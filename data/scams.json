@@ -1,5 +1,31 @@
 [
  {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Przestępcy nadal podszywają się pod znajomych i proszą o pomoc w płatności za pomocą kodu BLIK",
+  "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNN0V5ZHdaRmNfRmQ3RGdLTEJzLW90alFRcEIyUGVGb2FNT0ExdGd3VnpfNmJPVXRLU1ItMlpDZkRXT3JvMmFiSlh2QnZWY1pUMWpWdnVKQUFIWE55ZW1CZUxBX01OTU9FcmdMbWw1N0xDWkIxRjdLNGRDakVjYTZoaVd6c1ZkZDBpSzE5aVlCR2o0bDJvNDdWN29RUGRQMm1MV1lwblpFQkpnSW0zRUg3Y3ZxNU5rY19IVkQ2YzcyYV9Oek9QLUo0d1F6WUVsU1h0ajliMHBWUGRwbE96UVYta2J3QjMyWm8wXzJTTjhwbFFiUQ?oc=5",
+  "published": "2026-12-31T12:29:01+00:00",
+  "summary": "via Policja Mazowiecka",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "INNE",
+    "loot": [
+     "KOD"
+    ],
+    "hook": "Pomoc w płatności",
+    "page": false
+   }
+  },
+  "id": "0f540f0d0f8c3fd8",
+  "first_seen": "2026-12-31T14:08:48+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Oszustwa „na wnuczka” i „na policjanta” coraz częstsze. Straty sięgają już 194 mln zł",
