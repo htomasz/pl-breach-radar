@@ -61,3 +61,16 @@ test("dzień i godzina w czasie polskim, szukanie także po polskiej dacie", asy
     assert.equal(results()[0].querySelector(".t").textContent, "10 grudnia 2026");
   } finally { ROWS.pop(); }
 });
+
+test("zgłoszenie z linkami: nazwa zostaje tekstem, zły adres odpada, a po nazwie linku da się szukać", async () => {
+  ROWS.push({ title: "Stan", kind: "reported", source_name: "Zgłoszone", url: "", summary: "Opis", published: "2026-12-08T10:00:00+00:00",
+    extra: { links: [{ name: `Wirginia ${EVIL}`, url: "https://example.pl/w" }, { name: "zły", url: "javascript:alert(1)" }] } });
+  try {
+    page("#q=wirginia");
+    await until(() => results().length === 1);
+    const a = [...results()[0].querySelectorAll(".links a")];
+    assert.deepEqual(a.map((x) => x.getAttribute("href")), ["https://example.pl/w"]);
+    assert.ok(a[0].textContent.includes(EVIL) && a[0].rel.includes("noopener"));
+    assert.deepEqual(injected(w), []);
+  } finally { ROWS.pop(); }
+});

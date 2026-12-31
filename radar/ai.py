@@ -850,7 +850,7 @@ _VICTIM = re.compile(r"wycie[kc]|wykrad|skrad|okrad|kradzie|włama|zhak|zhack|za
 
 
 def _noise(i: Item, victims: tuple = ()) -> bool:
-    """Zastępczo, do czasu oceny AI: oczywiście nie na temat. Trafia do panelu „odfiltrowane”, a gdy AI wróci,
+    """Zastępczo, do czasu oceny AI: oczywiście nie na temat. Trafia do panelu „pominięte wpisy”, a gdy AI wróci,
     decyduje jego ocena. Tytuł z nazwą znanej ofiary, karą albo faktem („wyciekły dane z…”) zostaje na liście."""
     t = i.title[:TEXT_LIMIT]        # wzorce są wolne na sztucznie długim tytule
     if _SPILL.search(t) and not _PEOPLE.search(_SPILL.sub(" ", f"{t} {_clip(i.summary)}")):

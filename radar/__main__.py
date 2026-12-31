@@ -5,7 +5,7 @@ import logging
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -90,7 +90,13 @@ def run_once(cfg: dict, state: Path, out: Path, do_notify: bool) -> int:
                 continue
         try:
             if src["type"] == "local_reported":
-                items, errs = load_reported(src, cfg, Path(cfg.get("_root", ".")))
+                root = Path(cfg.get("_root", "."))
+                every, errs = load_reported(src, {**cfg, "retention_days": 100_000}, root)
+                cutoff = now_ts - timedelta(days=cfg.get("retention_days", 30))
+                items = [i for i in every if i.published_dt >= cutoff]
+                if (root / src.get("path", "reported")).is_dir():       # Docker bez reported/ nie czyści archiwum
+                    Archive(state.parent / "archive").mirror(
+                        src["id"], [i for i in every if i.published_dt < cutoff], {k: v.first_seen for k, v in store.items.items()})
                 new = store.upsert(items)
                 ids = {i.id for i in items}
                 store.retain(lambda i: i.source != src["id"] or i.id in ids)   # usunięty plik = usunięty wpis

@@ -6,7 +6,7 @@ Aktualna lista z adresami i filtrami jest zawsze w [`config.yaml`](../config.yam
 
 | | Źródło | Typ | Filtr |
 |:-:|---|---|---|
-| 🇵🇱 | Zaufana Trzecia Strona | RSS | słowa w tytule |
+| 🇵🇱 | Zaufana Trzecia Strona | RSS | słowa w tytule i opisie (`filter_on: all`) |
 | 🇵🇱 | Niebezpiecznik | RSS | słowa w tytule |
 | 🇵🇱 | Sekurak | RSS | słowa w tytule |
 | 🇵🇱 | CyberDefence24 | RSS | słowa w tytule |
@@ -26,13 +26,15 @@ Aktualna lista z adresami i filtrami jest zawsze w [`config.yaml`](../config.yam
 | 🌍 | Infosecurity Magazine · The Cyber Express · Hackread · CyberScoop · Graham Cluley · Cybersecurity Dive · Computer Weekly | RSS | tylko o Polsce → tłumaczone |
 | 💀 | ransomware.live | API `/v2/countryvictims/PL` | — |
 | 🔓 | Have I Been Pwned | API `/v3/breaches` | nowe wycieki, globalnie |
-| 🌍 | BleepingComputer · The Record · The Hacker News · SecurityWeek · Help Net Security · Security Affairs · Krebs on Security · Dark Reading · Cybernews · DataBreaches.net | RSS | tylko o Polsce → tłumaczone |
+| 🌍 | BleepingComputer · The Record · The Hacker News · SecurityWeek · Help Net Security · Security Affairs · Krebs on Security · Dark Reading · DataBreaches.net | RSS | tylko o Polsce → tłumaczone |
 | 🟧 | Hacker News (hnrss) | RSS | ≥100 pkt + słowa EN → tłumaczone |
 | 🎣 | Google News (oszustwa): „podszywają się”, „fałszywe SMS”, „fałszywe maile”, phishing | RSS | tylko na podstronę „Trwające oszustwa” (`scams: only`) |
-| 📰 | Google News (zapytanie PL) | RSS | słowa w tytule — money.pl, rp.pl, BI i inne bez RSS |
+| 📰 | Google News (zapytanie PL) | RSS | słowa w tytule — wydawcy, których radar nie czyta wprost, np. prasa lokalna |
 | 📰 | Google News (UODO) | RSS | kary i decyzje UODO za naruszenia danych |
 | 💀 | ransomware.live (media) | API `/v2/countrycyberattacks/PL` | ataki opisane w prasie |
 | 🎣 | CERT Polska — Lista Ostrzeżeń | TXT | tylko statystyka: liczba domen phishingowych + sparkline |
+
+Cybernews jest w `config.yaml`, ale wyłączone: odrzuca połączenia z GitHub Actions (403).
 
 > [!WARNING]
 > Wpisy z **ransomware.live** to *deklaracje grup przestępczych* z ich leak site'ów, a nie potwierdzone incydenty.

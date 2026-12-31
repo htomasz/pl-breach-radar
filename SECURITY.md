@@ -12,7 +12,7 @@ Wspierana jest tylko najnowsza wersja z gałęzi `main` (to ona działa na stron
 Szczególnie interesują nas: XSS przez treść z feedu, ominięcie blokady adresów wewnętrznych (SSRF)
 lub `.onion`, wyciek sekretów z GitHub Actions i ominięcie kontroli danych osobowych w `reported/`.
 
-To nie jest miejsce na zgłaszanie wycieków w firmach. Od tego jest [CONTRIBUTING.md](CONTRIBUTING.md).
+To nie jest miejsce na zgłaszanie wycieków w firmach. Od tego jest [formularz](https://htomasz.github.io/pl-breach-radar/zglos.html).
 
 ## Jak chronimy projekt
 

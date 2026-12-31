@@ -1,11 +1,13 @@
 # ─── Wzór zgłoszenia ─────────────────────────────────────────────────────────
+# Dla właściciela repo. Zgłaszasz z zewnątrz? Wypełnij formularz: https://htomasz.github.io/pl-breach-radar/zglos.html
+#
 # Skopiuj do reported/RRRR-MM-DD-nazwa.yaml (pliki zaczynające się od "_" są pomijane),
 # wypełnij i zrób commit:
 #
 #   git add reported/ && git commit -m "report: Nazwa — co się stało" && git push
 #
 # Z telefonu: GitHub → repo → reported/ → Add file → Create new file.
-# Workflow odpali się sam po pushu, wpis pojawi się na stronie z tagiem [ZGŁOSZONE].
+# Workflow odpali się sam po pushu, wpis pojawi się na stronie ze źródłem „Zgłoszone”.
 # ─────────────────────────────────────────────────────────────────────────────
 
 # WYMAGANE

@@ -1,10 +1,11 @@
 # Część dla każdego
 
-Strona ma odpowiadać na dwa pytania: „czy to dotyczy mnie?” i „co mam zrobić?”. Widok terminalowy jest pod spodem, bez zmian.
+Strona ma odpowiadać na dwa pytania: „czy to dotyczy mnie?” i „co mam zrobić?”. Skróty klawiszowe, komendy i pliki z danymi są na dole, pod „Dla zaawansowanych”.
 
 | Co | Gdzie | Skąd dane |
 |---|---|---|
 | Wyszukiwarka firm i sprawy z ostatnich 7 dni | początek `index.html` | `firmy.json`, liczone przy każdym przebiegu |
+| Mapa i wykres ataków | zwinięty pasek na `index.html` | `radar/attack_map.py`, `radar/country.py`; sprawy z ostatnich 30 dni |
 | Trwające oszustwa | `oszustwa.html` | `radar/scams.py`, ostrzeżenia z polskich źródeł i Google News |
 | Poradnik | `co-zrobic.html` | `radar/guide.py`, tekst pisany ręcznie |
 | Strona firmy | `firma/<nazwa>.html` | bieżące wpisy i całe archiwum |

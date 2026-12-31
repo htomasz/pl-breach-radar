@@ -1,12 +1,7 @@
-<!-- Zgłoszenie incydentu? Zasady: CONTRIBUTING.md. Zmiana kodu? Usuń tę checklistę i opisz zmianę. -->
+<!-- Zgłoszenie wycieku? Nie przez pull request, tylko przez formularz: https://htomasz.github.io/pl-breach-radar/zglos.html
+     Ten szablon jest do zmian w kodzie i dokumentacji. -->
 
-### Zgłoszenie incydentu
+### Co się zmienia i dlaczego
 
-**Firma:**
-**Skąd wiesz:** <!-- mail do klientów / SMS / komunikat na stronie / artykuł — bez Twoich danych -->
-
-- [ ] zmieniam **tylko** plik(i) w `reported/`
-- [ ] w pliku **nie ma** moich danych ani danych innych osób (imię, e-mail, telefon, login, nr klienta)
-- [ ] `data_leaked` zawiera **typy** danych („email”, „hash hasła”), a nie wartości
-- [ ] nie wkleiłem całego maila — opisałem fakty własnymi słowami
-- [ ] wiem, że PR jest publiczny i widać moje konto GitHub
+- [ ] testy przechodzą (docs/rozwoj.md)
+- [ ] w zmianach nie ma sekretów ani danych osobowych

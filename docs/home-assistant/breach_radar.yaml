@@ -12,7 +12,7 @@
 
 rest:
   - resource: https://htomasz.github.io/pl-breach-radar/ha.json
-    scan_interval: 600          # co 10 min (radar aktualizuje dane co ~30 min)
+    scan_interval: 600          # co 10 min (radar aktualizuje dane co godzinę)
     timeout: 20
     sensor:
       - name: PL Breach Radar

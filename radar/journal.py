@@ -1,7 +1,7 @@
 """Dziennik AI (data/ai-log.json): jedna linia na przebieg, np. {"data": "2026-12-22 18:23", "cloudflare": 0, "gemini": 1}.
 
 1 = AI dało w tym przebiegu choć jeden poprawny wynik, 0 = było pytane i nie dało żadnego, null = nie było pytane
-(Gemini to zapas: gdy Cloudflare działa, radar go nie pyta). „Pytane” znaczy, że zapytanie naprawdę wyszło.
+(Gemini to zapas i kontrola przed publikacją: gdy Cloudflare działa, a nie ma czego sprawdzać, radar go nie pyta). „Pytane” znaczy, że zapytanie naprawdę wyszło.
 Liczą się tylko pytania o artykuły i firmy; porównanie modeli (radar/compare.py) nie trafia do dziennika.
 Podsumowanie przebiegu w GitHub Actions ma tę samą tabelę, a pod nią zwinięte szczegóły: paczki, powody i tytuły.
 

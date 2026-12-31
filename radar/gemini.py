@@ -1,6 +1,7 @@
 """Zapas dla Cloudflare Workers AI: Google Gemini (sekret GEMINI_API_KEY, darmowy plan).
 
-Radar pyta Gemini tylko wtedy, gdy Cloudflare nie odpowie (radar/ai.py → connect). Bez klucza nic się nie zmienia.
+Radar pyta Gemini, gdy Cloudflare nie odpowie (radar/ai.py → connect), i przy kontroli przed publikacją (radar/judge.py).
+Bez klucza nic się nie zmienia.
 Zasady, format i walidacja odpowiedzi są te same co dla Cloudflare, więc Gemini nie może zrobić nic więcej.
 
 Bezpieczeństwo:

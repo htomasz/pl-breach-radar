@@ -738,7 +738,7 @@
   /* ── start ───────────────────────────────────────────── */
   const target = spot(location.hash);
   readHash();
-  apply();       // też bez filtrów: chowa zagranicę, rozwija dni z nowymi
+  apply();       // też bez filtrów: przy „tylko Polska” chowa zagranicę, rozwija dni z nowymi
   document.body.classList.add("on");      // od teraz o tym, co widać, decyduje skrypt, a nie app.css
   if (target) goTo(target, true);      // adres z #p-ai albo #about
 })();

@@ -2,7 +2,7 @@
 
 [← README](../README.md)
 
-Strona ma być zrozumiała bez tej instrukcji. Na wierzchu są: wyszukiwarka firm, najważniejsze sprawy tygodnia i lista dzień po dniu. Szukanie w artykułach i wybór źródła są w zwiniętej części „Szukaj i wybieraj wpisy”, wykresy i źródła pod listą, a klawisze, komendy, RSS, JSON i CSV na samym dole pod „Dla zaawansowanych”. Godziny i dni są w czasie polskim (w plikach zostaje UTC).
+Strona ma być zrozumiała bez tej instrukcji. Na wierzchu są: wyszukiwarka firm, zwinięta mapa ataków, najważniejsze sprawy tygodnia i lista dzień po dniu. Szukanie w artykułach i wybór źródła są w zwiniętej części „Szukaj i wybieraj wpisy”, wykresy i źródła pod listą, a klawisze, komendy, RSS, JSON i CSV na samym dole pod „Dla zaawansowanych”. Godziny i dni są w czasie polskim (w plikach zostaje UTC).
 
 ```text
  j / k        następny / poprzedni            :src sekurak       filtr źródła (Tab uzupełnia)

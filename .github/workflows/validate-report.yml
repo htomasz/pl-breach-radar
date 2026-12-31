@@ -1,6 +1,7 @@
 name: validate-report
 
-# Sprawdza PR-y ze zgłoszeniami. Bez sekretów i z tokenem tylko do odczytu — kod z forka
+# Zgłoszenia przyjmujemy przez issue (zgloszenie.yml), ale PR może otworzyć każdy. To zabezpieczenie sprawdza PR-y,
+# które zmieniają reported/. Bez sekretów i z tokenem tylko do odczytu — kod z forka
 # nie ma tu nic do ukradzenia ani prawa zapisu.
 on:
   pull_request:
@@ -25,7 +26,7 @@ jobs:
         run: |
           other=$(git diff --name-only "$BASE" "$HEAD" | grep -v '^reported/[^/]*\.ya\?ml$' || true)
           if [ -n "$other" ]; then
-            echo "::error::PR ze zgłoszeniem może zmieniać tylko reported/*.yaml. Inne pliki:"
+            echo "::error::PR ze zgłoszeniem może zmieniać tylko reported/*.yaml (zgłoszenia przyjmujemy przez formularz: zglos.html). Inne pliki:"
             echo "$other"
             exit 1
           fi

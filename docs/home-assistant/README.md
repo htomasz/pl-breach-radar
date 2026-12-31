@@ -23,7 +23,7 @@ Utwórz plik **`/config/packages/breach_radar.yaml`** z taką zawartością (to 
 ```yaml
 rest:
   - resource: https://htomasz.github.io/pl-breach-radar/ha.json
-    scan_interval: 600          # co 10 min (radar aktualizuje dane co ~30 min)
+    scan_interval: 600          # co 10 min (radar aktualizuje dane co godzinę)
     timeout: 20
     sensor:
       - name: PL Breach Radar
@@ -84,7 +84,7 @@ content: |
 Wskazówki:
 - Karta jest wąska → dobrze wygląda w kolumnie; w widoku *Sections* ustaw jej szerokość na 2 kolumny.
 - Chcesz mniej wierszy? W pierwszej pętli zamień `{% for r in rows %}` na `{% for r in rows[:5] %}`.
-- Ikony wagi: 🟥 S5 · 🟧 S4 · 🟨 S3 · ▫️ niższe · 💀 ransomware · ✉️ Twoje zgłoszenie.
+- Ikony wagi: 🟥 S5 · 🟧 S4 · 🟨 S3 · ▫️ niższe · 💀 ransomware · ✉️ zgłoszenie.
 
 ## Co dostajesz
 
@@ -106,7 +106,7 @@ condition:
 
 ## Uwagi
 
-- **Odświeżanie:** HA pyta co 10 min, ale radar na GitHub Pages aktualizuje dane co ~30 min (plus opóźnienia GitHuba).
+- **Odświeżanie:** HA pyta co 10 min, ale radar na GitHub Pages aktualizuje dane co godzinę (plus kilka minut na testy i publikację).
 - **Recorder:** pakiet wyklucza sensor z historii — lista wpisów co przebieg to bezużyteczne MB w bazie.
 - **Bezpieczeństwo:** tytuły w `ha.json` mają wyescapowaną składnię Markdown/HTML (np. `![](piksel-śledzący)`), a linki to wyłącznie `https://`.
 - **Format jest wersjonowany** (`"version": 1`) — zmiany w radarze nie zepsują karty.

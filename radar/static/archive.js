@@ -43,7 +43,18 @@
     const u = safe(d.url); if (u) { l.href = u; l.target = "_blank"; l.rel = "noopener noreferrer nofollow"; }
     c.append(l);
     if (d.summary && !d.summary.startsWith("Article URL:")) c.append(el("div", "sum", d.summary));
+    const links = ((d.extra || {}).links || []).filter((x) => safe(x.url));
+    if (links.length) {                 // zgłoszenie z kilkoma linkami
+      const ul = el("ul", "links");
+      for (const x of links) {
+        const li = el("li"), k = el("a", "", x.name || x.url);
+        k.href = x.url; k.target = "_blank"; k.rel = "noopener noreferrer nofollow";
+        li.append(k); ul.append(li);
+      }
+      c.append(ul);
+    }
     a.append(t, c);
+    if (d.kind === "reported") a.className = "reported";
     if (d.kind === "ransomware") a.className = "rw";
     return a;
   }
@@ -93,7 +104,7 @@
     if (all) return all;
     const parts = await Promise.all(months.map((m) => loadMonth(m.month)));
     const rows = parts.flat().map((d) => { const ex = d.extra || {};
-      return { d, hay: [d.title, d.summary, d.source_name, ex.orig_title, ex.domain, d.cat, dayOf(d), dayName(dayOf(d), true)].filter(Boolean).join(" ").toLowerCase() }; });
+      return { d, hay: [d.title, d.summary, d.source_name, ex.orig_title, ex.domain, d.cat, ...(ex.links || []).map((x) => x.name), dayOf(d), dayName(dayOf(d), true)].filter(Boolean).join(" ").toLowerCase() }; });
     rows.sort((a, b) => (Date.parse(b.d.published) || 0) - (Date.parse(a.d.published) || 0));
     all = rows;
     return all;

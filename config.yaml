@@ -17,7 +17,7 @@ seo:
   google: "EMT372zQ6WCWhWLBSQFW4F5yBgzVUM2tpJN3dKt-zHM"
   bing: ""
 
-# Słowa kluczowe (lowercase, dopasowanie podciągu w tytule + opisie).
+# Słowa kluczowe (lowercase, dopasowanie podciągu).
 # Stosowane tylko do źródeł z filter: true.
 # Domyślnie dopasowanie tylko w tytule; filter_on: all w źródle = tytuł + opis.
 keywords:
@@ -250,10 +250,10 @@ ai:
   sectors: true         # AI określa branżę: jedno pytanie na nową firmę, wynik w data/firms.json
   countries: true       # AI określa kraj siedziby do mapy ataków: raz na firmę, ok. 2 neurony; false = tylko to, co mówi tytuł
   max_firms_per_run: 50
-  hide: [poradnik, reklama, inne]   # inne = ocena NIE; te kategorie znikają z listy, RSS i powiadomień (panel „odfiltrowane”)
+  hide: [poradnik, reklama, inne]   # inne = ocena NIE; te kategorie znikają z listy, RSS i powiadomień (panel „pominięte wpisy”)
 
 sources:
-  # Twoje ręczne zgłoszenia — pliki reported/*.yaml (wzór: reported/_WZOR.yaml)
+  # Zgłoszenia — pliki reported/*.yaml: z formularza (issue po etykiecie „przyjęte”) i własne (wzór: reported/_WZOR.yaml)
   - id: reported
     name: Zgłoszone
     type: local_reported
@@ -371,7 +371,7 @@ sources:
     filter: true
     enabled: true
 
-  # Google News — łapie money.pl, rp.pl, Business Insider i inne serwisy bez własnego RSS
+  # Google News — łapie wydawców, których radar nie czyta wprost (prasa lokalna, serwisy bez RSS)
   - id: googlenews
     name: Google News
     type: rss

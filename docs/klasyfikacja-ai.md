@@ -20,11 +20,11 @@ Kolejność, od najtańszej:
 3. **Reguły** (`radar/cases.py`): tytuł wymienia tylko znane, bieżące sprawy → DALEJ; oczywiste statystyki → NIE. Każda wątpliwość
    („kolejny atak”, obca nazwa w tytule, kara, nowy rodzaj danych) oddaje wpis AI.
 4. **AI**: mały model na Cloudflare Workers AI (darmowe 10 000 neuronów dziennie, Cloudflare nie trenuje na tych danych),
-   a gdy nie odpowie, Google Gemini.
+   a gdy nie odpowie, Google Gemini. Gemini sprawdza też część wpisów [przed publikacją](#kontrola-przed-publikacją).
 
-**Pytanie do AI** (`radar/prompt.py`). Wejście jest tanie, wyjście drogie, więc pytanie ma dużo podpowiedzi, a odpowiedź to
-jedna krótka linia na wpis. Zasady są wspólne, układ osobny dla Llamy (kroki i przykłady tekstem) i dla Gemini (znaczniki XML, dane
-przed zadaniem):
+**Pytanie do AI** (`radar/form.py`, wzór 2). AI nie ocenia, czy to nowa sprawa, tylko przepisuje fakty z tekstu do formularza,
+a decyduje kod. Wejście jest tanie, wyjście drogie, więc pytanie ma dużo podpowiedzi, a odpowiedź to jedna krótka linia na wpis.
+Zasady są wspólne, układ osobny dla Llamy (kroki i przykłady tekstem) i dla Gemini (znaczniki XML, dane przed zadaniem):
 
 ```
 ZNANE SPRAWY
@@ -36,7 +36,7 @@ A: opis albo początek artykułu
 Podobne: S1
 ```
 
-Odpowiedź: `W1 | DALEJ | S1`, `W2 | WYCIEK | Firma | pesel, adres`, `W3 | NIE`.
+Odpowiedź (numer, zdarzenie, kto, sprawa, dane, ile osób): `W1 | ZDARZENIE | KIR | S1 | pesel | -`, `W2 | KARA | Firma | - | - | -`, `W3 | NIE`.
 
 **Kod nie ufa odpowiedzi** (`radar/ai.py` → `resolve`): liczy się tylko kod z listy i numer sprawy z tego pytania, a firma musi być we wpisie.
 Wpis bez nazwy firmy dostaje znacznik „prawdopodobnie ta sprawa” i nie trafia na jej stronę. Gdy AI wskaże znaną sprawę, a w tytule stoi obca
@@ -200,11 +200,11 @@ radar zadaje to samo pytanie modelowi Gemini 3.5 Flash-Lite. Bez sekretu `GEMINI
 ## Co trafia do AI
 
 Co trafia do AI, a co nie:
-- **trafia**: tylko publiczne nagłówki, data i początek opisu (do 300 znaków) newsów z feedów oraz lista znanych
-  spraw (nazwa, data, rodzaje danych), czyli to, co jest na stronie; prompt i format: [`radar/prompt.py`](../radar/prompt.py),
-- **trafia** też początek publicznego artykułu z serwisu z listy `articles.domains`, gdy wpis nie ma opisu (do 300 znaków)
-  albo nie wiadomo, jakie dane wyciekły,
-- **nie trafia**: wpisy z leak site'ów ransomware i Twoje zgłoszenia z `reported/`,
+- **trafia**: tylko publiczne nagłówki, data i opis (do 400 znaków) newsów z feedów oraz lista znanych
+  spraw (nazwa, data, rodzaje danych), czyli to, co jest na stronie; prompt i format: [`radar/form.py`](../radar/form.py),
+- **trafia** też początek publicznego artykułu z serwisu z listy `articles.domains`, gdy wpis nie ma opisu (do 600 znaków)
+  albo nie wiadomo, jakie dane wyciekły (do 2500 znaków),
+- **nie trafia**: wpisy z leak site'ów ransomware i zgłoszenia z `reported/`,
   żadne sekrety ani dane z repo,
 - strona mówi o tym wprost: gdy AI cokolwiek oceniło, w nagłówku jest informacja z linkiem do panelu
   „pominięte wpisy”; w `items.json` każdy oceniony wpis ma pole `extra.ai` (typ, sprawa, firma, dane, typ ataku).

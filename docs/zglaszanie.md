@@ -2,7 +2,7 @@
 
 [← README](../README.md)
 
-Zgłaszasz jako osoba z zewnątrz? Wypełnij [formularz](https://htomasz.github.io/pl-breach-radar/zglos.html) (`radar/report.py`, `radar/static/report.js`); zasady są w [CONTRIBUTING.md](../CONTRIBUTING.md). Poniżej: dodawanie wpisów we własnym repo.
+Zgłaszasz jako osoba z zewnątrz? Jedyna droga to [formularz](https://htomasz.github.io/pl-breach-radar/zglos.html) (`radar/report.py`, `radar/static/report.js`); zasady są w [CONTRIBUTING.md](../CONTRIBUTING.md). Poniżej: dodawanie wpisów we własnym repo.
 
 ## Zgłoszenia od innych
 
@@ -38,9 +38,10 @@ region: zagranica                   # opcjonalnie: znika po kliknięciu „tylko
 severity:                           # 1–5, puste = automatycznie
 ```
 
-- Push sam odpala workflow — wpis pojawia się z tagiem **✉ [ZGŁOSZONE]**, także w `ha.json` i RSS.
+- Push sam odpala workflow — wpis pojawia się ze źródłem **Zgłoszone**, także w `ha.json` i RSS (tam tytuł zaczyna się od `[zgłoszone]`).
 - Gdy media opiszą sprawę, artykuły trafią do **tego samego wątku** (dlatego tytuł od nazwy firmy).
-- Edycja pliku = aktualizacja wpisu, usunięcie pliku = usunięcie wpisu. Pliki z `_` na początku to wzory.
+- Po 30 dniach wpis przechodzi ze strony głównej do archiwum, z całym opisem i linkami.
+- Edycja pliku = aktualizacja wpisu, usunięcie pliku = usunięcie wpisu, także w archiwum. Pliki z `_` na początku to wzory.
 - Z telefonu: GitHub → `reported/` → **Add file → Create new file**.
 - Błędny plik (np. zła data) nie blokuje reszty — widać go na czerwono w panelu **źródła**.
 - Lokalnie sprawdzisz plik przed pushem: `python -m radar --validate`.

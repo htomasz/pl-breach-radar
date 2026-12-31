@@ -133,7 +133,7 @@ article a{text-decoration:none;font-weight:600;font-size:15.5px;color:var(--fg)}
 article a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 article a:visited{color:var(--mut)}
 .sum{font-size:13.5px;color:var(--mut);margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.sum:has(+.links){-webkit-line-clamp:none}
+.sum:has(+.links),#ares .reported .sum,#atree .reported .sum{-webkit-line-clamp:none}
 .links{margin:6px 0 0;padding-left:18px;font-size:13.5px}.links li{margin:3px 0;overflow-wrap:anywhere}
 .links a{font-weight:400;font-size:13.5px;color:var(--acc2);text-decoration:underline;text-underline-offset:3px}
 .orig{font:11.5px var(--mono);color:var(--dim);margin-top:3px}.orig:before{content:"po angielsku: "}

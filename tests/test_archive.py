@@ -113,3 +113,64 @@ def test_public_row_has_no_internal_fields():
     r = public_row(_i("x", ai={"cat": "incydent", "firm": "Y"}, orig_summary="s", ai_fail=1))
     assert set(r) == {"id", "source", "source_name", "title", "url", "published", "kind", "summary"}
     assert len(r["summary"]) == 500
+
+
+def _report(tmp_path, name, days, title="Firma: wyciek", more=""):
+    d = tmp_path / "reported"
+    d.mkdir(exist_ok=True)
+    (d / name).write_text(f'title: "{title}"\ndate: {(NOW - timedelta(days=days)).date()}\n{more}', encoding="utf-8")
+
+
+def test_old_report_moves_to_archive_and_follows_its_file(tmp_path, monkeypatch):
+    long = "Opis zgłoszenia. " * 28
+    links = 'links: [{name: "Komunikat", url: "https://x.pl/1"}]\n'
+    _report(tmp_path, "stare.yaml", 40, more=f'summary: "{long}"\ndata_leaked: [email, PESEL]\n{links}')
+    _report(tmp_path, "nowe.yaml", 1, "Druga: atak")
+    sources = [{"id": "reported", "name": "Zgłoszone", "type": "local_reported", "path": "reported"},
+               {"id": "s", "name": "S", "type": "rss", "url": "https://x", "filter": True}]
+    news, sent = _i("Wyciek w Orlenie", 40), []
+    news.published = f"{(NOW - timedelta(days=40)).date()}T01:00:00+00:00"
+    archive = Archive(tmp_path / "archive")
+    archive.add([news])
+    (tmp_path / "items.json").write_text(json.dumps([_i("Wyciek wczoraj", 1).to_dict()]))
+
+    def run():
+        return _run(tmp_path, monkeypatch, [], sources=sources, sent=sent, _root=str(tmp_path))
+    assert "Druga: atak" in run() and "Firma: wyciek" not in run()
+    assert [i.title for i in sent] == ["Druga: atak"]                           # stare zgłoszenie to nie nowość
+    before = {f.name: f.read_bytes() for f in (tmp_path / "archive").iterdir()}
+    run()
+    assert before == {f.name: f.read_bytes() for f in (tmp_path / "archive").iterdir()}     # bez commita co godzinę
+
+    [month] = [f for f in (tmp_path / "out" / "archive").glob("2*.json") if "Firma: wyciek" in f.read_text(encoding="utf-8")]
+    [row] = [d for d in json.loads(month.read_text(encoding="utf-8")) if d["kind"] == "reported" and d["title"].startswith("Firma")]
+    assert long.strip() in row["summary"] and "Dane: email, PESEL." in row["summary"]         # cały opis, nie 500 znaków
+    assert row["extra"]["links"] == [{"name": "Komunikat", "url": "https://x.pl/1"}]
+
+    _report(tmp_path, "stare.yaml", 40, "Firma: poprawione")                    # poprawka zastępuje całość, stara treść nie zostaje
+    run()
+    [a] = [i for i in archive.items() if i.kind == "reported"]
+    assert a.title == "Firma: poprawione" and "Opis" not in a.summary and "links" not in a.extra
+    (tmp_path / "reported" / "stare.yaml").unlink()
+    run()
+    assert [i.title for i in archive.items()] == ["Wyciek w Orlenie"]           # usunięty plik; cudze wpisy nietknięte
+
+
+def test_report_moves_on_the_day_it_expires_and_missing_folder_clears_nothing(tmp_path, monkeypatch):
+    _report(tmp_path, "a.yaml", 10)
+    sources = [{"id": "reported", "name": "Zgłoszone", "type": "local_reported", "path": "reported"}]
+    kw = {"sources": sources, "_root": str(tmp_path)}
+    assert _run(tmp_path, monkeypatch, [], **kw) == {"Firma: wyciek"}
+    seen = json.loads((tmp_path / "items.json").read_text())[0]["first_seen"]
+    assert _run(tmp_path, monkeypatch, [], retention_days=5, **kw) == set()
+    [a] = Archive(tmp_path / "archive").items()
+    assert a.title == "Firma: wyciek" and a.first_seen == seen
+    (tmp_path / "reported").rename(tmp_path / "gdzie-indziej")                  # obraz Dockera nie ma tego katalogu
+    _run(tmp_path, monkeypatch, [], retention_days=5, **kw)
+    assert len(Archive(tmp_path / "archive").items()) == 1
+    # uszkodzony plik miesiąca zostaje, jak jest
+    (tmp_path / "gdzie-indziej").rename(tmp_path / "reported")
+    [f] = (tmp_path / "archive").glob("*.json")
+    f.write_text("{zepsute")
+    _run(tmp_path, monkeypatch, [], retention_days=5, **kw)
+    assert f.read_text() == "{zepsute"

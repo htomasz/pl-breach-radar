@@ -4,6 +4,9 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- Zgłoszenie po 30 dniach przechodzi do archiwum, z całym opisem i linkami. Wcześniej znikało ze strony, a zostawał tylko plik w `reported/`. Poprawka albo usunięcie pliku działa też na wpis w archiwum.
+- Wycieki zgłasza się tylko przez formularz i issue. Z instrukcji zniknęły drogi przez pull request i „przez opiekuna repo”; jest za to opis, co się dzieje po wysłaniu. PR, który zmienia `reported/`, automat dalej sprawdza.
+- Przegląd dokumentacji: poprawione nieaktualne miejsca (odświeżanie co godzinę w Home Assistant, pytanie do AI według wzoru 2, ile tekstu trafia do AI, lista źródeł, pliki w `radar/`, zrzut strony głównej).
 - Strona główna pokazuje od razu wszystko, także zagranicę. Przycisk „tylko Polska” ją chowa, a strona pamięta wybór. „Najważniejsze w ostatnich 7 dniach” dalej dotyczy tylko Polski.
 - Zgłoszenie z `reported/` może mieć `region: zagranica`. Wpis o stanie wyjątkowym w stanach USA ma to ustawione, więc znika po kliknięciu „tylko Polska”. Tak samo artykuły, które w tytule mają sam stan USA („Stan wyjątkowy w Wyoming”).
 - Zgłoszenie z `reported/` może mieć kilka linków (`links`), widocznych jako lista pod opisem. Pierwszy taki wpis: stan wyjątkowy z powodu cyberataków w pięciu stanach USA.

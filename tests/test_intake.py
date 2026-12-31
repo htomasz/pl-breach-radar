@@ -102,6 +102,14 @@ def test_workflow_permissions_and_no_foreign_text_in_shell():
     assert "issue.body" not in text and "issue.title" not in text
 
 
+def test_example_from_instructions_is_accepted():
+    text = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    example = text.split("```yaml\n")[1].split("\n```")[0]
+    day = date.fromisoformat(example.split("date: ")[1][:10])
+    d = intake.check(intake.parse(f"### Zgłoszenie\n\n```yaml\n{example}\n```"), day)
+    assert d["title"].startswith("Nazwa firmy: ") and d["data_leaked"] == ["e-mail", "hash hasła"]
+
+
 def test_form_opens_the_template_that_exists():
     from radar import report
     tpl = yaml.safe_load((ROOT / ".github/ISSUE_TEMPLATE" / report.NEW_ISSUE.split("template=")[1]).read_text(encoding="utf-8"))

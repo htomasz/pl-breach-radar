@@ -25,8 +25,11 @@ FIELDS = ("id", "source", "source_name", "title", "url", "published", "kind")
 def public_row(i: Item) -> dict:
     """Pola potrzebne wyszukiwarce archive.html — bez pól roboczych."""
     d = {k: getattr(i, k) for k in FIELDS}
-    d["summary"] = (i.summary or "")[:500]
+    reported = i.kind == "reported"      # opis zgłoszenia pisze człowiek i jest krótki (sources.load_reported): cały, z linkami
+    d["summary"] = (i.summary or "")[:None if reported else 500]
     extra = {k: i.extra[k] for k in ("orig_title", "domain", "group", "sector") if i.extra.get(k)}
+    if reported and i.extra.get("links"):
+        extra["links"] = i.extra["links"]
     if extra:
         d["extra"] = extra
     if (cat := (i.extra.get("ai") or {}).get("cat")) in ("poradnik", "reklama", "inne"):
@@ -106,6 +109,26 @@ class Archive:
             left = [d for d in rows if d["id"] not in ids]
             if len(left) != len(rows):
                 self._save(month, left)
+
+    def mirror(self, source: str, items: list[Item], first_seen: dict[str, str]) -> None:
+        """Zgłoszenia starsze niż retencja. Źródłem prawdy jest plik w reported/, więc archiwum mówi dokładnie to samo:
+        poprawka w pliku zastępuje wpis (bez łączenia ze starą treścią), a usunięcie pliku go usuwa."""
+        want: dict[str, dict[str, dict]] = {}
+        for i in items:
+            want.setdefault(i.published[:7], {})[i.id] = i.to_dict()
+        for month in sorted({*self.months(), *want}):
+            try:
+                before = self._read(month)
+            except ValueError:
+                log.error("archiwum: %s/%s.json jest uszkodzony, zgłoszenia czekają w reported/", self.path.name, month)
+                continue
+            mine = {d["id"]: d for d in before if d["source"] == source}
+            new = want.get(month, {})
+            for k, d in new.items():        # stała data, żeby plik nie zmieniał się przy każdym przebiegu
+                d["first_seen"] = mine.get(k, {}).get("first_seen") or first_seen.get(k) or d["published"]
+            if new != mine:
+                self._save(month, sorted([*(d for d in before if d["source"] != source), *new.values()],
+                                         key=lambda d: d["published"], reverse=True))
 
     def items(self, months: list[str] | None = None) -> list[Item]:
         out = []

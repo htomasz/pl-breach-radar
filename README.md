@@ -38,7 +38,7 @@ Zero serwerów. Zero baz danych. Tylko cron, Python i GitHub Pages.
 ```console
 radar@pl-breach:~$ ./radar --whoami
 [+] 65 źródeł           : polskie serwisy security, portale tech, Google News, zagraniczne media,
-                         ransomware.live, HIBP, CERT Polska
+                         ransomware.live, HIBP, ZabezpieczSie.pl, CERT Polska
 [+] deduplikacja       : po znormalizowanym URL (bez utm_*, fbclid, końcowych /); ten sam artykuł
                          z serwisu i z Google News = jeden wpis
 [+] filtr              : słowa kluczowe w tytule + wykluczenia poradników i promocji
@@ -55,7 +55,7 @@ radar@pl-breach:~$ ./radar --whoami
 [+] vim-style UI       : j/k · o · x · h/l · gg/G · / · : paleta komend · ? pomoc
 [+] status źródeł      : zielone/czerwone kropki, ostatni sukces, błędy — też `--status` w CLI
 [+] powiadomienia      : ntfy · Telegram · webhook (np. Home Assistant)
-[+] zgłoszenia        : reported/*.yaml → wpis [ZGŁOSZONE] po commicie (lokalny feeder)
+[+] zgłoszenia         : formularz → issue → etykieta „przyjęte” → wpis; własne pliki w reported/*.yaml
 [+] home assistant     : ha.json + gotowy REST sensor i karta Markdown → docs/home-assistant/
 [*] status             : h4ppy hunt1ng_
 ```
@@ -124,14 +124,14 @@ ZabezpieczSie.pl i CERT Polska. Pełna lista z filtrami: **[docs/zrodla.md](docs
 
 ## `0x03` // zgłoś incydent
 
-Zgłoszenia od innych są mile widziane — **[CONTRIBUTING.md](CONTRIBUTING.md)** opisuje wszystko krok po kroku.
-Najszybciej przez **[formularz](https://htomasz.github.io/pl-breach-radar/zglos.html)**, który otwiera na GitHubie gotowe zgłoszenie. Opiekun je czyta i dodaje etykietę „przyjęte”, a automat sprawdza treść i dodaje wpis.
+Zgłoszenia od innych są mile widziane: wypełnij **[formularz](https://htomasz.github.io/pl-breach-radar/zglos.html)**. Otworzy na GitHubie gotowe zgłoszenie (issue),
+zostaje jeden przycisk. Opiekun je czyta i dodaje etykietę „przyjęte”, a automat sprawdza treść i dodaje wpis.
+Zasady i co się dzieje dalej: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 > [!IMPORTANT]
-> **Zgłoszenie nie jest anonimowe** — widać Twoje konto GitHub (i e-mail z commita, jeśli nie używasz adresu *noreply*).
+> **Zgłoszenie nie jest anonimowe**: widać Twoje konto GitHub.
 > Anonimowa ma być **treść**: zero danych Twoich i innych osób. Automat odrzuci m.in. e-maile, telefony,
-> PESEL, numery kont i kart, tokeny w linkach, nagłówki maili i powitania z imieniem, a także PR ze zgłoszeniem,
-> który zmienia cokolwiek poza `reported/`. Chcesz zostać niewidoczny? Wyślij zgłoszenie opiekunowi prywatnie.
+> PESEL, numery kont i kart, tokeny w linkach, nagłówki maili i powitania z imieniem.
 
 ## `0x04` // dokumentacja
 
