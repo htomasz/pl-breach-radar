@@ -54,6 +54,32 @@
   "first_seen": "2026-12-31T16:09:50+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Zoho data breach, jakie dane klientów wyciekły",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbHNzRUlEN1J1LW00a0J2UGt0TWd2dWFqV3NDMGpzUXdQN1J1VDRnZUpqX2pJeVNrQmtoc3VTVlhTNXJfTkZwWmlRVDE5c1BSR0JEYTE0ZzJDNXJkNVdOY2tOdkNEMkk4R1dCUlFsMXJaRUJKSmo0OVBCLWNwV19MLS02cTAyQWE3T3E4YTVqRk0?oc=5",
+  "published": "2026-12-31T15:34:34+00:00",
+  "summary": "via Meteora Web",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Zoho",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b830efe22d6cd778"
+    ]
+   }
+  },
+  "id": "b830efe22d6cd778",
+  "first_seen": "2026-12-31T20:09:04+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Fala cyberataków. Banki na świecie wzmacniają systemy bezpieczeństwa",

@@ -2,6 +2,38 @@
  {
   "source": "dziennik-internautow",
   "source_name": "Dziennik Internautów",
+  "title": "Oszustwo na policjanta, wnuczka albo bank. Jak sprawdzić, kto dzwoni",
+  "url": "https://di.com.pl/oszustwo-na-policjanta-wnuczka-bank-jak-sprawdzic-kto-dzwoni?utm_source=rss&utm_medium=feed&utm_campaign=glowny",
+  "published": "2026-12-31T19:59:46+00:00",
+  "summary": "Oszustwo na policjanta albo wnuczka: 194,3 mln zł strat w 9 miesięcy 2026 r. Sprawdź, kto dzwoni, zanim oddasz pieniądze, kod BLIK albo hasło. The post Oszustwo na policjanta, wnuczka albo bank. Jak sprawdzić, kto dzwoni appeared first on Dziennik Internautów .",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Policja",
+     "Bank"
+    ],
+    "way": [
+     "TELEFON"
+    ],
+    "lure": "INNE",
+    "loot": [
+     "KOD",
+     "PIENIADZE"
+    ],
+    "hook": "Oszustwo na policjanta albo wnuczka",
+    "page": false
+   }
+  },
+  "id": "c9881a3d4b84b499",
+  "first_seen": "2026-12-31T20:09:06+00:00"
+ },
+ {
+  "source": "dziennik-internautow",
+  "source_name": "Dziennik Internautów",
   "title": "Jak wesprzeć pomoc humanitarną i nie wpłacić pieniędzy oszustowi",
   "url": "https://di.com.pl/pomoc-humanitarna-jak-pomoc-i-sprawdzic-zbiorke?utm_source=rss&utm_medium=feed&utm_campaign=glowny",
   "published": "2026-12-31T18:43:40+00:00",
