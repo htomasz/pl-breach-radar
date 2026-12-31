@@ -1,5 +1,28 @@
 [
  {
+  "source": "polsatnews",
+  "source_name": "Polsat News",
+  "title": "KNF zaleca wypłacenie gotówki, w tle fala cyberataków. Rzecznik podał konkretną kwotę",
+  "url": "https://www.polsatnews.pl/wiadomosc/2026-12-31/knf-zaleca-wyplacenie-gotowki-w-tle-fala-cyberatakow-rzecznik-podal-konkretna-kwote/",
+  "published": "2026-12-31T12:11:00+00:00",
+  "summary": "Polacy powinni się przygotować na to, że banki będą czasowo wyłączać aplikacje mobilne i dostęp do bankowości elektronicznej - przekazał w rozmowie z Polsat News rzecznik Komisji Nadzoru Finansowego Jacek Barszczewski. W części europejskich państw w odpowiedzi na cyberataki wspomagane przez AI już dochodzi do wyłączeń dostępów. KNF zaleca, aby mieć do dyspozycji gotówkę i wskazał konkretną kwotę.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "14fdd8c65a1b1553",
+  "first_seen": "2026-12-31T12:19:55+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Mazda ofiarą cyberataku. Możliwy wyciek ponad 10 tys. rekordów",
@@ -113,17 +136,16 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "dalej",
+    "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Libertic",
     "date": null,
     "attack": "wyciek",
     "data": [],
-    "by": "regula",
+    "by": "reczna",
     "cases": [
-     "666b239f5ccb02e9"
-    ],
-    "prob": true
+     "71b6e2e2b8d07c06"
+    ]
    },
    "lead": {
     "v": 1,
@@ -340,7 +362,8 @@
     "data": [
      "nazwisko"
     ]
-   }
+   },
+   "judge_again": true
   },
   "id": "666b239f5ccb02e9",
   "first_seen": "2026-12-31T06:08:33+00:00"
