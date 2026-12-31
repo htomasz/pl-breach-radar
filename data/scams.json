@@ -1,5 +1,31 @@
 [
  {
+  "source": "ithardware",
+  "source_name": "ITHardware",
+  "title": "Rezerwujesz nocleg? Uważaj na wiadomości. Oszuści znają szczegóły twojego pobytu",
+  "url": "https://ithardware.pl/aktualnosci/booking_rezerwacje_noclegow_oszustwo_dane_kart-57751.html",
+  "published": "2026-12-31T20:18:40+00:00",
+  "summary": "Osoby planujące wyjazdy krajowe oraz zagraniczne znalazły się na celowniku cyberprzestępców. Serwis Niebezpiecznik otrzymuje liczne zgłoszenia dotyczące prób wyłudzenia danych kart płatniczych poprzez fałszywe wiadomości związane z... Pełna wersja strony https://ithardware.pl/aktualnosci/booking_rezerwacje_noclegow_oszustwo_dane_kart-57751.html",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [],
+    "way": [],
+    "lure": "INNE",
+    "loot": [
+     "DANE"
+    ],
+    "hook": "",
+    "page": true
+   }
+  },
+  "id": "2d953c819d08b95b",
+  "first_seen": "2026-12-31T20:19:20+00:00"
+ },
+ {
   "source": "dziennik-internautow",
   "source_name": "Dziennik Internautów",
   "title": "Oszustwo na policjanta, wnuczka albo bank. Jak sprawdzić, kto dzwoni",
