@@ -141,8 +141,8 @@ firm_sectors:
   KFC: uslugi
   Pizza Hut: uslugi
 
-# Zasięg firmy — wygrywa z AI. polska = sprawa może dotyczyć ludzi w Polsce (widać ją od razu),
-# zagranica = tylko po kliknięciu „pokaż wszystko”. Firmy nieznane są pokazywane.
+# Zasięg firmy — wygrywa z AI. polska = sprawa może dotyczyć ludzi w Polsce,
+# zagranica = znika po kliknięciu „tylko Polska”. Firmy nieznane zostają.
 firm_region:
   1Password: polska               # z menedżera haseł korzystają też ludzie w Polsce
   Bank of Maharashtra: zagranica

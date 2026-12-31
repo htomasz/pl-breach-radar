@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- Strona główna pokazuje od razu wszystko, także zagranicę. Przycisk „tylko Polska” ją chowa, a strona pamięta wybór. „Najważniejsze w ostatnich 7 dniach” dalej dotyczy tylko Polski.
+- Zgłoszenie z `reported/` może mieć `region: zagranica`. Wpis o stanie wyjątkowym w stanach USA ma to ustawione, więc znika po kliknięciu „tylko Polska”. Tak samo artykuły, które w tytule mają sam stan USA („Stan wyjątkowy w Wyoming”).
 - Zgłoszenie z `reported/` może mieć kilka linków (`links`), widocznych jako lista pod opisem. Pierwszy taki wpis: stan wyjątkowy z powodu cyberataków w pięciu stanach USA.
 - „Zhakowano platformę dla dorosłych” (Libertic) to osobna sprawa, a nie dalszy ciąg „Zhakowano platformę dla szkół językowych”. Sam początek tytułu „zhakowano…” albo „zaatakowano…” nie łączy już wpisów o różnych ofiarach.
 - Przegląd wpisów osieroconych i pominiętych z 22–30 grudnia: 13 ręcznych ocen. Wpisy bez nazwy trafiają do swoich spraw (Tauron, Vienna Life, IKEA, Lasy Państwowe) albo dostają nazwę ofiary (Agencia Tributaria, Kutxabank, Forgejo).

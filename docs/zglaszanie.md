@@ -34,6 +34,7 @@ data_leaked: [nazwa użytkownika, email, hash hasła]
 links:                              # opcjonalnie: więcej linków, najwyżej 12, tylko https://
   - {name: "Komunikat firmy", url: "https://…"}
 domain: pepper.pl                   # → nagłówek sprawy na stronie i :check pepper.pl
+region: zagranica                   # opcjonalnie: znika po kliknięciu „tylko Polska”; bez tego pola: polska
 severity:                           # 1–5, puste = automatycznie
 ```
 

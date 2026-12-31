@@ -502,7 +502,6 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     names = sector_names(ctx.get("sectors"))
     sectors = assign_sectors(items, ctx.get("sectors"), ctx.get("firms"), groups)
     regions = ctx.get("regions") or assign_regions(items, groups, ctx.get("firms"))
-    home = [i for i in items if in_scope(regions[i.id])]
     companies = ctx.get("companies") or Companies().build(state, ctx.get("cfg"))
     art = lambda x, show_date=False, skip=(), in_group=False, dup=False, badge="": _article(  # noqa: E731
         x, sev[x.id], show_date, sectors.get(x.id), names, skip, item_line(x, companies, in_group), regions[x.id], dup, badge, in_group)
@@ -537,7 +536,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
             f'<div class="inner">{inner}</div></details>'
         )
 
-    seen_rows: Counter = Counter()      # (dzień, część) → ile wierszy widać bez zagranicy i luk; tak samo liczy app.js
+    seen_rows: Counter = Counter()      # (dzień, część) → ile wierszy; tak samo liczy app.js
     newest: dict[str, int] = {}         # dzień → kiedy radar zobaczył jego najświeższy wpis
     days: dict[str, tuple[list[str], list[str], list[str]]] = {}       # dzień → (na wierzchu, dalszy ciąg i kary, bez nazwy firmy)
     no_name = unnamed(list(everything.values()))
@@ -550,7 +549,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
             top, badge = stage([i], day, everything)
             part = 2 if top and i.id in no_name else int(not top)
             rows[part].append(art(i, badge=badge))
-            seen_rows[day, part] += in_scope(regions[i.id])
+            seen_rows[day, part] += 1
             newest[day] = max(newest.get(day, 0), _fs(i))
         for g in mine:
             if g not in done:
@@ -558,7 +557,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                 top, badge = stage(members[g], day, everything)
                 part = 2 if top and all(x.id in no_name for x in members[g]) else int(not top)
                 rows[part].append(thread(g, badge))
-                seen_rows[day, part] += any(in_scope(regions[x.id]) for x in members[g])
+                seen_rows[day, part] += 1
                 newest[day] = max(newest.get(day, 0), *map(_fs, members[g]))
     days = {d: r for d, r in days.items() if any(r)}
 
@@ -578,13 +577,13 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
         return f'{n} {_pl(n, "sprawa", "sprawy", "spraw")}' if n else "tylko wcześniejsze sprawy" if rest else "tylko bez nazwy firmy lub niepewne"
 
     # najnowszy dzień z czymś do pokazania jest otwarty od razu; gdyby otwierał go dopiero app.js, strona by skakała
-    first_day = next((d for d in days if any(seen_rows[d, part] for part in range(3))), "")
+    first_day = next(iter(days), "")
 
     def day_box(d: str, full: bool = True) -> str:
         """full=False: sam nagłówek dnia. Wpisy tego dnia są w starsze.html i dochodzą, zanim ktoś ich potrzebuje."""
         top, rest, unk = days[d]
         n = [seen_rows[d, part] for part in range(3)]
-        attrs = (" open" if d == first_day else "") if full else " data-lazy" + ("" if any(n) else " hidden")      # sama zagranica: dzień schowany, jak w app.js
+        attrs = (" open" if d == first_day else "") if full else " data-lazy"
         body = f'{"".join(top)}{later(rest)}{nameless(unk)}' if full else '<p class="dim"><a href="starsze.html">Zobacz starsze dni</a></p>'
         return (f'<details class="dayg"{attrs}><summary class="day nav"><span class="dchev">▶</span>{day_head(d)}'
                 f'<span class="dcnt">{day_cases(n[0], n[1])}</span></summary><div class="dbody">{body}</div></details>')
@@ -601,13 +600,13 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 
     now = datetime.now(timezone.utc)
     generated = f"{day_name(now, False)}, {local(now):%H:%M}"
-    last24 = sum(1 for i in home if (now - i.published_dt).total_seconds() < 86400)
+    last24 = sum(1 for i in items if (now - i.published_dt).total_seconds() < 86400)
     n_rw = sum(1 for i in items if i.kind == "ransomware")
     status_html, okc = _status_panel(status, sources_cfg)
-    n_threads = sum(len(m) > 1 and any(in_scope(regions[x.id]) for x in m) for m in members.values())
-    n_world = len(items) - len(home)
+    n_threads = sum(len(m) > 1 for m in members.values())
+    n_world = sum(not in_scope(regions[i.id]) for i in items)
     stats_tiles = (
-        f'<button class="tile" data-act="all" title="Sprawy, które mogą dotyczyć ludzi w Polsce, z ostatnich 30 dni (czyści filtry)"><b>{len(home)}</b>{_pl(len(home))}</button>'
+        f'<button class="tile" data-act="all" title="Wszystkie wpisy z ostatnich 30 dni (czyści filtry)"><b>{len(items)}</b>{_pl(len(items))}</button>'
         f'<button class="tile g" data-act="24h" title="Tylko ostatnie 24 godziny"><b>{last24}</b>ostatnia doba</button>'
         f'<button class="tile a" data-act="threads" title="Tylko sprawy opisane w co najmniej dwóch artykułach"><b>{n_threads}</b>{_pl(n_threads, "głośna sprawa", "głośne sprawy", "głośnych spraw")}</button>'
         f'<button class="tile r" data-act="rw" title="Tylko firmy, które przestępcy wpisali na swoje strony"><b>{n_rw}</b>niepotwierdzone, od przestępców</button>'
@@ -680,8 +679,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 <section class="more"><h2 class="fh2">Liczby i wykresy</h2>
 <div class="panels">
 <details class="panel" id="p-heat"><summary class="nav"><span class="dchev">▶</span>ile się dzieje <span class="dim">liczba wpisów każdego dnia</span></summary><div class="pbody">{_heatmap(state)}</div></details>
-<details class="panel" id="p-atk"><summary class="nav"><span class="dchev">▶</span>rodzaje ataków <span class="dim">wyciek, włamanie, żądanie okupu…</span></summary><div class="pbody">{_attack_panel(home)}</div></details>
-<details class="panel" id="p-sect"><summary class="nav"><span class="dchev">▶</span>branże <span class="dim">kogo dotyczą sprawy</span></summary><div class="pbody">{_sector_panel(home, sectors, names)}</div></details>
+<details class="panel" id="p-atk"><summary class="nav"><span class="dchev">▶</span>rodzaje ataków <span class="dim">wyciek, włamanie, żądanie okupu…</span></summary><div class="pbody">{_attack_panel(items)}</div></details>
+<details class="panel" id="p-sect"><summary class="nav"><span class="dchev">▶</span>branże <span class="dim">kogo dotyczą sprawy</span></summary><div class="pbody">{_sector_panel(items, sectors, names)}</div></details>
 <details class="panel" id="p-rw"><summary class="nav"><span class="dchev">▶</span>ataki z żądaniem okupu <span class="dim">co o polskich firmach piszą przestępcy</span></summary><div class="pbody">{_rw_panel(state)}</div></details>
 <details class="panel" id="p-status"><summary class="nav"><span class="dchev">▶</span>źródła <span class="dim">skąd są wpisy i czy wszystko działa</span><i class="dot {"ok" if okc == len(sources_cfg) else "bad"}"></i></summary><div class="pbody">{status_html}</div></details>
 </div>

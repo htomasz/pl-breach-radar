@@ -323,10 +323,6 @@ a.dt:hover{background:rgba(255,176,32,.12)}
 @media(max-width:640px){   /* telefon: krótsza góra; „są nowe wpisy” z przyciskiem zostaje */
  .tbar:has(.tnav)>i,.wide,.next:not(:has(button)){display:none}.narrow{display:inline}
 }
-/* zanim ruszy app.js, zagranica jest już schowana, żeby lista potem nie skakała; bez skryptów widać wszystko */
-@media(scripting:enabled){
- body:not(.on) #feed article[data-region]:not([data-region=pl]),body:not(.on) #feed .grp:not(:has(article[data-region=pl],article:not([data-region]))){display:none}
-}
 
 /* mapa ataków (mapa.js): pasek pod wyszukiwarką firm */
 #p-map{margin:12px 0 14px}#p-map>summary .dim{margin-left:auto;font-weight:400;text-align:right}#p-map .pbody{padding-top:10px;overflow:visible}

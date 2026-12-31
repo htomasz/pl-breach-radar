@@ -503,6 +503,17 @@ def test_reported_links(tmp_path):
     assert "javascript" not in _article(items[0], 1) and 'class="links"' not in _article(items[0], 1)
 
 
+def test_reported_region(tmp_path):
+    from radar.region import region_of
+    from radar.sources import load_reported
+    d = tmp_path / "reported"; d.mkdir()
+    head = f"title: Stan wyjątkowy w USA\ndate: {datetime.now(timezone.utc).date().isoformat()}\n"
+    for name, line in (("a", ""), ("b", "region: polska\n"), ("c", "region: zagranica\n"), ("d", "region: usa\n")):
+        (d / f"{name}.yaml").write_text(head + line)
+    items, errs = load_reported({"id": "reported", "name": "Zgłoszone"}, {}, tmp_path)
+    assert [region_of(i) for i in items] == ["pl", "pl", "swiat"] and len(errs) == 1
+
+
 def test_pii_lint():
     from radar.sources import pii_findings
     bad = {

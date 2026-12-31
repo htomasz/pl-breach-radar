@@ -29,7 +29,7 @@ test("na starcie trzy dni i nagłówki pozostałych; pierwszy ruch dobiera wpisy
   $("#feed .dayg").open = false; before[0] = before[0].replace("true", "false");      // zamknięty ręcznie ma zostać zamknięty
   key("Shift"); key("Shift");
   await until(() => !lazy());
-  assert.deepEqual([visible().length, lazy(), asked], [6, 0, ["starsze.html"]]);
+  assert.deepEqual([visible().length, lazy(), asked], [7, 0, ["starsze.html"]]);
   assert.deepEqual(counts(), before);
   assert.deepEqual(injected(w), []);
 });
@@ -46,6 +46,14 @@ test("filtr z adresu i szukanie sięgają starszych dni, także ukrytych wpisów
   assert.equal(visible().length, 1);
   $("#q").value = "nic takiego"; $("#q").dispatchEvent(new w.Event("input"));
   assert.equal($("#nores").hidden, false);
+});
+
+test("„tylko Polska” dobiera starsze dni i liczy je bez zagranicy", async () => {
+  page();
+  $("#world").click();
+  await until(() => !lazy());
+  assert.equal(visible().length, 6);
+  assert.ok(visible().every((a) => a.dataset.region === "pl"));
 });
 
 test("otwarcie starszego dnia wczytuje go bez zamykania", async () => {

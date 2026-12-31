@@ -34,6 +34,8 @@ def test_region_rules():
         ("Rolex zhakowany", "Rolex", "swiat"), ("Rolex zhakowany, wyciekły dane Polaków", "Rolex", "pl"),
         ("Wyciek w IKEA w Szwecji", "IKEA", "pl"), ("Wyciek danych w firmie Nowa", "Nowa", "pl"),
         ("Wyciek danych policjantów w Szwajcarii", None, "swiat"), ("Znana drogeria informuje o wycieku", None, "pl"),
+        ("Stan wyjątkowy w Wyoming. Powodem seria cyberataków", None, "swiat"), ("Atak na urzędy w Luizjanie", None, "swiat"),
+        ("Stan wyjątkowy w Kansas, wyciekły dane Polaków", None, "pl"),
         ("UODO ukarał lekarza za wyjazd do USA", None, "pl"), ("Rosyjscy hakerzy zaatakowali elektrownię", None, "pl"),
         ("Wyciek z firma.pl i serwisów w Niemczech", None, "pl"), ("Atak na Rolex i IKEA", "Rolex, IKEA", "pl")]:
         assert region_of(news(1, title, firm), f) == want, title

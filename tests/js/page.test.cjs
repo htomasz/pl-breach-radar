@@ -21,7 +21,7 @@ function cmd(line) {
 
 test("wrogi feed nie wstrzykuje niczego do strony", () => {
   page();
-  assert.equal(visible().length, 6);
+  assert.equal(visible().length, 7);
   assert.deepEqual(injected(w), []);
 });
 
@@ -73,7 +73,7 @@ test("komendy zmieniają filtr i adres, :clear wszystko czyści", () => {
   assert.equal(visible().length, 2);
   assert.equal(w.location.hash, "#q=orlen");
   cmd("clear");
-  assert.equal(visible().length, 6);
+  assert.equal(visible().length, 7);
   assert.equal(w.location.hash, "");
 });
 
@@ -84,29 +84,36 @@ test("znacznik nowych: pierwsze wejście nic, stare wejście oznacza świeże wp
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
   assert.equal(w.document.querySelectorAll(".is-new").length, 6);   // bez wpisu sprzed 200 h
-  assert.match($("#seen").textContent, /4 nowe sprawy/);             // dwa artykuły o Orlenie to jedna; zagranica się nie liczy
+  assert.match($("#seen").textContent, /5 nowych spraw/);            // dwa artykuły o Orlenie to jedna
+  $("#world").click();
+  assert.match($("#seen").textContent, /4 nowe sprawy/);             // „tylko Polska”: zagranica się nie liczy
 });
 
-test("domyślnie tylko Polska; przycisk pokazuje resztę i strona to pamięta", () => {
-  page();
-  assert.equal(visible().length, 6);
+test("domyślnie widać wszystko; „tylko Polska” chowa zagranicę i strona to pamięta", () => {
+  page({ storage: { "radar.world": false } });      // wybór sprzed zmiany nie chowa zagranicy
+  assert.equal(visible().length, 7);
   assert.match($("#scope").textContent, /1 wpis z zagranicy\. /);
   $("#world").click();
-  assert.equal(visible().length, 7);
-  assert.equal(w.location.hash, "#world=1");
-  assert.equal(w.localStorage.getItem("radar.world"), "true");
+  assert.equal(visible().length, 6);
+  assert.equal(w.location.hash, "#pl=1");
+  assert.equal(w.localStorage.getItem("radar.onlypl"), "true");
   cmd("clear");
-  assert.equal(visible().length, 7);
+  assert.equal(visible().length, 6);
   $("#world").click();
+  assert.equal(visible().length, 7);
+  assert.equal(w.location.hash, "");
+  w.close(); page({ storage: { "radar.onlypl": true } });
   assert.equal(visible().length, 6);
 });
 
-test("szukanie, źródło i adres z world=1 znajdują też ukryte wpisy", () => {
-  page({ hash: "#q=szwajcarii" });
+test("szukanie i źródło znajdują też wpisy ukryte przez „tylko Polska”; adres pl=1 i dawny world=1", () => {
+  page({ hash: "#pl=1" });
+  assert.equal(visible().length, 6);
+  w.close(); page({ hash: "#q=szwajcarii&pl=1" });
   assert.equal(visible().length, 1);
-  w.close(); page({ hash: "#src=sekurak" });
+  w.close(); page({ hash: "#src=sekurak&pl=1" });
   assert.equal(visible().length, 2);
-  w.close(); page({ hash: "#world=1" });
+  w.close(); page({ hash: "#world=1", storage: { "radar.onlypl": true } });
   assert.equal(visible().length, 7);
 });
 
@@ -242,8 +249,8 @@ test("przyciski na górze: liczba nowych w rogu, bez liczby przy pierwszym wejś
   w.close();
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
-  assert.deepEqual(nums(), ["4", "2"]);                               // „Wycieki” tyle, co linia nad listą
-  assert.match($("#leaks").textContent, /^Wycieki nowe: 4$/);
+  assert.deepEqual(nums(), ["5", "2"]);                               // „Wycieki” tyle, co linia nad listą
+  assert.match($("#leaks").textContent, /^Wycieki nowe: 5$/);
   assert.equal($("#scams").getAttribute("href"), `oszustwa.html#od=${hourAgo}`);
   assert.deepEqual(injected(w), []);
   const seen = JSON.parse(w.localStorage.getItem("radar.seenGen"));
@@ -256,12 +263,12 @@ test("przyciski na górze: liczba nowych w rogu, bez liczby przy pierwszym wejś
 test("„Wycieki”: z nowymi pokazuje tylko nowe i czyści inne filtry, bez nowych tylko przewija", () => {
   const hourAgo = Math.floor(Date.now() / 1000) - 3600;
   page({ hash: "#q=orlen", storage: { "radar.seenGen": hourAgo, "radar.seenAt": hourAgo } });
-  assert.deepEqual(nums(), ["4", "2"]);                               // szukanie nie zmienia liczby
+  assert.deepEqual(nums(), ["5", "2"]);                               // szukanie nie zmienia liczby
   $("#leaks").click();
   assert.equal($("#q").value, "");
-  assert.equal(visible().length, 5);
+  assert.equal(visible().length, 6);
   assert.ok(visible().every((a) => a.classList.contains("is-new")));
-  assert.equal(new Set(visible().map((a) => a.closest("details.grp") || a)).size, 4);      // tyle wierszy, ile na przycisku
+  assert.equal(new Set(visible().map((a) => a.closest("details.grp") || a)).size, 5);      // tyle wierszy, ile na przycisku
   assert.equal(w.location.hash, "#new=1");
   w.close();
   page({ hash: "#q=orlen" });
@@ -286,5 +293,5 @@ test("najnowszy dzień jest otwarty już w HTML, a skrypt niczego przy nim nie z
   for (const id of ["seen", "scope"]) assert.equal(raw.getElementById(id).hidden, false, id);     // miejsce na obie linie
   page();
   assert.deepEqual(open(w.document), open(raw));
-  assert.equal($("#world").textContent, "pokaż też zagranicę");
+  assert.equal($("#world").textContent, "tylko Polska");
 });

@@ -377,6 +377,7 @@ _PII = [
     ("powitanie z imieniem", re.compile(r"\b(?:cześć|witaj|dzień dobry|drogi|droga|szanown\w+)\s+[A-ZŁŚŻŹĆŃÓĘĄ][a-ząćęłńóśźż]+", re.I)),
 ]
 MAX_LINKS = 12
+REPORT_REGIONS = {"polska": "pl", "zagranica": "swiat"}        # jak firm_region w config.yaml
 _PII_FIELDS = ("title", "summary", "source", "url", "incident_dates")
 
 
@@ -462,6 +463,9 @@ def load_reported(src: dict, cfg: dict, root: Path) -> tuple[list[Item], list[st
             sev = d.get("severity")
             if sev not in (None, "") and not (isinstance(sev, int) and 1 <= sev <= 5):
                 raise ValueError("severity musi być liczbą 1–5 albo puste")
+            region = str(d.get("region") or "polska").strip().lower()
+            if region not in REPORT_REGIONS:
+                raise ValueError("region musi być: polska albo zagranica")
             items.append(Item(
                 id="rep-" + re.sub(r"[^a-z0-9]+", "-", f.stem.lower()).strip("-"),
                 source=src["id"], source_name=src["name"], title=title,
@@ -469,7 +473,8 @@ def load_reported(src: dict, cfg: dict, root: Path) -> tuple[list[Item], list[st
                 summary=" ".join(p for p in parts if p), kind="reported",
                 extra={"domain": clean_text(str(d.get("domain") or ""), 80).lower(),
                        "severity_override": sev, "file": f.name,
-                       "data_leaked": leaked, **({"links": links} if links else {})},
+                       "data_leaked": leaked, **({"links": links} if links else {}),
+                       **({"region": REPORT_REGIONS[region]} if d.get("region") else {})},
             ))
         except Exception as e:  # jeden zły plik nie blokuje reszty — błąd widać w panelu sources
             errors.append(f"{f.name}: {e}")

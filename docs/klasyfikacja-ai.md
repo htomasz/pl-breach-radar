@@ -75,7 +75,7 @@ usunięcie jej z pliku oznacza pytanie od nowa. Model nie szuka w internecie, wi
 może się mylić. Wyłączenie: `ai.sectors: false`.
 
 Tym samym pytaniem AI ustala **zasięg**: czy firma ma klientów w Polsce. Sprawy firm działających tylko za granicą
-są domyślnie schowane pod „pokaż też zagranicę” (`radar/region.py`). Firma nieznana jest pokazywana. Finanse, handel i producentów odpowiedź AI nie chowa, bo często mają klientów w Polsce. Poprawka: `firm_region` w `config.yaml`.
+znikają po kliknięciu „tylko Polska” (`radar/region.py`). Firma nieznana zostaje. Finanse, handel i producentów odpowiedź AI nie chowa, bo często mają klientów w Polsce. Poprawka: `firm_region` w `config.yaml`.
 
 **Kraj firmy.** Tylko do mapy ataków (`radar/country.py`). Najpierw liczy się tytuł („Netto w Danii”, „polska firma”), a gdy milczy, AI raz
 podaje kraj siedziby: osobne, krótkie pytanie, ok. 2 neurony na firmę, z rezerwą dla nowych wpisów. Z odpowiedzi radar bierze tylko

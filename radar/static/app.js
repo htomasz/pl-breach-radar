@@ -73,13 +73,14 @@
   const isFresh = (fs, ts) => !!seenBase && +fs > seenBase && +ts > seenBase - FRESH;
   const isNew = (a) => isFresh(a.dataset.fs, a.dataset.ts);
   const nowe = (n) => n === 1 ? "nowy wpis" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe wpisy" : "nowych wpisów";
+  let world = LS.get("onlypl", false) !== true;     // domyślnie widać wszystko; „tylko Polska” zostaje w przeglądarce
   let newTotal = 0;
   const markNew = (root) => {
    $$("article", root).forEach((a) => { if (isNew(a)) { a.classList.add("is-new"); newTotal++; } });
    $$("details.grp, details.later", root).forEach((g) => {
-    // część zwinięta: artykuł o dwóch firmach raz i bez spraw ukrytych na starcie (zagranica)
+    // część zwinięta: artykuł o dwóch firmach raz, a przy „tylko Polska” bez zagranicy
     const later = g.classList.contains("later");
-    const n = $$("article.is-new", g).filter((a) => !later || (!a.hasAttribute("data-dup") && a.dataset.region === "pl")).length;
+    const n = $$("article.is-new", g).filter((a) => !later || (!a.hasAttribute("data-dup") && (world || a.dataset.region === "pl"))).length;
     if (!n) return;
     const b = document.createElement("span"); b.className = "gnew"; b.textContent = nowe(n).split(" ")[0]; b.prepend(n + " ");
     b.title = n + " od Twojej poprzedniej wizyty"; const gn = $(later ? ".lcnt" : ".gname", g); if (gn) gn.after(b);
@@ -90,12 +91,11 @@
   /* ── stan filtrów (↔ URL hash) ───────────────────────── */
   const q = $("#q"), sel = $("#s");
   const st = { q: "", src: "", since: 0, rw: false, sev: 0, day: "", threads: false, sector: "", attack: "", fresh: false };
-  let world = LS.get("world", false) === true;      // zagranica; wybór zostaje w przeglądarce
   const fmtSince = (s) => s % 604800 === 0 ? s / 604800 + "w" : s % 86400 === 0 ? s / 86400 + "d" : s / 3600 + "h";
   const parseSince = (a) => { const m = /^(\d+)\s*([hdw])$/i.exec(a || ""); return m ? +m[1] * { h: 3600, d: 86400, w: 604800 }[m[2].toLowerCase()] : null; };
   const isActive = () => !!(st.q || st.src || st.since || st.rw || st.sev || st.day || st.threads || st.sector || st.attack || st.fresh);
 
-  // Domyślnie tylko sprawy, które mogą dotyczyć ludzi w Polsce. Kto szuka, wybiera źródło albo dzień, widzi wszystko.
+  // „Tylko Polska”: sprawy, które mogą dotyczyć ludzi w Polsce. Kto szuka, wybiera źródło albo dzień, widzi wszystko.
   const inScope = (a) => world || !a.dataset.region || a.dataset.region === "pl" || !!(st.q || st.src || st.day);
   // sprawy (wiersze listy) z czymś nowym: pięć nowych artykułów o jednej firmie to jedna sprawa
   const rowsOf = (list) => new Set(list.map((a) => a.closest("details.grp") || a)).size;
@@ -103,10 +103,9 @@
 
   /* ── starsze dni ──────────────────────────────────────
      W index.html są trzy najnowsze dni, a ze starszych same nagłówki. Ich wpisy dochodzą z starsze.html (nasza strona,
-     te same wiersze) przy pierwszym ruchu na stronie albo od razu, gdy są potrzebne: filtr, zagranica, nowe wpisy. */
+     te same wiersze) przy pierwszym ruchu na stronie albo od razu, gdy są potrzebne: filtr, „tylko Polska” (liczby przy dniach), nowe wpisy. */
   const oldNew = !!seenBase && +R.older > seenBase;
   let older = $$("#feed details.dayg[data-lazy]").length ? "wait" : "done";      // wait → load → done albo error
-  const lazyHidden = new Set($$("#feed details.dayg[data-lazy][hidden]"));       // same wpisy z zagranicy
   let olderJob = null;
   const getRows = (url) => fetch(url + "?v=" + GEN).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then((t) => { const box = new DOMParser().parseFromString(t, "text/html").getElementById("rows"); if (!box) throw new Error("brak wpisów"); return box; });
@@ -140,7 +139,7 @@
 
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
-    if (h.get("world") === "1") world = true;
+    if (h.get("world") === "1") world = true; else if (h.get("pl") === "1") world = false;      // world=1: linki sprzed zmiany
     st.q = h.get("q") || ""; st.src = h.get("src") || ""; st.since = parseSince(h.get("since")) || 0;
     st.rw = h.get("rw") === "1"; st.sev = +(h.get("sev") || 0); st.day = h.get("day") || ""; st.threads = h.get("threads") === "1";
     st.sector = Object.prototype.hasOwnProperty.call(SECT, h.get("sector") || "") ? h.get("sector") : "";
@@ -151,7 +150,7 @@
   function writeHash() {
     const h = new URLSearchParams();
     if (st.q) h.set("q", st.q); if (st.src) h.set("src", st.src); if (st.since) h.set("since", fmtSince(st.since));
-    if (st.rw) h.set("rw", "1"); if (st.sev) h.set("sev", st.sev); if (st.day) h.set("day", st.day); if (st.threads) h.set("threads", "1"); if (st.sector) h.set("sector", st.sector); if (st.attack) h.set("attack", st.attack); if (st.fresh) h.set("new", "1"); if (world) h.set("world", "1");
+    if (st.rw) h.set("rw", "1"); if (st.sev) h.set("sev", st.sev); if (st.day) h.set("day", st.day); if (st.threads) h.set("threads", "1"); if (st.sector) h.set("sector", st.sector); if (st.attack) h.set("attack", st.attack); if (st.fresh) h.set("new", "1"); if (!world) h.set("pl", "1");
     const s = h.toString();
     history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
   }
@@ -181,7 +180,7 @@
   // added: dni, które właśnie doszły. Wtedy nie zwijamy ani nie rozwijamy niczego, co było na stronie wcześniej.
   function apply(added) {
     const act = isActive(), mine = (d) => !added || added.some((x) => x.contains(d));
-    if (older === "wait" && (act || world || oldNew)) loadOlder();
+    if (older === "wait" && (act || !world || oldNew)) loadOlder();
     let any = 0;
     $$("#feed article").forEach((a) => { a.hidden = !match(a); if (!a.hidden && !a.closest("details.grp")) any++; });
     $$("#feed details.grp").forEach((d) => {
@@ -198,7 +197,7 @@
       $(".lcnt", d).textContent = "(" + vis + ")";
     });
     $$("#feed details.dayg").forEach((d) => {
-      if (d.dataset.lazy !== undefined) { d.hidden = act || lazyHidden.has(d); return; }      // jeszcze bez wpisów
+      if (d.dataset.lazy !== undefined) { d.hidden = act; return; }      // jeszcze bez wpisów
       const shown = $$("article:not([hidden])", d);
       d.hidden = !shown.length;
       d.classList.toggle("has-new", shown.some((a) => a.classList.contains("is-new")));
@@ -253,7 +252,7 @@
     btn.onclick = () => { setWorld(!world); $("#world")?.focus(); };
     p.append(btn);
   }
-  function setWorld(on) { world = on; LS.set("world", on); apply(); }
+  function setWorld(on) { world = on; LS.set("onlypl", !on); apply(); }
 
   /* ── liczba nowych w rogu przycisku na górze ─────────
      Ta sama reguła co wyżej: doszło od poprzedniego wejścia, po F5 gaśnie. Zero = bez liczby. */
