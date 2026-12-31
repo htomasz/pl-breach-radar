@@ -1,5 +1,139 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Zhakowano platformę dla szkół językowych. Ryzyko wycieku danych dzieci",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/zhakowano-platforme-dla-szkol-jezykowych-ryzyko-wycieku-danych-dzieci",
+  "published": "2026-12-31T05:48:55+00:00",
+  "summary": "Wyniku ataku hakerskiego na platformę dla szkół językowych mogło dojść do wycieku danych dzieci oraz dorosłych biorących udział w kursach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "666b239f5ccb02e9"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "666b239f5ccb02e9",
+  "first_seen": "2026-12-31T06:08:33+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Zhakowano platformę dla szkół językowych. Ryzyko wycieku danych dzieci",
+  "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNRmpVdjFGNE9QVGZZWll6NXp6VVp5ZUNVdmk4VVVvdWlCa3hsN19XcUp4SkRXTkdMTWYydVJORUNkTEI4UXpwTE9USWNvSHdqQk83OGUwSHh1ZWlnbTBiUHhJaWN6UkFDRWxHNnNDQUNNZFMweGFlTzVsaEZUSnVMWDF6b0U5b3E1RkY3Z2llQTQyaW9Ba3JpV0hMZUxYbDVod3J4TzA2QjBYYktMVmdWSEs3NkdvaEdwVFBYaG42MVZrSU93TjhQTE1n?oc=5",
+  "published": "2026-12-31T05:48:55+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "666b239f5ccb02e9"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "0e852ac3d9c9a74b",
+  "first_seen": "2026-12-31T06:08:40+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Wyciekła data premiery Samsunga Galaxy S27. Czekam właściwie tylko na jeden model",
+  "url": "https://spidersweb.pl/2026/12/samsung-galaxy-s27-data-premiery-przeciek.html",
+  "published": "2026-12-31T05:21:00+00:00",
+  "summary": "Wyciekła data premiery Samsunga Galaxy S27. Czekam właściwie tylko na jeden model",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "regula"
+   }
+  },
+  "id": "51ef272a723ec9af",
+  "first_seen": "2026-12-31T06:08:34+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "PESEL, adres, dokumentacja medyczna. Tak wyciekały dane Polaków w 2026 roku",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/pesel-adres-dokumentacja-medyczna-tak-wyciekaly-dane-polakow-w-2026-roku",
+  "published": "2026-12-31T05:20:01+00:00",
+  "summary": "MyDr, Medyc, FELG Dent, sklepy internetowe i wiele innych. W 2026 r. doszło w Polsce do historycznych wycieków danych. Sprawdzamy, które były największe i jakie informacje mogły trafić w niepowołane ręce.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "dc4d190cf5cc5eef",
+  "first_seen": "2026-12-31T06:08:33+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "PESEL, adres, dokumentacja medyczna. Tak wyciekały dane Polaków w 2026 roku",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZzR0TFVhQm9veFhZY1hUUHlyN2pGNkczUTFjZjRRM0liZmhsWjlUYWhZMDg1NlRWZkxpUU8tTU4tUGRmNXJRd29yMmlCYllpc3VJZG1lbkprWWxmdkVUemR0ZDlGaHVLaEJjd010Z1lzdXgyV0E5V1JPQm5mcXNsSUZZdHBFZWtyaHhnMWRlUUZlVmtmbl95ZkRORVRjMFdWWXh2NkowcDFlRVhHbEQ3alVjMXFfV045WUREcERmZG1mVnNfUFNaczAxZGR6dw?oc=5",
+  "published": "2026-12-31T05:20:01+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "d9405603c0f13ca7",
+  "first_seen": "2026-12-31T06:08:40+00:00"
+ },
+ {
   "source": "onet",
   "source_name": "Wiadomości Onet",
   "title": "Łukasz Gibała obwinił państwowe instytucje po cyberataku w Krakowie. NASK i policja reagują",
