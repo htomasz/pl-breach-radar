@@ -1,5 +1,101 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Rekordowe wycieki danych medycznych i ataki z udziałem AI. Cyberbezpieczeństwo Polski w 2026 roku",
+  "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAyOERhNU1rS05DenJ5Mm1yZUt2d1lHaEthS1dDX0F6U0ZPbVc1OHVMTU40RmN0REdVdVRLZkZteTczMmg3N2QtSDJUNVBmWDF0SXBPR1Nsc3NUVjRxd01SX2h6WTRWVEhRWGgwUmZVYkJ3RXdzemVMSENB?oc=5",
+  "published": "2026-12-31T13:00:00+00:00",
+  "summary": "via PolitykaZdrowotna.com",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "7c8bbe0dec8bdaef",
+  "first_seen": "2026-12-31T13:09:16+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "MyDr, Autopay, Żabka to wierzchołek góry lodowej. Co robić z wyciekami danych?",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNenZWVEhqMkJneEVhSU5VTGJ2ZWpNbVByV2FWRWdOTzR6bVk4SlBXbTRqeGtBYXlNM3pWV3ZwNjIwV2xLX3c5UmNnUzktcFd0LTdZUDlzMGZuVlNWakZzUURlWUpRUlNBOWpwVkdIYUpPaTZiZ0k4SDlzaXZCR2tfblJPc1h0X21na2tNeC1mZ210Nk5JeWxwYkc5ZEN6TmhoSk5yRVF6d0hQLWZHMWc?oc=5",
+  "published": "2026-12-31T12:29:13+00:00",
+  "summary": "via Klub Jagielloński",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "fbfd356d3ea159c6",
+  "first_seen": "2026-12-31T13:09:16+00:00"
+ },
+ {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Atak hakerski sparaliżował Kraków. Służby odpowiadają na słowa Gibały",
+  "url": "https://zero.pl/news/cyberatak-na-krakow-nask-i-policja-odpowiadaja-prezydentowi-lukaszowi-gibale?utm_source=rss&utm_medium=feed",
+  "published": "2026-12-31T12:29:07+00:00",
+  "summary": "Prezydent Krakowa Łukasz Gibała zasugerował w Kanale Zero opieszałość służb po cyberataku na magistrat. Tymczasem z informacji przekazanych Onetowi przez przedstawicieli NASK i policji wynika, że pomoc zaoferowano miastu już 24 grudnia.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "cb8de2f6a6714ff3",
+  "first_seen": "2026-12-31T13:09:41+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych medycznych 19 mln Polaków i fala cyberataków: rok 2026 pod znakiem AI",
+  "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOU0E3TVZZc2NQTmd5bUhWWkJMUUNHZ2Y2TExCTDVNUHh3cEVkODNpTE5tYXllZVFPX2V0OUJ0Z2xYZXVhbUxCbXRVbll3YXgyX1BMOFllQWpnZkVhVEZLQjFEc21iQ1A2RlQ4bDJKaGh1RkM1UTYxTFAwWHNCSmpQTWdrQ08wVE00SHZ0d1drQkNwRENpcnVJdm5EZjA4WTcxcFRxYmlQeGlSdFp1SGQ4anRZUW0yZk1FWk5HQVQxZldrd05xdEZJbTFaekp0Vy0xWFlhbVlwRQ?oc=5",
+  "published": "2026-12-31T12:15:00+00:00",
+  "summary": "via Rynek Zdrowia",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "b88c9232b3b51b1c",
+  "first_seen": "2026-12-31T13:09:16+00:00"
+ },
+ {
   "source": "polsatnews",
   "source_name": "Polsat News",
   "title": "KNF zaleca wypłacenie gotówki, w tle fala cyberataków. Rzecznik podał konkretną kwotę",
