@@ -110,7 +110,7 @@ def leaked(i: Item) -> list[str]:
     kinds = validate(data, text) if isinstance(data, list) else []
     # rodzaje przeczytane z początku artykułu (radar/article.py), już sprawdzone z jego tekstem
     lead = (i.extra.get("lead") or {}).get("data")
-    if a.get("cat") == "incydent" and isinstance(lead, list):
+    if a.get("cat") == "incydent" and isinstance(lead, list) and not a.get("data_set"):   # data_set: lista z ratings.json
         kinds = [k for k in KINDS if k in kinds or k in lead]
     return kinds
 

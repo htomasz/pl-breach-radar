@@ -6,6 +6,7 @@ Jeden wiersz na wpis, klucz to jego id z items.json:
   firma    poszkodowana firma, po przecinku, gdy jest ich kilka
   nazwa    nagłówek sprawy bez nazwy firmy („Lekarz ukarany przez UODO”)
   pewne    false = „prawdopodobnie ta sprawa”: wpis jest w wątku, ale nie na stronie firmy
+  dane     rodzaje danych z leak.KINDS zamiast tych od AI; [] = nie potwierdzono, że cokolwiek wyciekło
   tytul    tylko dla czytającego plik, radar go nie używa
 
 Plik powstał 2026-12-22 z ręcznego przejrzenia wszystkich wpisów. Pomyłkę AI poprawia się, dopisując tu wiersz.
@@ -19,6 +20,7 @@ from pathlib import Path
 
 from .ai import VERSION, attack_type
 from .cases import Case, text_of
+from .leak import KINDS
 from .models import Item
 
 log = logging.getLogger(__name__)
@@ -39,7 +41,8 @@ def load(path: Path = PATH) -> dict[str, dict]:
     for k, r in data.items() if isinstance(data, dict) else []:
         cases = r.get("sprawy", []) if isinstance(r, dict) else None
         if (_ID.match(k) and isinstance(cases, list) and all(isinstance(c, str) and _ID.match(c) for c in cases)
-                and r.get("typ") in TYPES and all(isinstance(r.get(f, ""), str) for f in ("firma", "nazwa"))):
+                and r.get("typ") in TYPES and all(isinstance(r.get(f, ""), str) for f in ("firma", "nazwa"))
+                and isinstance(r.get("dane", []), list) and all(isinstance(d, str) and d in KINDS for d in r.get("dane", []))):
             out[k] = r
         else:
             log.warning("ratings.json: pomijam błędny wiersz %r", str(k)[:20])
@@ -54,7 +57,8 @@ def rating(i: Item, r: dict, root: Item | None = None) -> dict:
         case.items.append(root)
     return {"v": VERSION, "typ": typ, "cat": "incydent" if event else "inne", "firm": r.get("firma") or None,
             "date": old.get("date") if event else None, "attack": attack_type(typ, text_of(i), case),
-            "data": list(old.get("data") or []) if event else [], "by": "reczna",
+            "data": list(r.get("dane", old.get("data") or [])) if event else [], "by": "reczna",
+            **({"data_set": True} if event and "dane" in r else {}),
             **({"cases": r.get("sprawy") or [i.id]} if event else {}), **({"name": r["nazwa"]} if event and r.get("nazwa") else {}),
             **({"prob": True} if event and r.get("pewne") is False else {}),
             # liczba osób ustalona wcześniej z artykułu zostaje; znacznik „niepewne” znika, bo ocenił to człowiek

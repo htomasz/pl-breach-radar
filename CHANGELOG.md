@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- Zgłoszenie o ataku na Circle Health Group (szpitale w Wielkiej Brytanii); artykuł Onetu bez nazwy firmy w tytule jest w tej samej sprawie. Wycieku nie potwierdzono, więc wpis ma „włamanie”, bez znacznika „dane medyczne”.
+- Ręczna ocena w `radar/ratings.json` może podać rodzaje danych (`dane`); pusta lista znaczy, że wycieku nie potwierdzono.
 - Zgłoszenie o Zapier według komunikatu firmy: co wyciekło, od kiedy do kiedy i co wymienić. Artykuły z mediów dołączają do tej samej sprawy.
 - Numer artykułu w linku do pomocy firmy (`/hc/en-us/articles/…`) nie jest już brany za numer karty w plikach `reported/`. Numer, który ma sumę kontrolną karty, i każdy inny długi numer dalej są odrzucane.
 - Wpis bez godziny w źródle (ZabezpieczSie.pl podaje sam dzień) pokazuje, kiedy znalazł go radar, razem z „ile temu”; mówi o tym podpowiedź po najechaniu. Znaleziony innego dnia, niż podaje źródło, ma przy godzinie datę. Wpisy z pierwszego pobrania listy, przy których tej godziny nie znamy, mają 00:00. Wcześniej miejsce na godzinę było puste.
