@@ -545,6 +545,13 @@
    "v": 3,
    "country": "PL"
   },
+  "foxit": {
+   "name": "Foxit",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": "CN"
+  },
   "france titres": {
    "name": "France Titres",
    "sector": "finanse",
