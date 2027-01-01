@@ -1,5 +1,77 @@
 [
  {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Certum (Asseco): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#certum-asseco-2026-12-03",
+  "published": "2026-12-02T23:00:00+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Certum (Asseco)"
+    ],
+    "attack": "wyciek",
+    "article": "2ebedf584c539b66"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Certum",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "2abdd84cdc234ef3"
+    ]
+   }
+  },
+  "id": "2abdd84cdc234ef3",
+  "first_seen": "2026-12-02T23:00:00+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "tatromaniak.pl: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#tatromaniak-pl-2026-12-03",
+  "published": "2026-12-02T23:00:00+00:00",
+  "summary": "Wyciekło: hash hasła, adres, imię i nazwisko, e-mail, NIP, dane zamówień.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "tatromaniak.pl"
+    ],
+    "attack": "wyciek",
+    "article": "bed71fc3614505c8"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "tatromaniak.pl",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "hash",
+     "adres",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "ba69fb76f0ed05fc"
+    ]
+   }
+  },
+  "id": "ba69fb76f0ed05fc",
+  "first_seen": "2026-12-02T23:00:00+00:00"
+ },
+ {
   "source": "hibp",
   "source_name": "Have I Been Pwned",
   "title": "LifeStance — 1 683 676 kont",
