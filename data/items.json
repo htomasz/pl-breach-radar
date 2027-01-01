@@ -2,6 +2,34 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wielki wyciek z dyktafonów AI. Hakerzy przejęli nagrania",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaU1yblpKczJYOE5ZNzQ2Y1hKUXZKd3ZlZ19EN0ZaRElBakdwcVVNb3U2a3JJWHVIM2RFT1U5U1ExTTgySmxqSzU2LUxsOThtb185V1pXcFgxR0dzZnpDNDZWNmowczVOUGJjMlk0U1VESUdfOXl2Y292R3kwMUk1SFhTcnVKZVJzZzMtaTNpcEZXMUpLY3VQU3RFdExSXzg?oc=5",
+  "published": "2027-01-01T16:29:14+00:00",
+  "summary": "via WP Wiadomości",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "7a8b781a8cff43a4"
+    ],
+    "checked": true,
+    "prob": true
+   }
+  },
+  "id": "b43ca3bbb3b3c77b",
+  "first_seen": "2027-01-01T17:08:24+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wielki wyciek danych u hotelowego giganta, obecnego także w Polsce",
   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZVZrYy1lRU5TTHh1M3ZkUmNmWUsxVUltLWU5VXhHd2tidHlKVk4tbkFTUXVHTXJ6N3p5dE1xOHVHaG9mNjBhNkpGQy04Qmt0eEkzSHZmQThfd3I5cm5aZXNrWFY0blRZUjRtNklMaEFrX0RzT25BcVBsMWxBVEg0VUF1MEp2VHdzYkNYekF2emlZT2E4VHRUN1NyUmZ4Q2I3UDY0?oc=5",
   "published": "2027-01-01T16:00:00+00:00",
