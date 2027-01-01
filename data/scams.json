@@ -1,5 +1,23 @@
 [
  {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Wyłudzali refundacje z NFZ. Ponad 28 mln zł strat. Grozi im nawet 15 lat więzienia",
+  "url": "https://next.gazeta.pl/next/7,151003,33200701,wyludzali-refundacje-z-nfz-ponad-28-mln-zl-strat-grozi-im.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2027-01-01T11:08:00+00:00",
+  "summary": "Policjanci wpadli na trop procederu, który dotyczył wyłudzeń refundacji z Narodowego Funduszu Zdrowia (NFZ). Choć zaczęło się od 7,5 tysiąca złotych, to szybko okazało się, że oszustwo dotyczy znacznie wyższej kwoty w wysokości nawet 28 mln zł.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "710a6b12b47f335a",
+  "first_seen": "2027-01-01T11:23:28+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Hotelowy gigant zhackowany, dane klientów z Polski wykradzione. Przestępcy już zaczęli akcję wyłudzania pieniędzy",
