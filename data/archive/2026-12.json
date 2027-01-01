@@ -1,5 +1,28 @@
 [
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Przedstawiciele UODO z wizytą w Szczecinie",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQX0Z6aUNRRkFNY3ZuMjN0MC1nazZfZmVuSFgwV1BCWU5IdmI1eWdpakp1a3BJM3dHUDZ3MHdQQ0pvSE5lWUN4VzYtUWhFdEpyY3pKNFdfTlRYVUhvay1FM3dMaEpaWTQ3ODVzRjhaWHpVM3ZRVFNYSk5yaU1JaEROTk5HQUNNbVB2NmpveDFWemF2SFdsS3Nj?oc=5",
+  "published": "2026-12-02T02:33:00+00:00",
+  "summary": "via Szczecin.eu",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "ad6981c3e0e1265b",
+  "first_seen": "2026-12-19T05:53:46+00:00"
+ },
+ {
   "source": "zabezpieczsie",
   "source_name": "ZabezpieczSie.pl",
   "title": "JYSK: wyciek danych",
