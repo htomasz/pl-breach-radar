@@ -1,5 +1,60 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Atak na sieć hotelową w szczycie sezonu. Hakerzy mają wszystkie wrażliwe informacje",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTVA3RWtnN1UwT2tLT25feHRidGpfVm9tcG5oN2lCZFBtLUJ0RHIzTGZhWEpLTFc0LVdFMXVXclZoNGM1MDhMNHdkZGs4bHplUFNELW1xM3VkbjFoNWFMVmYwWDNfVTM2V2ttRU4zT1dlNGVKeEtZUWJsdkVhTmNKd0pKWWJuTElXWmZESkZvcWVzQ2l1RVRramduQ2Zld3prV0J5akk5UGZ5RU9ZSXc?oc=5",
+  "published": "2027-01-01T14:35:53+00:00",
+  "summary": "via Next Gazeta.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "771294cb03ecae5b"
+    ],
+    "prob": true
+   }
+  },
+  "id": "aed2794310fa2fe8",
+  "first_seen": "2027-01-01T15:08:16+00:00"
+ },
+ {
+  "source": "next-gazeta",
+  "source_name": "Next Gazeta.pl",
+  "title": "Potentat hotelowy przyznał się do poważnego wycieku danych. Hakerzy wykradli wrażliwe informacje o klientach",
+  "url": "https://next.gazeta.pl/next/7,151243,33200786,potentat-hotelowy-przyznal-sie-do-powaznego-wycieku-danych.html?utm_source=upday&utm_medium=rss&utm_campaign=_next",
+  "published": "2027-01-01T14:35:00+00:00",
+  "summary": "Kradzież danych hotelowych sieci Accor została oficjalnie potwierdzona. Wśród wrażliwych informacji, które wyciekły, znajdują się te związane z kartami płatniczymi.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Accor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "771294cb03ecae5b"
+    ]
+   }
+  },
+  "id": "fd5cbd0790a07262",
+  "first_seen": "2027-01-01T15:09:04+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Korzystasz z dyktafonu AI od Plaud? Wykradziono tajemnice lekarskie, próbki głosu i inne wrażliwe dane",
