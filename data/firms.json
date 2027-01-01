@@ -1067,6 +1067,13 @@
    "region": "pl",
    "country": "US"
   },
+  "plaud": {
+   "name": "Plaud",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": "US"
+  },
   "polregio": {
    "name": "POLREGIO",
    "sector": "transport",

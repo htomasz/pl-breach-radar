@@ -1,5 +1,61 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Korzystasz z dyktafonu AI od Plaud? Wykradziono tajemnice lekarskie, próbki głosu i inne wrażliwe dane",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/korzystasz-z-dyktafonu-ai-od-plaud-wykradziono-tajemnice-lekarskie-probki-glosu-i-inne-wrazliwe-dane",
+  "published": "2027-01-01T13:43:23+00:00",
+  "summary": "Tajemnice lekarskie, dane osobowe, próbki głosu i znacznie więcej wrażliwych informacji – to wszystko zostało wykradzione z chmury AWS należącej do producenta dyktafonów AI. Narzędzia Plaud służą do np. robienia notatek podczas spotkań.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Plaud",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "7a8b781a8cff43a4"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "005f6bfb482bbca9",
+  "first_seen": "2027-01-01T14:09:08+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Cyberatak na Plaud. Sprawca uzyskał dostęp do nagrań i transkrypcji rozmów",
+  "url": "https://managerplus.pl/cyberatak-plaud-nagrania-transkrypcje-ai-44781",
+  "published": "2027-01-01T12:30:40+00:00",
+  "summary": "Sprawca uzyskał dostęp do części plików klientów przechowywanych przez Plaud w chmurze. Naruszenie może mieć konsekwencje również dla osób, których rozmowy nagrano. Producent nie ujawnił liczby klientów objętych incydentem ani nie potwierdził skopiowania danych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Plaud",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "7a8b781a8cff43a4"
+    ]
+   }
+  },
+  "id": "7a8b781a8cff43a4",
+  "first_seen": "2027-01-01T14:09:36+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Cyberatak na Bittensor. Skradziono tokeny TAO warte ok. 36 mln dolarów",
