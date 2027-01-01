@@ -364,6 +364,13 @@
    "region": "swiat",
    "country": "US"
   },
+  "desigual": {
+   "name": "Desigual",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3,
+   "country": "ES"
+  },
   "dgt": {
    "name": "DGT",
    "sector": "administracja",

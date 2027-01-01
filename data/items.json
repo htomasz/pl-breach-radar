@@ -2,6 +2,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Accor potwierdza wyciek danych gości hotelowych",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZy1lUkJPeXFBZ21DbVBxbk14ek0wN3NyNWU5Tkd2WW92MFJ3dUQxNlQ5T3VoeDRRVzdFcW1SM0tSM3RMU2hVVHJmeHM1SXQ1OUlGajV6SW9ZeDkzZXpOWXY5Y1NqRWp2dk1WbnZ0V0lRYzNLTHZzVTlYNnBzWkxWckJSUHpNVUJWY3RlWnpmV0ZnZHM?oc=5",
+  "published": "2027-01-01T18:13:56+00:00",
+  "summary": "via Hotelarz",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Accor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "771294cb03ecae5b"
+    ]
+   }
+  },
+  "id": "b108c2e887869add",
+  "first_seen": "2027-01-01T18:56:22+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Wielki wyciek z dyktafonów AI. Hakerzy przejęli nagrania",
   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaU1yblpKczJYOE5ZNzQ2Y1hKUXZKd3ZlZ19EN0ZaRElBakdwcVVNb3U2a3JJWHVIM2RFT1U5U1ExTTgySmxqSzU2LUxsOThtb185V1pXcFgxR0dzZnpDNDZWNmowczVOUGJjMlk0U1VESUdfOXl2Y292R3kwMUk1SFhTcnVKZVJzZzMtaTNpcEZXMUpLY3VQU3RFdExSXzg?oc=5",
   "published": "2027-01-01T16:29:14+00:00",
@@ -91,15 +117,19 @@
     "v": 5,
     "typ": "wyciek",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Desigual",
     "date": null,
     "attack": "wyciek",
-    "data": [],
-    "by": "ai",
+    "data": [
+     "adres",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "reczna",
+    "data_set": true,
     "cases": [
      "417fdd8fa895cdf6"
-    ],
-    "checked": true
+    ]
    }
   },
   "id": "417fdd8fa895cdf6",
@@ -116,17 +146,21 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Desigual",
     "date": null,
     "attack": "wyciek",
-    "data": [],
-    "by": "ai",
-    "cases": [
-     "cd1daf811a0bf116"
+    "data": [
+     "adres",
+     "nazwisko",
+     "zakupy"
     ],
-    "checked": true
+    "by": "reczna",
+    "data_set": true,
+    "cases": [
+     "417fdd8fa895cdf6"
+    ]
    }
   },
   "id": "cd1daf811a0bf116",
