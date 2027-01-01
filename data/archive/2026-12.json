@@ -2,6 +2,52 @@
  {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
+  "title": "Algorytm zdecyduje o zatrudnieniu? Prezes UODO chce zmian w przepisach o AI",
+  "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQdmpwam0zaHd1VWFLa3IxczBWQzhZbFlZUEwtY2s1T2MwbE5Ya0dxdkFVOE1aWmxYZTVLY2xBVFJqS21UdmZBaEdZVGx5RjlsVHdUOVlZdkRYWHl1X3hXQXNQUWNtQWtZVW1IQXF1RjFSUk81M1dmSElYazBtellHa0V4aGp1ZUg0Wl84dUFSejIwOGNIRi1IMUlKc3F2cjlfUVZnbHdRYmYwT3h1alZyWXM3UnlabXlDeHlOSjB4TjA1TWNvSFZFRGRBbU1sSXY3SlBQV0ZIREhoQQ?oc=5",
+  "published": "2026-12-02T08:00:00+00:00",
+  "summary": "via Gazeta Prawna",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "fc17421b531c02dd",
+  "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Za dużo wrażliwych danych. Prezes UODO apeluje do ministerstwa edukacji o zmiany w zasadach rekrutacji do szkół i przedszkoli",
+  "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNzVMdnYzbExEUTY4ak1VT0hPelVvbUVWRC1SZWVlc0FaQU5qckdMeDZmSTBFN0FhNXZLUV92RW9WUGpRWW53WUlLdlZ1Q3RMVlRqR1pmRUg5NnFxNTZ5ZDBPMVNCakdVSW80LUtuTlJDZXpkaEtTaTJYRzZOVGZ5enJrLVdxbUxNVmxYNEdnaGRIeXJ3b3h6MFBqalVDZWFkTkdReW9sSFpfQ291UUdVb3hWMUxsSEtiYWFFNW9hRWRKU2ZFSU1pbU9yVEJxN1NzX2JLUWxYbw?oc=5",
+  "published": "2026-12-02T08:00:00+00:00",
+  "summary": "via Głos Nauczycielski",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "2ec5c5768ef44fc6",
+  "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
   "title": "AI w pracy i rekrutacji. Prezes UODO zwraca uwagę na konieczność zmiany przepisów",
   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE8weWY0aXZwWWZGWWJWZUZ4UUFUTFZHVUhZR3JlNFIxMkdMQm5sS0RnMlBGQlFHOGJXRGYzOW5WazJEa1gtRGc?oc=5",
   "published": "2026-12-02T07:30:49+00:00",
