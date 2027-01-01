@@ -24575,6 +24575,32 @@
   "first_seen": "2026-12-29T11:07:13+00:00"
  },
  {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
+  "title": "Rekordowa kara na ALAB za wyciek danych. UODO: „Nawet nie zmieniali haseł”",
+  "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPRGdCdjNma09IRzlEYmdWVmsxTURUWXI0eS0tMkpOY2QxbjdHYmtZR1o5R3RhaE5MampBcDVpVW1WdWMtWk9pbFN2Z3NOTFRiOExUNjI1cFJrN0pmVXV4dFh3VnBHejE5cWxmSkJtUDQwX0RBVnE0WVBZY2lHV3JPWXptcEFxd0RIcTZmLWsySGQta3ZuVUYtWlpPNG1tdS1YRmVxZGtYQWVhOUR1dWhXSE9HdWVheVB4SlJqVEtOVndwTGNMRmQ2dnB1NmtrV3kwR0FrRkY3NVpkTURJ?oc=5",
+  "published": "2026-12-11T08:00:00+00:00",
+  "summary": "via Strona Zdrowia",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "ALAB",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "90146caab831fc53"
+    ]
+   }
+  },
+  "id": "2d1e46cbddb1cc7e",
+  "first_seen": "2027-01-01T19:10:01+00:00"
+ },
+ {
   "source": "kapitanhack",
   "source_name": "Kapitan Hack",
   "title": "Nestlé bada potencjalny cyberatak. Dwie grupy hakerskie twierdzą, że wykradły dane",
