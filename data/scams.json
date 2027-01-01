@@ -1,5 +1,23 @@
 [
  {
+  "source": "wnp",
+  "source_name": "WNP.pl",
+  "title": "Walka z hydrą trwa. Tak wyglądał rok walki ze scamem",
+  "url": "https://www.wnp.pl/tech/walka-z-hydra-trwa-tak-wygladal-rok-walki-ze-scamem,1131148.html",
+  "published": "2027-01-01T13:00:00+00:00",
+  "summary": "To był rok, w którym scam przestał być tematem wyłącznie dla ekspertów ds. cyberbezpieczeństwa. Przedsiębiorca Rafał Brzoska wraz z twórcami polskiej sztucznej inteligencji Bielik uruchomili narzędzie ScamWatch. CSIRT KNF zgłosił Mecie ponad 15 tys. fałszywych reklam, a resort cyfryzacji zapowiedział nowe przepisy, które mają skuteczniej walczyć z oszukańczymi reklamami.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "12234127aec3f476",
+  "first_seen": "2027-01-01T13:10:37+00:00"
+ },
+ {
   "source": "next-gazeta",
   "source_name": "Next Gazeta.pl",
   "title": "Wyłudzali refundacje z NFZ. Ponad 28 mln zł strat. Grozi im nawet 15 lat więzienia",
