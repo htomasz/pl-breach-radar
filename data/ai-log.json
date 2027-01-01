@@ -1,4 +1,5 @@
 [
+{"data": "2027-01-01 06:10", "cloudflare": null, "gemini": null},
 {"data": "2027-01-01 04:09", "cloudflare": null, "gemini": null},
 {"data": "2027-01-01 03:09", "cloudflare": null, "gemini": null},
 {"data": "2027-01-01 02:09", "cloudflare": null, "gemini": null},
@@ -234,8 +235,5 @@
 {"data": "2026-12-25 10:09", "cloudflare": 1, "gemini": null},
 {"data": "2026-12-25 09:09", "cloudflare": 1, "gemini": null},
 {"data": "2026-12-25 08:07", "cloudflare": null, "gemini": null},
-{"data": "2026-12-25 07:07", "cloudflare": null, "gemini": null},
-{"data": "2026-12-25 06:07", "cloudflare": null, "gemini": null},
-{"data": "2026-12-25 05:09", "cloudflare": null, "gemini": null},
-{"data": "2026-12-25 04:09", "cloudflare": null, "gemini": null}
+{"data": "2026-12-25 07:07", "cloudflare": null, "gemini": null}
 ]

@@ -26283,36 +26283,5 @@
   },
   "id": "1e5c66d669dabf40",
   "first_seen": "2026-12-18T19:59:57+00:00"
- },
- {
-  "source": "hibp",
-  "source_name": "Have I Been Pwned",
-  "title": "ARTE — 576 724 kont",
-  "url": "https://haveibeenpwned.com/Breach/ARTE",
-  "published": "2026-12-02T05:03:09+00:00",
-  "summary": "Domena: arte.tv · Wyciek z: 2026-11-11 · Email addresses, Names",
-  "kind": "news",
-  "extra": {
-   "domain": "arte.tv",
-   "pwn_count": 576724,
-   "ai": {
-    "v": 5,
-    "typ": "wyciek",
-    "cat": "incydent",
-    "firm": "ARTE",
-    "date": "2026-11-11",
-    "attack": "wyciek",
-    "data": [
-     "email",
-     "nazwisko"
-    ],
-    "by": "reczna",
-    "cases": [
-     "0896b9d6e5ecfb93"
-    ]
-   }
-  },
-  "id": "0896b9d6e5ecfb93",
-  "first_seen": "2026-12-18T19:59:57+00:00"
  }
 ]
