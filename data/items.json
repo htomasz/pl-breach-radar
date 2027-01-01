@@ -2,6 +2,64 @@
  {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
+  "title": "Cyberatak na francuską agencję rządową. Możliwy wyciek danych",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-francuska-agencje-rzadowa-mozliwy-wyciek-danych",
+  "published": "2027-01-01T09:04:02+00:00",
+  "summary": "Agencja rządowa France Titres padła ofiarą cyberataku. Według doniesień medialnych, hakerzy mieli wykraść 120 milionów rekordów z danymi osobowymi, włącznie z informacjami o paszportach, dowodach osobistych i prawach jazdy. Ministerstwo Spraw Wewnętrznych potwierdziło zajście incydentu; trwa weryfikacja, jakie dane osobowe wyciekły.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "France Titres",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ],
+    "by": "ai",
+    "cases": [
+     "3e79640c0c6b5b87"
+    ],
+    "people": 120000000
+   }
+  },
+  "id": "d2dd622657ffb73b",
+  "first_seen": "2027-01-01T09:08:37+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na francuską agencję rządową. Możliwy wyciek danych",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbE9vUDQ3Q3RMbVlXekx4SkNoaGhMNklqZG5TY0NsWEdiRGhBN0VsWmRSNEFsbmRrRVB1VlpiYXM1OXAxVWV3RG8tNDMtMUhMbm0yU2FwNU9wTE5SUjhRVTItVm5HS2Zsc2NaTlAwUEhhWENQSXJEUHdwM29xX1BKaVBtMXM4Q1c5c25Xd1V0WDd4eU83UkxXVGJtYmdLTjRQU3poZ0tQVEFCaGxtTVpHYnd6dklDalh6?oc=5",
+  "published": "2027-01-01T09:04:02+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "France Titres",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "dowod"
+    ],
+    "by": "ai",
+    "cases": [
+     "3e79640c0c6b5b87"
+    ],
+    "people": 120000000
+   }
+  },
+  "id": "7a1d83d49f2bdfeb",
+  "first_seen": "2027-01-01T09:08:44+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
   "title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",
   "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow",
   "published": "2027-01-01T05:51:40+00:00",

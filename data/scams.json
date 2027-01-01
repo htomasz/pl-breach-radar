@@ -1,5 +1,60 @@
 [
  {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLWJLcU1FbG5lNmFaNW5iUlEzbFQ5MGZTRXRhdmV5UUJ4SFU0aXJWMUdxVVpDOWZwaWNQTUpQOVZnMzQ5RDAzMW9VcGJ6WGR3aVpZR3Vucmh4RHhwWldZeDdoZGhyVy02eFRuZ1plTDQyQnRmZ1hNc1FmTHFXY0RON1V0SWRiZlZUZGo1Mi12QXA5MmhDVDlFS2pEZWNQMzFDekhwNE9qVEc2Zw?oc=5",
+  "published": "2027-01-01T08:43:54+00:00",
+  "summary": "via GP24",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kurierzy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "DOPLATA",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "4ddda790c87f4ce2"
+   }
+  },
+  "id": "85d4ecaaec9a935c",
+  "first_seen": "2027-01-01T09:08:44+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod BLIK",
+  "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE9pQm83VS1lQTQ2S3JaQnNSZHNwcjc4STVnU3dwSVZDYzZIbjJDOFB6YjlzS09xMWFrN2Y3MU9n?oc=5",
+  "published": "2027-01-01T08:20:52+00:00",
+  "summary": "via SATinfo24.pl",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "BLIK"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Oszuści podszywają się pod BLIK",
+    "page": false
+   }
+  },
+  "id": "845c6f9e3f1143ab",
+  "first_seen": "2027-01-01T09:08:44+00:00"
+ },
+ {
   "source": "zero",
   "source_name": "Zero.pl",
   "title": "Polska w poszukiwaniu nowej narodowej legendy",
@@ -1173,6 +1228,35 @@
   },
   "id": "cf951b660e039a50",
   "first_seen": "2026-12-29T21:19:00+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNnRkMWp5R0Y0Q2VsVndkUHdheE1id2hJc25zVjFBanl3VzBKRzBPNE1ualZTRkRDSVU2TXFROThBOElBU1IzVzJxOS1pdmNmRFZjc3hYSHoxbDZhZnh4RVRWWTctNG5INWtsZWM1ZG0zdDBuMzYtNXBwWTJtV0djSFhmNkdLNDhxUG9hdjYyN2xyaU9ib1dYMU5vNA?oc=5",
+  "published": "2026-12-29T06:52:26+00:00",
+  "summary": "via GP24",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Kurierzy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "DOPLATA",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "4ddda790c87f4ce2"
+   }
+  },
+  "id": "cb0b5ac209975bca",
+  "first_seen": "2027-01-01T09:08:44+00:00"
  },
  {
   "source": "googlenews",
