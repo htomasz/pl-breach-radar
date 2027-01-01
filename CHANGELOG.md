@@ -4,6 +4,8 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- Zgłoszenie o Zapier według komunikatu firmy: co wyciekło, od kiedy do kiedy i co wymienić. Artykuły z mediów dołączają do tej samej sprawy.
+- Numer artykułu w linku do pomocy firmy (`/hc/en-us/articles/…`) nie jest już brany za numer karty w plikach `reported/`. Numer, który ma sumę kontrolną karty, i każdy inny długi numer dalej są odrzucane.
 - Wpis bez godziny w źródle (ZabezpieczSie.pl podaje sam dzień) pokazuje, kiedy znalazł go radar, razem z „ile temu”; mówi o tym podpowiedź po najechaniu. Znaleziony innego dnia, niż podaje źródło, ma przy godzinie datę. Wpisy z pierwszego pobrania listy, przy których tej godziny nie znamy, mają 00:00. Wcześniej miejsce na godzinę było puste.
 - Zgłoszenie po 30 dniach przechodzi do archiwum, z całym opisem i linkami. Wcześniej znikało ze strony, a zostawał tylko plik w `reported/`. Poprawka albo usunięcie pliku działa też na wpis w archiwum.
 - Wycieki zgłasza się tylko przez formularz i issue. Z instrukcji zniknęły drogi przez pull request i „przez opiekuna repo”; jest za to opis, co się dzieje po wysłaniu. PR, który zmienia `reported/`, automat dalej sprawdza.

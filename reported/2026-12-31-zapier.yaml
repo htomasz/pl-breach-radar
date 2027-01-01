@@ -1,0 +1,17 @@
+title: "Zapier: wyciek danych klientów i kluczy API wpisanych w automatyzacje"
+date: 2026-12-31
+time: "23:15"
+source: "komunikat Zapier"
+url: "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool"
+summary: >-
+  Ktoś przez konto pracownika Zapier przeglądał w narzędziu analitycznym Looker dane klientów i ustawienia ich automatyzacji
+  (Zapów), także wstrzymanych i usuniętych. Klucze API, tokeny i hasła wpisane wprost w krok Zapa trzeba uznać za ujawnione:
+  utwórz nowe i unieważnij stare. Według firmy nic nie wskazuje na wyciek z App Connections, a hasła do kont Zapier były
+  zahashowane. Liczby klientów nie podano, śledztwo trwa.
+data_leaked: [imię i nazwisko, email, hash hasła, klucze API i tokeny z kroków Zapów, ustawienia Zapów, część zgłoszeń do pomocy technicznej]
+incident_dates: "2026-03-30 – 2026-07-27"
+links:
+  - {name: "Zapier: narzędzie do szukania kluczy w Zapach (po zalogowaniu)", url: "https://zapier.com/app/assets/connections/credential-cleanup"}
+  - {name: "Zapier: jak włączyć weryfikację dwuetapową", url: "https://help.zapier.com/hc/en-us/articles/8496305453069-Set-up-two-factor-authentication-for-your-Zapier-account"}
+domain: zapier.com
+severity:

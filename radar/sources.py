@@ -395,17 +395,34 @@ def report_links(d: dict) -> list[dict[str, str]]:
     return out
 
 
+# Zendesk (pomoc wielu firm) numeruje artykuły 13–14 cyframi, czyli tak długo jak karta
+_HELP_ARTICLE = re.compile(r"^(https://[\w.-]+/hc/[a-z]{2}(?:-[a-z]{2})?/articles/)([0-9]{13,14})(?=-|$)", re.I)
+
+
+def _luhn(number: str) -> bool:
+    """Suma kontrolna, którą ma każdy numer karty."""
+    digits = [int(c) for c in reversed(number)]
+    return (sum(digits[::2]) + sum(sum(divmod(2 * n, 10)) for n in digits[1::2])) % 10 == 0
+
+
+def _without_article_id(url: str) -> str:
+    """Link bez numeru artykułu pomocy. Numer, który mógłby być kartą (zgadza się suma), zostaje do sprawdzenia."""
+    return _HELP_ARTICLE.sub(lambda m: m[0] if _luhn(m[2]) else m[1], url)
+
+
 def pii_findings(d: dict) -> list[str]:
     """Co w zgłoszeniu wygląda na dane osobowe. Pole data_leaked opisuje TYPY danych (np. "email") — to OK."""
     found = []
     for field in _PII_FIELDS:
         text = str(d.get(field) or "")
+        if field == "url":
+            text = _without_article_id(text)
         for name, rx in _PII:
             if rx.search(text):
                 found.append(f"{field}: wygląda na {name}")
     for x in d.get("links") or []:
         for name, rx in _PII:
-            if rx.search(str(x.get("name") or "")) or rx.search(str(x.get("url") or "")):
+            if rx.search(str(x.get("name") or "")) or rx.search(_without_article_id(str(x.get("url") or ""))):
                 found.append(f"links: wygląda na {name}")
     for x in d.get("data_leaked") or []:
         for name, rx in _PII[:5]:

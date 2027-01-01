@@ -514,6 +514,20 @@ def test_reported_region(tmp_path):
     assert [region_of(i) for i in items] == ["pl", "pl", "swiat"] and len(errs) == 1
 
 
+def test_pii_lint_help_article_number():
+    from radar.sources import pii_findings
+    base = "https://help.example.com/hc/en-us/articles/"
+    ok = base + "51564498263181-Security-Bulletin"
+    assert pii_findings({"url": ok, "links": [{"name": "Komunikat", "url": ok}]}) == []
+    for bad in (base + "4222222222222-x",                       # zgadza się suma kontrolna karty
+                base + "51564498263181-4111111111111111",       # karta dalej w adresie
+                base + "51564498263181-x?token=abc",
+                "https://example.com/51564498263181"):          # to nie artykuł pomocy
+        assert pii_findings({"url": bad}), bad
+        assert pii_findings({"links": [{"name": "x", "url": bad}]}), bad
+    assert pii_findings({"summary": ok})                        # wyjątek dotyczy tylko pól z linkiem
+
+
 def test_pii_lint():
     from radar.sources import pii_findings
     bad = {
