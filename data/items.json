@@ -1,5 +1,83 @@
 [
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Cyberatak na Bittensor. Skradziono tokeny TAO warte ok. 36 mln dolarów",
+  "url": "https://managerplus.pl/cyberatak-bittensor-kradziez-tao-16317",
+  "published": "2027-01-01T12:05:38+00:00",
+  "summary": "Po cyberataku z 30 grudnia z pięciu kont w sieci Bittensor zniknęło ponad 229 tys. TAO. Przyczyną była znana luka w oprogramowaniu do zmiany kluczy portfeli. Blisko 159 tys. tokenów nie udało się dotąd odzyskać.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Bittensor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "eb372a1f5e9ef277"
+    ]
+   }
+  },
+  "id": "eb372a1f5e9ef277",
+  "first_seen": "2027-01-01T12:10:31+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Cyberatak na RS Group. Brytyjski koncern może stracić do 100 mln funtów przychodów",
+  "url": "https://managerplus.pl/cyberatak-rs-group-100-mln-funtow-przychodow-70033",
+  "published": "2027-01-01T11:46:23+00:00",
+  "summary": "Cyberatak zakłócił działalność RS Group na rynkach Europy, Bliskiego Wschodu, Afryki oraz Azji i Pacyfiku. Brytyjski dystrybutor może stracić do 100 mln funtów przychodów, a jego skorygowany zysk przed opodatkowaniem ma znaleźć się blisko dolnej granicy prognoz analityków.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "atak",
+    "cat": "incydent",
+    "firm": "RS Group",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "07536d755df056ef"
+    ]
+   }
+  },
+  "id": "07536d755df056ef",
+  "first_seen": "2027-01-01T12:10:31+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów sieci hoteli Accor - znamy szczegóły ataku",
+  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQOUd4NUlZSEc4Vi1kMFFIcHFxSTJyYmlmaXlmSVdacnBnTDVta053U2VJV2l4bEVTaTFCclp5STRYcGo1eHZPQ2VKRkMybUxTRFRLNDNWZzdrN0xQb3FOYlhFaldWRXJEb1pJNmNMVGNvdHdJUmNpX0JDYWd1bkp1TEtldUFVYjVSaUpyYUpWMm1BZ3FyRXNjYQ?oc=5",
+  "published": "2027-01-01T11:42:05+00:00",
+  "summary": "via GSMonline",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Accor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "771294cb03ecae5b"
+    ]
+   }
+  },
+  "id": "117ad3927cc007d0",
+  "first_seen": "2027-01-01T12:10:00+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Wyciek danych z Zapier, które klucze API i tokeny zmienić od razu",

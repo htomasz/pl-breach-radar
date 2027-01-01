@@ -166,6 +166,13 @@
    "region": "pl",
    "v": 3
   },
+  "bittensor": {
+   "name": "Bittensor",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": ""
+  },
   "biznes": {
    "name": "biznes.gov.pl",
    "sector": "administracja",
@@ -1178,6 +1185,13 @@
    "v": 3,
    "region": "swiat",
    "country": "CH"
+  },
+  "rs": {
+   "name": "RS Group",
+   "sector": "",
+   "region": "swiat",
+   "v": 3,
+   "country": "GB"
   },
   "ryanair": {
    "name": "Ryanair",
