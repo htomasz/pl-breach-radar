@@ -236,6 +236,29 @@ def local(dt: datetime) -> datetime:
     return dt.astimezone(WARSAW)
 
 
+def _found(i: Item) -> datetime | None:
+    """Lista incydentów podaje sam dzień, więc pokazujemy, kiedy radar znalazł wpis. None: zwykły wpis albo nie wiadomo
+    (pierwsze pobranie listy, __main__.py: first_seen = published)."""
+    return parse_iso(i.first_seen) if i.extra.get("listed") and _fs(i) > _ts(i.published) else None
+
+
+def _moment(i: Item) -> datetime:
+    """Kiedy wpis się pojawił: do kolejności w dniu i „ostatniej doby”. Znaleziony innego dnia zostaje przy dacie ze źródła."""
+    found = _found(i)
+    return found if found and local(found).date() == local(i.published_dt).date() else i.published_dt
+
+
+def _clock(i: Item, tag: str, show_date: bool = False) -> str:
+    """Godzina po lewej; „ile temu” dopisuje app.js z data-ts. Godzina z innego dnia niż nagłówek ma przy sobie datę."""
+    found, day = _found(i), local(i.published_dt)
+    dt = local(found) if found else day
+    why = ""
+    if i.extra.get("listed"):
+        why = f"Radar znalazł ten wpis {dt:%d.%m o %H:%M}. Źródło podaje sam dzień: {day:%d.%m}" if found else "Źródło podaje sam dzień, bez godziny"
+    return (f'<{tag} class="t" data-ts="{int(dt.timestamp())}"' + (f' title="{why}"' if why else "")
+            + f'>{dt.strftime("%d.%m %H:%M" if show_date or dt.date() != day.date() else "%H:%M")}</{tag}>')
+
+
 def _title(i: Item) -> str:
     """Deklaracja przestępców: sama nazwa firmy, bo nazwa grupy jest w opisie pod spodem."""
     return i.title.split(" — ")[0] if i.kind == "ransomware" else i.title
@@ -267,8 +290,6 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     # przy ofiarach z leak site'ów „RANSOMWARE” jest już przy źródle
     shown_attack = "" if i.kind == "ransomware" or attack in skip else attack
     dt = local(i.published_dt)
-    timed = not i.extra.get("listed")       # lista incydentów podaje sam dzień, więc bez godziny i „ile temu”
-    when = dt.strftime(" ".join(["%d.%m"] * show_date + ["%H:%M"] * timed))
     kind_cls = {"ransomware": " rw", "reported": " reported"}.get(i.kind, "")
     text = "" if i.summary.startswith("Article URL:") else i.summary  # stare wpisy z hnrss
     summary = f'<div class="sum">{escape(text)}</div>' if text else ""
@@ -282,10 +303,10 @@ def _article(i: Item, sev: int, show_date: bool = False, sect: list[str] | None 
     return (
         f'<article class="nav{kind_cls}" data-id="{escape(i.id)}" data-src="{escape(i.source)}" '
         f'data-srcname="{escape(i.source_name)}" data-kind="{escape(i.kind)}" data-sev="{sev}" '
-        f'data-ts="{_ts(i.published)}" data-fs="{_fs(i)}" data-day="{dt:%Y-%m-%d}" '
+        f'data-ts="{int(_moment(i).timestamp())}" data-fs="{_fs(i)}" data-day="{dt:%Y-%m-%d}" '
         f'data-domain="{escape(domain)}" data-sector="{escape(" ".join(sect))}" data-attack="{attack}" data-region="{region}"'
         + (" data-dup" if dup else "") + ">"
-        f'<div class="t"{f' data-ts="{_ts(i.published)}"' if timed else ""}>{when}</div><div class="c">'
+        f'{_clock(i, "div", show_date)}<div class="c">'
         f'<span class="tag">{escape(i.source_name)}</span>{_sev_badge(sev)}'
         + ("" if in_scope(region) else '<span class="reg">zagranica</span>')
         + _stage_badge(badge) + _tags(shown_attack, [s for s in sect if s not in skip], names)
@@ -525,8 +546,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
                             badge=in_thread(x)) for x in grp)
         return (
             f'<details class="grp{"" if len(grp) > 1 else " solo"}" data-name="{escape(g)}" data-sev="{gsev}"><summary class="nav">'
-            + ('<span class="t"></span>' if grp[0].extra.get("listed") else
-               f'<span class="t" data-ts="{_ts(grp[0].published)}">{local(grp[0].published_dt):%H:%M}</span>') + f'<span class="c">'
+            + _clock(grp[0], "span") + '<span class="c">'
             f'<span class="gh"><span class="chev">▶</span><span class="gname" role="heading" aria-level="3">{escape(g)}</span>'
             f'<span class="cnt">{len(grp)} {_pl(len(grp))}</span>{_sev_badge(gsev)}'
             f'{_stage_badge(badge)}{_tags(gatk, gsect, names)}'
@@ -541,7 +561,8 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
     days: dict[str, tuple[list[str], list[str], list[str]]] = {}       # dzień → (na wierzchu, dalszy ciąg i kary, bez nazwy firmy)
     no_name = unnamed(list(everything.values()))
     done: set = set()
-    for i in items:
+    # od najnowszych według godziny widocznej po lewej; o miejscu sprawy decyduje jej najnowszy wpis
+    for i in sorted(items, key=lambda x: _moment(x) if all(members[g][0] is x for g in threads_of(x, groups)) else x.published_dt, reverse=True):
         day = local(i.published_dt).strftime("%Y-%m-%d")
         rows = days.setdefault(day, ([], [], []))
         mine = threads_of(i, groups)
@@ -600,7 +621,7 @@ def write_html(items: list[Item], path: Path, groups: dict[str, str] | None = No
 
     now = datetime.now(timezone.utc)
     generated = f"{day_name(now, False)}, {local(now):%H:%M}"
-    last24 = sum(1 for i in items if (now - i.published_dt).total_seconds() < 86400)
+    last24 = sum(1 for i in items if (now - _moment(i)).total_seconds() < 86400)
     n_rw = sum(1 for i in items if i.kind == "ransomware")
     status_html, okc = _status_panel(status, sources_cfg)
     n_threads = sum(len(m) > 1 for m in members.values())

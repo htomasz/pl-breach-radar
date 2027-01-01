@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- Wpis bez godziny w źródle (ZabezpieczSie.pl podaje sam dzień) pokazuje, kiedy znalazł go radar, razem z „ile temu”; mówi o tym podpowiedź po najechaniu. Znaleziony innego dnia, niż podaje źródło, ma przy godzinie datę. Wpisy z pierwszego pobrania listy, przy których tej godziny nie znamy, mają 00:00. Wcześniej miejsce na godzinę było puste.
 - Zgłoszenie po 30 dniach przechodzi do archiwum, z całym opisem i linkami. Wcześniej znikało ze strony, a zostawał tylko plik w `reported/`. Poprawka albo usunięcie pliku działa też na wpis w archiwum.
 - Wycieki zgłasza się tylko przez formularz i issue. Z instrukcji zniknęły drogi przez pull request i „przez opiekuna repo”; jest za to opis, co się dzieje po wysłaniu. PR, który zmienia `reported/`, automat dalej sprawdza.
 - Przegląd dokumentacji: poprawione nieaktualne miejsca (odświeżanie co godzinę w Home Assistant, pytanie do AI według wzoru 2, ile tekstu trafia do AI, lista źródeł, pliki w `radar/`, zrzut strony głównej).

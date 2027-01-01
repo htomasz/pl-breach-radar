@@ -33,7 +33,7 @@
   const fullDate = new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "medium" });   // jeden na stronę: tworzenie jest drogie
   const times = (root) => $$(".t[data-ts]", root).forEach((el) => {
     const ts = +el.dataset.ts;
-    el.title = fullDate.format(ts * 1000);
+    if (!el.title) el.title = fullDate.format(ts * 1000);      // własny opis: godzina znalezienia, a nie publikacji
     if (NOW - ts < 7 * 86400 && !el.closest("table")) {
       const r = document.createElement("span"); r.className = "rel"; r.textContent = rel(ts); el.appendChild(r);
     }

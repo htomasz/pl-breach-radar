@@ -8,7 +8,7 @@ import radar.__main__ as main
 import radar.sources as sources
 from radar import ai, listed
 from radar.models import Item, normalize_url
-from radar.render import _article
+from radar.render import _article, render_all
 
 SRC = {"id": "lista", "name": "Lista", "type": "attacks_page", "url": "https://lista.example/ataki/"}
 NOW = datetime.now(timezone.utc)
@@ -148,9 +148,45 @@ def test_authors_correction_updates_data_but_not_the_case():
     assert i.extra["ai"]["data"] == ["pesel", "email"] and case_of(i) == [i.id]
 
 
-def test_no_hour_when_only_the_day_is_known():
+def found(i, days=0, hour=20):
+    """Radar znalazł wpis `days` dni po dacie ze źródła, o `hour`:09 czasu polskiego."""
+    at = (i.published_dt.astimezone(listed.WARSAW) + timedelta(days=days)).replace(hour=hour, minute=9)
+    i.first_seen = at.astimezone(timezone.utc).isoformat()
+    return at
+
+
+def test_time_of_finding_when_only_the_day_is_known():
     (i,) = parse(row("Medora"))
-    assert '<div class="t"></div>' in _article(i, 1) and "00:00" not in _article(i, 1, show_date=True)
+    at = found(i)
+    html = _article(i, 1)
+    assert f'data-ts="{int(at.timestamp())}" title="Radar znalazł ten wpis {at:%d.%m} o 20:09.' in html and ">20:09</div>" in html
+    assert f">{at:%d.%m} 20:09</div>" in _article(i, 1, show_date=True)
+    assert html.count(f'data-ts="{int(at.timestamp())}"') == 2          # „ostatnia doba” liczy tak samo
+
+
+def test_found_on_another_day_shows_that_day():
+    (i,) = parse(row("Medora"))
+    at = found(i, days=1, hour=8)
+    html = _article(i, 1)
+    assert f">{at:%d.%m} 08:09</div>" in html and f'data-ts="{int(i.published_dt.timestamp())}" data-fs' in html
+
+
+def test_midnight_when_time_of_finding_is_unknown():
+    (i,) = parse(row("Medora"))
+    i.first_seen = i.published              # pierwsze pobranie listy
+    assert 'title="Źródło podaje sam dzień, bez godziny">00:00</div>' in _article(i, 1)
+
+
+def test_rows_follow_the_visible_hour(tmp_path):
+    (i,) = parse(row("Medora"))
+    found(i)
+    n = news("Wyciek danych z Zefirii", "Zefiria")
+    n.published = (i.published_dt + timedelta(hours=10)).isoformat()
+    listed.rate([i], [])
+    render_all([n, i], tmp_path, groups={i.id: "Medora", n.id: "Zefiria"})
+    html = (tmp_path / "index.html").read_text()
+    assert html.index('<details class="grp solo" data-name="Medora"') < html.index('<details class="grp solo" data-name="Zefiria"')
+    assert ">20:09</span>" in html and ">10:00</span>" in html
 
 
 def test_first_fetch_is_quiet_then_new_rows_are_news(tmp_path, monkeypatch):
