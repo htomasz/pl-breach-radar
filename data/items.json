@@ -1,5 +1,111 @@
 [
  {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Wirginia ogłasza stan wyjątkowy po cyberatakach. To już piąty stan USA",
+  "url": "https://managerplus.pl/wirginia-stan-wyjatkowy-cyberataki-ai-84796",
+  "published": "2027-01-01T20:29:57+00:00",
+  "summary": "Wirginia ogłosiła stan wyjątkowy po serii cyberataków na stanowe instytucje, w tym systemy pomocy społecznej. To piąty stan USA, który w grudniu podjął nadzwyczajne działania w związku z zagrożeniami cybernetycznymi.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Wirginia",
+    "date": null,
+    "attack": "wlamanie",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "4fb062d70082dcba"
+    ],
+    "checked": true
+   }
+  },
+  "id": "842e70419b79a2c1",
+  "first_seen": "2027-01-01T21:10:04+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z Zapier. Zagrożone mogą być klucze API i hasła klientów",
+  "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE90VHdwMWc2SDQ2VHlNcHd2TjRvVUFxcm5PNW5saGloMUdwSW93alpTS254UUpSSXZJRHdZT2dyNW9XYTVvZmtRT0xsVllGNHJiNWptOEQ1cDE3ZzY2RnFhWjVBUEE0b2xRck1PMTZxLUZQVzhG?oc=5",
+  "published": "2027-01-01T20:20:50+00:00",
+  "summary": "via Magazyn MANAGER+",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Zapier",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1f74cde53c99c427"
+    ]
+   }
+  },
+  "id": "94ce8a41036bb822",
+  "first_seen": "2027-01-01T21:09:37+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Wyciek danych z Zapier. Zagrożone mogą być klucze API i hasła klientów",
+  "url": "https://managerplus.pl/wyciek-danych-zapier-klucze-api-hasla-67490",
+  "published": "2027-01-01T20:20:50+00:00",
+  "summary": "Zapier potwierdza nieuprawniony dostęp do danych klientów i ustawień automatyzacji. Firma zaleca wymianę kluczy API, tokenów i haseł wpisywanych bezpośrednio w ustawieniach procesów, także tych już usuniętych.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Zapier",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1f74cde53c99c427"
+    ]
+   }
+  },
+  "id": "a0a94568173795a2",
+  "first_seen": "2027-01-01T21:10:04+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
+  "title": "Cyberatak na włoski koncern energetyczny A2A. Hakerzy wykorzystali AI i przejęli dane klientów",
+  "url": "https://managerplus.pl/cyberatak-a2a-sztuczna-inteligencja-wyciek-danych-52903",
+  "published": "2027-01-01T20:12:27+00:00",
+  "summary": "A2A potwierdza naruszenie danych osobowych części klientów po cyberataku z 24 grudnia. Nie ujawnia liczby poszkodowanych ani tego, jak hakerzy wykorzystali AI.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Nexi, A2A",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "cb3166a98eb284e1"
+    ],
+    "checked": true
+   }
+  },
+  "id": "04bdfde7637f44b6",
+  "first_seen": "2027-01-01T21:10:04+00:00"
+ },
+ {
   "source": "googlenews",
   "source_name": "Google News",
   "title": "Accor potwierdza wyciek danych gości hotelowych",
@@ -250,6 +356,32 @@
   },
   "id": "005f6bfb482bbca9",
   "first_seen": "2027-01-01T14:09:08+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Korzystasz z dyktafonu AI od Plaud? Wykradziono tajemnice lekarskie, próbki głosu i inne wrażliwe dane",
+  "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNT19kYkhCejlrZDl3RzBKSVlrZ3ZZcWxmN3hqSmpEQnFialZsOGJaN0dsSzVBaXhpMDdGYnZfWVNqVEZEY25WZXpQMEpoUy1nWjNCdmJpVkE5TXlZTWpVa2FjSk15YXNlYVM1cVB0V3N3YjQwLWtzQzVKeHhIY19EVzRJbVVVUDBiaG5BRU83dVhMSU1ITV8xWnpfRUpidUNxeG9ELVVXaDFEYWN6YjNma1cwd29JWHd5NUtqemViSXZfQnZMYlhuTnZoRkRRejluQXU0aGJ3dms2ZE9tVVAwWjZEdU5rUVY3eC1iRTRBLVI0X0E?oc=5",
+  "published": "2027-01-01T13:43:23+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Plaud",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "7a8b781a8cff43a4"
+    ]
+   }
+  },
+  "id": "776cad72bbbb72a5",
+  "first_seen": "2027-01-01T21:09:37+00:00"
  },
  {
   "source": "managerplus",

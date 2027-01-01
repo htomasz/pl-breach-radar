@@ -1495,6 +1495,13 @@
    "region": "pl",
    "country": "PL"
   },
+  "wirgini": {
+   "name": "Wirginia",
+   "sector": "administracja",
+   "region": "swiat",
+   "v": 3,
+   "country": "US"
+  },
   "wizz air": {
    "name": "Wizz Air",
    "sector": "transport",
