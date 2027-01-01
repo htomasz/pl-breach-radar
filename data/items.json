@@ -108,6 +108,33 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObHNvUHJsaDBrOUNkangtbTBpTktsb25jS1VhbWdLNklOSmxQZjNaRWR4X0FoTlNTWXhBaTZISzN1OUJlUFJjM3lpN2Z2RExxQUdpT196SGRGNmZlMzNUdThGQ28xT29rd2hYeWxfTjdXellxMDYyZ0RUQjNVTWQwd1Jidm1mS3M4eHhvaDBpc0pqTkdlbjZsZnVmLWIyMjVZVXc4Z1R2UkFTUDlxXzF4enp1TQ?oc=5",
+  "published": "2027-01-01T15:09:00+00:00",
+  "summary": "via DlaHandlu.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "cd1daf811a0bf116"
+    ],
+    "checked": true
+   }
+  },
+  "id": "cd1daf811a0bf116",
+  "first_seen": "2027-01-01T18:09:28+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Atak na sieć hotelową w szczycie sezonu. Hakerzy mają wszystkie wrażliwe informacje",
   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTVA3RWtnN1UwT2tLT25feHRidGpfVm9tcG5oN2lCZFBtLUJ0RHIzTGZhWEpLTFc0LVdFMXVXclZoNGM1MDhMNHdkZGs4bHplUFNELW1xM3VkbjFoNWFMVmYwWDNfVTM2V2ttRU4zT1dlNGVKeEtZUWJsdkVhTmNKd0pKWWJuTElXWmZESkZvcWVzQ2l1RVRramduQ2Zld3prV0J5akk5UGZ5RU9ZSXc?oc=5",
   "published": "2027-01-01T14:35:53+00:00",
