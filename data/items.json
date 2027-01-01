@@ -26857,38 +26857,5 @@
   },
   "id": "ba69fb76f0ed05fc",
   "first_seen": "2026-12-02T23:00:00+00:00"
- },
- {
-  "source": "hibp",
-  "source_name": "Have I Been Pwned",
-  "title": "LifeStance — 1 683 676 kont",
-  "url": "https://haveibeenpwned.com/Breach/LifeStance",
-  "published": "2026-12-02T20:04:17+00:00",
-  "summary": "Domena: lifestance.com · Wyciek z: 2026-12-01 · Appointments, Customer feedback, Email addresses, Health insurance information, Names, Personal health data, Phone numbers, Support tickets, Survey results",
-  "kind": "news",
-  "extra": {
-   "domain": "lifestance.com",
-   "pwn_count": 1683676,
-   "ai": {
-    "v": 5,
-    "typ": "wyciek",
-    "cat": "incydent",
-    "firm": "LifeStance",
-    "date": "2026-12-01",
-    "attack": "wyciek",
-    "data": [
-     "zdrowie",
-     "telefon",
-     "email",
-     "nazwisko"
-    ],
-    "by": "reczna",
-    "cases": [
-     "91b8f15b2bbad530"
-    ]
-   }
-  },
-  "id": "91b8f15b2bbad530",
-  "first_seen": "2026-12-18T19:59:57+00:00"
  }
 ]
