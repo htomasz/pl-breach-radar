@@ -2,6 +2,84 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wielki wyciek danych u hotelowego giganta, obecnego także w Polsce",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZVZrYy1lRU5TTHh1M3ZkUmNmWUsxVUltLWU5VXhHd2tidHlKVk4tbkFTUXVHTXJ6N3p5dE1xOHVHaG9mNjBhNkpGQy04Qmt0eEkzSHZmQThfd3I5cm5aZXNrWFY0blRZUjRtNklMaEFrX0RzT25BcVBsMWxBVEg0VUF1MEp2VHdzYkNYekF2emlZT2E4VHRUN1NyUmZ4Q2I3UDY0?oc=5",
+  "published": "2027-01-01T16:00:00+00:00",
+  "summary": "via TV Republika",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "771294cb03ecae5b"
+    ],
+    "checked": true,
+    "prob": true
+   }
+  },
+  "id": "5f6b73c9f18a9d85",
+  "first_seen": "2027-01-01T16:09:47+00:00"
+ },
+ {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Wystarczy wejść na zhakowaną stronę. Hakerzy na żywo budują atak na iPhone’y z iOS 27, który kradnie zalogowane sesje",
+  "url": "https://spidersweb.pl/2027/01/d0wnp0ur-iphone-luka-bezpieczenstwa.html",
+  "published": "2027-01-01T15:50:00+00:00",
+  "summary": "Wystarczy wejść na zhakowaną stronę. Hakerzy na żywo budują atak na iPhone’y z iOS 27, który kradnie zalogowane sesje",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "57a9c7a0c5708eac",
+  "first_seen": "2027-01-01T16:09:42+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Cyberatak na znaną markę. Wyciekły dane klientów",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQ1phN1VTaHJRYUpQU3pqWGo2b1lueGRZTzlWSW03a3pZM0lyUU5rbzFpaTNDLU9VdHp3ZUNtYWVnblJES2RVVlZXd2hTaTBqcmRqajFwdXFjRmN4amZWdWZNaEttWHViTTNvZGNCRFR6WEZGNGdHb2xsNnlnLWVpOHEwMUZIbmNEZm9nN0tCbUNxVUM0dXBN?oc=5",
+  "published": "2027-01-01T15:09:00+00:00",
+  "summary": "via DlaHandlu.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "417fdd8fa895cdf6"
+    ],
+    "checked": true
+   }
+  },
+  "id": "417fdd8fa895cdf6",
+  "first_seen": "2027-01-01T16:09:47+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Atak na sieć hotelową w szczycie sezonu. Hakerzy mają wszystkie wrażliwe informacje",
   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTVA3RWtnN1UwT2tLT25feHRidGpfVm9tcG5oN2lCZFBtLUJ0RHIzTGZhWEpLTFc0LVdFMXVXclZoNGM1MDhMNHdkZGs4bHplUFNELW1xM3VkbjFoNWFMVmYwWDNfVTM2V2ttRU4zT1dlNGVKeEtZUWJsdkVhTmNKd0pKWWJuTElXWmZESkZvcWVzQ2l1RVRramduQ2Zld3prV0J5akk5UGZ5RU9ZSXc?oc=5",
   "published": "2027-01-01T14:35:53+00:00",
@@ -538,6 +616,31 @@
   },
   "id": "rep-2026-12-31-zapier",
   "first_seen": "2027-01-01T11:20:42+00:00"
+ },
+ {
+  "source": "hackernews",
+  "source_name": "Hacker News",
+  "title": "Górnik Satoshiego, PS3 i wyciek pamięci 17-latka",
+  "url": "https://bitslog.com/2026/12/30/satoshis-miner-the-ps3-and-a-17-year-old-memory-leak/",
+  "published": "2026-12-31T22:13:04+00:00",
+  "summary": "",
+  "kind": "news",
+  "extra": {
+   "translated": "google",
+   "orig_title": "Satoshi's miner, the PS3, and a 17-year-old memory leak",
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "b68c4a588697031c",
+  "first_seen": "2027-01-01T16:09:51+00:00"
  },
  {
   "source": "reported",
@@ -26672,28 +26775,5 @@
   },
   "id": "91b8f15b2bbad530",
   "first_seen": "2026-12-18T19:59:57+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "Prezes UODO o konieczności zmiany przepisów dot. AI w pracy i rekrutacji",
-  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVU1nUWNOMVNfVkhvYXhqemhxUG11Y1BfZER3UzU1TGFWRnowVmJGT1VWakR3ZmtmRG9ZeEMxVURFT0l5eEtGa0k3NHYyUng0TUo2TnhZM2txRjFzaGFvN0gzYlJVLU5OZDhNYW9aYm9ZVGJEVHowZXYzb3lSTGN3Y2pZNUN6T1c0X1pONU1kMXpLZw?oc=5",
-  "published": "2026-12-02T15:50:24+00:00",
-  "summary": "via Miesięcznik Finansowy BANK",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 5,
-    "typ": "nie",
-    "cat": "inne",
-    "firm": null,
-    "date": null,
-    "attack": "inne",
-    "data": [],
-    "by": "reczna"
-   }
-  },
-  "id": "f460b92a871434f7",
-  "first_seen": "2026-12-19T05:53:46+00:00"
  }
 ]

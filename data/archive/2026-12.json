@@ -2,6 +2,29 @@
  {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
+  "title": "Prezes UODO o konieczności zmiany przepisów dot. AI w pracy i rekrutacji",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVU1nUWNOMVNfVkhvYXhqemhxUG11Y1BfZER3UzU1TGFWRnowVmJGT1VWakR3ZmtmRG9ZeEMxVURFT0l5eEtGa0k3NHYyUng0TUo2TnhZM2txRjFzaGFvN0gzYlJVLU5OZDhNYW9aYm9ZVGJEVHowZXYzb3lSTGN3Y2pZNUN6T1c0X1pONU1kMXpLZw?oc=5",
+  "published": "2026-12-02T15:50:24+00:00",
+  "summary": "via Miesięcznik Finansowy BANK",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "f460b92a871434f7",
+  "first_seen": "2026-12-19T05:53:46+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
   "title": "Dane o zdrowiu i rozwodach rodziców we wnioskach do szkół. UODO pisze do minister Nowackiej",
   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQRjNVcE5QTHhLNEZ3blB4aHNTelFEM3N0NG1QYjRBdHM5NlNkMWFkM1dPRjFRVE5iQVNhRS1obmQ3VHNsWDR4VXhnaXNnVFlKYmdJQ0lTdjBGdDZfa3VlaHlwZjVia3JZLWw1cEZIWkhsdWI3am5ib1RYaTJQVjhhQlZQYWZXVjEtVXBDcFYySkplUk12UWFnU2VzbURwelNRTkNPU3d1UmM2RkMxaWgxNk4wR2l0aEdLZkFwSTA1QXlCN1liemtoQ296T2c4NHZrX0RTc2M5YkIyMzBu?oc=5",
   "published": "2026-12-02T11:00:00+00:00",
