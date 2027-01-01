@@ -1,5 +1,56 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hotelowy gigant zhackowany, dane klientów z Polski wykradzione. Przestępcy już zaczęli akcję wyłudzania pieniędzy",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSXBxaWJ4YmtiZTM3YzhSMFJsWnNEUUl2dHRMZFhsMDFjTUVvcDdGVE5XbGp4a0ZIdTdTTC12bjlTUERlTnZpTFZhTWNsSkprUlhqMzcySkFXeDNEd1pPVFlMeGJDdGw0TFNLXy1wYnJEZ3dZVkhEcGVwQWx4RVM1d1Etd21KYXlESll6c2xHVXhpczhMalRENFI3UFpYa1BpY2FtUWhqSnVUajI0YTJrd0V2S0p5YjJIZHpuRVhfNkplZ0gwenRLMmtuenI?oc=5",
+  "published": "2027-01-01T10:28:56+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "4a1e6f035102eb81",
+  "first_seen": "2027-01-01T11:08:45+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Wyciek danych klientów hoteli Accor. Oszuści już wykorzystują je do wyłudzania pieniędzy",
+  "url": "https://www.rp.pl/bezpieczenstwo/art45705911-wyciek-danych-klientow-hoteli-accor-oszusci-juz-wykorzystuja-je-do-wyludzania-pieniedzy",
+  "published": "2027-01-01T10:28:56+00:00",
+  "summary": "Goście hoteli należących do grupy Accor padli ofiarą kradzieży danych. Wśród przejętych informacji znalazły się szczegóły rezerwacji, dane kontaktowe i zamaskowane numery kart płatniczych. Cyberprzestępcy wykorzystują już te informacje do wysyłania Polakom fałszywych wiadomości z żądaniem potwierdzenia noclegu i wnoszenia dodatkowych opłat.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Accor",
+     "Novotel",
+     "Sofitel"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "INNE",
+    "loot": [
+     "DANE"
+    ],
+    "hook": "Potwierdzenie noclegu i dodatkowe opłaty",
+    "page": false,
+    "ref": "771294cb03ecae5b"
+   }
+  },
+  "id": "5616820590a4e73d",
+  "first_seen": "2027-01-01T11:08:56+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",
@@ -27,6 +78,32 @@
   },
   "id": "85d4ecaaec9a935c",
   "first_seen": "2027-01-01T09:08:44+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod BLIK",
+  "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE5VekFVQTJvMlNSSG9qX3lVRmRjbjFjXzFid01vTVEyUlpDSkQxUWJyNzNqTEhxcV9zTGdDbURScw?oc=5",
+  "published": "2027-01-01T08:43:20+00:00",
+  "summary": "via SATinfo24.pl",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "BLIK"
+    ],
+    "way": [],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "Oszuści podszywają się pod BLIK",
+    "page": false
+   }
+  },
+  "id": "13f7833e50ae1b3a",
+  "first_seen": "2027-01-01T11:08:45+00:00"
  },
  {
   "source": "googlenews-oszustwa",

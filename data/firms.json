@@ -656,6 +656,13 @@
    "region": "pl",
    "v": 3
   },
+  "itak": {
+   "name": "Itaka",
+   "sector": "transport",
+   "region": "pl",
+   "v": 3,
+   "country": "PL"
+  },
   "ivanti": {
    "name": "Ivanti",
    "sector": "it",
@@ -1479,6 +1486,13 @@
    "sector": "handel",
    "region": "pl",
    "v": 3
+  },
+  "zapier": {
+   "name": "Zapier",
+   "sector": "it",
+   "region": "pl",
+   "v": 3,
+   "country": "US"
   },
   "zdrowit": {
    "name": "Zdrowit",

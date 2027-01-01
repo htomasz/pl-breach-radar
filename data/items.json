@@ -1,5 +1,215 @@
 [
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych z Zapier, które klucze API i tokeny zmienić od razu",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVjM4bUxZQm5CRDZtNFd4VVFiSlhtMWtvOVlscWdfdE9QTElzOEZrU1hBMlZWQ3lCUUxONFBnMG90UkFyOExPV1dncUZzb0xXYVpvSVVfNC1QaXFEdzAtSFFzXzF3bWpPdDhYaV9TNDgwdnVjbXBoeW12RktXamxOdFZQcDVJbnJyZ3p4NHU5eE90ZFM2aVUw?oc=5",
+  "published": "2027-01-01T11:03:54+00:00",
+  "summary": "via Pasquale Pillitteri",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Zapier",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1f74cde53c99c427"
+    ]
+   }
+  },
+  "id": "1f74cde53c99c427",
+  "first_seen": "2027-01-01T11:08:45+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Sebastian A. Roy: Cyberataki to ryzyko, którego ekonomiści (jeszcze) nie mieli w modelach",
+  "url": "https://www.rp.pl/gospodarka/art45669801-sebastian-a-roy-cyberataki-to-ryzyko-ktorego-ekonomisci-jeszcze-nie-mieli-w-modelach",
+  "published": "2027-01-01T11:00:00+00:00",
+  "summary": "Cyberzagrożenia to specyficzny rodzaj ryzyka: bardzo dobrze rozpoznany na poziomie korporacyjnym (mikro), ale wciąż niedostatecznie zrozumiany na poziomie całej gospodarki (makro).",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "960e346c8804a766",
+  "first_seen": "2027-01-01T11:08:56+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych klientów banków przez platformę e-faktur. Ostrzeżenie dla firm w dniu pełnego wdrożenia KSeF",
+  "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5wXzVzQXVMczBpVmtWOVZDMG1IdE83Wk04bF8ydFhHY0J6UGJXbUY2NmFYMlFhaW1oSmtTTi10V2RfbmVnY1pkTEtWNHFma01hRWxJRGhZTGcxUDlTQlRndU1pYm9EX3FCdXpxc2pQMEpVdjM0d28ybVRFeTc?oc=5",
+  "published": "2027-01-01T10:52:08+00:00",
+  "summary": "via Franknews.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "checked": true
+   }
+  },
+  "id": "84d7c0127877d92f",
+  "first_seen": "2027-01-01T11:08:45+00:00"
+ },
+ {
+  "source": "onet",
+  "source_name": "Wiadomości Onet",
+  "title": "Hakerzy zaatakowali największą sieć prywatnych szpitali w Wielkiej Brytanii",
+  "url": "https://wiadomosci.onet.pl/hakerzy-zaatakowali-najwieksza-siec-prywatnych-szpitali-w-wielkiej-brytanii/z76czyg",
+  "published": "2027-01-01T10:44:18+00:00",
+  "summary": "Pacjenci i lekarze stracili dostęp do dokumentacji medycznej i systemu rezerwacji. Do ataku przyznaje się grupa przestępcza Wasp (ang. \"Osa\").",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "zdrowie"
+    ],
+    "by": "ai",
+    "cases": [
+     "28a0e5cdad06f212"
+    ],
+    "checked": true
+   }
+  },
+  "id": "28a0e5cdad06f212",
+  "first_seen": "2027-01-01T11:09:11+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Bilet lotniczy kupiony przez Itakę: po wycieku danych uważaj na żądania dopłat lub danych karty",
+  "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZ0EyZVd0c3pQdkJHZS16V2s3TUsxZFF6N3hYVnhXVDY1bmdyTEZ4OUhpVG5IbVI5ZEFjWE93Q3FPc2JGc3VQeTBuUlc2dDdhZy1nWG03WENFMEVKbTVpQy0tMmN5aGpnUkhxVFp5aFRlQWhUOWxfZTZyN0N5Ry1Yck5faG45dUxzRGVn?oc=5",
+  "published": "2027-01-01T10:42:53+00:00",
+  "summary": "via Franknews.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Itaka",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "279491659ab89c0c"
+    ]
+   }
+  },
+  "id": "279491659ab89c0c",
+  "first_seen": "2027-01-01T11:08:45+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Hotelowy gigant zhackowany, dane klientów z Polski wykradzione. Przestępcy już zaczęli akcję wyłudzania pieniędzy",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSXBxaWJ4YmtiZTM3YzhSMFJsWnNEUUl2dHRMZFhsMDFjTUVvcDdGVE5XbGp4a0ZIdTdTTC12bjlTUERlTnZpTFZhTWNsSkprUlhqMzcySkFXeDNEd1pPVFlMeGJDdGw0TFNLXy1wYnJEZ3dZVkhEcGVwQWx4RVM1d1Etd21KYXlESll6c2xHVXhpczhMalRENFI3UFpYa1BpY2FtUWhqSnVUajI0YTJrd0V2S0p5YjJIZHpuRVhfNkplZ0gwenRLMmtuenI?oc=5",
+  "published": "2027-01-01T10:28:56+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "checked": true
+   }
+  },
+  "id": "4a1e6f035102eb81",
+  "first_seen": "2027-01-01T11:08:45+00:00"
+ },
+ {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Wyciek danych klientów hoteli Accor. Oszuści już wykorzystują je do wyłudzania pieniędzy",
+  "url": "https://www.rp.pl/bezpieczenstwo/art45705911-wyciek-danych-klientow-hoteli-accor-oszusci-juz-wykorzystuja-je-do-wyludzania-pieniedzy",
+  "published": "2027-01-01T10:28:56+00:00",
+  "summary": "Goście hoteli należących do grupy Accor padli ofiarą kradzieży danych. Wśród przejętych informacji znalazły się szczegóły rezerwacji, dane kontaktowe i zamaskowane numery kart płatniczych. Cyberprzestępcy wykorzystują już te informacje do wysyłania Polakom fałszywych wiadomości z żądaniem potwierdzenia noclegu i wnoszenia dodatkowych opłat.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Accor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "771294cb03ecae5b"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "5616820590a4e73d",
+  "first_seen": "2027-01-01T11:08:56+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych zmobilizował Polaków. W blisko 7 tygodni przybyło ponad 3 mln zastrzeżonych numerów PESEL",
+  "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE94OHphenlBVGROOEFUWllhUEhlMVVtdUQtMm1HdGRuWVBxeHMzNDJXY0hZRlBZcmVfNGJIYTBEZUlDQzNtQmVlR2NsTkZZWHc?oc=5",
+  "published": "2027-01-01T10:11:45+00:00",
+  "summary": "via ikamien.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai",
+    "checked": true
+   }
+  },
+  "id": "d96cb2f2a54a227f",
+  "first_seen": "2027-01-01T11:08:45+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Ochrona danych osobowych w nowym roku. Rośnie poziom wiedzy, gorzej z podejściem organów",
@@ -1107,9 +1317,9 @@
    },
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
-    "firm": "Nowa Itaka",
+    "firm": "Itaka",
     "date": null,
     "attack": "wyciek",
     "data": [
@@ -1118,7 +1328,7 @@
     ],
     "by": "regula",
     "cases": [
-     "003e14fb3e57df94"
+     "279491659ab89c0c"
     ]
    }
   },
@@ -26246,28 +26456,5 @@
   },
   "id": "f460b92a871434f7",
   "first_seen": "2026-12-19T05:53:46+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "Dane o zdrowiu i rozwodach rodziców we wnioskach do szkół. UODO pisze do minister Nowackiej",
-  "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQRjNVcE5QTHhLNEZ3blB4aHNTelFEM3N0NG1QYjRBdHM5NlNkMWFkM1dPRjFRVE5iQVNhRS1obmQ3VHNsWDR4VXhnaXNnVFlKYmdJQ0lTdjBGdDZfa3VlaHlwZjVia3JZLWw1cEZIWkhsdWI3am5ib1RYaTJQVjhhQlZQYWZXVjEtVXBDcFYySkplUk12UWFnU2VzbURwelNRTkNPU3d1UmM2RkMxaWgxNk4wR2l0aEdLZkFwSTA1QXlCN1liemtoQ296T2c4NHZrX0RTc2M5YkIyMzBu?oc=5",
-  "published": "2026-12-02T11:00:00+00:00",
-  "summary": "via Portal Samorządowy",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 5,
-    "typ": "nie",
-    "cat": "inne",
-    "firm": null,
-    "date": null,
-    "attack": "inne",
-    "data": [],
-    "by": "reczna"
-   }
-  },
-  "id": "8580783c8dde20e4",
-  "first_seen": "2026-12-18T21:38:53+00:00"
  }
 ]
