@@ -2,6 +2,29 @@
  {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
+  "title": "Ochrona danych osobowych w nowym roku. Rośnie poziom wiedzy, gorzej z podejściem organów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/prywatnosc/ochrona-danych-osobowych-w-nowym-roku-rosnie-poziom-wiedzy-gorzej-z-podejsciem-organow",
+  "published": "2027-01-01T09:50:01+00:00",
+  "summary": "Mnożenie przepisów nie zwiększa ochrony danych w praktyce – stwierdziła Joanna Karczewska w rozmowie z CyberDefence24. Podsumowując rok pod kątem prywatności, jako największy sukces ekspertka określiła pracę tysięcy osób odpowiedzialnych za ochronę danych w internecie. Pozytywnie oceniła również rosnące wymogi obywateli co do egzekwowania prawa. A co się nie udało?",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "20774981f074a966",
+  "first_seen": "2027-01-01T10:08:34+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
   "title": "Cyberatak na francuską agencję rządową. Możliwy wyciek danych",
   "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-francuska-agencje-rzadowa-mozliwy-wyciek-danych",
   "published": "2027-01-01T09:04:02+00:00",
@@ -26245,29 +26268,6 @@
    }
   },
   "id": "8580783c8dde20e4",
-  "first_seen": "2026-12-18T21:38:53+00:00"
- },
- {
-  "source": "googlenews-uodo",
-  "source_name": "Google News (UODO)",
-  "title": "AI w rekrutacji i ocenie pracowników – stanowisko UODO",
-  "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOHBkX240ZVFFN3IwZlh0WWJjZkplSTFPN0ZTV3dDaFhmRk5NeTh4Mks0a1B5NTgtNE96dTltUG8xcThNLXZvT0NvYk8zV3BUWmFkb3BDUFFyNmJidlpxM1I0U2lVancxX19QZ2Q4dXNfZHEtV3c5UGlNZ1V4QkRmVw?oc=5",
-  "published": "2026-12-02T09:51:18+00:00",
-  "summary": "via CEO Magazyn",
-  "kind": "news",
-  "extra": {
-   "ai": {
-    "v": 5,
-    "typ": "nie",
-    "cat": "inne",
-    "firm": null,
-    "date": null,
-    "attack": "inne",
-    "data": [],
-    "by": "reczna"
-   }
-  },
-  "id": "3335a48e5084737c",
   "first_seen": "2026-12-18T21:38:53+00:00"
  }
 ]

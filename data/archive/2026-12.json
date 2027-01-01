@@ -2,6 +2,29 @@
  {
   "source": "googlenews-uodo",
   "source_name": "Google News (UODO)",
+  "title": "AI w rekrutacji i ocenie pracowników – stanowisko UODO",
+  "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOHBkX240ZVFFN3IwZlh0WWJjZkplSTFPN0ZTV3dDaFhmRk5NeTh4Mks0a1B5NTgtNE96dTltUG8xcThNLXZvT0NvYk8zV3BUWmFkb3BDUFFyNmJidlpxM1I0U2lVancxX19QZ2Q4dXNfZHEtV3c5UGlNZ1V4QkRmVw?oc=5",
+  "published": "2026-12-02T09:51:18+00:00",
+  "summary": "via CEO Magazyn",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "reczna"
+   }
+  },
+  "id": "3335a48e5084737c",
+  "first_seen": "2026-12-18T21:38:53+00:00"
+ },
+ {
+  "source": "googlenews-uodo",
+  "source_name": "Google News (UODO)",
   "title": "Algorytm zdecyduje o zatrudnieniu? Prezes UODO chce zmian w przepisach o AI",
   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQdmpwam0zaHd1VWFLa3IxczBWQzhZbFlZUEwtY2s1T2MwbE5Ya0dxdkFVOE1aWmxYZTVLY2xBVFJqS21UdmZBaEdZVGx5RjlsVHdUOVlZdkRYWHl1X3hXQXNQUWNtQWtZVW1IQXF1RjFSUk81M1dmSElYazBtellHa0V4aGp1ZUg0Wl84dUFSejIwOGNIRi1IMUlKc3F2cjlfUVZnbHdRYmYwT3h1alZyWXM3UnlabXlDeHlOSjB4TjA1TWNvSFZFRGRBbU1sSXY3SlBQV0ZIREhoQQ?oc=5",
   "published": "2026-12-02T08:00:00+00:00",
