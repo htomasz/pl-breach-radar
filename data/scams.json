@@ -1,5 +1,23 @@
 [
  {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Polska w poszukiwaniu nowej narodowej legendy",
+  "url": "https://zero.pl/news/polska-tozsamosc-po-sukcesie-gospodarczym-chlopi-szlachta-czy-klasa-srednia?utm_source=rss&utm_medium=feed",
+  "published": "2027-01-01T07:00:07+00:00",
+  "summary": "Wiemy już, że Polska jest w G20 i jest „europejskim liderem wzrostu”. Dalej nie wiemy, czy polska kultura i tożsamość pomogą, czy przeszkodzą w dalszym rozwoju. Czeka nas ciekawy spór o polską naturę.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "c514ba35e994ec07",
+  "first_seen": "2027-01-01T07:08:26+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",

@@ -2,6 +2,37 @@
  {
   "source": "hibp",
   "source_name": "Have I Been Pwned",
+  "title": "BreachForums (2026) — 711 462 kont",
+  "url": "https://haveibeenpwned.com/Breach/BreachForums2026",
+  "published": "2026-12-02T06:50:23+00:00",
+  "summary": "Domena: bf.st · Wyciek z: 2026-12-01 · Email addresses, Forum posts, Passwords, Private messages, Usernames",
+  "kind": "news",
+  "extra": {
+   "domain": "bf.st",
+   "pwn_count": 711462,
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": "2026-12-01",
+    "attack": "wyciek",
+    "data": [
+     "haslo",
+     "email"
+    ],
+    "by": "reczna",
+    "cases": [
+     "1e5c66d669dabf40"
+    ]
+   }
+  },
+  "id": "1e5c66d669dabf40",
+  "first_seen": "2026-12-18T19:59:57+00:00"
+ },
+ {
+  "source": "hibp",
+  "source_name": "Have I Been Pwned",
   "title": "ARTE — 576 724 kont",
   "url": "https://haveibeenpwned.com/Breach/ARTE",
   "published": "2026-12-02T05:03:09+00:00",
