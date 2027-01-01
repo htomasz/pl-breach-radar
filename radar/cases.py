@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from functools import lru_cache
 from urllib.parse import urlsplit
 
-from .dedup import _from_google, _outlet
+from .dedup import _alike, _from_google, _outlet
 from .group import DEFAULT_STOP, GENERIC, NOT_VICTIMS, _DOMAIN, _domains, best_form, firm_key, fold, same_word, split_firms, stem
 from .leak import EVIDENCE, KINDS
 from .models import Item
@@ -655,10 +655,12 @@ class Cases:
         return hits[0] if len(hits) == 1 and not self.strangers(title, hits, place_words(title) | self._mayor_words(title, hits)) else None
 
     def same_outlet(self, i: Item) -> Case | None:
-        """Ten sam artykuł pod innym tytułem: serwis i Google News podały go w tej samej minucie. Tylko wpis bez obcej nazwy."""
+        """Ten sam artykuł pod innym tytułem: serwis i Google News podały go w tej samej minucie. Gdy oba wpisy są z Google News
+        (redakcja zmieniła tytuł), także ofiara musi być opisana tak samo („znaną markę” i „znana marka odzieżowa”), bo niektóre
+        serwisy publikują kilka różnych artykułów naraz. Tylko wpis bez obcej nazwy."""
         def pair(x: Item) -> bool:
-            return (x.id != i.id and abs(x.published_dt - i.published_dt) <= SAME_MINUTE and _from_google(x) != _from_google(i)
-                    and bool(o := _outlet(i)) and o == _outlet(x))
+            return (x.id != i.id and abs(x.published_dt - i.published_dt) <= SAME_MINUTE and bool(o := _outlet(i)) and o == _outlet(x)
+                    and (_from_google(x) != _from_google(i) or _from_google(i) and _alike(x.title[:300], i.title[:300])))
         hits = [c for c in self.all.values() if any(pair(x) for x in c.items)]
         return hits[0] if len(hits) == 1 and _EVENT.search(i.title[:300]) and self.may_join(i, hits[0]) else None
 

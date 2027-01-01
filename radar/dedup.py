@@ -1,5 +1,5 @@
 """Powtórki tego samego artykułu: raz prosto z serwisu, raz przez Google News, albo dwa razy z Google News
-(serwis poprawił tytuł i adres). Na stronie, w licznikach, RSS i powiadomieniach zostaje jeden wpis.
+(serwis poprawił albo zmienił tytuł). Na stronie, w licznikach, RSS i powiadomieniach zostaje jeden wpis.
 
 Niczego nie kasuje: w data/ i w archiwum są wszystkie wpisy, łączenie dzieje się dopiero przy wyświetlaniu.
 Różne redakcje nigdy się nie łączą, bo to osobne źródła. W razie wątpliwości zostają oba wpisy: powtórka
@@ -13,15 +13,19 @@ from datetime import timedelta
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit
 
-from .group import firm_key, fold, same_word, split_firms
+from .group import firm_key, fold, same_word, split_firms, stem
 from .models import Item
+from .traits import PRESS, place_words
 
 WINDOW = timedelta(days=3)          # ten sam tytuł w tej samej redakcji
 SAME_TIME = timedelta(minutes=10)   # tytuł krótki i ogólny albo zmieniony o słowo: tylko ta sama godzina publikacji
+SAME_MINUTE = timedelta(minutes=1)  # dwa tytuły jednego artykułu w Google News
 MIN_WORDS = 5                       # krótszy tytuł („Wyciek danych”) redakcja może powtórzyć przy innej sprawie
 _WORD = re.compile(r"\w+")
 _VIA = re.compile(r"^via\s+(.+)$")
 _TLD = re.compile(r"(\.(com|net|org|info))?\.(pl|com|eu|net|org|info)$")
+# słowa, które w jednym z dwóch tytułów znaczą, że to inne zdarzenie
+_OTHER = re.compile(r"\b(nie|bez|po|przed|kolejn\w+|ponown\w+|zn[óo]wu?|drug\w+|nast[ęe]pn\w+|now[yaeą]\w*|inn\w+)\b", re.I)
 # słowa, których brak lub zamiana nie zmienia sensu; „nie”, „bez”, „po” i „przed” zmieniają
 _FILLER = {"a", "i", "o", "u", "w", "we", "z", "ze", "na", "do", "od", "dla", "oraz", "the", "of", "in"}
 
@@ -52,6 +56,22 @@ def _names(title: str) -> set[str]:
             if re.search(r"\d", m.group()) or (m.group()[0].isupper() and not re.search(r"(^|[.!?:]\s)\W*$", title[:m.start()]))}
 
 
+def _alike(a: str, b: str) -> bool:
+    """Co najmniej dwa wspólne słowa tytułów (w dowolnej odmianie) poza tymi z każdego komunikatu o wycieku i nazwami miejsc."""
+    mine, theirs = ({f for w in _WORD.findall(t) if len(f := fold(w)) >= 5 and not f.isdigit() and not PRESS.match(f)}
+                    - place_words(t) for t in (a, b))
+    return len({stem(w) for w in mine if any(same_word(w, v) for v in theirs)}) >= 2
+
+
+def _retitled(a: Item, b: Item) -> bool:
+    """Redakcja napisała tytuł od nowa, a Google News podało oba: ta sama minuta, tak samo opisana ofiara, te same nazwy i liczby.
+    Słowa „kolejny”, „nie” i podobne tylko w jednym z tytułów mówią, że to co innego."""
+    ta, tb = a.title[:300], b.title[:300]
+    return (_from_google(a) and _from_google(b) and abs(a.published_dt - b.published_dt) <= SAME_MINUTE
+            and _names(ta) == _names(tb) and {w.lower() for w in _OTHER.findall(ta)} == {w.lower() for w in _OTHER.findall(tb)}
+            and place_words(ta) == place_words(tb) and _alike(ta, tb))
+
+
 def _same_article(a: Item, b: Item) -> bool:
     """Oba wpisy są z tej samej redakcji."""
     gap = abs(a.published_dt - b.published_dt)
@@ -63,6 +83,8 @@ def _same_article(a: Item, b: Item) -> bool:
     fa, fb = _firms(a), _firms(b)
     if gap > SAME_TIME or fa != fb:
         return False
+    if _retitled(a, b):
+        return True
     wa, wb = ([w for w in ws if w not in _FILLER] for ws in (wa, wb))
     same, only_a, only_b = 0, [], []
     for op, a1, a2, b1, b2 in SequenceMatcher(None, wa, wb, autojunk=False).get_opcodes():

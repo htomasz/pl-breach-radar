@@ -68,6 +68,24 @@ def test_different_stories_stay_separate(a, b):
     assert len(unique([a, b])) == 2
 
 
+BRAND = "Cyberatak na znaną markę. Wyciekły dane klientów"
+
+
+@pytest.mark.parametrize("title, kw, left", [
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", {}, 1),
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", {"minutes": 5}, 2),
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", {"outlet": "TVN24"}, 2),
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", {"google": False}, 2),
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", {"firm": "Desigual"}, 2),
+    ("Kolejna znana marka informuje o cyberataku. Ujawniono dane klientów", {}, 2),
+    ("Znana marka Medora informuje o cyberataku. Ujawniono dane klientów", {}, 2),
+    ("Znana marka informuje o cyberataku. Ujawniono dane 5 tys. klientów", {}, 2),
+    ("Cyberatak na szpital. Wyciekły dane pacjentów", {}, 2),
+])
+def test_google_news_gives_one_article_under_two_titles(title, kw, left):
+    assert len(unique([_i(BRAND, google=True), _i(title, **{"google": True, **kw})])) == left
+
+
 def test_only_google_link_may_name_another_outlet():
     # zwykły kanał z opisem „via Sekurak” nie może podszyć się pod Sekuraka i schować jego wpisu
     t = "Incydent bezpieczeństwa w Krajowej Izbie Rozliczeniowej"

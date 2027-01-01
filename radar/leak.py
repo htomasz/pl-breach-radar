@@ -105,12 +105,14 @@ def leaked(i: Item) -> list[str]:
         return [k for k in KINDS if k in found]
     a = i.extra.get("ai") or {}
     data = a.get("data") if a.get("cat") == "incydent" else None
+    if a.get("data_set") and isinstance(data, list):        # lista z ratings.json: wpisał ją człowiek po przeczytaniu artykułu
+        return [k for k in KINDS if k in data]
     # sprawdzane też tutaj: zaostrzenie EVIDENCE działa od razu na wpisy ocenione wcześniej
     text = " ".join([i.title, str(i.extra.get("orig_title") or ""), i.summary or ""])
     kinds = validate(data, text) if isinstance(data, list) else []
     # rodzaje przeczytane z początku artykułu (radar/article.py), już sprawdzone z jego tekstem
     lead = (i.extra.get("lead") or {}).get("data")
-    if a.get("cat") == "incydent" and isinstance(lead, list) and not a.get("data_set"):   # data_set: lista z ratings.json
+    if a.get("cat") == "incydent" and isinstance(lead, list):
         kinds = [k for k in KINDS if k in kinds or k in lead]
     return kinds
 

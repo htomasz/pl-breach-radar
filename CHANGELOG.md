@@ -4,6 +4,9 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- Wyciek danych klientów Desigual: dwa wpisy „znana marka” z DlaHandlu.pl to ten sam artykuł, więc na stronie zostaje jeden, z nazwą firmy i rodzajami danych (imię i nazwisko, adres, historia zakupów).
+- Artykuł, który Google News podało dwa razy pod różnymi tytułami, widać raz: ta sama redakcja, ta sama minuta, tak samo opisana ofiara i te same nazwy i liczby w tytule. Dwa różne artykuły opublikowane naraz zostają osobno. W danych są dalej oba wpisy.
+- Rodzaje danych wpisane ręcznie w `radar/ratings.json` widać także wtedy, gdy tytuł i opis o nich milczą (Google News nie podaje opisu).
 - Zgłoszenie o ataku na Circle Health Group (szpitale w Wielkiej Brytanii); artykuł Onetu bez nazwy firmy w tytule jest w tej samej sprawie. Wycieku nie potwierdzono, więc wpis ma „włamanie”, bez znacznika „dane medyczne”.
 - Ręczna ocena w `radar/ratings.json` może podać rodzaje danych (`dane`); pusta lista znaczy, że wycieku nie potwierdzono.
 - Zgłoszenie o Zapier według komunikatu firmy: co wyciekło, od kiedy do kiedy i co wymienić. Artykuły z mediów dołączają do tej samej sprawy.

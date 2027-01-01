@@ -24,6 +24,12 @@ def test_empty_list_removes_kinds_from_ai_and_article():
     assert ratings.apply([i], {ID: {**row, "dane": []}}) == []
 
 
+def test_list_from_article_is_shown_though_the_title_is_silent():
+    i = news()
+    ratings.apply([i], {ID: {"typ": "wyciek", "sprawy": [ID], "firma": "X", "dane": ["zakupy", "adres"]}})
+    assert leaked(i) == ["adres", "zakupy"]
+
+
 def test_unknown_kind_is_rejected(tmp_path):
     p = tmp_path / "r.json"
     for dane, ok in (([], True), (["pesel"], True), (["cokolwiek"], False), ("pesel", False), ([["pesel"]], False)):

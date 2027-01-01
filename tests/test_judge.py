@@ -199,6 +199,20 @@ def test_same_article_with_another_title(title, minutes, outlet, joins):
     assert (got and (got["cases"], got["prob"])) == (([NEXI.id], True) if joins else None)
 
 
+@pytest.mark.parametrize("title,minutes,outlet,joins", [
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", 0, "S", True),
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", 5, "S", False),
+    ("Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów", 0, "Inna Gazeta", False),
+    ("Cyberatak na szpital. Wyciekły dane pacjentów", 0, "S", False),       # dwa artykuły opublikowane naraz
+    ("Kolejny cyberatak na znaną sieć. Wyciekły dane klientów", 0, "S", False),
+])
+def test_google_news_gives_one_article_twice(title, minutes, outlet, joins):
+    first = _google("Cyberatak na znaną markę. Wyciekły dane klientów", 0)
+    first.extra["ai"] = {"v": ai.VERSION, "typ": "wyciek", "cat": "incydent", "firm": None, "data": [], "by": "ai", "cases": [first.id]}
+    got = Cases([first]).same_outlet(_google(title, minutes, outlet))
+    assert (got and got.key) == (first.id if joins else None)
+
+
 @pytest.mark.parametrize("title,joins", [
     ("Cyberatak na właściciela Przelewy24. Wyciekły dane kart", True), ("Cyberatak na właściciela Medory. Wyciekły dane kart", False),
     ("Cyberatak na właściciela sklepu z butami", False), ("Kolejny cyberatak na Przelewy24", False),
