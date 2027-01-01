@@ -261,6 +261,13 @@
    "v": 3,
    "country": "PL"
   },
+  "circle health": {
+   "name": "Circle Health Group",
+   "sector": "zdrowie",
+   "region": "swiat",
+   "v": 3,
+   "country": "GB"
+  },
   "cisco": {
    "name": "Cisco",
    "sector": "it",

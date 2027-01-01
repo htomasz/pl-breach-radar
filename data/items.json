@@ -83,19 +83,17 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "atak",
     "cat": "incydent",
-    "firm": null,
+    "firm": "Circle Health Group",
     "date": null,
-    "attack": "wyciek",
-    "data": [
-     "zdrowie"
-    ],
-    "by": "ai",
+    "attack": "wlamanie",
+    "data": [],
+    "by": "reczna",
+    "data_set": true,
     "cases": [
      "28a0e5cdad06f212"
-    ],
-    "checked": true
+    ]
    }
   },
   "id": "28a0e5cdad06f212",
@@ -847,6 +845,24 @@
   },
   "id": "rep-2026-12-31-france-titres",
   "first_seen": "2026-12-31T21:24:32+00:00"
+ },
+ {
+  "source": "reported",
+  "source_name": "Zgłoszone",
+  "title": "Circle Health Group: cyberatak na sieć prywatnych szpitali w Wielkiej Brytanii",
+  "url": "https://www.circlehealthgroup.co.uk/",
+  "published": "2026-12-31T11:00:00+00:00",
+  "summary": "Po ataku z 26 grudnia sieć ponad 50 szpitali wyłączyła część systemów. Pacjenci nie mogli się dodzwonić, a lekarze stracili zdalny dostęp do rezerwacji i dokumentacji medycznej. Szpitale działają, wizyty się odbywają. Firma dopiero ustala, czy i jakie dane naruszono. Grupa Wasp twierdzi, że wykradła dane i opublikuje je 10 stycznia; to słowa przestępców, niczego nie potwierdzono. Incydent: 2026-12-26. Źródło: komunikat firmy i Onet, za The Telegraph.",
+  "kind": "reported",
+  "extra": {
+   "domain": "",
+   "severity_override": null,
+   "file": "2026-12-31-circle-health-group.yaml",
+   "data_leaked": [],
+   "region": "swiat"
+  },
+  "id": "rep-2026-12-31-circle-health-group",
+  "first_seen": "2027-01-01T11:29:03+00:00"
  },
  {
   "source": "googlenews",
