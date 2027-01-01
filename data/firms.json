@@ -19,6 +19,13 @@
    "v": 3,
    "country": "IT"
   },
+  "accor": {
+   "name": "Accor",
+   "sector": "uslugi",
+   "region": "pl",
+   "v": 3,
+   "country": "FR"
+  },
   "action": {
    "name": "Action S.A.",
    "sector": "produkcja",

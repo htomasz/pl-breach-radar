@@ -1,5 +1,33 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow",
+  "published": "2027-01-01T05:51:40+00:00",
+  "summary": "Wykradziono dane gości hotelowych grupy Accor, której częścią są takie marki jak m.in. Novotel czy Sofitel. Incydent obejmuje informacje o rezerwacjach i kartach płatniczych klientów. Polacy, korzystający z usług sieci, otrzymują fałszywe wiadomości od cyberprzestępców.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Accor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "karta"
+    ],
+    "by": "ai",
+    "cases": [
+     "771294cb03ecae5b"
+    ]
+   }
+  },
+  "id": "771294cb03ecae5b",
+  "first_seen": "2027-01-01T06:09:46+00:00"
+ },
+ {
   "source": "reported",
   "source_name": "Zgłoszone",
   "title": "Stan wyjątkowy z powodu cyberataków (w wybranych stanach w USA)",

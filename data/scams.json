@@ -1,5 +1,37 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow",
+  "published": "2027-01-01T05:51:40+00:00",
+  "summary": "Wykradziono dane gości hotelowych grupy Accor, której częścią są takie marki jak m.in. Novotel czy Sofitel. Incydent obejmuje informacje o rezerwacjach i kartach płatniczych klientów. Polacy, korzystający z usług sieci, otrzymują fałszywe wiadomości od cyberprzestępców.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Accor",
+     "Novotel",
+     "Sofitel"
+    ],
+    "way": [
+     "MAIL"
+    ],
+    "lure": "INNE",
+    "loot": [
+     "DANE"
+    ],
+    "hook": "Fałszywe wiadomości z prawdziwymi danymi",
+    "page": false
+   }
+  },
+  "id": "771294cb03ecae5b",
+  "first_seen": "2027-01-01T06:09:46+00:00"
+ },
+ {
   "source": "ithardware",
   "source_name": "ITHardware",
   "title": "Rezerwujesz nocleg? Uważaj na wiadomości. Oszuści znają szczegóły twojego pobytu",
