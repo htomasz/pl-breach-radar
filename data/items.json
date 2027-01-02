@@ -40,6 +40,33 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Cyberatak na Litwie. Od jutra będzie można sprawdzić, czy doszło do wycieku danych osobowych",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWDd0NWlxYWFUU2doTTdMNUEyczc4Ukw2ZVRDNGxHOWltYXdiLW5ZcGVCSGp6VkNXMFlWS3dfZEhJWVAyY3BfWm5Ec01DczEwNDJoTlNSR2NmbV95blU1WGlHZW5xRm5MSUlMTXhubmtsV2dSNFc4MV9oOGNTUWJmdmdpNlA3czkyeGhLSmdSM3llUzRyaGZzbDJRckZSUXRQQ0tBemZYeVhHSFVoc0lYdnZoN0x4YXhRcVNvZQ?oc=5",
+  "published": "2027-01-02T13:00:00+00:00",
+  "summary": "via TVP Wilno",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "be5a0228be9690a2"
+    ],
+    "prob": true
+   }
+  },
+  "id": "1dc018bfd833bb00",
+  "first_seen": "2027-01-02T13:37:33+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "W 30 minut wyciekły dane niemal wszystkich obywateli. Ogromne skutki cyberataku",
   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbFBrRzRPd082cDBjbGNJdUFERGZaMW41SWc5NkM5Z3BwYWx0bklwWjNzMjNwS28wRFF0WGNVVzhxajVXTlNXRVlIeTZtRlNWRGhXdC1ZSkloZExndXdaT1paa1R4MkI0TTIxT3BhNk0wYkZGMlV0OTRBaE9taHpwdWw3SzVJWjdDUVFsLTB5azhPQW9uTUJKaXczT0JCZEg3alRwdFh2YXJMNkFzdEtBeFFfUlBwNldNZFA1MGhsZw?oc=5",
   "published": "2027-01-02T12:26:00+00:00",
@@ -404,7 +431,7 @@
   "extra": {
    "ai": {
     "v": 5,
-    "typ": "wyciek",
+    "typ": "dalej",
     "cat": "incydent",
     "firm": null,
     "date": null,
@@ -412,10 +439,10 @@
     "data": [],
     "by": "ai",
     "cases": [
-     "0e17078a52d48204"
+     "be5a0228be9690a2"
     ],
-    "people": 3000000,
-    "checked": true
+    "prob": true,
+    "people": 3000000
    },
    "lead": {
     "v": 1,
