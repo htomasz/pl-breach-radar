@@ -1,5 +1,35 @@
 [
  {
+  "source": "spidersweb",
+  "source_name": "Spider's Web",
+  "title": "Nagrywali spotkania dyktafonem AI. Haker dobrał się do nagrań, transkrypcji i podsumowań",
+  "url": "https://spidersweb.pl/2027/01/plaud-dyktafon-wlamanie.html",
+  "published": "2027-01-02T15:00:00+00:00",
+  "summary": "Nagrywali spotkania dyktafonem AI. Haker dobrał się do nagrań, transkrypcji i podsumowań",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Plaud",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "7a8b781a8cff43a4"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "f2a53015cf7c88eb",
+  "first_seen": "2027-01-02T15:09:41+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Atak na platformę Alby. Wykradziono tysiące dolarów",
