@@ -4314,6 +4314,33 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Kraków odczuwa skutki cyberataku. Urząd nie wyklucza ujawnienia danych mieszkańców",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQ0VvUDMyZFIwdWlETVlrYWIxM3lhemoyazlxTGtGaFVRdXpxbTRJTmVEVlpOQVMwTjFqT1ljcDJFUXZzdWV3SXVrMlRYRGFfdW5Zck56VER3ZUpOMmJSaV9xTVloanN1LUpRNDhOclpzZlFJZkpLZDJidzdxMjRSSG9aRTJ2NVJaRXBiZm1BOVNiWlRDVS1kSndYY1Jqd0RJNnZXLXdtOGVyTm5rc2hPYUpkcw?oc=5",
+  "published": "2026-12-29T09:21:00+00:00",
+  "summary": "via Rzeczpospolita",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "b7653004c98e91f1"
+    ],
+    "prob": true
+   }
+  },
+  "id": "481f03cca140a669",
+  "first_seen": "2027-01-02T00:04:46+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Niedawny wyciek danych zrobił swoje. Polacy ruszyli zastrzegać numery PESEL",
   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZEs4UTBhNkE4aFRrWnFFdnJTNWVCeTRJMkZfVkR2VkQ0dHB4OHdiRE1pNnJnQm4xbU85ZnEyRnBYeGduWElrMjhRQlpFX2VPSi1ZZzd1VDN3am9YcTFxVzBsZUdFNGpsUElCNUd1R3RQVlhqX183OUVoSUZmUXpvUEdSOHBCMWJ2U2FmSjdlMkRpOE9Yek95Y0RhYXlBQkZPakM5Zkl3VnA3Zm1VUUNlWXRB?oc=5",
   "published": "2026-12-29T08:47:33+00:00",
