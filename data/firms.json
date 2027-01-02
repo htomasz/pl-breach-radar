@@ -268,6 +268,13 @@
    "v": 3,
    "country": "PL"
   },
+  "chemist warehouse": {
+   "name": "Chemist Warehouse",
+   "sector": "zdrowie",
+   "region": "swiat",
+   "v": 3,
+   "country": "AU"
+  },
   "circle health": {
    "name": "Circle Health Group",
    "sector": "zdrowie",
@@ -837,6 +844,13 @@
    "region": "swiat",
    "country": "US"
   },
+  "litewsk sluzb geologiczn": {
+   "name": "Litewska Służba Geologiczna",
+   "sector": "administracja",
+   "region": "swiat",
+   "v": 3,
+   "country": "LT"
+  },
   "liverpool fc": {
    "name": "Liverpool FC",
    "sector": "media",
@@ -1261,6 +1275,13 @@
    "region": "pl",
    "country": "PL"
   },
+  "smiggle": {
+   "name": "Smiggle",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3,
+   "country": "AU"
+  },
   "smyk": {
    "name": "Smyk",
    "sector": "handel",
@@ -1290,6 +1311,13 @@
   "starostwo powiatowe w walcz": {
    "name": "Starostwo Powiatowe w Wałczu",
    "sector": "administracja",
+   "region": "pl",
+   "v": 3,
+   "country": "PL"
+  },
+  "start parking": {
+   "name": "START Parking",
+   "sector": "uslugi",
    "region": "pl",
    "v": 3,
    "country": "PL"

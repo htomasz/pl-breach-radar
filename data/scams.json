@@ -1,5 +1,34 @@
 [
  {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
+  "title": "Dostała SMS o zwrocie 170 zł z urzędu skarbowego. Mieszkanka Łowicza ostrzega przed oszustami!",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE05M1N2Y0huMndfTlQ2Qk95OWMyOGVYa3dOMks3R0NzMnVTVzRsdW9GM2k4b1lpbDNYLXRYcWpSRy1sbUZFWm1Vak5TUU1LbEdYSW5KYUJJYjh0cUlFVGUyVUk3QW03eWMxN0E?oc=5",
+  "published": "2027-01-02T12:46:44+00:00",
+  "summary": "via Lowicz24.eu",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Urząd skarbowy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "750d74ac56bcc435"
+   }
+  },
+  "id": "17f638dff40192c5",
+  "first_seen": "2027-01-02T13:09:17+00:00"
+ },
+ {
   "source": "rp",
   "source_name": "Rzeczpospolita",
   "title": "Jak bezpiecznie kupować w internecie i nie paść ofiarą oszustów",

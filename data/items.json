@@ -1,5 +1,134 @@
 [
  {
+  "source": "tvn24",
+  "source_name": "TVN24",
+  "title": "Wyciekły dane prawie całej populacji kraju",
+  "url": "https://tvn24.pl/biznes/ze-swiata/wyciekly-dane-prawie-calej-populacji-kraju-st9414255",
+  "published": "2027-01-02T13:00:10+00:00",
+  "summary": "Hakerzy przeprowadzili na Litwie atak na Elektroniczną Bramę Rządową. W wyniku incydentu skradziono dane 2,7 miliona osób - podano po posiedzeniu rządowej Komisji Bezpieczeństwa Narodowego.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "be5a0228be9690a2"
+    ],
+    "prob": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "konto",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "a131d827dd2d2f73",
+  "first_seen": "2027-01-02T13:09:34+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "W 30 minut wyciekły dane niemal wszystkich obywateli. Ogromne skutki cyberataku",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbFBrRzRPd082cDBjbGNJdUFERGZaMW41SWc5NkM5Z3BwYWx0bklwWjNzMjNwS28wRFF0WGNVVzhxajVXTlNXRVlIeTZtRlNWRGhXdC1ZSkloZExndXdaT1paa1R4MkI0TTIxT3BhNk0wYkZGMlV0OTRBaE9taHpwdWw3SzVJWjdDUVFsLTB5azhPQW9uTUJKaXczT0JCZEg3alRwdFh2YXJMNkFzdEtBeFFfUlBwNldNZFA1MGhsZw?oc=5",
+  "published": "2027-01-02T12:26:00+00:00",
+  "summary": "via PolsatNews.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "be5a0228be9690a2"
+    ],
+    "prob": true
+   }
+  },
+  "id": "84b00fd370fa4ac4",
+  "first_seen": "2027-01-02T13:09:16+00:00"
+ },
+ {
+  "source": "polsatnews",
+  "source_name": "Polsat News",
+  "title": "Ogromny cyberatak u sąsiada Polski. W 30 minut wykradziono dane 2,7 mln osób",
+  "url": "https://www.polsatnews.pl/wiadomosc/2027-01-02/ogromny-cyberatak-u-sasiada-polski-w-30-minut-wykradziono-dane-27-mln-osob/",
+  "published": "2027-01-02T12:26:00+00:00",
+  "summary": "W wyniku cyberataku na Litwie skradzono dane z ok. 2,7 mln kont osób fizycznych oraz 200 tys. podmiotów prawnych - przekazano w sobotę po posiedzeniu rządowej Komisji Bezpieczeństwa Narodowego. Do ataku wykorzystano narzędzia sztucznej inteligencji, łamiąc zabezpieczenia sieci Litewskiej Służby Geologicznej.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Litewska Służba Geologiczna",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "be5a0228be9690a2"
+    ],
+    "people": 2700000
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "konto",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "13b926167b45767d",
+  "first_seen": "2027-01-02T13:09:37+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w Smiggle ujawnił dane kontaktowe klientów",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORUlLWUN6azVyRURkeUpYRDJpUkt3Y09XejBBNGx5Mk1FMVYtNlVmQzMtOXI2SlZlWmt4aENZT0pMa0FISXJqRnFaVDZMQlo0Z21UN1RZa29FeWpabGlNX0x4YWdENVJwbllzWXZTN3ZGUXZpSFhNb1hIRkRLRXFhcEkyZ3BHRXBrQUl6NmtR?oc=5",
+  "published": "2027-01-02T12:18:54+00:00",
+  "summary": "via remio",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Smiggle",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "852231c2b1236889"
+    ]
+   }
+  },
+  "id": "852231c2b1236889",
+  "first_seen": "2027-01-02T13:09:16+00:00"
+ },
+ {
   "source": "zero",
   "source_name": "Zero.pl",
   "title": "Błyskawiczny atak AI na rządowe systemy Litwy. Hakerzy ukradli miliony danych",
@@ -134,6 +263,32 @@
   "first_seen": "2027-01-02T11:08:55+00:00"
  },
  {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Wyciek danych w Chemist Warehouse. Strona internetowa wyłączona",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOelVPQ1NRSGRqZVNvWG5BNDFrNEpMZVZtLVpXN1hneHo1SDZKQktJSXMwdHNNY2xLMW93NXZ0Ujh5NDlyZ0gtaU13cXhOdERUS1FpNTRKR0R2MUk1NWJwU0ZVT0xJMjR6bjBDRGp0azR0VDY2bFpsMGxPdzZWNXFvOTNpZ29uTUs2Um5aOA?oc=5",
+  "published": "2027-01-02T10:25:38+00:00",
+  "summary": "via remio",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Chemist Warehouse",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "db573335a0f999e1"
+    ]
+   }
+  },
+  "id": "db573335a0f999e1",
+  "first_seen": "2027-01-02T13:09:16+00:00"
+ },
+ {
   "source": "cyberdefence24",
   "source_name": "CyberDefence24",
   "title": "Parkujesz przy lotnisku? Wyciekły dane klientów sieci parkingów",
@@ -168,6 +323,42 @@
   },
   "id": "b4173ca90be099d9",
   "first_seen": "2027-01-02T11:08:39+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Parkujesz przy lotnisku? Wyciekły dane klientów sieci parkingów",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQmRyS3V6OWxfYmFHSkEwOVREU1lnbl9zWVF2bkNISWFUX0RvNFM1dmtDcEZ6Y3lmSXNOVmtNRkNfMHl4bFZ2RUwxVVZsdlBlSG51YkJhY3cwZ2pPRGhMeDhib19yYjJob0llbDVNaGw3clVXUktPT01jU1ZsS1FQcmNHTEI4VTBHM3BFR2tONFUtOVhjbk1HZ2lUZFBVSmdJVUZOZmlNcG1uazR0cWJ5SmZxZUtDV0dWY0VLN0NqVjk?oc=5",
+  "published": "2027-01-02T10:12:56+00:00",
+  "summary": "via CyberDefence24",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b4173ca90be099d9"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "39b1a0215d460cb6",
+  "first_seen": "2027-01-02T13:09:16+00:00"
  },
  {
   "source": "telepolis",
@@ -334,6 +525,45 @@
   },
   "id": "e7b9126522b3a8da",
   "first_seen": "2027-01-02T02:09:52+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "START Parking: wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#start-parking-2027-01-02",
+  "published": "2027-01-01T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, NIP, dane zamówień, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "START Parking"
+    ],
+    "attack": "wyciek",
+    "article": "b4173ca90be099d9"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "START Parking",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "b4173ca90be099d9"
+    ]
+   }
+  },
+  "id": "f57270fd41b1f984",
+  "first_seen": "2027-01-02T13:09:09+00:00"
  },
  {
   "source": "managerplus",
