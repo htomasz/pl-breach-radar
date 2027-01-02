@@ -4,6 +4,7 @@ Numery wersji według [SemVer](https://semver.org/lang/pl/). Automatyczne commit
 
 ## [Niewydane]
 
+- „Zhakowano rządowy portal na Litwie” (CyberDefence24) trafia do sprawy wycieku z litewskiej Elektronicznej Bramy Rządowej. Wpisy bez nazwy ofiary o rządowych systemach tego samego kraju z tych samych trzech dni to jedna sprawa; inny kraj, „kolejny atak”, sklep albo szpital dalej zostają osobno.
 - Wyciek danych klientów Desigual: dwa wpisy „znana marka” z DlaHandlu.pl to ten sam artykuł, więc na stronie zostaje jeden, z nazwą firmy i rodzajami danych (imię i nazwisko, adres, historia zakupów).
 - Artykuł, który Google News podało dwa razy pod różnymi tytułami, widać raz: ta sama redakcja, ta sama minuta, tak samo opisana ofiara i te same nazwy i liczby w tytule. Dwa różne artykuły opublikowane naraz zostają osobno. W danych są dalej oba wpisy.
 - Rodzaje danych wpisane ręcznie w `radar/ratings.json` widać także wtedy, gdy tytuł i opis o nich milczą (Google News nie podaje opisu).

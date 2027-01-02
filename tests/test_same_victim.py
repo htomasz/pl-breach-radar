@@ -90,3 +90,36 @@ def test_travellers_and_residents_are_people():
     assert people.in_text("Wyciek danych 860 tys. podróżnych") == 860_000
     assert people.in_text("Dane 48 tys. mieszkańców w sieci") == 48_000
     assert people.in_text("Skradziono 860 tys. dokumentów") is None
+
+
+# ── rządowy portal innego kraju (Litwa, 2.01.2027) ──
+
+PORTAL = ("Wykradziono więcej danych niż jest obywateli. Zhakowano rządowy portal na Litwie",
+          "Sprawcy ataku na rządowy portal na Litwie wykradli dane blisko 3 mln osób fizycznych i prawnych.")
+GATEWAY = ("Wyciekły dane prawie całej populacji kraju",
+           "Hakerzy przeprowadzili na Litwie atak na Elektroniczną Bramę Rządową. Skradziono dane 2,7 miliona osób.")
+
+
+def _told(text, days, **kw):
+    i = _i(text[0], days, **kw)
+    i.summary = text[1]
+    i.extra["ai"]["by"] = "ai"
+    return i
+
+
+def test_government_portal_of_one_country_is_one_case():
+    first = _told(PORTAL, 0.2, typ="wyciek")
+    later = _told(GATEWAY, 0.1, typ="wyciek", firm="Litewska Służba Geologiczna")
+    assert ai.rejoin([later, first], []) == [first]
+    assert first.extra["ai"]["cases"] == [later.id] and first.extra["ai"]["prob"]
+
+
+@pytest.mark.parametrize("text", [
+    ("Zhakowano rządowy portal na Łotwie", "Sprawcy wykradli dane z rządowego portalu na Łotwie."),
+    ("Kolejny cyberatak na Litwie. Zhakowano rządowy portal", "Drugi atak na rządowy portal na Litwie."),
+    ("Wyciek danych ze sklepu na Litwie", "Sklep na Litwie stracił dane klientów."),
+    ("Cyberatak na szpital na Litwie", "Rządowe systemy na Litwie działają, szpital nie.")])
+def test_other_incident_abroad_stays_apart(text):
+    later = _told(GATEWAY, 0.1, typ="wyciek", firm="Litewska Służba Geologiczna")
+    other = _told(text, 0.05, typ="wyciek")
+    assert ai.rejoin([other, later], []) == [] and other.extra["ai"]["cases"] == [other.id]

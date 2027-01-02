@@ -144,12 +144,16 @@ _OTHER_OFFICE = re.compile(r"ochron|skarbow|celn|prac[yi]|marszalk|wojewodz|gmin
 # władze stanu: „gubernator”, „stanowe agencje”, „władze Wyoming”
 _STATE_GOV = re.compile(r"\bgubernator|\bstanow\w+ (agencj|serwer|urzed|wladz|system|administrac|instytucj)|\bwladz\w* (stan|"
                         + "|".join(fold(s) for s in sorted(STATES)) + r")|\badministracj\w* stanow")
+# systemy rządu innego kraju: „rządowy portal na Litwie”, „rządowe systemy Litwy”, „Elektroniczna Brama Rządowa”
+_IT = r"(system|portal|serwis|stron|platform|bram|baz|serwer|siec|sieci|infrastruktur)"
+_GOVERNMENT = re.compile(rf"\brzadow\w+ {_IT}|\b{_IT}\w* rzadow")
 _CITY_IT = re.compile(r"(system|aplikacj|uslug|serwis|stron|infrastruktur|siec|sieci|portal)")
 
 
 @lru_cache(maxsize=4096)
 def offices(text: str) -> frozenset[str]:
-    """Stany USA, o których władzach mówi tekst („Gubernator Wyoming…”), i miasta, o których urzędzie mówi tekst: „krakowski magistrat”, „ratusz w Krakowie”, „Urząd Miasta Krakowa” → {Kraków}.
+    """Kraje, o których rządowych systemach mówi tekst („rządowy portal na Litwie”), stany USA, o których władzach mówi
+    („Gubernator Wyoming…”), i miasta, o których urzędzie mówi tekst: „krakowski magistrat”, „ratusz w Krakowie”, „Urząd Miasta Krakowa” → {Kraków}.
     Gdy w całym tekście jest tylko jedno miejsce, wystarczy „Komunikat z Krakowa. Urząd sprawdza…” i „Kraków… miejskie systemy”."""
     words, out = [fold(w) for w in _WORD.findall(text)], set()
     at = _spans(text)
@@ -162,7 +166,9 @@ def offices(text: str) -> frozenset[str]:
             continue
         # miejsce tuż przed („krakowski magistrat”) albo tuż za („magistrat w Krakowie”)
         out |= {n for n, a, b in at if b == lo or a == hi or a == hi + 1 and words[hi] in ("w", "we", "stolecznego")}
-    if not out and len(one := {n for n, *_ in at}) == 1 and not one & COUNTRIES:
+    if not out and len(one := {n for n, *_ in at}) == 1 and one <= COUNTRIES:
+        out = one if _GOVERNMENT.search(" ".join(words)) else out
+    elif not out and len(one) == 1:
         after = [*words[1:], ""]
         if any(re.match(r"urz[ae]d(u|owi|em|zie)?$", w) and not _OTHER_OFFICE.match(n) or re.match(r"miejsk", w) and _CITY_IT.match(n)
                for w, n in zip(words, after)):
