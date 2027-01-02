@@ -1,5 +1,107 @@
 [
  {
+  "source": "zero",
+  "source_name": "Zero.pl",
+  "title": "Błyskawiczny atak AI na rządowe systemy Litwy. Hakerzy ukradli miliony danych",
+  "url": "https://zero.pl/news/blyskawiczny-atak-ai-na-rzadowe-systemy-litwy-hakerzy-ukradli-miliony-danych?utm_source=rss&utm_medium=feed",
+  "published": "2027-01-02T11:50:22+00:00",
+  "summary": "W wyniku sylwestrowego cyberataku na litewską Elektroniczną Bramę Rządową hakerzy przejęli dane z niemal trzech milionów kont. Skala wycieku odpowiada w praktyce niemal całej populacji Litwy oraz większości działających w kraju przedsiębiorstw. Władze ujawniają, że przestępcy użyli sztucznej inteligencji i przeprowadzili całą operację w niecałe pół godziny.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "be5a0228be9690a2"
+    ],
+    "prob": true
+   }
+  },
+  "id": "eb4d9d070328bf44",
+  "first_seen": "2027-01-02T12:09:21+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wyciekły dane klientów GUESS. Zhakowano dostawcę",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciekly-dane-klientow-guess-zhakowano-dostawce",
+  "published": "2027-01-02T11:10:01+00:00",
+  "summary": "W wyniku zhakowania jednego z dostawcy usług doszło do wycieku danych części klientów znanej marki z branży modowej GUESS. Osoba nieuprawniona pozyskała ich kopię.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "GUESS",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1b56690af480991b"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "zakupy"
+    ]
+   }
+  },
+  "id": "1b56690af480991b",
+  "first_seen": "2027-01-02T12:08:35+00:00"
+ },
+ {
+  "source": "rmf24",
+  "source_name": "RMF24",
+  "title": "Potężny cyberatak na Litwę. Wyciekły dane prawie 3 mln osób i 200 tys. firm",
+  "url": "https://www.rmf24.pl/fakty/swiat/news-potezny-cyberatak-na-litwe-wyciekly-dane-prawie-3-mln-osob-i,nIdn,1032483",
+  "published": "2027-01-02T11:08:00+00:00",
+  "summary": "Potężny cyberatak na Litwę. Wyciekły dane prawie 3 mln osób i 200 tys. firm",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "pesel",
+     "nazwisko",
+     "urodzenie"
+    ],
+    "by": "ai",
+    "cases": [
+     "be5a0228be9690a2"
+    ],
+    "people": 2700000,
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "pesel",
+     "konto",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "be5a0228be9690a2",
+  "first_seen": "2027-01-02T12:09:04+00:00"
+ },
+ {
   "source": "android-com-pl",
   "source_name": "Android.com.pl",
   "title": "Cyberatak na dyktafony AI Plaud. Hakerzy wykradli nagrania",
@@ -141,6 +243,32 @@
  {
   "source": "googlenews",
   "source_name": "Google News",
+  "title": "Wyciek w Zapier. Klucze API wpisane w automatyzacje trzeba uznać za ujawnione",
+  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQX1VZeExGRlh6QWV5cnZuWW1MWVpCQ2pra0dKWnFkWlg5SUo0NkFhQV9GOExOai1JV29ZenVNTnBndDVPc1pJV3JxNWU3NnVRYWRvVUFTVlZNQ3AxOURiMGpsTFBsajRJU2NwMmxHUGtzWFhPSWQ1TjIxUkg5WTJpVEtBb01TblVBVzBWWEptVE5rNlFqV3RuOTduUldHejYwc0tFbUk0cFkxdjFhOXlFYzFhbDh2SkdMTkk1djV1TERva1lNM29B?oc=5",
+  "published": "2027-01-02T08:34:58+00:00",
+  "summary": "via Computerworld.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Zapier",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "1f74cde53c99c427"
+    ]
+   }
+  },
+  "id": "60214c2e376ceb90",
+  "first_seen": "2027-01-02T12:08:43+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
   "title": "Twoje dane trafiły do sieci? Prawnik wskazuje, czego nie wyrzucać po wycieku",
   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMUFReTlZMjZMaDlBczRHUUI0Q1BjX1FFbTRWeUxMR1NoZHJrTmVVZlUwcUJUeDNZSU5ubTBYTDNxcGxaYXN5cXVBRWY4R2o5ZmVOamRFZ0pCMTNMTTBocUY0NG1LZ1h0eHFlWXZnVkNtYkRKa1hYVTR2UFJCY2lrcEdOMTlSUVgwdDR4QzI2aFJqa2xsV3lIeXJ0WEZvQ0JIdUNnNHB1Y2tqbmxWX3R1OTJOUUlPUFphTzdzbA?oc=5",
   "published": "2027-01-02T07:30:00+00:00",
@@ -160,6 +288,29 @@
   },
   "id": "37e2c9aa1d89e0cd",
   "first_seen": "2027-01-02T11:08:47+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Możemy otrzymać odszkodowanie za wyciek danych. Takie postępowanie nie uderzy nas po kieszeni",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTlRxMVNCS1RUMzNVRnhQaVIydTNXNTRwNGNtM2wzdUZSUEZDTGdtajlQcUNTOUlNcW92OTg2T2tFTE03UzdXdXFRX1Z4RlEwTkVibC0tMnRGUFdPZ2RabUZRTGVkaEdjMC1KZGs1bVRvSlZaakdEdFNva29ueDFGdzFUVXRVU19VOGkyUDl0QWZNU0w0QzlVTEFLMkNPN0tTR1AwVUQxcHVrX3R2WkpUTjd2Z2VZWnljb3dfNHZHNXFZUQ?oc=5",
+  "published": "2027-01-02T07:30:00+00:00",
+  "summary": "via Portal Samorządowy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "a6752c7b643facd3",
+  "first_seen": "2027-01-02T12:08:43+00:00"
  },
  {
   "source": "managerplus",

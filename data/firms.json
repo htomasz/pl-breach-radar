@@ -587,6 +587,13 @@
    "v": 3,
    "country": "PL"
   },
+  "guess": {
+   "name": "GUESS",
+   "sector": "handel",
+   "region": "pl",
+   "v": 3,
+   "country": "US"
+  },
   "guest sage": {
    "name": "Guest Sage",
    "sector": "uslugi",
