@@ -1,5 +1,76 @@
 [
  {
+  "source": "telepolis",
+  "source_name": "Telepolis",
+  "title": "Dane gości hoteli Accor w rękach hakerów. Jest ostrzeżenie",
+  "url": "https://www.telepolis.pl/tech/bezpieczenstwo/accor-sieci-hoteli-wyciek-danych-ostrzezenie",
+  "published": "2027-01-02T09:03:00+00:00",
+  "summary": "Goście jednej z największych grup hotelowych na świecie muszą uważać na wiadomości dotyczące swoich pobytów. Accor potwierdził nieuprawniony dostęp do danych zapisanych w rezerwacjach. Problem jest poważny, bo informacje o klientach mogą posłużyć do bardzo wiarygodnych prób wyłudzenia pieniędzy. Ktoś uzyskał dostęp do hotelowych rezerwacji O sprawie poinformował 31 grudnia Niebezpiecznik , publik…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Accor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "771294cb03ecae5b"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "telefon",
+     "email"
+    ]
+   }
+  },
+  "id": "6bf08204bafef682",
+  "first_seen": "2027-01-02T09:08:24+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Wykradziono więcej danych niż jest obywateli. Zhakowano rządowy portal na Litwie",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/wykradziono-wiecej-danych-niz-jest-obywateli-zhakowano-rzadowy-portal-na-litwie",
+  "published": "2027-01-02T08:44:04+00:00",
+  "summary": "Sprawcy ataku na rządowy portal na Litwie wykradli dane blisko 3 mln osób fizycznych i prawnych. To więcej niż liczba mieszkańców tego kraju. Działania przeprowadzono „z ekstremalnie dużą prędkością”, co wskazuje na użycie technologii sztucznej inteligencji.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "0e17078a52d48204"
+    ],
+    "people": 3000000,
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "konto",
+     "telefon",
+     "email",
+     "nazwisko",
+     "urodzenie"
+    ]
+   }
+  },
+  "id": "0e17078a52d48204",
+  "first_seen": "2027-01-02T09:08:24+00:00"
+ },
+ {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
   "title": "Włoskie banki wyłączają bankowość internetową na 85 godzin. Obawiają się kolejnych cyberataków",
@@ -16,7 +87,7 @@
     "date": null,
     "attack": "inne",
     "data": [],
-    "by": "ai"
+    "by": "reczna"
    }
   },
   "id": "e7b9126522b3a8da",
