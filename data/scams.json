@@ -1700,6 +1700,35 @@
  {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
+  "title": "Oszuści podszywają się pod urząd skarbowy. Mieszkańcy regionu otrzymują niepokojące SMS-y",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQR0hjSzFDX2hCcldnLUxiajdoTVVWWUlLb1hKbG1ZcGV1aWRnWF9lUkNfWEM0bVBmNmJxdTloQ1NoS09DNkZFUkNHdExfX1JWY0RIT1NHbGI0SjQzVnRuYXl3X0kydWZGVjYwcHZjTkRFNmRQSDJyMnlXcjRKLWtJY3VYLVFUSjdqNi1vWTYtS0JyRldNcUNVby1DdFJRWHVsa1BKNlh0cHRUaVo3VUdOUGlrZnA?oc=5",
+  "published": "2026-12-27T18:50:43+00:00",
+  "summary": "via Lublin112",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": true,
+    "by": "ai",
+    "who": [
+     "Urząd skarbowy"
+    ],
+    "way": [
+     "SMS"
+    ],
+    "lure": "INNE",
+    "loot": [],
+    "hook": "",
+    "page": false,
+    "ref": "2f1a5c0e7f5ca725"
+   }
+  },
+  "id": "750d74ac56bcc435",
+  "first_seen": "2027-01-02T01:09:01+00:00"
+ },
+ {
+  "source": "googlenews-oszustwa",
+  "source_name": "Google News (oszustwa)",
   "title": "Oszuści podszywają się pod córki i proszą o pieniądze. Mieszkańcy stracili tysiące złotych",
   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdUdoSi1zZ0lVWXVOcjlhRVViVjhhcm5ZbVNGSGtGR2RJX0huS0NoeHB6WkRKX3BCRlBpa3hIZ0s1ZHAwWTNmQko0czlXakRLaS1uX2c0WkFlRTFqRTlrTG5pbC1Yb0dmaWJWNHZPWXVLeVJSM3QtbmpoSUpoVUVzcUZ4S0EteXBIcVVGT0tjQjBFRGx2UXU1UmJGYWhvaF9lTzVRU1poWkd5S1JIMGFtLTZLN1k1SG1Bb0RZRmRES1pNUQ?oc=5",
   "published": "2026-12-27T15:25:00+00:00",
