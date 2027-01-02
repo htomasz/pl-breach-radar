@@ -1,5 +1,23 @@
 [
  {
+  "source": "rp",
+  "source_name": "Rzeczpospolita",
+  "title": "Jak bezpiecznie kupować w internecie i nie paść ofiarą oszustów",
+  "url": "https://www.rp.pl/konsumenci/art45704381-jak-bezpiecznie-kupowac-w-internecie-i-nie-pasc-ofiara-oszustow",
+  "published": "2027-01-02T08:00:36+00:00",
+  "summary": "Jakie prawa przysługują konsumentowi, który otrzymał towar niezgodny z opisem? Czy bank zwróci pieniądze wypłacone oszustowi za pomocą blika? Do kogo należy kierować zawiadomienia o podejrzanych stronach sprzedażowych? Odpowiedzi w poradniku „Rz”.",
+  "kind": "news",
+  "extra": {
+   "scam": {
+    "v": 2,
+    "yes": false,
+    "by": "ai"
+   }
+  },
+  "id": "61cd66b4fd02d2f6",
+  "first_seen": "2027-01-02T08:09:55+00:00"
+ },
+ {
   "source": "googlenews-oszustwa",
   "source_name": "Google News (oszustwa)",
   "title": "Eksperci ostrzegają: nowe oszustwo na SMS od kuriera. Jedno kliknięcie może kosztować fortunę",
