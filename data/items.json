@@ -1,5 +1,73 @@
 [
  {
+  "source": "android-com-pl",
+  "source_name": "Android.com.pl",
+  "title": "Cyberatak na dyktafony AI Plaud. Hakerzy wykradli nagrania",
+  "url": "https://android.com.pl/tech/1121896-cyberatak-na-dyktafony-ai-plaud/",
+  "published": "2027-01-02T10:40:00+00:00",
+  "summary": "Nie doszło do złamania samego sprzętu, lecz do nieautoryzowanego dostępu do chmury AWS firmy Plaud. Część nagrań audio, transkrypcji oraz podsumowań AI trafiła w ręce nieuprawnionego podmiotu. Sprawa dotyczy wybranych obszarów roboczych użytkowników i rodzi poważne pytania o poufność rozmów. Atak na serwery Plaud. Przejęto pliki Rozwój sztucznej inteligencji ułatwia pracę i codzienne czynności, a…",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Plaud",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "7a8b781a8cff43a4"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "zdrowie"
+    ]
+   }
+  },
+  "id": "c6be61351f809b64",
+  "first_seen": "2027-01-02T11:08:55+00:00"
+ },
+ {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Parkujesz przy lotnisku? Wyciekły dane klientów sieci parkingów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/parkujesz-przy-lotnisku-wyciekly-dane-klientow-sieci-parkingow",
+  "published": "2027-01-02T10:12:56+00:00",
+  "summary": "W wyniku cyberataku na znaną sieć parkingów lotniskowych w Polsce doszło do wycieku danych klientów. Incydent obejmuje m.in. informacje o rezerwacjach, w tym płatnościach.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": null,
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "b4173ca90be099d9"
+    ],
+    "checked": true
+   },
+   "lead": {
+    "v": 1,
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko"
+    ]
+   }
+  },
+  "id": "b4173ca90be099d9",
+  "first_seen": "2027-01-02T11:08:39+00:00"
+ },
+ {
   "source": "telepolis",
   "source_name": "Telepolis",
   "title": "Dane gości hoteli Accor w rękach hakerów. Jest ostrzeżenie",
@@ -69,6 +137,29 @@
   },
   "id": "0e17078a52d48204",
   "first_seen": "2027-01-02T09:08:24+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Twoje dane trafiły do sieci? Prawnik wskazuje, czego nie wyrzucać po wycieku",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMUFReTlZMjZMaDlBczRHUUI0Q1BjX1FFbTRWeUxMR1NoZHJrTmVVZlUwcUJUeDNZSU5ubTBYTDNxcGxaYXN5cXVBRWY4R2o5ZmVOamRFZ0pCMTNMTTBocUY0NG1LZ1h0eHFlWXZnVkNtYkRKa1hYVTR2UFJCY2lrcEdOMTlSUVgwdDR4QzI2aFJqa2xsV3lIeXJ0WEZvQ0JIdUNnNHB1Y2tqbmxWX3R1OTJOUUlPUFphTzdzbA?oc=5",
+  "published": "2027-01-02T07:30:00+00:00",
+  "summary": "via Bankier.pl",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "37e2c9aa1d89e0cd",
+  "first_seen": "2027-01-02T11:08:47+00:00"
  },
  {
   "source": "managerplus",
@@ -2043,6 +2134,78 @@
   },
   "id": "003e14fb3e57df94",
   "first_seen": "2026-12-31T19:09:15+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Plaud (dyktafony AI): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#plaud-dyktafony-ai-2026-12-31",
+  "published": "2026-12-30T23:00:00+00:00",
+  "summary": "Wyciekło: dokumenty / pliki, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Plaud (dyktafony AI)"
+    ],
+    "attack": "wyciek",
+    "article": "1047a7a43b5ef3f0"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Plaud",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "regula",
+    "cases": [
+     "7a8b781a8cff43a4"
+    ]
+   }
+  },
+  "id": "147b308292c6a41d",
+  "first_seen": "2027-01-02T11:08:40+00:00"
+ },
+ {
+  "source": "zabezpieczsie",
+  "source_name": "ZabezpieczSie.pl",
+  "title": "Accor (Novotel, Mercure, ibis, Sofitel): wyciek danych",
+  "url": "https://www.zabezpieczsie.pl/cyberataki/#accor-novotel-mercure-ibis-sofitel-2026-12-31",
+  "published": "2026-12-30T23:00:00+00:00",
+  "summary": "Wyciekło: adres, imię i nazwisko, telefon, e-mail, dane zamówień, adres IP, inne dane.",
+  "kind": "news",
+  "extra": {
+   "listed": {
+    "names": [
+     "Accor (Novotel, Mercure, ibis, Sofitel)"
+    ],
+    "attack": "wyciek",
+    "article": "771294cb03ecae5b"
+   },
+   "ai": {
+    "v": 5,
+    "typ": "dalej",
+    "cat": "incydent",
+    "firm": "Accor",
+    "date": null,
+    "attack": "wyciek",
+    "data": [
+     "adres",
+     "telefon",
+     "email",
+     "nazwisko",
+     "zakupy"
+    ],
+    "by": "regula",
+    "cases": [
+     "771294cb03ecae5b"
+    ]
+   }
+  },
+  "id": "fee1cd11a3108d65",
+  "first_seen": "2027-01-02T11:08:40+00:00"
  },
  {
   "source": "onet",
