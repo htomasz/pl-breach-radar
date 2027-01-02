@@ -2,6 +2,29 @@
  {
   "source": "managerplus",
   "source_name": "Magazyn MANAGER+",
+  "title": "Włoskie banki wyłączają bankowość internetową na 85 godzin. Obawiają się kolejnych cyberataków",
+  "url": "https://managerplus.pl/wloskie-banki-bankowosc-internetowa-cyberataki-cse-45885",
+  "published": "2027-01-02T00:45:23+00:00",
+  "summary": "Włoskie konsorcjum CSE wyłączyło usługi online na 85 godzin. Banki utrzymują działanie bankomatów i terminali płatniczych, ale część klientów nie może zlecać przelewów przez internet.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "e7b9126522b3a8da",
+  "first_seen": "2027-01-02T02:09:52+00:00"
+ },
+ {
+  "source": "managerplus",
+  "source_name": "Magazyn MANAGER+",
   "title": "Cyberatak na Foxit. Zagrożone dane dostępowe firm korzystających z usług Microsoft",
   "url": "https://managerplus.pl/cyberatak-foxit-dane-microsoft-entra-id-99783",
   "published": "2027-01-01T21:34:16+00:00",
