@@ -593,5 +593,6 @@
  "3e79640c0c6b5b87": {"typ": "wyciek", "sprawy": ["3e79640c0c6b5b87"], "firma": "France Titres", "tytul": "Wyciek danych we Francji: 4,5 mln osób i 70 tys. skanów dowodów"},
  "28a0e5cdad06f212": {"typ": "atak", "sprawy": ["28a0e5cdad06f212"], "firma": "Circle Health Group", "dane": [], "tytul": "Hakerzy zaatakowali największą sieć prywatnych szpitali w Wielkiej Brytanii"},
  "417fdd8fa895cdf6": {"typ": "wyciek", "sprawy": ["417fdd8fa895cdf6"], "firma": "Desigual", "dane": ["adres", "nazwisko", "zakupy"], "tytul": "Cyberatak na znaną markę. Wyciekły dane klientów"},
- "cd1daf811a0bf116": {"typ": "dalej", "sprawy": ["417fdd8fa895cdf6"], "firma": "Desigual", "dane": ["adres", "nazwisko", "zakupy"], "tytul": "Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów"}
+ "cd1daf811a0bf116": {"typ": "dalej", "sprawy": ["417fdd8fa895cdf6"], "firma": "Desigual", "dane": ["adres", "nazwisko", "zakupy"], "tytul": "Znana marka odzieżowa informuje o cyberataku. Ujawniono dane klientów"},
+ "e7b9126522b3a8da": {"typ": "nie", "tytul": "Włoskie banki wyłączają bankowość internetową na 85 godzin. Obawiają się kolejnych cyberataków"}
 }
