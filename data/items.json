@@ -1,5 +1,35 @@
 [
  {
+  "source": "cyberdefence24",
+  "source_name": "CyberDefence24",
+  "title": "Atak na platformę Alby. Wykradziono tysiące dolarów",
+  "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-na-platforme-alby-wykradziono-tysiace-dolarow",
+  "published": "2027-01-02T14:01:11+00:00",
+  "summary": "Platforma z narzędziami do zarządzania Bitcoinem, Alby, padła ofiarą cyberataku. Atakującym udało się uzyskać dostęp do niektórych systemów, a także przechwycić część środków użytkowników Alby Cloud. Według doniesień medialnych, wyprowadzonych miało zostać ponad 200 tysięcy dolarów, a hakerom udało się także okraść użytkowników Alby Hub.",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "wyciek",
+    "cat": "incydent",
+    "firm": "Alby",
+    "date": null,
+    "attack": "wyciek",
+    "data": [],
+    "by": "ai",
+    "cases": [
+     "2953e39bf7b5c4e7"
+    ]
+   },
+   "lead": {
+    "v": 1,
+    "data": []
+   }
+  },
+  "id": "2953e39bf7b5c4e7",
+  "first_seen": "2027-01-02T14:09:48+00:00"
+ },
+ {
   "source": "tvn24",
   "source_name": "TVN24",
   "title": "Wyciekły dane prawie całej populacji kraju",
@@ -529,6 +559,29 @@
   },
   "id": "a6752c7b643facd3",
   "first_seen": "2027-01-02T12:08:43+00:00"
+ },
+ {
+  "source": "googlenews",
+  "source_name": "Google News",
+  "title": "Możemy otrzymać odszkodowanie za wyciek danych. Takie postępowanie nie uderzy nas po kieszeni",
+  "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPRzZVaGI1aGtQbmRUdlVwYURhZ2JZSjlUSHdFcEx5X1JyNXBySWg4QXRGdFYzdXpsWHo5RlhOZWo1YzVOd2dacDhEaXRZay14UERyck1wd1E1SDBzSFVLb0VsWkgxbk1KdzNUM0tvTDJndU9WQXM2eTBxc3VFVHhsX2NYaWZkeVRvbzFEOXJrZnZMSkQyVzRRMmhGVE1zb1ZvZmNBWTRJWjhsaWZHSWZtTURsb1JNbkhNTnlzaWItMWJsRWNNa28wdG1renA1aVJRT2hNY1JOUFVhZFhxTmk3ZkhB?oc=5",
+  "published": "2027-01-02T07:30:00+00:00",
+  "summary": "via Portal Samorządowy",
+  "kind": "news",
+  "extra": {
+   "ai": {
+    "v": 5,
+    "typ": "nie",
+    "cat": "inne",
+    "firm": null,
+    "date": null,
+    "attack": "inne",
+    "data": [],
+    "by": "ai"
+   }
+  },
+  "id": "3f829f337778971f",
+  "first_seen": "2027-01-02T14:09:55+00:00"
  },
  {
   "source": "managerplus",

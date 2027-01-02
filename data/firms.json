@@ -59,6 +59,13 @@
    "region": "pl",
    "country": "PL"
   },
+  "alby": {
+   "name": "Alby",
+   "sector": "finanse",
+   "region": "pl",
+   "v": 3,
+   "country": "US"
+  },
   "alwaysdat": {
    "name": "Alwaysdata",
    "sector": "it",
